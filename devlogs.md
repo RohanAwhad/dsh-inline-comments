@@ -1,0 +1,22 @@
+# Devlogs
+
+## 2026-11-10 — Inline Comments: native composer integration
+
+- New standalone bundle, scoped to this directory; no DSH core changes.
+- Live inspection confirmed additive `conversation.input.dock` and `shell.overlay` slots, session selectors, and theme tokens on DSH `0.2.0-rc.2`.
+- Composer references provide the native send/persistence/failure-recovery path. Each comment is an atomic reference chip with a self-contained, readable quote/comment payload. The draft rail is derived from those chips, not a parallel server-side store.
+- The live Inspect catalog omits `conversation`, `inputTriggers`, and scoped slash events. Their exact contracts were read from the installed packages' README files and shipped type declarations; session input exposes `insertReference`, so the plugin need not dispatch an uncatalogued event or intercept Send.
+- Reloaded persisted text is rehydrated into chips using revision-guarded spans. The draft remains readable even with the plugin disabled.
+- Installed through Plugin Manager: `application: applied`, no activation warnings; additive dock and overlay registrations confirmed live.
+
+## 2026-11-11 — Review and stabilization
+
+- Strict type check, browser build, and 22 regression tests pass. The actual browser artifact imports only the page's React runtime.
+- Independent read-only review found and prompted fixes for interrupted-response fractional sequence values, stale raw-rehydration spans, ambiguous duplicate-reference activation, locale revisions discarding unsaved editor text, and codec unload stranding draft chips.
+- Native GUI checks so far: selection tooltip, two unsent comments, exact-target editing/removal, general textbox text retained, and persisted draft restored after refresh. No captured console errors.
+- Observed native multiline replacement accumulating blank paragraphs on refresh. Canonical persistence now stays on one physical line (newline/tab entities preserve exact content); native Send expands chips into readable quoted feedback. Earlier multiline envelopes remain parseable.
+- Live final acceptance passed: two comments plus general text submitted as exactly one ordinary user message; readable quote blocks retained both sources and both comments; the model replied `COMBINED_OK`; the native draft cleared. A separate comment-only batch also reached the model as one message.
+- Two consecutive refreshes retained the same draft without further blank-paragraph growth. Actual loaded asset content confirmed the final codec and lifecycle guard, rather than inferring activation from boot metadata.
+- Light and dark editor styling verified through native Settings; original dark preference restored. Empty-save refusal, Escape cancellation, and a narrow popup fitting its viewport passed. No captured console errors. Local verification images remain under ignored `logs/screenshots/`.
+- Teardown/owned-chip demotion is regression-tested. Live global disable/re-enable was intentionally not performed while the feature was actively being used.
+- Private repository created: https://github.com/RohanAwhad/dsh-inline-comments . The initial release includes the built browser artifact for direct installation; final publication is the initial commit/push.

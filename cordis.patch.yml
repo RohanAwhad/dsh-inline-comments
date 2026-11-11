@@ -1,0 +1,4 @@
+- insert:
+    - id: inline-comments
+      name: '@local/dsh-inline-comments'
+      config: {}

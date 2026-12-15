@@ -1,7 +1,0 @@
-$ sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\ \"\*:\*\"\)\) npm run build
-
-> @local/dsh-inline-comments@0.1.0 build
-> node build.mjs
-
-[exit=0]
-ee7be1cf0898b3c006cdb84b36e2bdcd78ff23df2a08b55fd02fd76637715448  client.js

@@ -56,6 +56,7 @@ export function serializeComment(note: Comment): string {
 export function formatComment(note: Comment): string {
   const sidebar = note.origin === 'sidebar';
   const heading = sidebar ? 'selected sidebar text' : `selected assistant text\nSource: message ${note.messageId}, sequence ${note.seq}`;
+  // Assistant v1 preserves lone CR bytes; only sidebar quotes treat them as line breaks.
   const quote = note.quote.replace(sidebar ? /\r\n?|\n/g : /\r?\n/g, '\n> ');
   return `\n\n### Comment on ${heading}\n\n> ${quote}\n\nMy comment:\n${note.comment}\n\n`;
 }

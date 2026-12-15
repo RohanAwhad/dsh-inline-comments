@@ -1,6 +1,0 @@
-Canonical G1 evidence: verified 88 file and line-range links; verdict and retained history present.
-Recomputed complete worktree snapshot equals after.json after canonical report update.
-6fd0002f4423e4e3f11f0c89cf5d5da54c41a7681aa4e1f156e6f167e85ac29f logs/hai-build-loop/M1-integration.md
-9b6479a2a47afe0828b335f6ec25c8cb2a5fb6246286abe59ec742493ad851be logs/hai-build-loop/M1-r2/08-I001.log
-12151f0e2cd06168262c550c22df519342ed69839f2082acc8d08c55b6828a27 logs/hai-build-loop/M1-r2/12-native-both.log
-23523db398e6ce23fe3720d0917a75a1bb2b4d207b12f1429165100c1bee7a7d logs/hai-build-loop/M1-r2/after.json

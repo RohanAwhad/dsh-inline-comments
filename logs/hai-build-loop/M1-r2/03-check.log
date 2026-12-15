@@ -1,6 +1,0 @@
-$ sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\ \"\*:\*\"\)\) npm run check
-
-> @local/dsh-inline-comments@0.1.0 check
-> tsc --noEmit
-
-[exit=0]

@@ -44,6 +44,7 @@ test('sent text is readable, source-linked feedback with every selected line quo
   const formatted = formatComment(note);
   assert.ok(formatted.includes('Source: message message-A, sequence 42'));
   assert.ok(formatted.includes('> First line.\n> \tSecond line & <tag>.'));
+  assert.ok(formatComment({ ...note, quote: 'one\rtwo' }).includes('> one\rtwo\n\n'));
   assert.ok(formatted.includes('My comment:\nQuestion one.\r\nQuestion two.'));
   assert.equal(formatted.includes('<dsh-response-comment'), false);
 });

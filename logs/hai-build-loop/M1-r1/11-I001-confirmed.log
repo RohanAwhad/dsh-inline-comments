@@ -1,0 +1,91 @@
+$ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' node --test logs/hai-build-loop/M1-codec.test.mjs
+environment {"node":"v24.21.0","chrome":"159.0.8154.59","pid":68207,"isolatedTemporaryProfile":true,"playwright":"1.62.1","reactDOM":"19.2.8","clientSha256":"2b4f28c38e3965883b511bd1528a03a3831a08ee1c620862f15b027d998d7857","offline":true,"serverCount":0}
+registration {"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}
+restore-0 {"raw":[{"span":{"start":380,"end":539,"draftRev":10},"target":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","ref":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>"},{"span":{"start":203,"end":374,"draftRev":11},"target":"<dsh-response-comment version=\"1\" id=\"old\" session-id=\"A\" message-id=\"m&lt;2&gt;\" seq=\"12.125\">\n<quote>Old 雪\n\tline.</quote>\n<comment>Why?</comment>\n</dsh-response-comment>","ref":"<dsh-response-comment version=\"1\" id=\"old\" session-id=\"A\" message-id=\"m&lt;2&gt;\" seq=\"12.125\"><quote>Old 雪&#10;&#9;line.</quote><comment>Why?</comment></dsh-response-comment>"},{"span":{"start":31,"end":197,"draftRev":12},"target":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>","ref":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>"}],"cards":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+dispose-0 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+restore-1 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"cards":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+dispose-1 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+restore-2 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"cards":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+registered-codec "\n\n### Comment on selected assistant text\nSource: message m-1, sequence 4\n\n> One & two.\n\nMy comment:\nKeep it.\n\n"
+registered-codec "\n\n### Comment on selected assistant text\nSource: message m<2>, sequence 12.125\n\n> Old 雪\n> \tline.\n\nMy comment:\nWhy?\n\n"
+registered-codec "\n\n### Comment on selected sidebar text\n\n> 🌱 <quote>\n>   行\t&lt;\n\nMy comment:\nWhy this?\n\n"
+invalid-aborted ["Invalid inline comment reference.","AbortError"]
+edit {"blankDisabled":true,"cancelWrites":0,"refused":false,"typedRetained":true,"success":{"kind":"reference","value":{"source":"dsh-inline-comments","ref":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Changed &amp; checked.&#10;次</comment></dsh-sidebar-comment>","label":"Comment: Changed & checked. 次","clipboardText":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Changed &amp; checked.&#10;次</comment></dsh-sidebar-comment>"},"span":{"start":45,"end":46,"draftRev":13},"target":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","targets":[8],"accepted":true,"beforeRev":13,"beforeCount":4},"occurrenceDelta":0,"reopened":true}
+duplicate-and-stale {"duplicateOpen":false,"removed":{"kind":"text","value":"","span":{"start":272,"end":273,"draftRev":15},"target":"<dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Changed &amp; checked.&#10;次</comment></dsh-sidebar-comment>","targets":[12],"accepted":true,"beforeRev":15,"beforeCount":5},"targetRemovedBeforeSave":true,"staleMutationCount":0,"typedRetained":true}
+new-save {"successfulInserts":1,"occurrenceDelta":1,"span":{"start":272,"end":272,"draftRev":17},"source":"dsh-inline-comments","kind":"assistant","session":"A","seq":12.125,"Bwrites":0,"sends":0}
+dispose-final {"demoted":[{"targets":[13],"span":{"start":272,"end":273,"draftRev":18}},{"targets":[11],"span":{"start":44,"end":45,"draftRev":19}},{"targets":[9],"span":{"start":37,"end":38,"draftRev":20}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+▶ I-001 | rebuilt client registration × per-session native projection in offline Chrome
+  ✔ UC-003/004/005: three mixed literal restores, two actual reloads, guarded edit/remove/append/teardown (541.13075ms)
+stale-raw {"captured":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before typed instead after","currentRev":11,"mode":"newer-revision-and-replaced-range","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+dispose-newer-revision-and-replaced-range {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+stale-raw {"captured":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before !dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-byte-mismatch","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+dispose-same-revision-byte-mismatch {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+stale-raw {"captured":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-foreign-overlap","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+dispose-same-revision-foreign-overlap {"demoted":[],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+stale-raw {"captured":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\"1\" id=\"docs\" session-id=\"A\"><quote>🌱 &lt;quote&gt;&#10;  行&#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after!","currentRev":11,"mode":"revision-only","writesBeforeFreshRender":0,"writesAfterFreshRender":1}
+dispose-revision-only {"demoted":[{"targets":[1],"span":{"start":7,"end":8,"draftRev":12}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+  ✔ UC-005: native snapshot changes between raw scan and guarded restore (431.783834ms)
+malformed-codec {"xmlParserErrors":[true,true,false],"rawAssistant":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>A &undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","registeredAssistant":"\n\n### Comment on selected assistant text\nSource: message m-1, sequence 4\n\n> A &undefined; entity.\n\nMy comment:\nKeep it.\n\n","registeredSidebar":"Invalid inline comment reference.","validControl":"\n\n### Comment on selected assistant text\nSource: message m-1, sequence 4\n\n> A &undefined; entity.\n\nMy comment:\nKeep it.\n\n"}
+malformed-restore {"from":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","to":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","span":{"start":358,"end":535,"draftRev":10}}
+malformed-restore {"from":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>A &undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","to":"<dsh-response-comment version=\"1\" id=\"current\" session-id=\"A\" message-id=\"m-1\" seq=\"4\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","span":{"start":8,"end":181,"draftRev":11}}
+malformed-result {"nativeWrites":2,"expectedNativeWrites":1,"draftBytesPreserved":false}
+dispose-malformed {"demoted":[{"targets":[1],"span":{"start":186,"end":187,"draftRev":12}},{"targets":[2],"span":{"start":8,"end":9,"draftRev":13}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+  ✖ UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid (79.5025ms)
+passive-restore-punctuation {"expectedTail":"!\n\nNext line.","actualTail":" !\n\nNext line.","acceptedOperations":[{"kind":"reference","span":{"start":5,"end":164,"draftRev":10}}],"sends":0}
+dispose-punctuation {"demoted":[{"targets":[1],"span":{"start":5,"end":6,"draftRev":11}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+  ✖ UC-004: passive restore must not introduce a space into unrelated adjacent punctuation (79.105583ms)
+cleanup {"pid":68207,"alive":false,"temporaryProfileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"pageErrors":[],"console":[]}
+✖ I-001 | rebuilt client registration × per-session native projection in offline Chrome (2637.233166ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2865.552875
+
+✖ failing tests:
+
+test at logs/hai-build-loop/M1-codec.test.mjs:133:11
+✖ UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid (79.5025ms)
+  AssertionError [ERR_ASSERTION]: invalid assistant envelope must not serialize
+  + actual - expected
+  
+  + undefined
+  - 'Invalid inline comment reference.'
+  
+      at TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/M1-codec.test.mjs:144:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/M1-codec.test.mjs:133:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Invalid inline comment reference.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at logs/hai-build-loop/M1-codec.test.mjs:148:11
+✖ UC-004: passive restore must not introduce a space into unrelated adjacent punctuation (79.105583ms)
+  AssertionError [ERR_ASSERTION]: passive restore changed general text outside the raw span
+  + actual - expected
+  
+  + ' !\n\nNext line.'
+  - '!\n\nNext line.'
+  
+      at TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/M1-codec.test.mjs:155:47)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/M1-codec.test.mjs:148:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ' !\n\nNext line.',
+    expected: '!\n\nNext line.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[exit=1]

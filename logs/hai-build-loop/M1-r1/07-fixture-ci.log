@@ -1,0 +1,4 @@
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' npm install --prefix logs/hai-build-loop/M1-r1/fixture-deps --offline --ignore-scripts --no-audit --no-fund --no-save --no-package-lock react@19.2.8 react-dom@19.2.8
+
+added 3 packages in 502ms
+[exit=0]

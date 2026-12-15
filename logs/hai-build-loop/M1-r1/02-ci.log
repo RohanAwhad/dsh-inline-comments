@@ -1,0 +1,10 @@
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' npm ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+
+added 30 packages in 563ms
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' node -p '['"'"'@types/react'"'"','"'"'csstype'"'"','"'"'esbuild'"'"','"'"'typescript'"'"'].map(p=>p+'"'"' '"'"'+require('"'"'./node_modules/'"'"'+p+'"'"'/package.json'"'"').version).join('"'"'\n'"'"')'
+@types/react 19.2.18
+csstype 3.2.3
+esbuild 0.25.12
+typescript 5.9.3
+[exit=0]

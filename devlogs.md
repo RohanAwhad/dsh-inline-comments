@@ -28,3 +28,4 @@
 ## 2026-12-15 — Right-hand document passage comments
 
 - Spec v3 passed independent review for `INT-001` / `DEC-001`: selected passages in right-hand Markdown, syntax-code and plain-text previews, not navigation labels. Gates cover exact quotes, delivery to the foreground draft, existing assistant refs and visible floating previews when the dock is collapsed.
+- M1 passed after independent browser checks caught malformed entity promotion and unwanted spaces beside restored or edited references. Both are fixed; valid assistant data stays compatible. The reviewer passed 35 component tests, the mixed-draft browser suite, and pinned Host editor checks. Offline builds use the verified, dev-only React types lock correction (19.2.18); runtime dependencies and peer scope are unchanged.

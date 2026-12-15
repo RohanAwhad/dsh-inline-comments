@@ -1,23 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createDraftBridge, demoteComments } from '../src/draft.ts';
-import { SOURCE, parseComment, serializeComment } from '../src/comments.ts';
+import { SOURCE, parseComment, persistedComments, serializeComment } from '../src/comments.ts';
 import type { Comment, DraftState, Span } from '../src/comments.ts';
 import type { PluginContext, Reference } from '../src/contracts.ts';
 
 const note: Comment = { id: 'one', sessionId: 'session-A', messageId: 'message-A', seq: 42, quote: 'A selected passage.', comment: 'Please explain this.' };
-function harness() {
+function harness(apply?: (reference: Reference, span: Span, state: DraftState) => void, insertText: (text: string, span: Span) => boolean = () => false) {
   const calls: { reference: Reference; span: Span }[] = [];
   const state: DraftState = { draft: 'General feedback.', occurrences: [], draftRev: 4, phase: 'plain' };
   let available = true;
   const scope = { get: () => ({ input: { for: () => ({
     state: { getSnapshot: () => state },
-    insertReference(reference: Reference, span: Span) { calls.push({ reference, span }); return true; },
+    insertReference(reference: Reference, span: Span) { calls.push({ reference, span }); apply?.(reference, span, state); return true; },
   }) } }) };
   const scopes: string[] = [];
   const ctx = { sessions: { scope(id: string) { scopes.push(id); return available ? scope : undefined; } } } as unknown as PluginContext;
-  const bridge = createDraftBridge(ctx, 'session-A', (_key, args) => `Comment: ${args?.preview}`);
-  return { bridge, calls, state, scopes, dispose: () => { available = false; } };
+  const bridge = createDraftBridge(ctx, 'session-A', (_key, args) => `Comment: ${args?.preview}`, insertText);
+  return { bridge, ctx, calls, state, scopes, dispose: () => { available = false; } };
 }
 
 test('adds a self-contained native chip without replacing general text or sending a message', () => {
@@ -98,6 +98,173 @@ test('refuses stale or mismatched raw rehydration spans instead of overwriting n
   h.state.draft = `Typing${h.state.draft}`;
   assert.equal(h.bridge.put(note, target), false);
   assert.equal(h.calls.length, 0);
+});
+
+const sidebar: Comment = { origin: 'sidebar', id: 'side', sessionId: 'session-A', quote: 'same\n  passage', comment: 'Why?' };
+
+test('appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips', () => {
+  const h = harness();
+  const ref = serializeComment(sidebar);
+  const assistant = serializeComment(note);
+  h.state.draft = `Xfile:${assistant} ${ref} ${ref}!`;
+  const target = { source: SOURCE, occurrenceId: 4, ref, offset: h.state.draft.lastIndexOf(ref), length: ref.length };
+  h.state.occurrences = [
+    { source: 'files', occurrenceId: 1, ref: 'file-ref', offset: 1, length: 4 },
+    { source: SOURCE, occurrenceId: 2, ref: assistant, offset: 6, length: assistant.length },
+    { ...target, occurrenceId: 3, offset: h.state.draft.indexOf(ref) }, target,
+  ];
+  assert.equal(h.bridge.put(sidebar), true);
+  assert.deepEqual(h.calls[0], { reference: { source: SOURCE, ref, label: 'Comment: Why?', clipboardText: ref }, span: { start: 9, end: 9, draftRev: 4 } });
+  assert.equal(h.bridge.put({ ...sidebar, comment: 'Revised' }, target), true);
+  assert.deepEqual(h.calls[1].span, { start: 7, end: 8, draftRev: 4 });
+  assert.deepEqual(parseComment(h.calls[1].reference.ref), { ...sidebar, comment: 'Revised' });
+  h.state.occurrences = h.state.occurrences.filter(item => item !== target);
+  assert.equal(h.bridge.put(sidebar, target), false);
+  assert.equal(h.calls.length, 2);
+});
+
+test('raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing', () => {
+  const h = harness();
+  const ref = serializeComment(sidebar);
+  h.state.draft = `F:${ref}!`;
+  const [pending] = persistedComments(h.state);
+  assert.equal(h.bridge.put({ ...sidebar, comment: 'different' }, pending), false);
+  h.state.draft = h.state.draft.replace('Why?', 'Why!');
+  assert.equal(h.bridge.put(sidebar, pending), false);
+  h.state.draft = `F:${ref}!`;
+  h.state.draftRev++;
+  assert.equal(h.bridge.put(sidebar, pending), false);
+  const [fresh] = persistedComments(h.state);
+  h.state.occurrences = [{ source: 'files', occurrenceId: 1, ref: 'file-ref', offset: fresh.start + 1, length: 1 }];
+  assert.equal(h.bridge.put(sidebar, fresh), false);
+  h.state.occurrences = [];
+  assert.equal(h.bridge.put(sidebar, fresh), true);
+  assert.equal(h.calls.length, 1);
+  assert.deepEqual(h.calls[0].span, { start: 2, end: 2 + ref.length, draftRev: 5 });
+  assert.equal(h.calls[0].reference.clipboardText, ref);
+});
+
+function replaceWithTail(raw: string, tail: string, adjacentFile = false, interrupt?: (state: DraftState) => void, edit?: Comment) {
+  const prefix = 'FILE:';
+  const left = { source: 'files', ref: 'left', occurrenceId: 1, offset: 0, length: 4 };
+  const old = { source: SOURCE, ref: raw, occurrenceId: 4, offset: prefix.length, length: raw.length };
+  const right = { source: 'files', ref: 'right', occurrenceId: 2, offset: prefix.length + raw.length, length: tail.length };
+  const deletions: Span[] = [];
+  const h = harness((reference, span, state) => {
+    assert.deepEqual(span, { start: 2, end: edit ? 3 : 2 + raw.length, draftRev: 4 });
+    const separator = !adjacentFile && tail.startsWith(' ') ? '' : ' ';
+    const chip = { ...reference, occurrenceId: 3, offset: prefix.length, length: reference.clipboardText.length };
+    state.draft = prefix + reference.clipboardText + separator + tail;
+    state.occurrences = [left, chip, ...(adjacentFile ? [{ ...right, offset: chip.offset + chip.length + separator.length }] : [])];
+    state.draftRev++;
+    interrupt?.(state);
+  }, (text, span): boolean => {
+    assert.equal(text, '');
+    assert.deepEqual(span, { start: 3, end: 4, draftRev: h.state.draftRev }); // left chip, colon, restored chip, then separator
+    deletions.push(span);
+    const offset = prefix.length + h.calls[0].reference.clipboardText.length;
+    assert.equal(h.state.draft[offset], ' ');
+    h.state.draft = h.state.draft.slice(0, offset) + h.state.draft.slice(offset + 1);
+    h.state.occurrences = h.state.occurrences.map(item => item.offset > offset ? { ...item, offset: item.offset - 1 } : item);
+    h.state.draftRev++;
+    return true;
+  });
+  h.state.draft = prefix + raw + tail;
+  h.state.occurrences = [left, ...(edit ? [old] : []), ...(adjacentFile ? [right] : [])];
+  if (edit) assert.equal(h.bridge.put(edit, old), true);
+  else {
+    const [pending] = persistedComments(h.state);
+    assert.equal(h.bridge.put(pending.note, pending), true);
+  }
+  assert.equal(h.calls.length, 1);
+  return { state: h.state, deletions };
+}
+
+test('passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds', () => {
+  for (const value of [note, sidebar]) {
+    const ref = serializeComment(value);
+    const raw = value.origin === 'sidebar' ? ref : ref.replaceAll('><', '>\n<');
+    for (const [tail, adjacentFile] of [['!\n\nNext line.', false], ['\n\nP', false], ['', false], ['  !', false], [' file', true]] as const) {
+      const { state, deletions } = replaceWithTail(raw, tail, adjacentFile);
+      assert.equal(state.draft, `FILE:${ref}${tail}`);
+      assert.equal(deletions.length, !adjacentFile && tail.startsWith(' ') ? 0 : 1);
+      if (adjacentFile) assert.deepEqual(state.occurrences.at(-1), { source: 'files', ref: 'right', occurrenceId: 2, offset: 5 + ref.length, length: tail.length });
+    }
+  }
+});
+
+test('targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs', () => {
+  for (const value of [note, sidebar]) {
+    const edit = { ...value, comment: 'A different <note>\nline.' };
+    const ref = serializeComment(edit);
+    for (const [tail, adjacentFile] of [['!\n\nNext line.', false], [' adjacent file', true]] as const) {
+      const { state, deletions } = replaceWithTail(serializeComment(value), tail, adjacentFile, undefined, edit);
+      assert.equal(state.draft, `FILE:${ref}${tail}`);
+      assert.deepEqual(deletions, [{ start: 3, end: 4, draftRev: 5 }]);
+      assert.deepEqual(parseComment(state.occurrences[1].ref), edit);
+      assert.deepEqual(state.occurrences.map(item => item.occurrenceId), adjacentFile ? [1, 3, 2] : [1, 3]);
+    }
+  }
+});
+
+test('never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip', () => {
+  const interruptions: ((s: DraftState) => void)[] = [
+    s => { s.draftRev++; }, s => { s.draft += 'typed'; }, s => { s.phase = 'claimed'; },
+    s => { s.occurrences = s.occurrences.map(item => item.source === SOURCE ? { ...item, ref: 'changed' } : item); },
+    s => { s.occurrences = s.occurrences.map(item => item.source === SOURCE ? { ...item, occurrenceId: 1 } : item); },
+    s => { const [left, chip] = s.occurrences; s.occurrences = [chip, { ...left, offset: chip.offset + chip.length, length: 1 }]; },
+  ];
+  for (const interrupt of interruptions) {
+    assert.deepEqual(replaceWithTail(serializeComment(sidebar), '!', false, interrupt).deletions, []);
+    assert.deepEqual(replaceWithTail(serializeComment(sidebar), '!', false, interrupt, { ...sidebar, comment: 'Edited' }).deletions, []);
+  }
+});
+
+test('refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native', () => {
+  const h = harness();
+  const unbound = createDraftBridge(h.ctx, 'session-A', key => key);
+  const ref = serializeComment(sidebar);
+  const old = { source: SOURCE, occurrenceId: 2, ref, offset: 0, length: ref.length };
+  h.state.draft = ref + '!';
+  h.state.occurrences = [old];
+  assert.equal(unbound.put({ ...sidebar, comment: 'Changed' }, old), false);
+  assert.deepEqual(h.calls, []);
+  assert.equal(unbound.put(note), true);
+  assert.deepEqual(h.calls[0].span, { start: 2, end: 2, draftRev: 4 });
+});
+
+test('two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once', () => {
+  const h = harness();
+  const side = serializeComment(sidebar);
+  const legacy = '<dsh-response-comment version="1" id="a" session-id="session-A" message-id="m" seq="3.5">\n<quote>one\ntwo</quote>\n<comment>why</comment>\n</dsh-response-comment>';
+  const compact = '<dsh-response-comment version="1" id="a" session-id="session-A" message-id="m" seq="3.5"><quote>one&#10;two</quote><comment>why</comment></dsh-response-comment>';
+  const foreign = { source: 'files', occurrenceId: 1, ref: 'file-ref', offset: 0, length: 4 };
+  h.state.draft = `File · ${side} Then ${legacy} End.`;
+  h.state.occurrences = [foreign];
+  for (let cycle = 0; cycle < 2; cycle++) {
+    for (const ref of [compact, side]) {
+      const raw = persistedComments(h.state).at(-1)!;
+      assert.equal(h.bridge.put(raw.note, raw), true);
+      const { reference, span } = h.calls.at(-1)!;
+      assert.equal(reference.ref, ref);
+      assert.equal(reference.clipboardText, ref);
+      assert.deepEqual(span, { start: raw.start - 3, end: raw.end - 3, draftRev: h.state.draftRev });
+      h.state.draft = h.state.draft.slice(0, raw.start) + ref + h.state.draft.slice(raw.end);
+      h.state.occurrences = [...h.state.occurrences, { ...reference, occurrenceId: h.calls.length + 1, offset: raw.start, length: ref.length }].sort((a, b) => a.offset - b.offset);
+      h.state.draftRev++;
+    }
+    assert.deepEqual(persistedComments(h.state), []);
+    assert.equal(h.state.draft, `File · ${side} Then ${compact} End.`);
+    const restored: string[] = [];
+    assert.equal(demoteComments(h.bridge, text => {
+      restored.push(text);
+      h.state.occurrences = h.state.occurrences.filter(item => item.ref !== text);
+      h.state.draftRev++;
+      return true;
+    }), true);
+    assert.deepEqual(restored, [compact, side]);
+    assert.deepEqual(h.state.occurrences, [foreign]);
+  }
 });
 
 test('does not mutate claimed/submitting or disposed sessions', () => {

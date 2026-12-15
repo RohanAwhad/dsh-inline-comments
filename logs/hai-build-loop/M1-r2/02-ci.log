@@ -1,0 +1,6 @@
+$ sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\ \"\*:\*\"\)\) npm ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+
+added 30 packages in 477ms
+[exit=0]
+{"typescript":"5.9.3","esbuild":"0.25.12","@types/react":"19.2.18","csstype":"3.2.3"}
+0284c422928d27e6a52a6c5136f8d5e2cf52e3bd8a57483001ba06999eb760d0  package-lock.json

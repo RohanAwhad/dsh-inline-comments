@@ -1,0 +1,26 @@
+$ sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\ \"\*:\*\"\)\) node --test test/comments.test.ts test/format.test.ts
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (0.964125ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.180333ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (0.1325ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.078083ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (0.292458ms)
+✔ rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates (0.50325ms)
+✔ both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal (0.142042ms)
+✔ mixed restoration finds literal raw refs in order and never scans into owned or foreign chips (0.168666ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.091417ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (0.113625ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (0.074875ms)
+✔ literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes (1.061375ms)
+✔ sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates (0.10775ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (0.344ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (0.080042ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (0.088208ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.065375
+[exit=0]

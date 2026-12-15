@@ -1,0 +1,30 @@
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' pwd
+/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' which node npm
+/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node
+/opt/homebrew/bin/npm
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' node -p 'JSON.stringify({node:process.version,platform:process.platform,arch:process.arch})'
+{"node":"v24.21.0","platform":"darwin","arch":"arm64"}
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' npm --version
+11.3.0
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' python3 --version
+Python 3.14.4
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' /usr/bin/sw_vers
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' git diff --check
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' shasum -a 256 package.json package-lock.json client.js
+5093dcb4888c646148d977ecb277aee4c774c71e31fefb75294ab5e9729488fc  package.json
+0284c422928d27e6a52a6c5136f8d5e2cf52e3bd8a57483001ba06999eb760d0  package-lock.json
+2b4f28c38e3965883b511bd1528a03a3831a08ee1c620862f15b027d998d7857  client.js
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' cmp package-lock.json logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci/package-lock.json
+[exit=0]

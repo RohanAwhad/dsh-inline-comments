@@ -49,7 +49,8 @@ var escapeXml = (value) => value.replace(/[&<>"'\n\r\t]/g, (char) => ({
   "\r": "&#13;",
   "	": "&#9;"
 })[char]);
-var unescapeXml = (value) => value.replace(/&(amp|lt|gt|quot|apos|#10|#13|#9);/g, (entity) => ({
+var ENTITY = /&(amp|lt|gt|quot|apos|#10|#13|#9);/g;
+var unescapeXml = (value) => value.replace(ENTITY, (entity) => ({
   "&amp;": "&",
   "&lt;": "<",
   "&gt;": ">",
@@ -59,50 +60,59 @@ var unescapeXml = (value) => value.replace(/&(amp|lt|gt|quot|apos|#10|#13|#9);/g
   "&#13;": "\r",
   "&#9;": "	"
 })[entity]);
-var PATTERN = '<dsh-response-comment version="1" id="([^"<>]+)" session-id="([^"<>]+)" message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)">\\s*<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-response-comment>';
+var PATTERN = '<dsh-(response|sidebar)-comment version="1" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
+var validSeq = (seq) => Number.isFinite(seq) && seq >= 0 && seq <= Number.MAX_SAFE_INTEGER;
 function serializeComment(note) {
-  if (!note.id || !note.sessionId || !note.messageId || !Number.isFinite(note.seq) || note.seq < 0 || note.seq > Number.MAX_SAFE_INTEGER || !note.quote.trim() || !note.comment.trim()) {
+  const sidebar = note.origin === "sidebar";
+  const validSource = sidebar ? note.id.trim() && note.sessionId.trim() : note.id && note.sessionId && note.messageId && validSeq(note.seq);
+  if (!validSource || !note.quote.trim() || !note.comment.trim()) {
     throw new Error("A comment needs source coordinates, a quote, and nonempty comment text.");
   }
-  return `<dsh-response-comment version="1" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}" message-id="${escapeXml(note.messageId)}" seq="${note.seq}"><quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></dsh-response-comment>`;
+  const tag = sidebar ? "dsh-sidebar-comment" : "dsh-response-comment";
+  const coordinates = sidebar ? "" : ` message-id="${escapeXml(note.messageId)}" seq="${note.seq}"`;
+  return `<${tag} version="1" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}"${coordinates}><quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></${tag}>`;
 }
 function formatComment(note) {
+  const sidebar = note.origin === "sidebar";
+  const heading = sidebar ? "selected sidebar text" : `selected assistant text
+Source: message ${note.messageId}, sequence ${note.seq}`;
+  const quote = note.quote.replace(sidebar ? /\r\n?|\n/g : /\r?\n/g, "\n> ");
   return `
 
-### Comment on selected assistant text
-Source: message ${note.messageId}, sequence ${note.seq}
+### Comment on ${heading}
 
-> ${note.quote.replace(/\r?\n/g, "\n> ")}
+> ${quote}
 
 My comment:
 ${note.comment}
 
 `;
 }
-function fromMatch(match) {
-  const seq = Number(match[4]);
-  if (!Number.isFinite(seq) || seq < 0 || seq > Number.MAX_SAFE_INTEGER) return void 0;
-  const note = {
-    id: unescapeXml(match[1]),
-    sessionId: unescapeXml(match[2]),
-    messageId: unescapeXml(match[3]),
-    seq,
-    quote: unescapeXml(match[5]),
-    comment: unescapeXml(match[6])
-  };
-  return note.quote.trim() && note.comment.trim() ? note : void 0;
+function fromMatch([ref, kind, id, sessionId, messageId, rawSeq, quote, comment]) {
+  if (ref.replace(ENTITY, "").includes("&")) return void 0;
+  const note = { id: unescapeXml(id), sessionId: unescapeXml(sessionId), quote: unescapeXml(quote), comment: unescapeXml(comment) };
+  if (!note.quote.trim() || !note.comment.trim()) return void 0;
+  if (kind === "sidebar") {
+    if (messageId || !note.id.trim() || !note.sessionId.trim()) return void 0;
+    return { ...note, origin: "sidebar" };
+  }
+  const seq = Number(rawSeq);
+  return messageId && validSeq(seq) ? { ...note, messageId: unescapeXml(messageId), seq } : void 0;
 }
 function parseComment(value) {
   const trimmed = value.trim();
   const match = new RegExp(`^${PATTERN}$`).exec(trimmed);
   return match && match[0] === trimmed ? fromMatch(match) : void 0;
 }
+function overlapsOccurrence(state, start, end) {
+  return state.occurrences.some((item) => item.offset < end && item.offset + item.length > start);
+}
 function persistedComments(state) {
   const result = [];
   for (const match of state.draft.matchAll(new RegExp(PATTERN, "g"))) {
     const start = match.index;
     const end = start + match[0].length;
-    if (state.occurrences.some((item) => item.offset < end && item.offset + item.length > start)) continue;
+    if (overlapsOccurrence(state, start, end)) continue;
     const note = fromMatch(match);
     if (note) result.push({ note, start, end, draftRev: state.draftRev, ref: match[0] });
   }
@@ -120,8 +130,11 @@ function detectOffset(state, clipboardOffset) {
 function spanFor(state, start, end = start) {
   return { start: detectOffset(state, start), end: detectOffset(state, end), draftRev: state.draftRev };
 }
+function ownedOccurrence(state, target) {
+  return state.occurrences.find((item) => item.occurrenceId === target.occurrenceId && item.ref === target.ref && item.source === SOURCE);
+}
 function occurrenceSpan(state, target) {
-  const current = state.occurrences.find((item) => item.occurrenceId === target.occurrenceId && item.ref === target.ref && item.source === SOURCE);
+  const current = ownedOccurrence(state, target);
   return current && spanFor(state, current.offset, current.offset + current.length);
 }
 function popupPosition(anchor, size, viewport) {
@@ -133,7 +146,7 @@ function popupPosition(anchor, size, viewport) {
 }
 
 // src/draft.ts
-function createDraftBridge(ctx, sessionId, t) {
+function createDraftBridge(ctx, sessionId, t, insertText) {
   const input = () => {
     const scope = ctx.sessions.scope(sessionId);
     return scope?.get("conversation")?.input.for(scope);
@@ -144,17 +157,37 @@ function createDraftBridge(ctx, sessionId, t) {
       const facade = input();
       const state = facade?.state.getSnapshot();
       if (!facade || !state || state.phase !== "plain") return false;
+      const { draft, draftRev, occurrences } = state;
       const ref = serializeComment(note);
+      let start = draft.length, end = start;
+      let replacedId;
       if (target && "draftRev" in target) {
+        ({ start, end } = target);
         const original = target.ref ?? ref;
-        if (target.draftRev !== state.draftRev || state.draft.slice(target.start, target.end) !== original) return false;
+        if (target.draftRev !== draftRev || start < 0 || end > draft.length || draft.slice(start, end) !== original || overlapsOccurrence(state, start, end)) return false;
         const captured = parseComment(original);
         if (!captured || serializeComment(captured) !== ref) return false;
+      } else if (target) {
+        const old = ownedOccurrence(state, target);
+        if (!old) return false;
+        start = old.offset;
+        end = start + old.length;
+        replacedId = old.occurrenceId;
       }
-      const span = target && "occurrenceId" in target ? occurrenceSpan(state, target) : spanFor(state, target?.start ?? state.draft.length, target?.end ?? state.draft.length);
-      if (!span) return false;
+      const addsSpace = target && (draft[end] !== " " || occurrences.some((item) => item.offset === end));
+      if (addsSpace && !insertText) return false;
       const preview = note.comment.replace(/\s+/g, " ").slice(0, 36);
-      return facade.insertReference({ source: SOURCE, ref, label: t("chip", { preview }), clipboardText: ref }, span);
+      const applied = facade.insertReference({ source: SOURCE, ref, label: t("chip", { preview }), clipboardText: ref }, spanFor(state, start, end));
+      if (!applied || !addsSpace || !insertText) return applied;
+      const current = facade.state.getSnapshot();
+      const after = start + ref.length;
+      if (current.phase === "plain" && current.draftRev === draftRev + 1 && current.occurrences.length === occurrences.length + (replacedId === void 0 ? 1 : 0) && current.draft === draft.slice(0, start) + ref + " " + draft.slice(end) && !overlapsOccurrence(current, after, after + 1)) {
+        const chip = current.occurrences.find((item) => item.source === SOURCE && item.ref === ref && item.offset === start && item.length === ref.length);
+        if (chip && !occurrences.some((item) => item.occurrenceId === chip.occurrenceId) && !current.occurrences.some((item) => item.occurrenceId === replacedId)) {
+          insertText("", spanFor(current, after, after + 1));
+        }
+      }
+      return true;
     }
   };
 }
@@ -316,12 +349,12 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
   const { sessionId, t, inputActions } = props;
   const state = props.useInput((value) => value);
   const nodes = props.useChat((value) => value.nodes);
-  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS)), [ctx, sessionId]);
+  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS), inputActions.insertText), [ctx, sessionId, inputActions]);
   React.useLayoutEffect(() => {
     const demote = () => {
       demoteComments(bridge, inputActions.insertText);
     };
-    lifetime.drafts.set(sessionId, demote);
+    lifetime.drafts.set(sessionId, { bridge, demote });
     return () => {
       lifetime.drafts.delete(sessionId);
       demote();
@@ -420,7 +453,7 @@ function apply(ctx) {
       },
       openReference({ sessionId }, { ref }) {
         const note = parseComment(ref);
-        const bridge = createDraftBridge(ctx, sessionId, t);
+        const bridge = lifetime.drafts.get(sessionId)?.bridge ?? createDraftBridge(ctx, sessionId, t);
         const matches = bridge.read()?.occurrences.filter((item) => item.source === SOURCE && item.ref === ref) ?? [];
         if (!note || matches.length !== 1) return false;
         const left = window.innerWidth / 2;
@@ -430,7 +463,7 @@ function apply(ctx) {
     });
     return () => {
       lifetime.active = false;
-      for (const demote of lifetime.drafts.values()) demote();
+      for (const { demote } of lifetime.drafts.values()) demote();
       off();
     };
   }, "inline-comments: reference source");

@@ -1,0 +1,49 @@
+$ sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\ \"\*:\*\"\)\) npm test
+
+> @local/dsh-inline-comments@0.1.0 test
+> node --test test/*.test.ts
+
+✔ built artifact imports only host React and contributes additive UI slots (1.715708ms)
+✔ reference codec sends exact quote/comment pairs without relying on transient state (0.897917ms)
+✔ native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence (0.934917ms)
+✔ built codec formats standalone sidebar refs; native activation requires exactly one owned match (0.572917ms)
+✔ unload removes source, dictionaries, and all slot contributions (0.276458ms)
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (1.017417ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.192ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (0.7275ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.114292ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (0.688ms)
+✔ rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates (1.076667ms)
+✔ both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal (0.227583ms)
+✔ mixed restoration finds literal raw refs in order and never scans into owned or foreign chips (0.269375ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.138875ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (0.146875ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (0.094542ms)
+✔ adds a self-contained native chip without replacing general text or sending a message (1.309916ms)
+✔ appends after existing chips using atomic coordinates, not expanded text lengths (0.132208ms)
+✔ edits one exact annotation and refuses to replace one that was removed or changed (0.112416ms)
+✔ rehydrates a saved range without touching unrelated draft content (0.6935ms)
+✔ unload demotes only owned chips in reverse order, preserving unrelated references (0.18475ms)
+✔ refuses stale or mismatched raw rehydration spans instead of overwriting new typing (0.065791ms)
+✔ appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips (0.159666ms)
+✔ raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing (0.31425ms)
+✔ passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds (0.446708ms)
+✔ targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs (0.202167ms)
+✔ never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip (0.185875ms)
+✔ refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native (0.061833ms)
+✔ two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once (0.175334ms)
+✔ does not mutate claimed/submitting or disposed sessions (0.038542ms)
+✔ literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes (1.096917ms)
+✔ sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates (0.1015ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (0.345083ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (0.082292ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (0.082541ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.382292
+[exit=0]

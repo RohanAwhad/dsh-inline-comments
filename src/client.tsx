@@ -43,7 +43,7 @@ function createPopupStore() {
   };
 }
 type PopupStore = ReturnType<typeof createPopupStore>;
-interface Lifetime { active: boolean; drafts: Map<string, () => void> }
+interface Lifetime { active: boolean; drafts: Map<string, { bridge: DraftBridge; demote(): void }> }
 
 function CommentIcon() {
   return <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 3.5h14v10H9l-4 3v-3H3z"/><path d="M6 7h8M6 10h5"/></svg>;
@@ -128,10 +128,10 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
   const { sessionId, t, inputActions } = props;
   const state = props.useInput(value => value);
   const nodes = props.useChat(value => value.nodes);
-  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS)), [ctx, sessionId]);
+  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS), inputActions.insertText), [ctx, sessionId, inputActions]);
   React.useLayoutEffect(() => {
     const demote = () => { demoteComments(bridge, inputActions.insertText); };
-    lifetime.drafts.set(sessionId, demote);
+    lifetime.drafts.set(sessionId, { bridge, demote });
     return () => { lifetime.drafts.delete(sessionId); demote(); };
   }, [sessionId, bridge, inputActions, lifetime]);
   React.useEffect(() => () => {
@@ -229,7 +229,7 @@ export function apply(ctx: PluginContext): void {
       },
       openReference({ sessionId }, { ref }) {
         const note = parseComment(ref);
-        const bridge = createDraftBridge(ctx, sessionId, t);
+        const bridge = lifetime.drafts.get(sessionId)?.bridge ?? createDraftBridge(ctx, sessionId, t);
         const matches = bridge.read()?.occurrences.filter(item => item.source === SOURCE && item.ref === ref) ?? [];
         if (!note || matches.length !== 1) return false;
         const left = window.innerWidth / 2;
@@ -239,7 +239,7 @@ export function apply(ctx: PluginContext): void {
     });
     return () => {
       lifetime.active = false;
-      for (const demote of lifetime.drafts.values()) demote();
+      for (const { demote } of lifetime.drafts.values()) demote();
       off();
     };
   }, 'inline-comments: reference source');

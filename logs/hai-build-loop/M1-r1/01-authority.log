@@ -1,0 +1,49 @@
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' python3 /Users/rawhad/.dsh/skills/hai-build-loop/scripts/worktree.py verify --worktree-root /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+  "branch": "hai/INT-001-sidebar-comments",
+  "base_commit": "f1064fd7fe9a67f82de94e6046d82909f6943c79",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "source_changes": []
+}
+[exit=0]
+$ /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' npm --prefix .hai run validate-state -- state.yaml
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+node:net:2306
+      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);
+                    ^
+
+Error: listen EPERM: operation not permitted /var/folders/_m/kkg08lr546569zj8__2dqfkc0000gn/T/tsx-501/67305.pipe
+    at Server.setupListenHandle [as _listen2] (node:net:2306:21)
+    at listenInCluster (node:net:2437:12)
+    at Server.listen (node:net:2579:5)
+    at file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/.hai/node_modules/tsx/dist/cli.mjs:53:31472
+    at new Promise (<anonymous>)
+    at createIpcServer (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/.hai/node_modules/tsx/dist/cli.mjs:53:31450)
+    at async file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/.hai/node_modules/tsx/dist/cli.mjs:55:542 {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '/var/folders/_m/kkg08lr546569zj8__2dqfkc0000gn/T/tsx-501/67305.pipe',
+  port: -1
+}
+
+Node.js v24.21.0
+[exit=1]

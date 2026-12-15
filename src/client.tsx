@@ -4,6 +4,8 @@ import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
+import { foregroundConversation, observeSelection, resolveSelection, sameSelection } from './selection.ts';
+import type { Candidate } from './selection.ts';
 import CSS from './styles.css';
 
 const NS = 'inlineComments';
@@ -31,6 +33,8 @@ interface Popup {
   anchor: Rect;
   bridge: DraftBridge;
   target?: CommentTarget;
+  destination(): boolean;
+  selection?: { candidate: Candidate; current(): boolean };
 }
 
 function createPopupStore() {
@@ -43,7 +47,7 @@ function createPopupStore() {
   };
 }
 type PopupStore = ReturnType<typeof createPopupStore>;
-interface Lifetime { active: boolean; drafts: Map<string, { bridge: DraftBridge; demote(): void }> }
+interface Lifetime { active: boolean; drafts: Map<string, { bridge: DraftBridge; destination(): boolean; demote(): void }> }
 
 function CommentIcon() {
   return <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 3.5h14v10H9l-4 3v-3H3z"/><path d="M6 7h8M6 10h5"/></svg>;
@@ -55,6 +59,9 @@ function usePopupPosition(anchor: Rect) {
   React.useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
+    // Only our popup enters the top layer; the host's shell overlay stays below its floats.
+    const popup = element.closest<HTMLElement>('[data-inline-comments-ui][popover]');
+    if (popup?.showPopover && !popup.matches(':popover-open')) popup.showPopover();
     const update = () => setPosition(popupPosition(anchor, element.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }));
     update();
     const observer = new ResizeObserver(update);
@@ -76,12 +83,13 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
     return () => { if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true }); };
   }, []);
   const save = () => {
-    if (!text.trim()) return;
+    if (!text.trim() || store.getSnapshot() !== popup) return;
+    if (!popup.destination()) { store.set(undefined); return; }
     if (!popup.bridge.put({ ...popup.note, comment: text.trim() }, popup.target)) { setChanged(true); return; }
     store.set(undefined);
     window.getSelection()?.removeAllRanges();
   };
-  return <div className="dic-scrim" data-inline-comments-ui="">
+  return <div className="dic-scrim" popover="manual" data-inline-comments-ui="">
     <div {...position} className="dic-editor" role="dialog" aria-modal="true" aria-label={t(popup.target ? 'editTitle' : 'title')}
       onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); store.set(undefined); }
@@ -108,8 +116,12 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
 
 function SelectionButton({ popup, store, t }: { popup: Popup; store: PopupStore; t: Translate }) {
   const position = usePopupPosition(popup.anchor);
-  return <div {...position} className="dic-selection" data-inline-comments-ui="">
-    <button className="dic-button" type="button" onMouseDown={event => event.preventDefault()} onClick={() => store.set({ ...popup, mode: 'edit' })}>
+  return <div {...position} className="dic-selection" popover="manual" data-inline-comments-ui="">
+    <button className="dic-button" type="button" onMouseDown={event => event.preventDefault()} onClick={() => {
+      if (store.getSnapshot() !== popup) return;
+      if (!popup.selection?.current()) { store.set(undefined); return; }
+      store.set({ ...popup, mode: 'edit', selection: undefined });
+    }}>
       <CommentIcon />{t('add')}
     </button>
   </div>;
@@ -117,26 +129,45 @@ function SelectionButton({ popup, store, t }: { popup: Popup; store: PopupStore;
 
 function Overlay({ store, t }: { store: PopupStore; t: Translate }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
+  React.useLayoutEffect(() => {
+    if (!popup) return;
+    // Owners can switch or disappear without a selectionchange (retained sessions/tabs).
+    const verify = () => {
+      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current() : popup.destination())) store.set(undefined);
+    };
+    const observer = new MutationObserver(records => {
+      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest('[data-inline-comments-ui]'))) verify();
+    });
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    verify();
+    window.addEventListener('resize', verify);
+    return () => { observer.disconnect(); window.removeEventListener('resize', verify); };
+  }, [popup, store]);
   return <><style>{CSS}</style>{popup && (popup.mode === 'selection'
     ? <SelectionButton popup={popup} store={store} t={t} />
     : <CommentEditor key={popup.note.id} popup={popup} store={store} t={t} />)}</>;
 }
 
-function elementOf(node: Node | null): Element | null { return node instanceof Element ? node : node?.parentElement ?? null; }
-
 function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: PluginContext; store: PopupStore; lifetime: Lifetime }) {
   const { sessionId, t, inputActions } = props;
   const state = props.useInput(value => value);
   const nodes = props.useChat(value => value.nodes);
+  const liveNodes = React.useRef(nodes);
+  React.useLayoutEffect(() => { liveNodes.current = nodes; }, [nodes]);
+  const dock = React.useRef<HTMLElement>(null);
   const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS), inputActions.insertText), [ctx, sessionId, inputActions]);
+  const room = React.useCallback(() => lifetime.active && lifetime.drafts.get(sessionId)?.bridge === bridge
+    ? foregroundConversation(dock.current, sessionId) : undefined, [sessionId, bridge, lifetime]);
+  const destination = React.useCallback(() => !!room(), [room]);
   React.useLayoutEffect(() => {
     const demote = () => { demoteComments(bridge, inputActions.insertText); };
-    lifetime.drafts.set(sessionId, { bridge, demote });
-    return () => { lifetime.drafts.delete(sessionId); demote(); };
-  }, [sessionId, bridge, inputActions, lifetime]);
-  React.useEffect(() => () => {
-    if (store.getSnapshot()?.sessionId === sessionId) store.set(undefined);
-  }, [sessionId, store]);
+    lifetime.drafts.set(sessionId, { bridge, destination, demote });
+    return () => {
+      if (lifetime.drafts.get(sessionId)?.bridge === bridge) lifetime.drafts.delete(sessionId);
+      if (store.getSnapshot()?.bridge === bridge) store.set(undefined);
+      demote();
+    };
+  }, [sessionId, bridge, destination, inputActions, lifetime, store]);
   const notes = state.occurrences.flatMap(occurrence => {
     if (occurrence.source !== SOURCE) return [];
     const note = parseComment(occurrence.ref);
@@ -150,54 +181,32 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
   }, [state.draft, state.draftRev, state.occurrences, state.phase, bridge]);
 
   React.useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (store.getSnapshot()?.mode === 'edit') return;
-      const selection = window.getSelection();
-      const start = elementOf(selection?.anchorNode ?? null);
-      const end = elementOf(selection?.focusNode ?? null);
-      const row = start?.closest<HTMLElement>('[data-chat-flow-kind="assistant-step"]');
-      const nodeKey = row?.dataset.chatNodeKey;
-      const node = nodeKey ? nodes.get(nodeKey) : undefined;
-      const quote = selection?.toString().trim() ?? '';
-      const invalid = !selection?.rangeCount || selection.isCollapsed || !quote || !row || row !== end?.closest('[data-chat-flow-kind="assistant-step"]')
-        || row.closest('[hidden]') || row.dataset.chatGroupPart === 'reasoning' || start?.closest('button,input,textarea,[contenteditable="true"]')
-        || node?.kind !== 'assistant-step' || !node.data.finalNode || node.data.status === 'running';
-      if (invalid) {
-        if (store.getSnapshot()?.sessionId === sessionId) store.set(undefined);
+    const read = (selection: Selection | null) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current) : undefined;
+    return observeSelection(selection => {
+      const current = store.getSnapshot();
+      if (current?.mode === 'edit') return;
+      const candidate = read(selection);
+      if (!candidate) {
+        if (current?.bridge === bridge) store.set(undefined);
         return;
       }
-      const anchor = selection!.getRangeAt(0).getBoundingClientRect();
-      if (!anchor.width || !anchor.height) return;
-      const current = store.getSnapshot();
-      if (current?.sessionId === sessionId && current.note.quote === quote && current.note.seq === node!.data.finalNode!.seq && current.anchor.left === anchor.left && current.anchor.top === anchor.top) return;
-      store.set({ mode: 'selection', sessionId, bridge, anchor,
-        note: { id: crypto.randomUUID(), sessionId, messageId: node!.data.finalNode!.messageId ?? nodeKey!, seq: node!.data.finalNode!.seq, quote, comment: '' } });
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const pointer = (event: Event) => { if (!(event.target instanceof Element) || !event.target.closest('[data-inline-comments-ui]')) schedule(); };
-    const dismiss = () => { if (store.getSnapshot()?.mode === 'selection' && store.getSnapshot()?.sessionId === sessionId) store.set(undefined); };
-    document.addEventListener('selectionchange', schedule);
-    document.addEventListener('pointerup', pointer);
-    document.addEventListener('keyup', schedule);
-    document.addEventListener('scroll', dismiss, true);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener('selectionchange', schedule);
-      document.removeEventListener('pointerup', pointer);
-      document.removeEventListener('keyup', schedule);
-      document.removeEventListener('scroll', dismiss, true);
-    };
-  }, [sessionId, nodes, bridge, store]);
+      if (current?.bridge === bridge && current.selection && sameSelection(current.selection.candidate, candidate)) return;
+      store.set({ mode: 'selection', sessionId, bridge, anchor: candidate.anchor, destination,
+        selection: { candidate, current: () => sameSelection(candidate, read(window.getSelection())) },
+        note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: '' } });
+    }, () => {
+      const popup = store.getSnapshot();
+      if (popup?.mode === 'selection' && popup.bridge === bridge) store.set(undefined);
+    });
+  }, [sessionId, room, bridge, destination, store]);
 
-  if (!notes.length) return null;
-  return <section className="dic-dock" data-inline-comments-ui="" aria-label={t('pending', { count: notes.length })}>
+  if (!notes.length || !lifetime.active) return <section ref={dock} data-inline-comments-dock="" hidden />;
+  return <section ref={dock} className="dic-dock" data-inline-comments-dock="" data-inline-comments-ui="" aria-label={t('pending', { count: notes.length })}>
     <header className="dic-dock-header"><span className="dic-title"><CommentIcon />{t('pending', { count: notes.length })}</span><span className="dic-hint">{t('hint')}</span></header>
     <div className="dic-list">{notes.map(({ note, occurrence }, index) => <article className="dic-card" key={occurrence.occurrenceId} data-inline-comment-id={note.id}>
       <div className="dic-card-content"><blockquote className="dic-quote">{note.quote}</blockquote><p className="dic-comment">{note.comment}</p></div>
       <div className="dic-actions">
-        <button className="dic-button" type="button" disabled={state.phase !== 'plain'} aria-label={t('edit', { number: index + 1 })} onClick={event => store.set({ mode: 'edit', sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge })}>✎</button>
+        <button className="dic-button" type="button" disabled={state.phase !== 'plain'} aria-label={t('edit', { number: index + 1 })} onClick={event => store.set({ mode: 'edit', sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge, destination })}>✎</button>
         <button className="dic-button" type="button" disabled={state.phase !== 'plain'} aria-label={t('remove', { number: index + 1 })} onClick={() => {
           const current = bridge.read();
           const span = current && occurrenceSpan(current, occurrence);
@@ -229,11 +238,14 @@ export function apply(ctx: PluginContext): void {
       },
       openReference({ sessionId }, { ref }) {
         const note = parseComment(ref);
-        const bridge = lifetime.drafts.get(sessionId)?.bridge ?? createDraftBridge(ctx, sessionId, t);
+        const binding = lifetime.drafts.get(sessionId);
+        if (binding && !binding.destination()) return false;
+        const bridge = binding?.bridge ?? createDraftBridge(ctx, sessionId, t);
         const matches = bridge.read()?.occurrences.filter(item => item.source === SOURCE && item.ref === ref) ?? [];
         if (!note || matches.length !== 1) return false;
         const left = window.innerWidth / 2;
-        store.set({ mode: 'edit', sessionId, note, bridge, target: matches[0], anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 } });
+        store.set({ mode: 'edit', sessionId, note, bridge, destination: () => binding?.destination() === true, target: matches[0],
+          anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 } });
         return true;
       },
     });

@@ -1,0 +1,19 @@
+{
+  "worktree": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+  "branch": "hai/INT-001-sidebar-comments",
+  "head": "35c20ce899bded3df1b7a184df70e75b2633861e",
+  "state_sha256": "9153e93b86cc056446c44109ca94322c8047ac582b14c4cd486b8cdeef22c53b",
+  "spec_sha256": "1b623ff1b36ddc2185224a451d5cf08086d6907ea2326564b27bf7cf5adaa1bb",
+  "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unstaged_diff_sha256": "89db79818d6de2f60fe8c6182cbe59e2a79031a1d7045cd69c3c4b942cab6414",
+  "untracked": {
+    "src/selection.ts": {
+      "mode": "0o600",
+      "sha256": "cffb3cc29bf92dbe7b768215ff2801186a6724dfe9536aa603be6236e3e03f2d"
+    },
+    "test/selection.test.ts": {
+      "mode": "0o600",
+      "sha256": "7d2bf43120610bf7b12815951f7e001b0ede6661598c3404d2e2bd89fef7bf44"
+    }
+  }
+}

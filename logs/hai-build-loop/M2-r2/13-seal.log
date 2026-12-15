@@ -1,0 +1,8 @@
+Validated 67 cited targets/line ranges in canonical and archival copies. Same text and citations; relative links rebased for each location.
+canonical SHA-256: 6b74ecd0817c26fa8d0555cea8ee0f147b602172b3b4053902b86579622bc7b2
+round 2 archive SHA-256: b85a5277d4969aa79c369f3c3c77a425f6b102a22df7e86a19ffcb28a5ad9a96 mode 0o444
+Round 1 immutable review: unchanged 0444 5a2c294a25128f877e8cf77ebc447f9efea597a8d6d65470fe6ca5d319943917 ; all 11 round-1 recorded log/fixture/runner digests matched
+M1 runners, fixtures and accepted integration report byte-identical to tested HEAD
+Post-report product snapshot still identical: 6e0542ab82bc36208efe7a36d17b7f65e60a990baafe5f1e052d446dca81dc8d
+Round 2 evidence manifest: 24 files, SHA-256 83217577d3573604a017c02b8e1cd743592fdee2f82240bbc799b3316a50cf09
+Final worktree verification and evidence manifest check: exit=0

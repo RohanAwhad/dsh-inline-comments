@@ -1,0 +1,45 @@
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+  "branch": "hai/INT-001-sidebar-comments",
+  "base_commit": "f1064fd7fe9a67f82de94e6046d82909f6943c79",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "source_changes": []
+}
+original, headless-before, headless-after snapshots identical: exit=0
+accepted frozen lock comparison: exit=0
+9153e93b86cc056446c44109ca94322c8047ac582b14c4cd486b8cdeef22c53b  .hai/state.yaml
+1b623ff1b36ddc2185224a451d5cf08086d6907ea2326564b27bf7cf5adaa1bb  spec.md
+1e5ae426d1fcbefb97d19a353aeba7282e8bc9402fdbc5afe54b67cc5cf18844  client.js
+477092b4571d07e95b2da8eec5cfcd219fba5d46bbbec8eb2a4db36901c5f148  logs/hai-build-loop/M2-r1/32-headless-after.json
+27-headless-T003 CDP-attested headless launches: 1 exit=0
+28-headless-T004 CDP-attested headless launches: 1 exit=0
+29-headless-I001 CDP-attested headless launches: 1 exit=0
+30-headless-peer-edit CDP-attested headless launches: 2 exit=0
+31-headless-I002 CDP-attested headless launches: 2 exit=1
+All headless integration browser PIDs absent; each temporary profile gone: [81230, 81246, 81260, 81280, 81294]
+All original product, lock, state/spec, M1 oracle and fixture hashes verified unchanged
+267727d343394cc089107b7de52a5da8a3fe04acf98d0148390357647b0c5a38  logs/hai-build-loop/M2-sidebar.test.mjs
+56d2e0d159685f1b44a46324e67428bfb04a4d817848e817e65a01bfef5c02d1  logs/hai-build-loop/headless.mjs
+d0d6e18f91cb64b6b0766c2149f51de187702797cd0aacb12736b1e6004bcdb3  logs/hai-build-loop/M2-r1/fixture.mjs
+6d972596910e830c2a3749ff783708d5334ea7a646a801a76d26649cce787341  logs/hai-build-loop/M2-r1/oracle.mjs
+a4a238a33653e78cccfeb4515b9ff4fca5c3c72f60f811960aac7b22292a9559  logs/hai-build-loop/M2-r1/review-host.jsx
+2d918241b7f4b54a4cdb879c0ea81168769790d9cd397a33e6bdaac2be831fa9  logs/hai-build-loop/M2-r1/peer-source.mjs
+13e1f85824b9f6d612ac7f018bd04caf4946b7f616d677ac9bcd655401af0342  logs/hai-build-loop/M2-r1/17-peer-frame.css
+7e95711d9b222417ff9e032260be571c653a5f8421e32bb4e88b5ce0500cb57c  logs/hai-build-loop/M2-r1/review-headed.md
+5103d53311883382b030ea2cd1c92a8f20eaaeb00a257fdf69edb55396ccc7ed  logs/hai-build-loop/M2-r1/23-I002-final.log
+acba1126ccb22f651bcdf8e00487648eb79c33a3fb6e5ae890b365da5f97c9d8  logs/hai-build-loop/M2-r1/31-headless-I002.log
+final verification exit=0

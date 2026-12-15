@@ -1,0 +1,81 @@
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+  "branch": "hai/INT-001-sidebar-comments",
+  "base_commit": "f1064fd7fe9a67f82de94e6046d82909f6943c79",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "7766337fa2070dcdaa713969607ecc6ed4c7868ca24497d0ef8f0435cf5078d5",
+      "mode": 384
+    },
+    "spec.md": null
+  },
+  "source_changes": []
+}
+full snapshots: byte-identical
+6e0542ab82bc36208efe7a36d17b7f65e60a990baafe5f1e052d446dca81dc8d  logs/hai-build-loop/M2-r2/before.json
+6e0542ab82bc36208efe7a36d17b7f65e60a990baafe5f1e052d446dca81dc8d  logs/hai-build-loop/M2-r2/after.json
+89db79818d6de2f60fe8c6182cbe59e2a79031a1d7045cd69c3c4b942cab6414  logs/hai-build-loop/M2-r2/product.diff
+0c8cd304b329f58ee767e3b52b874b563e97a83d65346587d66b1a6b0745fe89  logs/hai-build-loop/M2-r2/integrated-source.diff
+binary product diff identical; both whitespace checks exit 0
+v3 approval matches current execution hashes: 8f13e0cd-18aa-4dee-be46-7c275feaa0de
+Product files (SHA256 mode path; includes M1 against base):
+7e44844efd4b7d9c34954084a0a75b42b4b98b87baba6203c773466eeb8f632d 0644 README.md
+3a81a7859660a9126e79709755392d82c483215f7651864c5a0799d6af407826 0644 client.js
+5a642ee8bd814cd33fc04840fe95aa9a718624cd35f243c207bcd8a5a514e2bf 0644 locale/en.json
+0284c422928d27e6a52a6c5136f8d5e2cf52e3bd8a57483001ba06999eb760d0 0644 package-lock.json
+d5e8b4a1467243bd1ae78079c4cd2e0a040730d01c4d271086408f6c2fec0e81 0644 package.json
+50843f444c37c8e8541add0bfb71ecd4d376c8f8ab7a970644c65f1b4868f759 0644 src/client.tsx
+3d33faff5e337b25145cc9321410e1f480968086139e5125bf3480cb1a79c3a5 0644 src/comments.ts
+f935289a6e375d68f1d817ba2ed23ecd5a9810ab11ca034aa8d9b44162db9b66 0644 src/draft.ts
+cffb3cc29bf92dbe7b768215ff2801186a6724dfe9536aa603be6236e3e03f2d 0600 src/selection.ts
+a739b47ee4e333dc43846953eec03041125046f63736649c1f86ec32210ac91e 0644 src/styles.css
+32537baafc93db9ad0c832b8af29c1a559491e49ad3a76fe95c666c54dd8bd2f 0644 test/bundle.test.ts
+78656559e1a3aefdb1fa49127a046aed306e31102162e93bdd9f75c5226f51de 0644 test/comments.test.ts
+f4adaddfde0627ba97d5d5b1a8c292f38d59b039195975ce43347229207b71d0 0644 test/draft.test.ts
+5dad826a8477b266bd4831a431946e1629454b07efc4e1eea043f5de24ef7f1e 0644 test/format.test.ts
+7d2bf43120610bf7b12815951f7e001b0ede6661598c3404d2e2bd89fef7bf44 0600 test/selection.test.ts
+Independent gate log audit: command exits / tests / skips / CDP headless launches
+01-state exit=0 non-test  CDP_headless=0
+02-ci exit=0 non-test  CDP_headless=0
+03-check-build exit=0 non-test  CDP_headless=0
+04-T001 exit=0 pass=16 skip=0 CDP_headless=0
+05-T002 exit=0 pass=19 skip=0 CDP_headless=0
+06-T003 exit=0 pass=10 skip=0 CDP_headless=1
+07-T004 exit=0 pass=45 skip=0 CDP_headless=1
+08-I001 exit=0 pass=5 skip=0 CDP_headless=1
+09-native exit=0 pass=4 skip=0 CDP_headless=2
+10-I002 exit=0 pass=18 skip=0 CDP_headless=2
+11-repair exit=0 pass=6 skip=0 CDP_headless=2
+total launches attested 9
+All 7 recorded integration browser PIDs no longer present: [83095, 83113, 83126, 83142, 83157, 83252, 83267]
+Each integration cleanup verified its temporary profile removed; no unexpected requests/failures/sockets/page errors/console output.
+New remaining Playwright profiles/artifact directories in system temp: []
+logs/hai-build-loop/M1-codec.test.mjs: OK
+logs/hai-build-loop/M1-integration.md: OK
+logs/hai-build-loop/M1-r1/browser-host.js: OK
+logs/hai-build-loop/M1-r1/fixture.mjs: OK
+logs/hai-build-loop/M1-r2/native-edit.test.mjs: OK
+logs/hai-build-loop/M1-r2/pinned-peer.mjs: OK
+logs/hai-build-loop/M2-sidebar.test.mjs: OK
+logs/hai-build-loop/headless.mjs: OK
+logs/hai-build-loop/snapshot.py: OK
+logs/hai-build-loop/M2-r1/review.md: OK
+logs/hai-build-loop/M2-r1/oracle.mjs: OK
+logs/hai-build-loop/M2-r1/fixture.mjs: OK
+logs/hai-build-loop/M2-r1/peer-source.mjs: OK
+logs/hai-build-loop/M2-r1/review-host.jsx: OK
+logs/hai-build-loop/M2-r1/17-peer-frame.css: OK
+logs/hai-build-loop/M2-r1/before.json: OK
+logs/hai-build-loop/M2-r1/after.json: OK
+logs/hai-build-loop/M2-r1/32-headless-after.json: OK
+logs/hai-build-loop/M2-r1/31-headless-I002.log: OK
+-r--r--r-- logs/hai-build-loop/M2-r1/review.md
+all pre/post immutable inputs matched

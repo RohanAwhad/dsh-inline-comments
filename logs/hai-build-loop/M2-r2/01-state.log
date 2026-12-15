@@ -1,0 +1,7 @@
+$ npm --prefix .hai run validate-state -- state.yaml 
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 1 intents, 1 decisions, 0 instructions, 0 research, 0 assumptions, 0 observations, 0 unapproved actions, 3 evidence, 0 open questions
+exit=0

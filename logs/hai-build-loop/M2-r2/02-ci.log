@@ -1,0 +1,4 @@
+$ npm ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund 
+
+added 30 packages in 557ms
+exit=0

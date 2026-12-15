@@ -1,0 +1,21 @@
+$ node --import ./logs/hai-build-loop/headless.mjs --test test/selection.test.ts 
+Chromium launch verified via CDP: --headless
+✔ Markdown: exact inline slice, backward paragraph break and element child offsets (1492.674041ms)
+✔ Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are (397.153917ms)
+✔ Numbered syntax and plain text: partial source, Unicode, indentation and no gutter (101.152583ms)
+✔ Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners (84.765291ms)
+✔ Validate all selected material, but do not reject an unselected sibling control (84.461416ms)
+✔ Require matching live tab, occurrence, renderer, document and foreground dock (88.421416ms)
+✔ Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary (86.291083ms)
+✔ A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused (85.672958ms)
+✔ Ambiguous visible bodies or sidebar session owners cannot stand in for the current document (73.739208ms)
+✔ Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows (82.330375ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3092.724416
+exit=0

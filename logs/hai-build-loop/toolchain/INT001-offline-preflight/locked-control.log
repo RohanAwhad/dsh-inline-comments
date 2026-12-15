@@ -1,0 +1,17 @@
+fixture=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/locked-control
+base=f1064fd7fe9a67f82de94e6046d82909f6943c79
+cache=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/npm-cache
+network=deny network* (macOS sandbox-exec)
+initial snapshot=clean committed manifest/lock/artifact, empty fixture node_modules
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' -p 'JSON.stringify({node:process.version,arch:process.arch,platform:process.platform})'
+{"node":"v24.21.0","arch":"arm64","platform":"darwin"}
+exit=0
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js --version
+11.3.0
+exit=0
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/npm-cache/_logs/2026-12-15T16_25_34_446Z-debug-0.log
+exit=1
+expected locked-dependency failure reproduced; not a passing install

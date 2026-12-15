@@ -24,3 +24,7 @@
 ## 2026-12-15 — Sidebar comment intent
 
 - Recorded `INT-001` in `.hai/state.yaml`: let users add inline comments to selected sidebar text as they can to assistant responses. Intent only; no plugin behavior changed.
+
+## 2026-12-15 — Right-hand document passage comments
+
+- Spec v3 passed independent review for `INT-001` / `DEC-001`: selected passages in right-hand Markdown, syntax-code and plain-text previews, not navigation labels. Gates cover exact quotes, delivery to the foreground draft, existing assistant refs and visible floating previews when the dock is collapsed.

@@ -1,0 +1,95 @@
+fixture=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci
+base=f1064fd7fe9a67f82de94e6046d82909f6943c79
+cache=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/npm-cache
+network=deny network* (macOS sandbox-exec)
+initial snapshot=clean committed manifest/lock/artifact, empty fixture node_modules
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' -p 'JSON.stringify({node:process.version,arch:process.arch,platform:process.platform})'
+{"node":"v24.21.0","arch":"arm64","platform":"darwin"}
+exit=0
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js --version
+11.3.0
+exit=0
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -459,9 +459,9 @@
+       }
+     },
+     "node_modules/@types/react": {
+-      "version": "19.3.0",
+-      "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz",
+-      "integrity": "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==",
++      "version": "19.2.18",
++      "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.18.tgz",
++      "integrity": "sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+
+added 30 packages in 346ms
+exit=0
+manifest SHA256= 5093dcb4888c646148d977ecb277aee4c774c71e31fefb75294ab5e9729488fc
+lock SHA256= 0284c422928d27e6a52a6c5136f8d5e2cf52e3bd8a57483001ba06999eb760d0 committed lock unchanged= False
+installed: @esbuild/darwin-arm64 0.25.12 registry SRI: sha512-N3zl+lxHCifgIlcMUP5016ESkeQjLj/959RxxNYIthIg+CQHInujFuXeWbWMgnTo4cp5XVHqFPmpyu9J65C1Yg== (locked)
+installed: @types/react 19.2.18 registry SRI: sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w== (fallback)
+installed: csstype 3.2.3 registry SRI: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ== (locked)
+installed: esbuild 0.25.12 registry SRI: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg== (locked)
+installed: typescript 5.9.3 registry SRI: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw== (locked)
+tsc executable= /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci/node_modules/typescript/bin/tsc
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci/node_modules/typescript/bin/tsc --version
+Version 5.9.3
+exit=0
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci/node_modules/typescript/bin/tsc --listFilesOnly
+exit=0
+tsc selected: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/logs/hai-build-loop/toolchain/INT001-offline-preflight/corrected-ci/node_modules/@types/react/index.d.ts
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js run check
+
+> @local/dsh-inline-comments@0.1.0 check
+> tsc --noEmit
+
+exit=0
+artifact invalidated before build, sentinel SHA256: 67dcbc776252d521dc228c2d62c7677d861d9cf76a5de2b12e64b8c36d13b05b
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js run build
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+exit=0
+BYTE MATCH: committed and freshly rebuilt client.js; 25428 bytes, SHA256: 14591927356da3bda8d82e4c5443b7e4ade6fd70763bd8e5e193efa6c372ba50 14591927356da3bda8d82e4c5443b7e4ade6fd70763bd8e5e193efa6c372ba50
+$ sandbox-exec -p '(version 1)(allow default)(deny network*)' '/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node' /opt/homebrew/lib/node_modules/npm/bin/npm-cli.js test
+
+> @local/dsh-inline-comments@0.1.0 test
+> node --test test/*.test.ts
+
+✔ built artifact imports only host React and contributes additive UI slots (10.255708ms)
+✔ reference codec sends exact quote/comment pairs without relying on transient state (2.496375ms)
+✔ native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence (4.603834ms)
+✔ unload removes source, dictionaries, and all slot contributions (19.945917ms)
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (7.516167ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.437167ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (0.163084ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.271416ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (0.732292ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.849291ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (20.4045ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (2.084375ms)
+✔ adds a self-contained native chip without replacing general text or sending a message (1.650584ms)
+✔ appends after existing chips using atomic coordinates, not expanded text lengths (0.224625ms)
+✔ edits one exact annotation and refuses to replace one that was removed or changed (0.156542ms)
+✔ rehydrates a saved range without touching unrelated draft content (0.238166ms)
+✔ unload demotes only owned chips in reverse order, preserving unrelated references (0.162375ms)
+✔ refuses stale or mismatched raw rehydration spans instead of overwriting new typing (0.06625ms)
+✔ does not mutate claimed/submitting or disposed sessions (0.061125ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (2.993625ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (0.650125ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (0.207125ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.488417
+exit=0
+all requested baseline commands completed; copy manifest/selected lock unchanged by npm

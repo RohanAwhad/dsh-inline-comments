@@ -1,0 +1,155 @@
+{
+  "category": "SPEC_APPROVED",
+  "workspace": {
+    "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+    "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+    "branch": "hai/INT-001-sidebar-comments",
+    "base_commit": "f1064fd7fe9a67f82de94e6046d82909f6943c79"
+  },
+  "session_id": "session-83500ed1-32aa-4e82-9bf1-d15a53763ed3",
+  "spec_path": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/spec.md",
+  "spec_version": 3,
+  "spec_sha256": "1b623ff1b36ddc2185224a451d5cf08086d6907ea2326564b27bf7cf5adaa1bb",
+  "hai_state_path": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments/.hai/state.yaml",
+  "hai_state_sha256": "9153e93b86cc056446c44109ca94322c8047ac582b14c4cd486b8cdeef22c53b",
+  "hai_captured_through": "8f13e0cd-18aa-4dee-be46-7c275feaa0de",
+  "hai_version_or_commit": "Working-tree state at spec PASS on base f1064fd7fe9a67f82de94e6046d82909f6943c79",
+  "reviewed_snapshot": {
+    "worktree": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-001-sidebar-comments",
+    "branch": "hai/INT-001-sidebar-comments",
+    "head": "f1064fd7fe9a67f82de94e6046d82909f6943c79",
+    "state_sha256": "9153e93b86cc056446c44109ca94322c8047ac582b14c4cd486b8cdeef22c53b",
+    "spec_sha256": "1b623ff1b36ddc2185224a451d5cf08086d6907ea2326564b27bf7cf5adaa1bb",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unstaged_diff_sha256": "417bb7123faac846fba2bb9d02c89ffb2a62d1b5ed376a06bfcd71de61e8351a",
+    "untracked": {
+      "spec.md": {
+        "mode": "0o600",
+        "sha256": "1b623ff1b36ddc2185224a451d5cf08086d6907ea2326564b27bf7cf5adaa1bb"
+      }
+    }
+  },
+  "trace_coverage": {
+    "R-001": [
+      "INT-001",
+      "DEC-001"
+    ],
+    "R-002": [
+      "INT-001",
+      "DEC-001 (added source only)"
+    ]
+  },
+  "automated_tests": [
+    {
+      "id": "T-001",
+      "command": "node --test test/comments.test.ts test/format.test.ts",
+      "coverage": "R-001/002; F-003–005; UC-003/004. Both wire kinds, literal historical refs, escaped/malformed values, multiline formatting and mixed scanning."
+    },
+    {
+      "id": "T-002",
+      "command": "node --test test/draft.test.ts test/bundle.test.ts",
+      "coverage": "R-002; F-002–004; UC-003–005. Exact guarded insert/replace/demote, registered codec, additive slots and unload."
+    },
+    {
+      "id": "T-003",
+      "command": "node --test test/selection.test.ts",
+      "coverage": "R-001/002; F-001/002/005; UC-001/002/005/006. Ownership, endpoints, mixed/stale ranges, direction and destination. With the host panel collapsed, accept the visible current float only; reject its docked twin, retained float, hidden/inert or separately `aria-hidden` boundary, and the same words in a left session name. Not a substitute for a browser gesture."
+    },
+    {
+      "id": "T-004",
+      "command": "npm run check && npm run build && npm test",
+      "coverage": "Both R; F-001–005; UC-001–006. Strict types, freshly built shipped artifact, complete suite with legacy assertions intact."
+    },
+    {
+      "id": "I-001",
+      "command": "node --test logs/hai-build-loop/M1-codec.test.mjs",
+      "coverage": "R-002; F-002–005; UC-003–005 (draft/codec). Drive built registration and session facade with literal refs; inspect raw restoration spans, writes and registered serialization, not just helper output."
+    },
+    {
+      "id": "I-002",
+      "command": "node --test logs/hai-build-loop/M2-sidebar.test.mjs",
+      "coverage": "Both R; F-001–005; UC-001–006. Drive the built plugin from actual pointer selection to popup, editor, native reference, codec result and draft side effects, including refusals."
+    }
+  ],
+  "manual_use_cases": [
+    {
+      "id": "UC-001",
+      "steps": [
+        "In A open Markdown `Choose **second** phrase now.` rendered as prose. **Drag** only `second phrase`, click Add, type `Why here?`, save."
+      ],
+      "expected_outcomes": [
+        "One button near the actual highlight; editor and saved ref quote `second phrase` without `**`, surrounding words or filename. One card in A only."
+      ]
+    },
+    {
+      "id": "UC-002",
+      "steps": [
+        "Reverse-drag across two paragraphs in one Markdown body. Clear, click without dragging, then select across bodies, in a header and in an imitation preview in main. Drag the same words in a left-hand session name; click a Files row normally."
+      ],
+      "expected_outcomes": [
+        "One valid reverse selection; no Add or draft write for the left-hand label or other non-targets. Normal row opening is unaffected."
+      ]
+    },
+    {
+      "id": "UC-003",
+      "steps": [
+        "Seed general text/foreign chip; Escape once and try blank Save. Add one sidebar and one completed assistant note, edit/remove by occurrence and try a running assistant row."
+      ],
+      "expected_outcomes": [
+        "Only intended occurrences change. Assistant output still identifies its message and sequence. No send."
+      ]
+    },
+    {
+      "id": "UC-004",
+      "steps": [
+        "Seed the mixed persisted refs from UC-004, reload twice, reopen/edit a restored chip, inspect registered codec output and dispose."
+      ],
+      "expected_outcomes": [
+        "Same quotes/source attributes, no duplicate chips or extra blank paragraphs; only owned chips demote."
+      ]
+    },
+    {
+      "id": "UC-005",
+      "steps": [
+        "Switch A→B before Add, repeat before Save. In A force a refused insert, change a raw span and remove an edit target; unmount."
+      ],
+      "expected_outcomes": [
+        "No cross-session or stale write, same-session feedback with note intact, no resurrected popup."
+      ]
+    },
+    {
+      "id": "UC-006",
+      "steps": [
+        "Open numbered **syntax code** with `const alpha = 1;` then `  return alpha + 2;`. **Drag** from the first `a` of `alpha` through `alpha` on line two; Add, save. In **plain text** `prefix middle` then `  second tail`, **drag** from `middle` through `second`; Add, save. Compare an identical string in another visible pane, hidden/replaced occurrence, tab title or Files row.",
+        "Float a second copy of A's Markdown document; collapse A's dock. Verify both copies remain under its `aria-hidden=\"true\"` panel. **Drag** `second phrase` in the visible float, Add, save. Use the fixture to probe the collapsed docked copy and a retained float in hidden B without revealing them."
+      ],
+      "expected_outcomes": [
+        "Code quote is `alpha = 1;\\n  return alpha`; plain quote is `middle\\n  second` (`\\n` denotes one actual line break). No display numbers, token markup, toolbar or unselected characters. Each note goes only to A; only a current, visible, wholly selected document passage qualifies.",
+        "Exactly one new note (`second phrase`) in A from the float. Neither negative offers Add or changes A or B."
+      ]
+    }
+  ],
+  "done_gates": [
+    "1. **G0 · Authority.** Verify all four workspace fields and §10 state/hash against these bytes. Require a fresh independent spec review against INT-001 + DEC-001 before any authorized build. The writer does not approve G0.",
+    "2. **M1/G1 · Value → native draft.** After prerequisite verification, run `npm run check && npm run build`, T-001, T-002, `npm test`, then reviewer-owned I-001. All exit zero; literal assistant compatibility, readable sidebar formatting and guarded writes are evidenced in `logs/hai-build-loop/M1-integration.md`.",
+    "3. **M2/G2 · Selection → saved comment.** Run T-003, T-004 and independent reviewer reruns, then I-002 **and** §11. Require all exits zero and recorded actual/expected results for UC-001–006, including all three renderer drags, the additional collapsed-panel float drag versus docked/retained negatives, the left-session-name negative, the unchanged assistant path, refusal/ownership checks and no unexpected calls. Preserve raw results, spec/state hashes, tested snapshot and cleanup in `logs/hai-build-loop/M2-integration.md`. A missing prerequisite or failed gesture is not a pass; prior live devlogs, screenshots alone and synthetic ranges do not satisfy this gate."
+  ],
+  "unresolved_soft_assumptions": [],
+  "reviewer_pass_evidence": "logs/hai-spec-loop/review-3.md:19-42",
+  "warn_disposition": "SR-003: accept the integrity-verified, dev-only three-line @types/react lock correction to 19.2.18 at M1. The original 19.3.0 bytes were not tested. Baseline frozen install, strict check, byte-identical rebuild and 22/22 checks independently proved; all feature gates still apply.",
+  "exact_command_list": [
+    "export PATH=\"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin:$PATH\"",
+    "python3 /Users/rawhad/.dsh/skills/hai-build-loop/scripts/worktree.py verify --worktree-root \"$PWD\"",
+    "npm --prefix .hai run validate-state -- state.yaml",
+    "npm ci --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund",
+    "npm run check && npm run build",
+    "node --test test/comments.test.ts test/format.test.ts",
+    "node --test test/draft.test.ts test/bundle.test.ts",
+    "npm test",
+    "node --test logs/hai-build-loop/M1-codec.test.mjs",
+    "node --test test/selection.test.ts",
+    "npm run check && npm run build && npm test",
+    "npm install --prefix logs/hai-build-loop/fixture-deps --offline --ignore-scripts --no-audit --no-fund --no-save --no-package-lock react@19.2.8 react-dom@19.2.8",
+    "node --test logs/hai-build-loop/M2-sidebar.test.mjs"
+  ]
+}

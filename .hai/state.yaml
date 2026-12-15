@@ -1,0 +1,35 @@
+schema_version: "0.1"
+
+project:
+  id: dsh-inline-comments
+  root: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments
+
+snapshot:
+  source_session: session-83500ed1-32aa-4e82-9bf1-d15a53763ed3
+  captured_through: b09d39dd-4160-429a-b73a-8391b48d7ad1
+  semantics: current_state_at_capture
+  superseded_entries: omitted
+  historical_source: git
+
+evidence:
+  H1:
+    actor: human
+    type: direct_instruction
+    source_ref: 5e28ad7a-74ea-4758-97d6-74ffca2f1e1c
+    quote: "in the inline comment thing, right now we can only comment on the assistant response in the chat session. I wanna be able to highlight / select text from the sidebar and add that as a comment too. \n\nDO you understand? dont do it now, just tell me if you understand what i am talking about"
+
+human_approved:
+  intents:
+    - id: INT-001
+      scope: project
+      lifecycle: active
+      statement: Let users add inline comments to selected sidebar text, just as they can for selected text in an assistant response.
+      evidence: [H1]
+
+agent_context:
+  research: []
+  assumptions: []
+  observations: []
+  unapproved_actions: []
+
+open_questions: []

@@ -20,3 +20,7 @@
 - Light and dark editor styling verified through native Settings; original dark preference restored. Empty-save refusal, Escape cancellation, and a narrow popup fitting its viewport passed. No captured console errors. Local verification images remain under ignored `logs/screenshots/`.
 - Teardown/owned-chip demotion is regression-tested. Live global disable/re-enable was intentionally not performed while the feature was actively being used.
 - Private repository created: https://github.com/RohanAwhad/dsh-inline-comments . The initial release includes the built browser artifact for direct installation; final publication is the initial commit/push.
+
+## 2026-12-15 — Sidebar comment intent
+
+- Recorded `INT-001` in `.hai/state.yaml`: let users add inline comments to selected sidebar text as they can to assistant responses. Intent only; no plugin behavior changed.

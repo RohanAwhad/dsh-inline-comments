@@ -32,3 +32,8 @@
 - M2 and the integrated build passed. Real drags in right-hand Markdown, numbered code and plain text saved only the highlighted substring to the foreground draft; the same worked in a floating preview with the dock collapsed. Reopening a file did not revive a stale selection. The fixes use plugin-owned top-layer popups and distinguish a fresh selection from a retained range becoming visible.
 - Final independent verification ran headlessly: strict check/build, 45/45 component tests, 18/18 main integration checks and 6/6 additional repair checks, with mixed-draft and native-editor regression suites also passing. See [M2 evidence](https://github.com/RohanAwhad/dsh-inline-comments/blob/5347c1f3d5260d77e216219f3dbdf651d7969cb3/logs/hai-build-loop/M2-integration.md). No live chat message, model request, deployment or change to the running GUI.
 - PR review: [spec v3 and its test evidence](https://github.com/RohanAwhad/dsh-inline-comments/tree/pr-1-build-evidence-5347c1f) are archived outside the product tree; the component tests remain in `test/`.
+
+## 2026-12-16 — Remove the duplicate comment panel
+
+- Draft assistant and sidebar comments now appear only as chips in the message box. The hidden marker still identifies the foreground conversation; the chip editor and send path are unchanged.
+- The mixed-draft regression failed on the previous bundle and passed after rebuilding. Strict type checking and all 46 tests passed, including the offline sidebar selection tests.

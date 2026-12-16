@@ -6,8 +6,8 @@ Quote a passage from an assistant response or the right-hand document preview, a
 
 1. Highlight text in a completed assistant response, or open a file in the right sidebar and highlight a passage in its **Markdown, code, or plain-text preview**. Choose **Add comment** near the highlight.
 2. Write a comment, then choose **Add comment**. `Ctrl/Cmd + Enter` also saves; `Escape` cancels.
-3. Repeat for other passages. Draft quote/comment pairs appear above the composer, with compact reference chips inside it.
-4. Edit or remove individual comments from the draft list. The normal textbox stays available for general feedback.
+3. Repeat for other passages. Each saved comment appears as a chip in the message box.
+4. Click a chip to edit its comment, or delete it from the message box. You can type general feedback alongside the chips.
 5. Press the normal **Send** button, or use the normal composer submission shortcut. Comments and general text are delivered as **one user message**. Comments can also be sent without general text.
 
 Only the highlighted text is quoted. You can select across paragraphs or part of two adjacent code lines; line numbers and toolbar labels are not included. A visible floating document also works when the right sidebar is collapsed. Left-hand project/session names, Files rows, tab titles, editors, terminals and embedded viewers (such as PDFs or web pages) are not comment sources.

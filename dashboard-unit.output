@@ -1,0 +1,20 @@
+
+> hai-mission-control@0.1.0 typecheck
+> tsc --noEmit
+
+
+> hai-mission-control@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /private/tmp/inline-comments-draft-pr.1uHwV3/tested/.hai
+
+ ✓ src/dashboard.test.ts (9 tests) 2ms
+ ✓ src/project-state.test.ts (8 tests) 35ms
+ ✓ tests/scripts.test.ts (10 tests) 33ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  15:10:13
+   Duration  228ms (transform 61ms, setup 0ms, import 268ms, tests 70ms, environment 0ms)
+

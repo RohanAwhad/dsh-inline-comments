@@ -1,0 +1,10 @@
+Historical session facade: 5347c1f3d5260d77e216219f3dbdf651d7969cb3:logs/hai-build-loop/M1-r1/browser-host.js sha256=dbd35cd1d24a03579cfb8a95efd6ddac4fa56e3b2afe69335829e67a95448f85
+before: 572123e85edab98eeb5a72a39431ac6ed40fb646 client.js sha256=3a81a7859660a9126e79709755392d82c483215f7651864c5a0799d6af407826 (40519 bytes; no rebuild)
+after: 8f5f35ae1557d74fffd1a5dceb4751c2a138e3cb client.js sha256=ffaa55070cba4b88d4f622979673abbae874d536dc8e45adf6db50582978930e (37146 bytes; no rebuild)
+Chrome 159.0.8154.60, React 19.2.8, React DOM 19.2.8, Playwright 1.62.1
+PASS base: two restored refs, two visible composer chips AND the visible Comments · 2 panel repeating both quotes and comments
+PASS head: same two refs and visible chips; session marker is empty/hidden and no comment panel is visible
+PASS head: trusted sidebar chip click opened the registered plugin editor with exact quote and comment; Save replaced only its occurrence
+PASS preservation: assistant occurrence, surrounding text, attachment and complete inactive draft unchanged; one edit write, zero sends
+PASS isolation: exactly six fixture GETs fulfilled in memory; zero unexpected requests, websockets, failed requests, page errors or console warnings/errors
+Full-page PNGs: before.png, after.png, editor.png, saved.png | Playwright recording: walkthrough.webm

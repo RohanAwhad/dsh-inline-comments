@@ -1,0 +1,66 @@
+
+> @local/dsh-inline-comments@0.1.0 check
+> tsc --noEmit
+
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+
+> @local/dsh-inline-comments@0.1.0 test
+> node --test test/*.test.ts
+
+✔ built artifact imports only host React and contributes additive UI slots (4.93375ms)
+✔ reference codec sends exact quote/comment pairs without relying on transient state (3.747584ms)
+✔ pending assistant and sidebar chips leave only the hidden session marker in the dock (2.438083ms)
+✔ native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence (0.842917ms)
+✔ built codec formats standalone sidebar refs; native activation requires exactly one owned match (0.688083ms)
+✔ unload removes source, dictionaries, and all slot contributions (0.293625ms)
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (1.113666ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.189291ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (0.131ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.076292ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (0.294ms)
+✔ rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates (2.651667ms)
+✔ both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal (0.200417ms)
+✔ mixed restoration finds literal raw refs in order and never scans into owned or foreign chips (0.217667ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.124416ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (0.120209ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (0.082084ms)
+✔ adds a self-contained native chip without replacing general text or sending a message (1.830458ms)
+✔ appends after existing chips using atomic coordinates, not expanded text lengths (0.126375ms)
+✔ edits one exact annotation and refuses to replace one that was removed or changed (0.110958ms)
+✔ rehydrates a saved range without touching unrelated draft content (0.196083ms)
+✔ unload demotes only owned chips in reverse order, preserving unrelated references (0.565208ms)
+✔ refuses stale or mismatched raw rehydration spans instead of overwriting new typing (0.091583ms)
+✔ appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips (0.180333ms)
+✔ raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing (0.331125ms)
+✔ passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds (0.4665ms)
+✔ targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs (0.2055ms)
+✔ never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip (0.191875ms)
+✔ refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native (0.062417ms)
+✔ two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once (0.177166ms)
+✔ does not mutate claimed/submitting or disposed sessions (0.041416ms)
+✔ literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes (1.1355ms)
+✔ sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates (0.104042ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (0.353583ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (0.088167ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (0.101042ms)
+✔ Markdown: exact inline slice, backward paragraph break and element child offsets (1672.027292ms)
+✔ Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are (475.659292ms)
+✔ Numbered syntax and plain text: partial source, Unicode, indentation and no gutter (137.156833ms)
+✔ Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners (92.293458ms)
+✔ Validate all selected material, but do not reject an unselected sibling control (95.39925ms)
+✔ Require matching live tab, occurrence, renderer, document and foreground dock (105.536709ms)
+✔ Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary (94.402458ms)
+✔ A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused (109.754792ms)
+✔ Ambiguous visible bodies or sidebar session owners cannot stand in for the current document (92.29ms)
+✔ Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows (92.7875ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3918.222458

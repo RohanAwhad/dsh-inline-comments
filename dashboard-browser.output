@@ -1,0 +1,13 @@
+
+> hai-mission-control@0.1.0 test:e2e
+> playwright test --config=playwright.system-chrome.config.ts --headed --workers=1 --reporter=list tests/mission-control.spec.ts
+
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/mission-control.spec.ts:8:1 › filters and disclosure retain keyboard focus (1.0s)
+  ✓  2 tests/mission-control.spec.ts:35:1 › renders provenance with actor identity and exact values (602ms)
+  ✓  3 tests/mission-control.spec.ts:52:1 › mobile prioritizes the plan and keeps focused context adjacent (582ms)
+  ✓  4 tests/mission-control.spec.ts:72:1 › reflows at the minimum supported viewport (457ms)
+
+  4 passed (6.4s)

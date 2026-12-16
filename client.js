@@ -49,7 +49,8 @@ var escapeXml = (value) => value.replace(/[&<>"'\n\r\t]/g, (char) => ({
   "\r": "&#13;",
   "	": "&#9;"
 })[char]);
-var unescapeXml = (value) => value.replace(/&(amp|lt|gt|quot|apos|#10|#13|#9);/g, (entity) => ({
+var ENTITY = /&(amp|lt|gt|quot|apos|#10|#13|#9);/g;
+var unescapeXml = (value) => value.replace(ENTITY, (entity) => ({
   "&amp;": "&",
   "&lt;": "<",
   "&gt;": ">",
@@ -59,50 +60,59 @@ var unescapeXml = (value) => value.replace(/&(amp|lt|gt|quot|apos|#10|#13|#9);/g
   "&#13;": "\r",
   "&#9;": "	"
 })[entity]);
-var PATTERN = '<dsh-response-comment version="1" id="([^"<>]+)" session-id="([^"<>]+)" message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)">\\s*<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-response-comment>';
+var PATTERN = '<dsh-(response|sidebar)-comment version="1" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
+var validSeq = (seq) => Number.isFinite(seq) && seq >= 0 && seq <= Number.MAX_SAFE_INTEGER;
 function serializeComment(note) {
-  if (!note.id || !note.sessionId || !note.messageId || !Number.isFinite(note.seq) || note.seq < 0 || note.seq > Number.MAX_SAFE_INTEGER || !note.quote.trim() || !note.comment.trim()) {
+  const sidebar2 = note.origin === "sidebar";
+  const validSource = sidebar2 ? note.id.trim() && note.sessionId.trim() : note.id && note.sessionId && note.messageId && validSeq(note.seq);
+  if (!validSource || !note.quote.trim() || !note.comment.trim()) {
     throw new Error("A comment needs source coordinates, a quote, and nonempty comment text.");
   }
-  return `<dsh-response-comment version="1" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}" message-id="${escapeXml(note.messageId)}" seq="${note.seq}"><quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></dsh-response-comment>`;
+  const tag = sidebar2 ? "dsh-sidebar-comment" : "dsh-response-comment";
+  const coordinates = sidebar2 ? "" : ` message-id="${escapeXml(note.messageId)}" seq="${note.seq}"`;
+  return `<${tag} version="1" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}"${coordinates}><quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></${tag}>`;
 }
 function formatComment(note) {
+  const sidebar2 = note.origin === "sidebar";
+  const heading = sidebar2 ? "selected sidebar text" : `selected assistant text
+Source: message ${note.messageId}, sequence ${note.seq}`;
+  const quote = note.quote.replace(sidebar2 ? /\r\n?|\n/g : /\r?\n/g, "\n> ");
   return `
 
-### Comment on selected assistant text
-Source: message ${note.messageId}, sequence ${note.seq}
+### Comment on ${heading}
 
-> ${note.quote.replace(/\r?\n/g, "\n> ")}
+> ${quote}
 
 My comment:
 ${note.comment}
 
 `;
 }
-function fromMatch(match) {
-  const seq = Number(match[4]);
-  if (!Number.isFinite(seq) || seq < 0 || seq > Number.MAX_SAFE_INTEGER) return void 0;
-  const note = {
-    id: unescapeXml(match[1]),
-    sessionId: unescapeXml(match[2]),
-    messageId: unescapeXml(match[3]),
-    seq,
-    quote: unescapeXml(match[5]),
-    comment: unescapeXml(match[6])
-  };
-  return note.quote.trim() && note.comment.trim() ? note : void 0;
+function fromMatch([ref, kind, id, sessionId, messageId, rawSeq, quote, comment]) {
+  if (ref.replace(ENTITY, "").includes("&")) return void 0;
+  const note = { id: unescapeXml(id), sessionId: unescapeXml(sessionId), quote: unescapeXml(quote), comment: unescapeXml(comment) };
+  if (!note.quote.trim() || !note.comment.trim()) return void 0;
+  if (kind === "sidebar") {
+    if (messageId || !note.id.trim() || !note.sessionId.trim()) return void 0;
+    return { ...note, origin: "sidebar" };
+  }
+  const seq = Number(rawSeq);
+  return messageId && validSeq(seq) ? { ...note, messageId: unescapeXml(messageId), seq } : void 0;
 }
 function parseComment(value) {
   const trimmed = value.trim();
   const match = new RegExp(`^${PATTERN}$`).exec(trimmed);
   return match && match[0] === trimmed ? fromMatch(match) : void 0;
 }
+function overlapsOccurrence(state, start, end) {
+  return state.occurrences.some((item) => item.offset < end && item.offset + item.length > start);
+}
 function persistedComments(state) {
   const result = [];
   for (const match of state.draft.matchAll(new RegExp(PATTERN, "g"))) {
     const start = match.index;
     const end = start + match[0].length;
-    if (state.occurrences.some((item) => item.offset < end && item.offset + item.length > start)) continue;
+    if (overlapsOccurrence(state, start, end)) continue;
     const note = fromMatch(match);
     if (note) result.push({ note, start, end, draftRev: state.draftRev, ref: match[0] });
   }
@@ -120,8 +130,11 @@ function detectOffset(state, clipboardOffset) {
 function spanFor(state, start, end = start) {
   return { start: detectOffset(state, start), end: detectOffset(state, end), draftRev: state.draftRev };
 }
+function ownedOccurrence(state, target) {
+  return state.occurrences.find((item) => item.occurrenceId === target.occurrenceId && item.ref === target.ref && item.source === SOURCE);
+}
 function occurrenceSpan(state, target) {
-  const current = state.occurrences.find((item) => item.occurrenceId === target.occurrenceId && item.ref === target.ref && item.source === SOURCE);
+  const current = ownedOccurrence(state, target);
   return current && spanFor(state, current.offset, current.offset + current.length);
 }
 function popupPosition(anchor, size, viewport) {
@@ -133,7 +146,7 @@ function popupPosition(anchor, size, viewport) {
 }
 
 // src/draft.ts
-function createDraftBridge(ctx, sessionId, t) {
+function createDraftBridge(ctx, sessionId, t, insertText) {
   const input = () => {
     const scope = ctx.sessions.scope(sessionId);
     return scope?.get("conversation")?.input.for(scope);
@@ -144,17 +157,37 @@ function createDraftBridge(ctx, sessionId, t) {
       const facade = input();
       const state = facade?.state.getSnapshot();
       if (!facade || !state || state.phase !== "plain") return false;
+      const { draft, draftRev, occurrences } = state;
       const ref = serializeComment(note);
+      let start = draft.length, end = start;
+      let replacedId;
       if (target && "draftRev" in target) {
+        ({ start, end } = target);
         const original = target.ref ?? ref;
-        if (target.draftRev !== state.draftRev || state.draft.slice(target.start, target.end) !== original) return false;
+        if (target.draftRev !== draftRev || start < 0 || end > draft.length || draft.slice(start, end) !== original || overlapsOccurrence(state, start, end)) return false;
         const captured = parseComment(original);
         if (!captured || serializeComment(captured) !== ref) return false;
+      } else if (target) {
+        const old = ownedOccurrence(state, target);
+        if (!old) return false;
+        start = old.offset;
+        end = start + old.length;
+        replacedId = old.occurrenceId;
       }
-      const span = target && "occurrenceId" in target ? occurrenceSpan(state, target) : spanFor(state, target?.start ?? state.draft.length, target?.end ?? state.draft.length);
-      if (!span) return false;
+      const addsSpace = target && (draft[end] !== " " || occurrences.some((item) => item.offset === end));
+      if (addsSpace && !insertText) return false;
       const preview = note.comment.replace(/\s+/g, " ").slice(0, 36);
-      return facade.insertReference({ source: SOURCE, ref, label: t("chip", { preview }), clipboardText: ref }, span);
+      const applied = facade.insertReference({ source: SOURCE, ref, label: t("chip", { preview }), clipboardText: ref }, spanFor(state, start, end));
+      if (!applied || !addsSpace || !insertText) return applied;
+      const current = facade.state.getSnapshot();
+      const after = start + ref.length;
+      if (current.phase === "plain" && current.draftRev === draftRev + 1 && current.occurrences.length === occurrences.length + (replacedId === void 0 ? 1 : 0) && current.draft === draft.slice(0, start) + ref + " " + draft.slice(end) && !overlapsOccurrence(current, after, after + 1)) {
+        const chip = current.occurrences.find((item) => item.source === SOURCE && item.ref === ref && item.offset === start && item.length === ref.length);
+        if (chip && !occurrences.some((item) => item.occurrenceId === chip.occurrenceId) && !current.occurrences.some((item) => item.occurrenceId === replacedId)) {
+          insertText("", spanFor(current, after, after + 1));
+        }
+      }
+      return true;
     }
   };
 }
@@ -169,8 +202,183 @@ function demoteComments(bridge, insertText) {
   return true;
 }
 
+// src/selection.ts
+var CONVERSATION = "[data-conversation-content][data-conversation-session]";
+var RENDERER = "[data-document-markdown],[data-code-preview],[data-textpreview-plain]";
+var TAB = "[data-sidebar-right-tab][data-sidebar-right-occurrence]";
+var PANE = "[data-dockkit-pane],[data-dockkit-float]";
+var OWNER = `${RENDERER},[data-textpreview-body],[data-document-preview],${TAB},${PANE},[data-sidebar-right-panel],[data-sidebar-right-session],[data-rightbar-col]`;
+var CONTROL = 'button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="tab"],[role="toolbar"],[role="textbox"],[role="status"],[data-dockkit-float-title],[data-code-block-banner],[data-inline-comments-ui],iframe,object,embed,img,svg,canvas,video,audio';
+var PREVIEW = "@deepseek-ai/dsh-client-ui-sidebar-documentpreview/";
+function concealed(el, collapsedPanel) {
+  if (el.matches("[hidden],[inert]") || el !== collapsedPanel && el.getAttribute("aria-hidden") === "true") return true;
+  const style = getComputedStyle(el);
+  return style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || style.contentVisibility === "hidden" || style.opacity === "0";
+}
+function visible(el, collapsedPanel) {
+  if (!el.isConnected) return false;
+  for (let p = el; p; p = p.parentElement) if (concealed(p, collapsedPanel)) return false;
+  return true;
+}
+function foregroundConversation(dock, sessionId) {
+  const room = dock?.closest(CONVERSATION);
+  if (!room || room.dataset.conversationSession !== sessionId || !dock?.parentElement || !visible(dock.parentElement)) return;
+  const rooms = [...room.ownerDocument.querySelectorAll(CONVERSATION)].filter((el) => !el.parentElement?.closest(CONVERSATION) && visible(el));
+  if (rooms.length === 1 && rooms[0] === room && room.querySelectorAll("[data-inline-comments-dock]").length === 1) return room;
+}
+var elementOf = (node) => node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+function edge(node, offset, end) {
+  let child = node.childNodes[offset - Number(end)];
+  if (!child) return elementOf(node);
+  while (end ? child.lastChild : child.firstChild) child = end ? child.lastChild : child.firstChild;
+  return elementOf(child);
+}
+function visibleAnchor(range, start) {
+  let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
+  for (let el = start; el; el = el.parentElement) {
+    const { overflowX, overflowY, position, display } = getComputedStyle(el);
+    if (display !== "contents" && (overflowX !== "visible" || overflowY !== "visible")) {
+      const r2 = el.getBoundingClientRect();
+      if (overflowX !== "visible") {
+        left = Math.max(left, r2.left);
+        right = Math.min(right, r2.right);
+      }
+      if (overflowY !== "visible") {
+        top = Math.max(top, r2.top);
+        bottom = Math.min(bottom, r2.bottom);
+      }
+    }
+    if (position === "fixed") break;
+  }
+  if (right <= left || bottom <= top || ![...range.getClientRects()].some((r2) => r2.width > 0 && r2.height > 0 && r2.right > left && r2.bottom > top && r2.left < right && r2.top < bottom)) return;
+  const r = range.getBoundingClientRect();
+  return { left: Math.max(left, r.left), top: Math.max(top, r.top), right: Math.min(right, r.right), bottom: Math.min(bottom, r.bottom) };
+}
+function cleanRange(range, surface, plain, collapsedPanel) {
+  const common = elementOf(range.commonAncestorContainer);
+  const root = common && surface.contains(common) ? common : surface;
+  if (root.closest(CONTROL) || !visible(root, collapsedPanel)) return false;
+  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | (plain ? NodeFilter.SHOW_TEXT : 0), {
+    acceptNode: (n) => range.intersectsNode(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  for (let n = root; n; n = walker.nextNode()) {
+    if (n.nodeType === Node.TEXT_NODE) {
+      if (!n.parentElement?.closest("pre[data-textpreview-page] [data-textpreview-line]")) return false;
+    } else {
+      const el = n;
+      if (el.matches(CONTROL) || el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`) || concealed(el, collapsedPanel) || getComputedStyle(el).userSelect === "none") return false;
+    }
+  }
+  return true;
+}
+function sidebar(start, end, room) {
+  const above = (el) => el?.parentElement?.closest(OWNER);
+  const renderer = start.closest(OWNER), body = above(renderer), preview = above(body), tab = above(preview);
+  const pane = above(tab), panel = above(pane), view = above(panel), column = above(view);
+  if (!renderer?.matches(RENDERER) || !body?.hasAttribute("data-textpreview-body") || !preview?.hasAttribute("data-document-preview") || !tab?.matches(TAB) || !pane?.matches(PANE) || !panel?.hasAttribute("data-sidebar-right-panel") || !view?.hasAttribute("data-sidebar-right-session") || !column?.hasAttribute("data-rightbar-col") || above(column) || !column.parentElement?.contains(room) || column.contains(room) || !column.parentElement.querySelector(":scope > [data-shell-overlay]") || column.parentElement.querySelectorAll(":scope > [data-rightbar-col]").length !== 1 || panel.dataset.sidebarRightSession !== room.dataset.conversationSession || view.dataset.sidebarRightSession !== room.dataset.conversationSession) return;
+  const views = [...column.querySelectorAll("[data-sidebar-right-session]:not([data-sidebar-right-panel])")].filter((el) => above(el) === column && visible(el));
+  if (views.length !== 1 || views[0] !== view) return;
+  const float = pane.hasAttribute("data-dockkit-float"), paneId = float ? pane.dataset.dockkitFloat : pane.dataset.dockkitPane;
+  const host = pane.closest("[data-dockkit-host]")?.dataset.dockkitHost;
+  const collapsed = !panel.hasAttribute("data-sidebar-right-open");
+  if (!paneId || float && pane.hasAttribute("data-dockkit-pane") || host !== void 0 && host !== (float ? "float" : "dock") || collapsed && !float || tab.closest("[data-dockkit-tab],[data-dockkit-float-title]")) return;
+  const collapsedPanel = collapsed && float ? panel : void 0;
+  const bodies = [...panel.querySelectorAll(`div${TAB}`)].filter((el) => {
+    const parent = above(el);
+    return parent?.matches(PANE) && above(parent) === panel && (!collapsed || parent.hasAttribute("data-dockkit-float")) && (parent === pane || el.dataset.sidebarRightOccurrence === tab.dataset.sidebarRightOccurrence) && visible(el, collapsedPanel);
+  });
+  if (bodies.length !== 1 || bodies[0] !== tab) return;
+  const heads = [...pane.querySelectorAll(float ? "[data-dockkit-float-title]" : '[data-dockkit-tab][role="tab"][aria-selected="true"]')].filter((head) => head.closest(PANE) === pane && !head.closest(TAB) && visible(head, collapsedPanel));
+  const title = heads[0]?.querySelector(TAB);
+  const { sidebarRightTab: id, sidebarRightOccurrence: occurrence } = tab.dataset;
+  if (!id || !occurrence || heads.length !== 1 || !title || title.dataset.sidebarRightTab !== id || title.dataset.sidebarRightOccurrence !== occurrence || !float && heads[0].dataset.dockkitTab !== id || pane.dataset.dockkitContent !== void 0 && pane.dataset.dockkitContent !== id || !visible(title, collapsedPanel)) return;
+  const plain = renderer.hasAttribute("data-textpreview-plain"), code = renderer.hasAttribute("data-code-preview");
+  if (preview.dataset.documentPreview !== PREVIEW + (plain ? "text" : code ? "code" : "markdown")) return;
+  const surface = code ? start.closest("[data-code-block-content] pre code") : renderer;
+  if (!surface || !renderer.contains(surface) || !surface.contains(end)) return;
+  return { surface, owner: preview, version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl]), plain, literal: code || plain, collapsedPanel };
+}
+function resolveSelection(selection, room, nodes) {
+  if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
+  const range = selection.getRangeAt(0);
+  const { startContainer, startOffset, endContainer, endOffset } = range;
+  const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
+  if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
+  const bounds = { startContainer, startOffset, endContainer, endOffset };
+  const anchor = visibleAnchor(range, elementOf(range.commonAncestorContainer) ?? start);
+  if (!anchor || anchor.right <= anchor.left || anchor.bottom <= anchor.top) return;
+  const row = start.closest("[data-chat-flow-kind]");
+  if (row) {
+    const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
+    if (row.closest(CONVERSATION) !== room || end.closest("[data-chat-flow-kind]") !== row || row.dataset.chatFlowKind !== "assistant-step" || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== "assistant-step" || node.data.status === "running" || !node.data.finalNode || !cleanRange(range, row, false)) return;
+    const { seq, messageId = key } = node.data.finalNode;
+    const quote2 = selection.toString().trim();
+    if (quote2) return { source: { messageId, seq }, quote: quote2, anchor, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
+    return;
+  }
+  const passage = sidebar(start, end, room);
+  if (!passage || !cleanRange(range, passage.surface, passage.plain, passage.collapsedPanel)) return;
+  const quote = passage.literal ? range.toString() : selection.toString();
+  if (quote.trim()) return { source: { origin: "sidebar" }, quote, anchor, owner: passage.owner, version: passage.version, bounds };
+}
+function sameBounds(a, b) {
+  return a === b || !!a && !!b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
+}
+function sameSelection(a, b) {
+  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+}
+function observeSelection(change, dismiss) {
+  const rangeOf = (s) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : void 0;
+  const snapshot = (r) => r && { startContainer: r.startContainer, startOffset: r.startOffset, endContainer: r.endContainer, endOffset: r.endOffset };
+  const inPopup = (e) => e.target instanceof Element && e.target.closest("[data-inline-comments-ui]");
+  let seen = snapshot(rangeOf(document.getSelection()));
+  let pressed, started;
+  const sample = (from, freshStart) => {
+    const selection = document.getSelection(), range = rangeOf(selection);
+    const changed = !sameBounds(seen, range);
+    seen = snapshot(range);
+    if ((!from || range?.intersectsNode(from)) && (changed || freshStart && range?.intersectsNode(freshStart))) change(selection);
+  };
+  const nativeChange = () => {
+    if (!pressed) sample();
+  };
+  const down = (e) => {
+    if (e.button !== 0 || inPopup(e) || !(e.target instanceof Node)) return;
+    pressed = e.target;
+    started = void 0;
+    seen = snapshot(rangeOf(document.getSelection()));
+    dismiss();
+  };
+  const start = (e) => {
+    if (pressed && e.target instanceof Node) started = e.target;
+  };
+  const up = () => {
+    if (pressed) sample(pressed, started);
+    pressed = started = void 0;
+  };
+  const cancel = () => {
+    pressed = started = void 0;
+    seen = snapshot(rangeOf(document.getSelection()));
+    dismiss();
+  };
+  document.addEventListener("selectionchange", nativeChange);
+  document.addEventListener("pointerdown", down, true);
+  document.addEventListener("selectstart", start, true);
+  document.addEventListener("pointerup", up, true);
+  document.addEventListener("pointercancel", cancel, true);
+  document.addEventListener("scroll", dismiss, true);
+  return () => {
+    document.removeEventListener("selectionchange", nativeChange);
+    document.removeEventListener("pointerdown", down, true);
+    document.removeEventListener("selectstart", start, true);
+    document.removeEventListener("pointerup", up, true);
+    document.removeEventListener("pointercancel", cancel, true);
+    document.removeEventListener("scroll", dismiss, true);
+  };
+}
+
 // src/styles.css
-var styles_default = ".dic-selection,.dic-editor,.dic-dock{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection{position:fixed;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n.dic-dock{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);min-width:0;overflow:hidden}\n.dic-dock-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}\n.dic-list{max-height:min(220px,28dvh);overflow:auto;overscroll-behavior:contain}\n.dic-card{display:flex;align-items:flex-start;gap:8px;padding:8px 12px}\n.dic-card+.dic-card{border-top:1px solid var(--dsw-alias-border-l1)}\n.dic-card-content{flex:1;min-width:0}\n.dic-card .dic-quote{font-size:12px;margin:0 0 4px;max-height:52px}\n.dic-comment{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:72px;overflow:auto}\n.dic-actions{display:flex;gap:2px}\n.dic-actions .dic-button{font-size:17px;padding:1px 7px;min-width:28px;min-height:28px;color:var(--dsw-alias-label-secondary)}\n@media(max-width:480px){.dic-dock-header .dic-hint{flex-basis:100%}.dic-editor{padding:12px}.dic-card{padding:8px}.dic-actions{flex-direction:column}}\n";
+var styles_default = ".dic-selection,.dic-editor,.dic-dock{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}\n.dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n.dic-dock{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);min-width:0;overflow:hidden}\n.dic-dock-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}\n.dic-list{max-height:min(220px,28dvh);overflow:auto;overscroll-behavior:contain}\n.dic-card{display:flex;align-items:flex-start;gap:8px;padding:8px 12px}\n.dic-card+.dic-card{border-top:1px solid var(--dsw-alias-border-l1)}\n.dic-card-content{flex:1;min-width:0}\n.dic-card .dic-quote{font-size:12px;margin:0 0 4px;max-height:52px}\n.dic-comment{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:72px;overflow:auto}\n.dic-actions{display:flex;gap:2px}\n.dic-actions .dic-button{font-size:17px;padding:1px 7px;min-width:28px;min-height:28px;color:var(--dsw-alias-label-secondary)}\n@media(max-width:480px){.dic-dock-header .dic-hint{flex-basis:100%}.dic-editor{padding:12px}.dic-card{padding:8px}.dic-actions{flex-direction:column}}\n";
 
 // src/client.tsx
 var NS = "inlineComments";
@@ -230,6 +438,8 @@ function usePopupPosition(anchor) {
   React.useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
+    const popup = element.closest("[data-inline-comments-ui][popover]");
+    if (popup?.showPopover && !popup.matches(":popover-open")) popup.showPopover();
     const update = () => setPosition(popupPosition(anchor, element.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }));
     update();
     const observer = new ResizeObserver(update);
@@ -255,7 +465,11 @@ function CommentEditor({ popup, store, t }) {
     };
   }, []);
   const save = () => {
-    if (!text.trim()) return;
+    if (!text.trim() || store.getSnapshot() !== popup) return;
+    if (!popup.destination()) {
+      store.set(void 0);
+      return;
+    }
     if (!popup.bridge.put({ ...popup.note, comment: text.trim() }, popup.target)) {
       setChanged(true);
       return;
@@ -263,7 +477,7 @@ function CommentEditor({ popup, store, t }) {
     store.set(void 0);
     window.getSelection()?.removeAllRanges();
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "dic-scrim", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { className: "dic-scrim", popover: "manual", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement(
     "div",
     {
       ...position,
@@ -303,33 +517,58 @@ function CommentEditor({ popup, store, t }) {
 }
 function SelectionButton({ popup, store, t }) {
   const position = usePopupPosition(popup.anchor);
-  return /* @__PURE__ */ React.createElement("div", { ...position, className: "dic-selection", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", onMouseDown: (event) => event.preventDefault(), onClick: () => store.set({ ...popup, mode: "edit" }) }, /* @__PURE__ */ React.createElement(CommentIcon, null), t("add")));
+  return /* @__PURE__ */ React.createElement("div", { ...position, className: "dic-selection", popover: "manual", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", onMouseDown: (event) => event.preventDefault(), onClick: () => {
+    if (store.getSnapshot() !== popup) return;
+    if (!popup.selection?.current()) {
+      store.set(void 0);
+      return;
+    }
+    store.set({ ...popup, mode: "edit", selection: void 0 });
+  } }, /* @__PURE__ */ React.createElement(CommentIcon, null), t("add")));
 }
 function Overlay({ store, t }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
+  React.useLayoutEffect(() => {
+    if (!popup) return;
+    const verify = () => {
+      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current() : popup.destination())) store.set(void 0);
+    };
+    const observer = new MutationObserver((records) => {
+      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest("[data-inline-comments-ui]"))) verify();
+    });
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    verify();
+    window.addEventListener("resize", verify);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", verify);
+    };
+  }, [popup, store]);
   return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
-}
-function elementOf(node) {
-  return node instanceof Element ? node : node?.parentElement ?? null;
 }
 function CommentsDock({ ctx, store, lifetime, ...props }) {
   const { sessionId, t, inputActions } = props;
   const state = props.useInput((value) => value);
   const nodes = props.useChat((value) => value.nodes);
-  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS)), [ctx, sessionId]);
+  const liveNodes = React.useRef(nodes);
+  React.useLayoutEffect(() => {
+    liveNodes.current = nodes;
+  }, [nodes]);
+  const dock = React.useRef(null);
+  const bridge = React.useMemo(() => createDraftBridge(ctx, sessionId, ctx.locale.bind(NS), inputActions.insertText), [ctx, sessionId, inputActions]);
+  const room = React.useCallback(() => lifetime.active && lifetime.drafts.get(sessionId)?.bridge === bridge ? foregroundConversation(dock.current, sessionId) : void 0, [sessionId, bridge, lifetime]);
+  const destination = React.useCallback(() => !!room(), [room]);
   React.useLayoutEffect(() => {
     const demote = () => {
       demoteComments(bridge, inputActions.insertText);
     };
-    lifetime.drafts.set(sessionId, demote);
+    lifetime.drafts.set(sessionId, { bridge, destination, demote });
     return () => {
-      lifetime.drafts.delete(sessionId);
+      if (lifetime.drafts.get(sessionId)?.bridge === bridge) lifetime.drafts.delete(sessionId);
+      if (store.getSnapshot()?.bridge === bridge) store.set(void 0);
       demote();
     };
-  }, [sessionId, bridge, inputActions, lifetime]);
-  React.useEffect(() => () => {
-    if (store.getSnapshot()?.sessionId === sessionId) store.set(void 0);
-  }, [sessionId, store]);
+  }, [sessionId, bridge, destination, inputActions, lifetime, store]);
   const notes = state.occurrences.flatMap((occurrence) => {
     if (occurrence.source !== SOURCE) return [];
     const note = parseComment(occurrence.ref);
@@ -341,57 +580,32 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
     if (pending) bridge.put(pending.note, pending);
   }, [state.draft, state.draftRev, state.occurrences, state.phase, bridge]);
   React.useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (store.getSnapshot()?.mode === "edit") return;
-      const selection = window.getSelection();
-      const start = elementOf(selection?.anchorNode ?? null);
-      const end = elementOf(selection?.focusNode ?? null);
-      const row = start?.closest('[data-chat-flow-kind="assistant-step"]');
-      const nodeKey = row?.dataset.chatNodeKey;
-      const node = nodeKey ? nodes.get(nodeKey) : void 0;
-      const quote = selection?.toString().trim() ?? "";
-      const invalid = !selection?.rangeCount || selection.isCollapsed || !quote || !row || row !== end?.closest('[data-chat-flow-kind="assistant-step"]') || row.closest("[hidden]") || row.dataset.chatGroupPart === "reasoning" || start?.closest('button,input,textarea,[contenteditable="true"]') || node?.kind !== "assistant-step" || !node.data.finalNode || node.data.status === "running";
-      if (invalid) {
-        if (store.getSnapshot()?.sessionId === sessionId) store.set(void 0);
+    const read = (selection) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current) : void 0;
+    return observeSelection((selection) => {
+      const current = store.getSnapshot();
+      if (current?.mode === "edit") return;
+      const candidate = read(selection);
+      if (!candidate) {
+        if (current?.bridge === bridge) store.set(void 0);
         return;
       }
-      const anchor = selection.getRangeAt(0).getBoundingClientRect();
-      if (!anchor.width || !anchor.height) return;
-      const current = store.getSnapshot();
-      if (current?.sessionId === sessionId && current.note.quote === quote && current.note.seq === node.data.finalNode.seq && current.anchor.left === anchor.left && current.anchor.top === anchor.top) return;
+      if (current?.bridge === bridge && current.selection && sameSelection(current.selection.candidate, candidate)) return;
       store.set({
         mode: "selection",
         sessionId,
         bridge,
-        anchor,
-        note: { id: crypto.randomUUID(), sessionId, messageId: node.data.finalNode.messageId ?? nodeKey, seq: node.data.finalNode.seq, quote, comment: "" }
+        anchor: candidate.anchor,
+        destination,
+        selection: { candidate, current: () => sameSelection(candidate, read(window.getSelection())) },
+        note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: "" }
       });
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const pointer = (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest("[data-inline-comments-ui]")) schedule();
-    };
-    const dismiss = () => {
-      if (store.getSnapshot()?.mode === "selection" && store.getSnapshot()?.sessionId === sessionId) store.set(void 0);
-    };
-    document.addEventListener("selectionchange", schedule);
-    document.addEventListener("pointerup", pointer);
-    document.addEventListener("keyup", schedule);
-    document.addEventListener("scroll", dismiss, true);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener("selectionchange", schedule);
-      document.removeEventListener("pointerup", pointer);
-      document.removeEventListener("keyup", schedule);
-      document.removeEventListener("scroll", dismiss, true);
-    };
-  }, [sessionId, nodes, bridge, store]);
-  if (!notes.length) return null;
-  return /* @__PURE__ */ React.createElement("section", { className: "dic-dock", "data-inline-comments-ui": "", "aria-label": t("pending", { count: notes.length }) }, /* @__PURE__ */ React.createElement("header", { className: "dic-dock-header" }, /* @__PURE__ */ React.createElement("span", { className: "dic-title" }, /* @__PURE__ */ React.createElement(CommentIcon, null), t("pending", { count: notes.length })), /* @__PURE__ */ React.createElement("span", { className: "dic-hint" }, t("hint"))), /* @__PURE__ */ React.createElement("div", { className: "dic-list" }, notes.map(({ note, occurrence }, index) => /* @__PURE__ */ React.createElement("article", { className: "dic-card", key: occurrence.occurrenceId, "data-inline-comment-id": note.id }, /* @__PURE__ */ React.createElement("div", { className: "dic-card-content" }, /* @__PURE__ */ React.createElement("blockquote", { className: "dic-quote" }, note.quote), /* @__PURE__ */ React.createElement("p", { className: "dic-comment" }, note.comment)), /* @__PURE__ */ React.createElement("div", { className: "dic-actions" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("edit", { number: index + 1 }), onClick: (event) => store.set({ mode: "edit", sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge }) }, "\u270E"), /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("remove", { number: index + 1 }), onClick: () => {
+    }, () => {
+      const popup = store.getSnapshot();
+      if (popup?.mode === "selection" && popup.bridge === bridge) store.set(void 0);
+    });
+  }, [sessionId, room, bridge, destination, store]);
+  if (!notes.length || !lifetime.active) return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });
+  return /* @__PURE__ */ React.createElement("section", { ref: dock, className: "dic-dock", "data-inline-comments-dock": "", "data-inline-comments-ui": "", "aria-label": t("pending", { count: notes.length }) }, /* @__PURE__ */ React.createElement("header", { className: "dic-dock-header" }, /* @__PURE__ */ React.createElement("span", { className: "dic-title" }, /* @__PURE__ */ React.createElement(CommentIcon, null), t("pending", { count: notes.length })), /* @__PURE__ */ React.createElement("span", { className: "dic-hint" }, t("hint"))), /* @__PURE__ */ React.createElement("div", { className: "dic-list" }, notes.map(({ note, occurrence }, index) => /* @__PURE__ */ React.createElement("article", { className: "dic-card", key: occurrence.occurrenceId, "data-inline-comment-id": note.id }, /* @__PURE__ */ React.createElement("div", { className: "dic-card-content" }, /* @__PURE__ */ React.createElement("blockquote", { className: "dic-quote" }, note.quote), /* @__PURE__ */ React.createElement("p", { className: "dic-comment" }, note.comment)), /* @__PURE__ */ React.createElement("div", { className: "dic-actions" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("edit", { number: index + 1 }), onClick: (event) => store.set({ mode: "edit", sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge, destination }) }, "\u270E"), /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("remove", { number: index + 1 }), onClick: () => {
     const current = bridge.read();
     const span = current && occurrenceSpan(current, occurrence);
     if (span && current?.phase === "plain") inputActions.insertText("", span);
@@ -420,17 +634,27 @@ function apply(ctx) {
       },
       openReference({ sessionId }, { ref }) {
         const note = parseComment(ref);
-        const bridge = createDraftBridge(ctx, sessionId, t);
+        const binding = lifetime.drafts.get(sessionId);
+        if (binding && !binding.destination()) return false;
+        const bridge = binding?.bridge ?? createDraftBridge(ctx, sessionId, t);
         const matches = bridge.read()?.occurrences.filter((item) => item.source === SOURCE && item.ref === ref) ?? [];
         if (!note || matches.length !== 1) return false;
         const left = window.innerWidth / 2;
-        store.set({ mode: "edit", sessionId, note, bridge, target: matches[0], anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 } });
+        store.set({
+          mode: "edit",
+          sessionId,
+          note,
+          bridge,
+          destination: () => binding?.destination() === true,
+          target: matches[0],
+          anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 }
+        });
         return true;
       }
     });
     return () => {
       lifetime.active = false;
-      for (const demote of lifetime.drafts.values()) demote();
+      for (const { demote } of lifetime.drafts.values()) demote();
       off();
     };
   }, "inline-comments: reference source");

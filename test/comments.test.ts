@@ -39,6 +39,53 @@ test('rehydrates all persisted comments, preserving general text and excluding e
   assert.deepEqual(persistedComments(state(draft, [chip])).map(item => item.note.id), ['two']);
 });
 
+const sidebarRef = '<dsh-sidebar-comment version="1" id="n1" session-id="A"><quote>second phrase</quote><comment>Why here?</comment></dsh-sidebar-comment>';
+
+test('rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates', () => {
+  const sidebar = parseComment(sidebarRef)!;
+  for (const invalid of [{ id: ' ' }, { sessionId: '' }, { quote: '\t' }, { comment: '\n' }]) {
+    assert.throws(() => serializeComment({ ...sidebar, ...invalid }));
+  }
+  for (const ref of [sidebarRef.replace('version="1"', 'version="2"'), sidebarRef.replace('id="n1"', 'id="&#9;"'),
+    sidebarRef.replace('session-id="A"', 'session-id=""'), sidebarRef.replace('second phrase', '<quote>'),
+    sidebarRef.replace('Why here?', '&#10;'), sidebarRef.replace('Why here?', '&unknown;'),
+    sidebarRef.replace('session-id="A"', 'session-id="A" message-id="fake" seq="0"'),
+    sidebarRef.replace('</dsh-sidebar', '</dsh-response'), sidebarRef.replaceAll('dsh-sidebar', 'dsh-other'),
+    sidebarRef.replaceAll('dsh-sidebar', 'dsh-response')]) {
+    assert.equal(parseComment(ref), undefined, ref);
+    assert.deepEqual(persistedComments(state(ref)), [], ref);
+  }
+});
+
+test('both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal', () => {
+  for (const ref of [serializeComment(note), sidebarRef]) {
+    for (const field of ['id="', 'session-id="', '<quote>', '<comment>']) {
+      const bad = ref.replace(field, field + '&undefined;');
+      const good = ref.replace(field, field + '&amp;undefined;');
+      assert.equal(parseComment(bad), undefined);
+      assert.equal(serializeComment(parseComment(good)!), good);
+      assert.deepEqual(persistedComments(state(`${bad} and ${good}`)).map(item => item.ref), [good]);
+    }
+  }
+});
+
+test('mixed restoration finds literal raw refs in order and never scans into owned or foreign chips', () => {
+  const legacy = '<dsh-response-comment version="1" id="a" session-id="A" message-id="m" seq="1e-7">\n<quote>a\nb</quote>\n<comment>old</comment>\n</dsh-response-comment>';
+  const malformed = sidebarRef.replace('version="1"', 'version="8"');
+  const draft = `🧪 ${sidebarRef}${legacy} gap ${malformed} ${legacy} ${sidebarRef} tail`;
+  const found = persistedComments(state(draft, [
+    { occurrenceId: 1, source: SOURCE, ref: legacy, offset: draft.lastIndexOf(legacy), length: legacy.length },
+    { occurrenceId: 2, source: 'files', ref: 'file-ref', offset: draft.lastIndexOf(sidebarRef), length: sidebarRef.length },
+  ]));
+  assert.deepEqual(found.map(({ start, end, ref, draftRev }) => [start, end, ref, draftRev]), [
+    [3, 3 + sidebarRef.length, sidebarRef, 7], [3 + sidebarRef.length, 3 + sidebarRef.length + legacy.length, legacy, 7],
+  ]);
+  assert.deepEqual(found.map(({ note }) => note), [
+    { origin: 'sidebar', id: 'n1', sessionId: 'A', quote: 'second phrase', comment: 'Why here?' },
+    { id: 'a', sessionId: 'A', messageId: 'm', seq: 1e-7, quote: 'a\nb', comment: 'old' },
+  ]);
+});
+
 test('maps clipboard positions around multiple reference chips into native atomic coordinates', () => {
   const occurrences = [
     { occurrenceId: 1, source: 'other-source', ref: 'file', offset: 3, length: 10 },

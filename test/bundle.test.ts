@@ -64,6 +64,24 @@ test('native activation refuses ambiguous duplicate refs rather than editing the
   h.dispose();
 });
 
+test('built codec formats standalone sidebar refs; native activation requires exactly one owned match', async () => {
+  const ref = '<dsh-sidebar-comment version="1" id="n1" session-id="A"><quote>🧪&#10;  &lt;quote&gt;</quote><comment>Why?</comment></dsh-sidebar-comment>';
+  const occurrences = [{ source: 'files', ref, occurrenceId: 1 }];
+  const h = mount(occurrences);
+  const { codec, openReference } = h.source();
+  const signal = new AbortController().signal;
+  assert.equal(codec.clipboardText(ref), ref);
+  assert.equal(await codec.serialize(ref, signal), '\n\n### Comment on selected sidebar text\n\n> 🧪\n>   <quote>\n\nMy comment:\nWhy?\n\n');
+  await assert.rejects(codec.serialize(ref.replace('</dsh-sidebar', '</dsh-response'), signal), /Invalid inline comment/);
+  await assert.rejects(codec.serialize(ref, AbortSignal.abort()));
+  assert.equal(openReference({ sessionId: 'A' }, { ref }), false);
+  occurrences.push({ source: 'dsh-inline-comments', ref, occurrenceId: 2 });
+  assert.equal(openReference({ sessionId: 'A' }, { ref }), true);
+  occurrences.push({ source: 'dsh-inline-comments', ref, occurrenceId: 3 });
+  assert.equal(openReference({ sessionId: 'A' }, { ref }), false);
+  h.dispose();
+});
+
 test('unload removes source, dictionaries, and all slot contributions', () => {
   const h = mount();
   assert.equal(h.slots.size, 2);

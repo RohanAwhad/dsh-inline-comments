@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Select assistant passages, draft inline comments, and send them together through the normal DSH composer.",
+  "description": "Comment on selected assistant replies and right-hand document passages through the normal DSH composer.",
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",

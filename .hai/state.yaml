@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-83500ed1-32aa-4e82-9bf1-d15a53763ed3
-  captured_through: b09d39dd-4160-429a-b73a-8391b48d7ad1
+  captured_through: 8f13e0cd-18aa-4dee-be46-7c275feaa0de
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -17,6 +17,18 @@ evidence:
     type: direct_instruction
     source_ref: 5e28ad7a-74ea-4758-97d6-74ffca2f1e1c
     quote: "in the inline comment thing, right now we can only comment on the assistant response in the chat session. I wanna be able to highlight / select text from the sidebar and add that as a comment too. \n\nDO you understand? dont do it now, just tell me if you understand what i am talking about"
+  A1:
+    actor: agent
+    type: proposal
+    source_ref: 0ab6422d-a695-4568-8a5d-b2fe94af2fc4
+    summary: Choose right-hand file/document passages (an opened Markdown sentence or lines in a code preview), left-hand project/session names, or both.
+  H2:
+    actor: human
+    type: explicit_selection
+    source_ref: 142b3830-ecd8-46e6-8828-b8911763e33f
+    selections:
+      int001-sidebar-source: Right-hand file/document passages (Recommended)
+    proposal_ref: A1
 
 human_approved:
   intents:
@@ -25,6 +37,10 @@ human_approved:
       lifecycle: active
       statement: Let users add inline comments to selected sidebar text, just as they can for selected text in an assistant response.
       evidence: [H1]
+      decisions:
+        - id: DEC-001
+          statement: Support passages in the right-hand file/document preview, such as text in an opened Markdown file or lines in a code preview, rather than left-hand project/session names.
+          evidence: [A1, H2]
 
 agent_context:
   research: []

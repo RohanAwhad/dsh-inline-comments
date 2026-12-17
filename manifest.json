@@ -1,0 +1,128 @@
+{
+  "title": "INT-004 rendered link selections — synthetic visual evidence",
+  "intent": "INT-004",
+  "sessionId": "session-766a1f34-7972-46ab-9776-5bafe428d564",
+  "synthetic": true,
+  "generatedAt": "2026-12-17T22:43:31.390Z",
+  "offline": true,
+  "network": "No live server/network; pages loaded from route-fulfilled https://int004-visual.invalid; context offline + serviceWorkers blocked",
+  "worktree": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links",
+  "plugin": {
+    "file": "client.js",
+    "sha256": "1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400",
+    "branch": "hai/INT-004-rendered-links",
+    "head": "f5ca44108b8faf4c2a60d87f39323681e8c6ca94"
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "chrome": "159.0.8154.108",
+    "playwright": "1.62.1",
+    "react": "19.2.8",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "deviceScaleFactor": 1,
+    "chromeArgs": "headless, background networking/sync/component update disabled, host resolver MAP * ~NOTFOUND"
+  },
+  "fixture": {
+    "origin": "https://int004-visual.invalid",
+    "harness": "logs/hai-build-loop/INT-004-links.test.mjs (read-only): assistant-step row/owner, sidebar Markdown owner chain, real plugin overlay/dock, selection points drag helper",
+    "content": "Synthetic prose only: \"DeepSeek docs\" link in an assistant reply; \"release checklist\" link in a rendered Markdown preview (notes.md)",
+    "composerChip": "Host fixture renders the native reference chip inserted by the plugin and the readable draft text; it is a fixture stand-in, not the full DSH app",
+    "video": "Assistant flow only; recorded with Playwright context recordVideo"
+  },
+  "checks": {
+    "assistantSelection": "See DeepSeek docs",
+    "assistantEditor": {
+      "quote": "See DeepSeek docs",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "assistantSaved": {
+      "chip": "Comment: Fix the stale link.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    },
+    "assistantReopened": {
+      "title": "Edit comment",
+      "quote": "See DeepSeek docs",
+      "note": "Fix the stale link."
+    },
+    "markdownSelection": "the release checklist",
+    "markdownEditor": {
+      "quote": "the release checklist",
+      "source": "Source: notes.md",
+      "title": "Comment on selection"
+    },
+    "markdownSaved": {
+      "chip": "Comment: Update before publishing.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    },
+    "addTooltip": {
+      "assistant": "Add comment",
+      "markdown": "Add comment"
+    },
+    "pluginState": "real built plugin (client.js) mounted via window.__ModuleLoader__; plugin UI rendered by its own overlay/dock slots",
+    "sends": 0,
+    "unexpectedRequests": 0,
+    "failedRequests": 0,
+    "websockets": 0,
+    "pageErrors": 0,
+    "consoleWarningsErrors": 0
+  },
+  "video": {
+    "file": "walkthrough.mp4",
+    "encoding": "h264/mp4 (converted from Playwright webm with ffmpeg)"
+  },
+  "artifacts": [
+    {
+      "name": "assistant-add.png",
+      "bytes": 63583,
+      "sha256": "78886323fa351433e750fc16bb4bf35bd5d709275cfd40fd49898b78dbef5455"
+    },
+    {
+      "name": "assistant-editor.png",
+      "bytes": 79120,
+      "sha256": "28fc5aac9f3271359908c0273b466c381c338414dba7dadc50ea3822816826b1"
+    },
+    {
+      "name": "assistant-saved.png",
+      "bytes": 64685,
+      "sha256": "435a4aa90cbf470fc4496e33a9848e87e7c61f5a3f2ff049160c09d81dcd9f7b"
+    },
+    {
+      "name": "assistant-reopened.png",
+      "bytes": 71077,
+      "sha256": "36bec77ca64bc9f22fb652465965e776eab1d002fadc1c7034a73e1b062e0428"
+    },
+    {
+      "name": "markdown-add.png",
+      "bytes": 62130,
+      "sha256": "8aff6ae6dc1d3ec3fa6eec83507027b76dde1bd4ed955de1eba5621e7f66ceb7"
+    },
+    {
+      "name": "markdown-editor.png",
+      "bytes": 67827,
+      "sha256": "5942f32147a472b6b32fa236da1050e0d5e08d0660df2bb3a28cb237903592bb"
+    },
+    {
+      "name": "markdown-saved.png",
+      "bytes": 66139,
+      "sha256": "f5cbaaea00d63201a1a560e331a5e08c647492aa1a7280a8b6dd7b779008efd1"
+    },
+    {
+      "name": "walkthrough.mp4",
+      "bytes": 139600,
+      "sha256": "2ba0a6260ed53a31c6d1585b7268d6c84e463ab3b4fc1f13d2c42dedd8c0f031"
+    },
+    {
+      "name": "visual.mjs",
+      "bytes": 46515,
+      "sha256": "0994a9c1d22ee16eb0aeb1c7b8b0726a45b43324b82027b01e78117f9a488428"
+    }
+  ]
+}

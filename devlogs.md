@@ -37,3 +37,7 @@
 
 - Draft assistant and sidebar comments now appear only as chips in the message box. The hidden marker still identifies the foreground conversation; the chip editor and send path are unchanged.
 - The mixed-draft regression failed on the previous bundle and passed after rebuilding. Strict type checking and all 46 tests passed, including the offline sidebar selection tests.
+
+## 2026-12-17 — Sidebar comment locations intent
+
+- Checkpointed [issue #3](https://github.com/RohanAwhad/dsh-inline-comments/issues/3) as one active intent, [`INT-002`](.hai/state.yaml#L78-L92): file and reliable source lines for code/plain text, filename only for rendered Markdown, and source shown without a new panel. The intent document validated; no plugin code changed.

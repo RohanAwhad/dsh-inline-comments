@@ -5,8 +5,8 @@ project:
   root: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments
 
 snapshot:
-  source_session: session-83500ed1-32aa-4e82-9bf1-d15a53763ed3
-  captured_through: 8f13e0cd-18aa-4dee-be46-7c275feaa0de
+  source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
+  captured_through: 9b0e8344-7b86-4974-aaa8-34bbc53939e7
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -29,6 +29,40 @@ evidence:
     selections:
       int001-sidebar-source: Right-hand file/document passages (Recommended)
     proposal_ref: A1
+  H3:
+    actor: human
+    type: direct_instruction
+    source_ref: d410dc2f-14bf-4116-8629-d5fb267a6b90
+    quote: "can we make sidebar comments include the file name and line number too? dont code, just brainstorm with me this thing first"
+  A2:
+    actor: agent
+    type: proposal
+    source_ref: c8b5cded-2677-499f-9abc-194a9e1c31bb
+    summary: Start with real source line numbers for code and plain text, versus requiring line mapping for rendered Markdown in the first version.
+  H4:
+    actor: human
+    type: explicit_selection
+    source_ref: 88abe477-4804-47f7-aa7f-04ec4f9c7028
+    quote: |-
+      code and plain text is enough for now. for rendered markdown just include the file name.
+      do you think this is enough to create like an issue, that we could start working on and implementing?
+    proposal_ref: A2
+  A3:
+    actor: agent
+    type: proposal
+    source_ref: 74a9a901-b8d5-4e87-b97f-259fef11e5c1
+    summary: File the sidebar-comment location issue with source lines for code and plain text, filename only for rendered Markdown, and source in the existing editor and sent message without a new panel.
+  H5:
+    actor: human
+    type: explicit_selection
+    source_ref: 776b1cd3-1edd-43b9-9a67-c4cec3a67f77
+    quote: "if yes, can you create one, else what more do you need from me?"
+    proposal_ref: A3
+  H6:
+    actor: human
+    type: direct_instruction
+    source_ref: e0446ddb-1ce3-4d8e-b7f8-fe492ed1002b
+    quote: "checkpoint /hai-checkpoint-intent the whole issue as a single intent"
 
 human_approved:
   intents:
@@ -41,11 +75,35 @@ human_approved:
         - id: DEC-001
           statement: Support passages in the right-hand file/document preview, such as text in an opened Markdown file or lines in a code preview, rather than left-hand project/session names.
           evidence: [A1, H2]
+    - id: INT-002
+      scope: project
+      lifecycle: active
+      statement: Include the source file location in sidebar comments so readers can identify where each quote came from.
+      evidence: [H3, H4, H6]
+      decisions:
+        - id: DEC-002
+          statement: For code and plain-text previews, include the source file and the exact source line or range. Use a workspace-relative path when available, otherwise the filename. Never include an absolute path. If the line cannot be determined reliably, include the file without a line number.
+          evidence: [A2, H4, A3, H5, H6]
+        - id: DEC-003
+          statement: For rendered Markdown previews, include only the filename, without line numbers.
+          evidence: [A2, H4]
+        - id: DEC-004
+          statement: Show the source of the original selection in the existing comment editor and sent message, even if another file is opened before sending. Keep the composer chip, click-to-edit behavior, and assistant-message comments unchanged. Do not add a panel.
+          evidence: [A3, H5, H6]
 
 agent_context:
-  research: []
+  research:
+    - id: RES-001
+      intent_ids: [INT-002]
+      basis: source_inspection
+      source_ref: c8b5cded-2677-499f-9abc-194a9e1c31bb
+      statement: Sidebar selections are associated with their preview, but sent comments carry the quote and note without the source file or line numbers.
   assumptions: []
-  observations: []
+  observations:
+    - id: OBS-001
+      intent_ids: [INT-002]
+      source_ref: f1c740ef-1f45-4d3e-9b2e-a71045fd02ee
+      statement: "The agreed scope was filed as GitHub issue #3: https://github.com/RohanAwhad/dsh-inline-comments/issues/3"
   unapproved_actions: []
 
 open_questions: []

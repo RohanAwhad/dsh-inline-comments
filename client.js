@@ -378,7 +378,7 @@ function observeSelection(change, dismiss) {
 }
 
 // src/styles.css
-var styles_default = ".dic-selection,.dic-editor,.dic-dock{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}\n.dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n.dic-dock{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);min-width:0;overflow:hidden}\n.dic-dock-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}\n.dic-list{max-height:min(220px,28dvh);overflow:auto;overscroll-behavior:contain}\n.dic-card{display:flex;align-items:flex-start;gap:8px;padding:8px 12px}\n.dic-card+.dic-card{border-top:1px solid var(--dsw-alias-border-l1)}\n.dic-card-content{flex:1;min-width:0}\n.dic-card .dic-quote{font-size:12px;margin:0 0 4px;max-height:52px}\n.dic-comment{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:72px;overflow:auto}\n.dic-actions{display:flex;gap:2px}\n.dic-actions .dic-button{font-size:17px;padding:1px 7px;min-width:28px;min-height:28px;color:var(--dsw-alias-label-secondary)}\n@media(max-width:480px){.dic-dock-header .dic-hint{flex-basis:100%}.dic-editor{padding:12px}.dic-card{padding:8px}.dic-actions{flex-direction:column}}\n";
+var styles_default = ".dic-selection,.dic-editor{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}\n.dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n@media(max-width:480px){.dic-editor{padding:12px}}\n";
 
 // src/client.tsx
 var NS = "inlineComments";
@@ -386,9 +386,6 @@ var en = {
   add: "Add comment",
   save: "Save comment",
   cancel: "Cancel",
-  edit: "Edit comment {number}",
-  remove: "Remove comment {number}",
-  pending: "Comments \xB7 {count}",
   hint: "Sent together with your next message.",
   placeholder: "What would you like to say about this passage?",
   title: "Comment on selection",
@@ -401,9 +398,6 @@ var zh = {
   add: "\u6DFB\u52A0\u8BC4\u8BBA",
   save: "\u4FDD\u5B58\u8BC4\u8BBA",
   cancel: "\u53D6\u6D88",
-  edit: "\u7F16\u8F91\u8BC4\u8BBA {number}",
-  remove: "\u5220\u9664\u8BC4\u8BBA {number}",
-  pending: "\u8BC4\u8BBA \xB7 {count}",
   hint: "\u968F\u4E0B\u4E00\u6761\u6D88\u606F\u4E00\u8D77\u53D1\u9001\u3002",
   placeholder: "\u4F60\u60F3\u5BF9\u8FD9\u6BB5\u5185\u5BB9\u8BF4\u4E9B\u4EC0\u4E48\uFF1F",
   title: "\u8BC4\u8BBA\u6240\u9009\u5185\u5BB9",
@@ -547,7 +541,7 @@ function Overlay({ store, t }) {
   return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
 }
 function CommentsDock({ ctx, store, lifetime, ...props }) {
-  const { sessionId, t, inputActions } = props;
+  const { sessionId, inputActions } = props;
   const state = props.useInput((value) => value);
   const nodes = props.useChat((value) => value.nodes);
   const liveNodes = React.useRef(nodes);
@@ -569,11 +563,6 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       demote();
     };
   }, [sessionId, bridge, destination, inputActions, lifetime, store]);
-  const notes = state.occurrences.flatMap((occurrence) => {
-    if (occurrence.source !== SOURCE) return [];
-    const note = parseComment(occurrence.ref);
-    return note ? [{ note, occurrence }] : [];
-  });
   React.useEffect(() => {
     if (!lifetime.active || state.phase !== "plain") return;
     const pending = persistedComments(state).at(-1);
@@ -604,12 +593,7 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       if (popup?.mode === "selection" && popup.bridge === bridge) store.set(void 0);
     });
   }, [sessionId, room, bridge, destination, store]);
-  if (!notes.length || !lifetime.active) return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });
-  return /* @__PURE__ */ React.createElement("section", { ref: dock, className: "dic-dock", "data-inline-comments-dock": "", "data-inline-comments-ui": "", "aria-label": t("pending", { count: notes.length }) }, /* @__PURE__ */ React.createElement("header", { className: "dic-dock-header" }, /* @__PURE__ */ React.createElement("span", { className: "dic-title" }, /* @__PURE__ */ React.createElement(CommentIcon, null), t("pending", { count: notes.length })), /* @__PURE__ */ React.createElement("span", { className: "dic-hint" }, t("hint"))), /* @__PURE__ */ React.createElement("div", { className: "dic-list" }, notes.map(({ note, occurrence }, index) => /* @__PURE__ */ React.createElement("article", { className: "dic-card", key: occurrence.occurrenceId, "data-inline-comment-id": note.id }, /* @__PURE__ */ React.createElement("div", { className: "dic-card-content" }, /* @__PURE__ */ React.createElement("blockquote", { className: "dic-quote" }, note.quote), /* @__PURE__ */ React.createElement("p", { className: "dic-comment" }, note.comment)), /* @__PURE__ */ React.createElement("div", { className: "dic-actions" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("edit", { number: index + 1 }), onClick: (event) => store.set({ mode: "edit", sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge, destination }) }, "\u270E"), /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", disabled: state.phase !== "plain", "aria-label": t("remove", { number: index + 1 }), onClick: () => {
-    const current = bridge.read();
-    const span = current && occurrenceSpan(current, occurrence);
-    if (span && current?.phase === "plain") inputActions.insertText("", span);
-  } }, "\xD7"))))));
+  return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });
 }
 var inject = ["slots", "sessions", "locale", "inputTriggers"];
 function apply(ctx) {

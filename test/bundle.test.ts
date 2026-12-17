@@ -9,7 +9,14 @@ function mount(occurrences: { source: string; ref: string; occurrenceId: number 
   let registration;
   runInNewContext(artifact, { window: { __ModuleLoader__: { load(value) { registration = value; } } } });
   assert.equal(registration.id, '@local/dsh-inline-comments');
-  const plugin = registration.factory(name => { assert.equal(name, 'react'); return {}; });
+  const plugin = registration.factory(name => {
+    assert.equal(name, 'react');
+    return {
+      createElement: (type, props, ...children) => typeof type === 'function' ? type(props) : { props, children },
+      useRef: current => ({ current }), useMemo: factory => factory(), useCallback: fn => fn,
+      useEffect() {}, useLayoutEffect() {},
+    };
+  });
   const cleanups: (() => void)[] = [];
   const slots = new Map();
   let source;
@@ -51,6 +58,29 @@ test('reference codec sends exact quote/comment pairs without relying on transie
   await assert.rejects(codec.serialize('broken reference', new AbortController().signal), /Invalid inline comment/);
   const controller = new AbortController(); controller.abort();
   await assert.rejects(codec.serialize(ref, controller.signal));
+  h.dispose();
+});
+
+test('pending assistant and sidebar chips leave only the hidden session marker in the dock', () => {
+  const sessionId = 'session-A';
+  const note = { sessionId, quote: 'A passage.', comment: 'A comment.' };
+  const assistant = serializeComment({ ...note, id: 'a1', messageId: 'm1', seq: 5 });
+  const sidebar = serializeComment({ ...note, id: 's1', origin: 'sidebar' });
+  const source = 'dsh-inline-comments';
+  const occurrences = [
+    { source, ref: assistant, occurrenceId: 1, offset: 0, length: assistant.length },
+    { source, ref: sidebar, occurrenceId: 2, offset: assistant.length, length: sidebar.length },
+  ];
+  const h = mount(occurrences);
+  const dock = h.slots.get('conversation.input.dock').component({
+    sessionId, t: key => key, inputActions: { insertText: () => assert.fail('render changed the draft') },
+    useInput: select => select({ draft: assistant + sidebar, draftRev: 1, phase: 'plain', occurrences }),
+    useChat: select => select({ nodes: new Map() }),
+  });
+  assert.equal(dock.props.hidden, true);
+  assert.ok(dock.props.ref && Object.hasOwn(dock.props, 'data-inline-comments-dock'));
+  assert.equal(dock.children.length, 0);
+  for (const { ref } of occurrences) assert.equal(h.source().openReference({ sessionId }, { ref }), true);
   h.dispose();
 });
 

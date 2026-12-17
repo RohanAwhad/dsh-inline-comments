@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { SOURCE, formatComment, occurrenceSpan, parseComment, persistedComments, popupPosition } from './comments.ts';
+import { SOURCE, formatComment, parseComment, persistedComments, popupPosition } from './comments.ts';
 import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
@@ -10,16 +10,14 @@ import CSS from './styles.css';
 
 const NS = 'inlineComments';
 const en = {
-  add: 'Add comment', save: 'Save comment', cancel: 'Cancel', edit: 'Edit comment {number}',
-  remove: 'Remove comment {number}', pending: 'Comments · {count}',
+  add: 'Add comment', save: 'Save comment', cancel: 'Cancel',
   hint: 'Sent together with your next message.', placeholder: 'What would you like to say about this passage?',
   title: 'Comment on selection', editTitle: 'Edit comment', label: 'Your comment',
   changed: 'The draft changed or is unavailable. Your comment is still here; close and try again.',
   chip: 'Comment: {preview}',
 };
 const zh = {
-  add: '添加评论', save: '保存评论', cancel: '取消', edit: '编辑评论 {number}',
-  remove: '删除评论 {number}', pending: '评论 · {count}',
+  add: '添加评论', save: '保存评论', cancel: '取消',
   hint: '随下一条消息一起发送。', placeholder: '你想对这段内容说些什么？',
   title: '评论所选内容', editTitle: '编辑评论', label: '你的评论',
   changed: '草稿已更改或暂不可用。评论仍保留在这里；请关闭后重试。',
@@ -149,7 +147,7 @@ function Overlay({ store, t }: { store: PopupStore; t: Translate }) {
 }
 
 function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: PluginContext; store: PopupStore; lifetime: Lifetime }) {
-  const { sessionId, t, inputActions } = props;
+  const { sessionId, inputActions } = props;
   const state = props.useInput(value => value);
   const nodes = props.useChat(value => value.nodes);
   const liveNodes = React.useRef(nodes);
@@ -168,11 +166,6 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       demote();
     };
   }, [sessionId, bridge, destination, inputActions, lifetime, store]);
-  const notes = state.occurrences.flatMap(occurrence => {
-    if (occurrence.source !== SOURCE) return [];
-    const note = parseComment(occurrence.ref);
-    return note ? [{ note, occurrence }] : [];
-  });
 
   React.useEffect(() => {
     if (!lifetime.active || state.phase !== 'plain') return;
@@ -200,21 +193,8 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
     });
   }, [sessionId, room, bridge, destination, store]);
 
-  if (!notes.length || !lifetime.active) return <section ref={dock} data-inline-comments-dock="" hidden />;
-  return <section ref={dock} className="dic-dock" data-inline-comments-dock="" data-inline-comments-ui="" aria-label={t('pending', { count: notes.length })}>
-    <header className="dic-dock-header"><span className="dic-title"><CommentIcon />{t('pending', { count: notes.length })}</span><span className="dic-hint">{t('hint')}</span></header>
-    <div className="dic-list">{notes.map(({ note, occurrence }, index) => <article className="dic-card" key={occurrence.occurrenceId} data-inline-comment-id={note.id}>
-      <div className="dic-card-content"><blockquote className="dic-quote">{note.quote}</blockquote><p className="dic-comment">{note.comment}</p></div>
-      <div className="dic-actions">
-        <button className="dic-button" type="button" disabled={state.phase !== 'plain'} aria-label={t('edit', { number: index + 1 })} onClick={event => store.set({ mode: 'edit', sessionId, note, target: occurrence, anchor: event.currentTarget.getBoundingClientRect(), bridge, destination })}>✎</button>
-        <button className="dic-button" type="button" disabled={state.phase !== 'plain'} aria-label={t('remove', { number: index + 1 })} onClick={() => {
-          const current = bridge.read();
-          const span = current && occurrenceSpan(current, occurrence);
-          if (span && current?.phase === 'plain') inputActions.insertText('', span);
-        }}>×</button>
-      </div>
-    </article>)}</div>
-  </section>;
+  // The marker binds selections to this conversation; the composer renders the chips.
+  return <section ref={dock} data-inline-comments-dock="" hidden />;
 }
 
 export const inject = ['slots', 'sessions', 'locale', 'inputTriggers'];

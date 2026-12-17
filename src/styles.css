@@ -1,4 +1,4 @@
-.dic-selection,.dic-editor,.dic-dock{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}
+.dic-selection,.dic-editor{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}
 .dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}
 .dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}
 .dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}
@@ -18,14 +18,4 @@
 .dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}
 .dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}
 .dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}
-.dic-dock{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);min-width:0;overflow:hidden}
-.dic-dock-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:9px 12px;border-bottom:1px solid var(--dsw-alias-border-l1)}
-.dic-list{max-height:min(220px,28dvh);overflow:auto;overscroll-behavior:contain}
-.dic-card{display:flex;align-items:flex-start;gap:8px;padding:8px 12px}
-.dic-card+.dic-card{border-top:1px solid var(--dsw-alias-border-l1)}
-.dic-card-content{flex:1;min-width:0}
-.dic-card .dic-quote{font-size:12px;margin:0 0 4px;max-height:52px}
-.dic-comment{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:72px;overflow:auto}
-.dic-actions{display:flex;gap:2px}
-.dic-actions .dic-button{font-size:17px;padding:1px 7px;min-width:28px;min-height:28px;color:var(--dsw-alias-label-secondary)}
-@media(max-width:480px){.dic-dock-header .dic-hint{flex-basis:100%}.dic-editor{padding:12px}.dic-card{padding:8px}.dic-actions{flex-direction:column}}
+@media(max-width:480px){.dic-editor{padding:12px}}

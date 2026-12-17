@@ -223,6 +223,23 @@ async function dragSelection(page, {selector, text, occurrence = 0, reverse = fa
   return page.evaluate(() => getSelection().toString());
 }
 async function dragBetween(page, start, end) { await drag(page, start, end); return page.evaluate(() => getSelection().toString()); }
+async function waitForLayoutStable(page, {quietMs = 120, timeout = 6000} = {}) {
+  const start = Date.now();
+  let last = null, lastChange = Date.now();
+  while (Date.now() - start < timeout) {
+    const g = await page.evaluate(() => {
+      const tl = document.querySelector('[data-pdf-text] .textLayer');
+      const frame = document.querySelector('[data-document-zoom-frame]');
+      const c = document.querySelector('[data-pdf-text]')?.previousElementSibling;
+      const r = tl?.getBoundingClientRect();
+      const port = document.querySelector('[data-document-zoom-scrollport]');
+      return JSON.stringify({z: frame?.style.getPropertyValue('--document-zoom') ?? null, m: frame?.dataset.documentZoomMode ?? null, r: r ? [r.x, r.y, r.width, r.height] : null, c: c ? [c.width, c.height] : null, sw: port?.clientWidth ?? null, sh: port?.clientHeight ?? null});
+    });
+    if (g !== last) { last = g; lastChange = Date.now(); }
+    else if (Date.now() - lastChange >= quietMs) return;
+    await page.waitForTimeout(25);
+  }
+}
 async function waitAdd(page, count = 1) {
   await page.waitForFunction((n) => document.querySelectorAll('.dic-selection button').length === n, count, {timeout: 2500}).catch(() => {});
   return page.locator('.dic-selection button').count();
@@ -459,6 +476,8 @@ test('case 3 (UC-017 zoom invalidation): Control+wheel and zoomIn-button dismiss
     await zoom(page);
     const after = await geometryChanged(page, before);
     assert.notDeepEqual(after.rect, before.rect, label + ': native glyph geometry changed');
+    // PDF.js re-renders the zoomed page asynchronously; let its canvas resize and reflow settle before the fresh selection.
+    await waitForLayoutStable(page);
     const afterZoomAdds = await waitAdd(page, 0);
     assert.equal(afterZoomAdds, 0, label + ': pending Add dismissed after zoom');
     await page.mouse.click(oldButton.x + oldButton.width / 2, oldButton.y + oldButton.height / 2);

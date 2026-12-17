@@ -56,3 +56,8 @@
 ## 2026-12-17 — Rendered link selection intent
 
 - Recorded [`INT-004`](.hai/state.yaml#L195-L210) in `.hai/state.yaml`: let users add inline comments to selections that include rendered links in assistant responses and rendered Markdown previews ([issue #7](https://github.com/RohanAwhad/dsh-inline-comments/issues/7)), keeping the exact quote and existing attribution, treating the link glyph as part of the passage, and preserving existing control exclusions. Intent only; no plugin behavior changed.
+
+## 2026-12-17 — Rendered link selection spec
+
+- [Spec v6 for INT-004 passed independent review](logs/hai-spec-loop/INT-004/SPEC_APPROVED.md): rendered links in assistant responses and rendered Markdown previews become part of the commentable passage (issue #7), with the exact quote and existing attribution. Only the rendered link's leading decorative glyph is tolerated, fail-closed; non-glyph selections keep today's geometry, and all prior behavior is preserved. Web-search tool-call views stay out of scope.
+- The first draft was blocked for widening into unapproved web-search surfaces and was rescoped; the live-testing (INS-007), draft-PR (INS-008) and babysit (INS-009) instructions are recorded in `.hai/state.yaml`.

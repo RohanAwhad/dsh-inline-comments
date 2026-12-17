@@ -199,8 +199,8 @@ function plainLines(surface: Element, { start, end }: TextSpan): Lines | undefin
 }
 
 function headerPath(owner: HTMLElement): string | undefined {
-  const headers = owner.querySelectorAll(':scope > .dhJKeW_header');
-  const labels = headers.length === 1 ? headers[0].querySelectorAll(':scope > span[data-textpreview-path][data-path-label]') : [];
+  // TextPreview gives its header PathLabel both markers; a label inside the document cannot veto.
+  const labels = owner.querySelectorAll(':scope > :not([data-textpreview-body]) > span[data-textpreview-path][data-path-label]');
   if (labels.length === 1) return labels[0].getAttribute('title') ?? undefined;
 }
 

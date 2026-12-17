@@ -491,8 +491,7 @@ function plainLines(surface, { start, end }) {
   }
 }
 function headerPath(owner) {
-  const headers = owner.querySelectorAll(":scope > .dhJKeW_header");
-  const labels = headers.length === 1 ? headers[0].querySelectorAll(":scope > span[data-textpreview-path][data-path-label]") : [];
+  const labels = owner.querySelectorAll(":scope > :not([data-textpreview-body]) > span[data-textpreview-path][data-path-label]");
   if (labels.length === 1) return labels[0].getAttribute("title") ?? void 0;
 }
 function resolveSidebarLocation(passage, range, length, destinationSessionId, cwdOfResourceSession) {

@@ -362,6 +362,28 @@ test('Only the owned address and addressed cwd supply provenance; only its uniqu
     foreign: { quote: 'alpha', location: null }, unsafeParent: name, unsafeName: { quote: 'alpha', location: null } });
 });
 
+test('Preview header veto uses stable PathLabel markers, never labels in the document body', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, select, record } = probe, word = $('#code i').firstChild!;
+    const owner = address('code', 'src/steps.ts');
+    const body = owner.querySelector('[data-textpreview-body]')!;
+    const label = '<span data-textpreview-path data-path-label title="/fixture/project/other/steps.ts"></span>';
+    const header = document.createElement('div');
+    header.className = 'new-preview-header-hash';
+    header.innerHTML = label;
+    owner.insertBefore(header, body);
+    body.insertAdjacentHTML('beforeend', label);
+    select(word, 0, word, 5);
+    const renamedHeader = record();
+    header.removeAttribute('class'); const unstyledHeader = record();
+    header.remove(); const documentBodyOnly = record();
+    return { renamedHeader, unstyledHeader, documentBodyOnly };
+  });
+  const file = located('alpha', 'code', 'steps.ts', 1, 1, 'filename');
+  assert.deepEqual(result, { renamedHeader: file, unstyledHeader: file,
+    documentBodyOnly: located('alpha', 'code', 'src/steps.ts', 1) });
+});
+
 test('Pending located selection rechecks value, Range and owner; captured data is independent of later previews', async t => {
   const result = await inDOM(t, () => {
     const { $, address, read, all, select } = probe, row = $('#plain [data-textpreview-line="2"]');

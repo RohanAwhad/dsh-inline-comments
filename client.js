@@ -743,13 +743,13 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
   const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
-  const visible2 = visibleAnchor(range, boundsStart);
-  if (!visible2 || visible2.right <= visible2.left || visible2.bottom <= visible2.top) return;
+  const visibleRect = visibleAnchor(range, boundsStart);
+  if (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top) return;
   const row = start.closest("[data-chat-flow-kind]");
   if (row) {
     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
     if (row.closest(CONVERSATION) !== room || end.closest("[data-chat-flow-kind]") !== row || row.dataset.chatFlowKind !== "assistant-step" || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== "assistant-step" || node.data.status === "running" || !node.data.finalNode || !cleanRange(range, row, false, void 0, true)) return;
-    const anchor2 = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visible2;
+    const anchor2 = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visibleRect;
     if (!anchor2) return;
     const { seq, messageId = key } = node.data.finalNode;
     const quote2 = selection.toString().trim();
@@ -758,7 +758,7 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
   }
   const passage = sidebar(start, end, room);
   if (!passage || passage.renderer === "pdf" || passage.renderer === "office" || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel, passage.renderer === "markdown")) return;
-  const anchor = passage.renderer === "markdown" && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visible2;
+  const anchor = passage.renderer === "markdown" && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visibleRect;
   if (!anchor) return;
   const quote = passage.renderer === "markdown" ? selection.toString() : range.toString();
   if (!quote.trim()) return;

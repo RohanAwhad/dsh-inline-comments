@@ -10,7 +10,9 @@ Quote a passage from an assistant response or the right-hand document preview, a
 4. Click a chip to edit its comment. To remove it, place the cursor just after the chip and press **Backspace** (⌫ on Mac), or just before it and press **Delete** (forward delete). You can type general feedback alongside the chips.
 5. Press the normal **Send** button, or use the normal composer submission shortcut. Comments and general text are delivered as **one user message**. Comments can also be sent without general text.
 
-Only the highlighted text is quoted. You can select across paragraphs or part of two adjacent code lines; line numbers and toolbar labels are not included. A visible floating document also works when the right sidebar is collapsed. Left-hand project/session names, Files rows, tab titles, editors, terminals and embedded viewers (such as PDFs or web pages) are not comment sources.
+Only the highlighted text is quoted; gutter numbers and toolbar labels are not part of the quote. The editor and sent message show a separate **Source** line for identifiable files. Code and plain text show a workspace-relative path when known (otherwise the filename), with source lines when reliable. Rendered Markdown shows only the filename. A comment keeps the source it had when you opened the editor, even if you switch or close the preview.
+
+A visible floating document also works when the right sidebar is collapsed. Left-hand project/session names, Files rows, tab titles, editors, terminals and embedded viewers (such as PDFs or web pages) are not comment sources.
 
 Selecting a passage does not change the draft. Saving adds a chip to the foreground conversation; it never starts a model request or annotates the file. The existing composer still owns attachments, queuing/steering, optimistic submission, and failure recovery.
 
@@ -37,7 +39,7 @@ The built browser artifact is committed, so installation does not require a buil
 ## Drafts and privacy
 
 - Saved comments use DSH's existing per-session draft persistence; they are not a separate conversation or a server-side notes database.
-- Each chip contains the quote, comment and source session. Assistant quotes also retain the message and sequence; sidebar quotes are identified as selected sidebar text, not as a message or file location. The one-line persistence envelope expands into readable quoted feedback on Send.
+- Each chip contains the quote, comment and draft session. Assistant quotes also retain the message and sequence; sidebar quotes store a safe source label when identifiable, never an absolute path. Older sidebar chips and unknown files keep generic sidebar attribution. The one-line persistence envelope expands into readable quoted feedback on Send.
 - After a refresh, persisted comments are restored as chips. Native revision checks and exact-envelope validation prevent recovery from overwriting newer edits.
 - On a session view's unmount or plugin disable, this plugin's editable chips are demoted to their readable text representation; other reference chips are left alone.
 - Selecting text and drafting comments make no external service calls. DSH may persist drafts through its normal Host connection.

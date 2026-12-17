@@ -38,10 +38,76 @@ module.exports = __toCommonJS(client_exports);
 var React = __toESM(require("react"), 1);
 
 // src/locations.ts
+var PREFIX = "dsh-resource://file/session/";
 var SEPARATOR = /[\\/]/;
 var UNSAFE = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\p{Bidi_Control}]/u;
 var SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 var safeSegment = (value) => !!value.trim() && value !== "." && value !== ".." && !SEPARATOR.test(value) && !UNSAFE.test(value) && !SCHEME.test(value.trimStart());
+function decodeSegment(raw) {
+  let invalid = false;
+  const value = raw.replace(/(?:%[\da-f]{2})+|%/gi, (run) => {
+    if (run === "%") {
+      invalid = true;
+      return "";
+    }
+    const bytes = Uint8Array.from(run.slice(1).split("%"), (hex) => parseInt(hex, 16));
+    const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
+    if (text.includes("\uFFFD")) {
+      const encoded = new TextEncoder().encode(text);
+      if (encoded.length !== bytes.length || !encoded.every((byte, i) => byte === bytes[i])) invalid = true;
+    }
+    return text;
+  });
+  return invalid || SEPARATOR.test(value) ? void 0 : value;
+}
+function cleanSegments(segments) {
+  const parts = segments.filter((segment) => segment !== "" && segment !== ".");
+  return parts.every(safeSegment) ? parts : void 0;
+}
+function rootedPath(path) {
+  if (path.startsWith("///")) return { anchor: "/", segments: path.slice(1).split("/"), safeAnchor: true };
+  const value = /^(?:[a-z]:[/\\]|[/\\]{2})/i.test(path) ? path.replaceAll("\\", "/") : path;
+  if (value.startsWith("//")) {
+    const root = /^\/\/([^/]+)(\/+)([^/]+)(?:\/|$)/.exec(value);
+    if (!root) return { anchor: "//", segments: [], safeAnchor: false };
+    const [prefix, server, separator, share] = root;
+    return {
+      anchor: `//${server}/${share}`,
+      segments: value.slice(prefix.length).split("/"),
+      safeAnchor: separator === "/" && safeSegment(server) && safeSegment(share)
+    };
+  }
+  const anchor = /^(?:[a-z]:)?\//i.exec(value)?.[0];
+  if (anchor) return { anchor, segments: value.slice(anchor.length).split("/"), safeAnchor: true };
+}
+var startsWithParts = (parts, prefix) => prefix.every((part, i) => parts[i] === part);
+function resolveFileLabel(resource, destinationSessionId, cwdOfResourceSession, headerPath2) {
+  if (!resource?.startsWith(PREFIX)) return;
+  const components = resource.slice(PREFIX.length).split(/[?#]/, 1)[0].split("/").map(decodeSegment);
+  if (components.length < 2 || !components.every((part) => part !== void 0)) return;
+  const [sessionId, ...decoded] = components;
+  if (!sessionId.trim() || sessionId === "." || sessionId === ".." || UNSAFE.test(sessionId)) return;
+  const absolute = rootedPath(decoded.join("/"));
+  const segments = absolute?.segments ?? decoded;
+  const basename = segments.at(-1);
+  if (!basename || !safeSegment(basename)) return;
+  const filename = { kind: "filename", value: basename };
+  const parts = cleanSegments(segments);
+  if (!parts || absolute?.safeAnchor === false) return filename;
+  const cwd = rootedPath(cwdOfResourceSession(sessionId) ?? "");
+  const root = cwd?.safeAnchor ? cleanSegments(cwd.segments) : void 0;
+  let relative = parts;
+  if (absolute) {
+    if (!root || absolute.anchor !== cwd?.anchor || !startsWithParts(parts, root) || parts.length === root.length) return filename;
+    relative = parts.slice(root.length);
+  } else if (sessionId !== destinationSessionId && !root) return filename;
+  const header = rootedPath(headerPath2 ?? "");
+  if (header) {
+    const shown = cleanSegments(header.segments);
+    if (!header.safeAnchor || !shown || !startsWithParts(shown.slice(-relative.length), relative) || root && (header.anchor !== cwd?.anchor || shown.length !== root.length + relative.length || !startsWithParts(shown, root))) return filename;
+  }
+  return { kind: "workspace-relative", value: relative.join("/") };
+}
 function isSidebarLocation(value) {
   if (!value || typeof value !== "object" || !("renderer" in value) || !("file" in value)) return false;
   const { renderer, file } = value;
@@ -258,6 +324,7 @@ function demoteComments(bridge, insertText) {
 // src/selection.ts
 var CONVERSATION = "[data-conversation-content][data-conversation-session]";
 var RENDERER = "[data-document-markdown],[data-code-preview],[data-textpreview-plain]";
+var CODE_SURFACE = "[data-code-block-content] pre code";
 var TAB = "[data-sidebar-right-tab][data-sidebar-right-occurrence]";
 var PANE = "[data-dockkit-pane],[data-dockkit-float]";
 var OWNER = `${RENDERER},[data-textpreview-body],[data-document-preview],${TAB},${PANE},[data-sidebar-right-panel],[data-sidebar-right-session],[data-rightbar-col]`;
@@ -346,12 +413,98 @@ function sidebar(start, end, room) {
   const { sidebarRightTab: id, sidebarRightOccurrence: occurrence } = tab.dataset;
   if (!id || !occurrence || heads.length !== 1 || !title || title.dataset.sidebarRightTab !== id || title.dataset.sidebarRightOccurrence !== occurrence || !float && heads[0].dataset.dockkitTab !== id || pane.dataset.dockkitContent !== void 0 && pane.dataset.dockkitContent !== id || !visible(title, collapsedPanel)) return;
   const plain = renderer.hasAttribute("data-textpreview-plain"), code = renderer.hasAttribute("data-code-preview");
-  if (preview.dataset.documentPreview !== PREVIEW + (plain ? "text" : code ? "code" : "markdown")) return;
-  const surface = code ? start.closest("[data-code-block-content] pre code") : renderer;
+  const kind = plain ? "text" : code ? "code" : "markdown";
+  if (preview.dataset.documentPreview !== PREVIEW + kind) return;
+  const surface = code ? start.closest(CODE_SURFACE) : renderer;
   if (!surface || !renderer.contains(surface) || !surface.contains(end)) return;
-  return { surface, owner: preview, version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl]), plain, literal: code || plain, collapsedPanel };
+  return {
+    renderer: kind,
+    root: renderer,
+    surface,
+    owner: preview,
+    collapsedPanel,
+    version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl])
+  };
 }
-function resolveSelection(selection, room, nodes) {
+var textOf = (node) => node instanceof Element || node.nodeType === Node.TEXT_NODE ? node.textContent ?? "" : "";
+function selectedTextSpan(surface, range, length) {
+  const prefix = surface.ownerDocument.createRange();
+  prefix.selectNodeContents(surface);
+  if (!surface.contains(range.startContainer)) return { start: 0, end: length };
+  prefix.setEnd(range.startContainer, range.startOffset);
+  const start = prefix.toString().length;
+  return { start, end: start + length };
+}
+function codeLines({ root, surface }, { start, end }) {
+  const block = surface.closest("[data-code-block-content]")?.parentElement;
+  if (!surface.parentElement?.matches("pre") || !block?.matches('[data-line-numbers="true"]') || !root.contains(block) || root.querySelectorAll(CODE_SURFACE).length !== 1) return;
+  let offset = 0, line = 0, first = 0, last = 0, expectRow = true;
+  for (const node of surface.childNodes) {
+    const text = textOf(node);
+    if (node instanceof Element && node.matches("span.line")) {
+      if (!expectRow || text.includes("\n")) return;
+      line++;
+      expectRow = false;
+    } else if (text) {
+      if (expectRow || node.nodeType !== Node.TEXT_NODE || text !== "\n") return;
+      expectRow = true;
+    }
+    offset += text.length;
+    if (text && offset > start) {
+      first ||= line;
+      last = line;
+    }
+    if (offset >= end) return first ? { first, last } : void 0;
+  }
+}
+function positiveLine(raw) {
+  const line = Number(raw);
+  if (Number.isSafeInteger(line) && line > 0 && String(line) === raw) return line;
+}
+function plainLines(surface, { start, end }) {
+  let offset = 0, first = 0, last = 0;
+  for (const page of surface.childNodes) {
+    const size = textOf(page).length;
+    if (!size || offset + size <= start) {
+      offset += size;
+      continue;
+    }
+    if (!(page instanceof HTMLElement) || !page.matches("pre[data-textpreview-page]")) return;
+    const pageStart = positiveLine(page.dataset.textpreviewPage);
+    if (pageStart === void 0) return;
+    let index = 0;
+    for (const row of page.childNodes) {
+      const text = textOf(row);
+      if (row instanceof HTMLElement && row.matches("div[data-textpreview-line]")) {
+        if (!text.endsWith("\n") || text.indexOf("\n") !== text.length - 1) return;
+        if (offset + text.length > start) {
+          const line = positiveLine(row.dataset.textpreviewLine);
+          if (line === void 0 || line !== pageStart + index || last && line !== last + 1) return;
+          first ||= line;
+          last = line;
+        }
+        index++;
+      } else if (text) return;
+      offset += text.length;
+      if (offset >= end) return first ? { first, last } : void 0;
+    }
+  }
+}
+function headerPath(owner) {
+  const headers = owner.querySelectorAll(":scope > .dhJKeW_header");
+  const labels = headers.length === 1 ? headers[0].querySelectorAll(":scope > span[data-textpreview-path][data-path-label]") : [];
+  if (labels.length === 1) return labels[0].getAttribute("title") ?? void 0;
+}
+function resolveSidebarLocation(passage, range, length, destinationSessionId, cwdOfResourceSession) {
+  const { owner, renderer, surface } = passage;
+  const file = resolveFileLabel(owner.dataset.textpreviewUrl, destinationSessionId, cwdOfResourceSession, headerPath(owner));
+  if (!file) return;
+  if (renderer === "markdown") return { renderer, file: { kind: "filename", value: file.value.slice(file.value.lastIndexOf("/") + 1) } };
+  const span = selectedTextSpan(surface, range, length);
+  const lines = renderer === "code" ? codeLines(passage, span) : plainLines(surface, span);
+  return lines ? { renderer, file, lines } : { renderer, file };
+}
+function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => void 0) {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
@@ -370,15 +523,22 @@ function resolveSelection(selection, room, nodes) {
     return;
   }
   const passage = sidebar(start, end, room);
-  if (!passage || !cleanRange(range, passage.surface, passage.plain, passage.collapsedPanel)) return;
-  const quote = passage.literal ? range.toString() : selection.toString();
-  if (quote.trim()) return { source: { origin: "sidebar" }, quote, anchor, owner: passage.owner, version: passage.version, bounds };
+  if (!passage || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel)) return;
+  const quote = passage.renderer === "markdown" ? selection.toString() : range.toString();
+  if (!quote.trim()) return;
+  const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession, cwdOfResourceSession);
+  const source = location ? { origin: "sidebar", location } : { origin: "sidebar" };
+  return { source, quote, anchor, owner: passage.owner, version: passage.version, bounds };
 }
 function sameBounds(a, b) {
   return a === b || !!a && !!b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
 }
+function sameLocation(a, b) {
+  const left = "origin" in a ? a.location : void 0, right = "origin" in b ? b.location : void 0;
+  return left === right || !!left && !!right && left.renderer === right.renderer && left.file.kind === right.file.kind && left.file.value === right.file.value && left.lines?.first === right.lines?.first && left.lines?.last === right.lines?.last;
+}
 function sameSelection(a, b) {
-  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
 }
 function observeSelection(change, dismiss) {
   const rangeOf = (s) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : void 0;
@@ -431,7 +591,7 @@ function observeSelection(change, dismiss) {
 }
 
 // src/styles.css
-var styles_default = ".dic-selection,.dic-editor{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}\n.dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n@media(max-width:480px){.dic-editor{padding:12px}}\n";
+var styles_default = ".dic-selection,.dic-editor{box-sizing:border-box;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n.dic-selection::backdrop,.dic-scrim::backdrop{background:transparent;pointer-events:none}\n.dic-selection{position:fixed;inset:auto;margin:0;pointer-events:auto;z-index:1100;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-overlay);padding:3px}\n.dic-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;border:0;border-radius:6px;background:none;color:var(--dsw-alias-label-primary);font:inherit;padding:5px 9px;cursor:pointer;white-space:nowrap}\n.dic-button:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2)}\n.dic-button:focus-visible,.dic-editor textarea:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}\n.dic-button:disabled{opacity:.45;cursor:default}\n.dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}\n.dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}\n.dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}\n.dic-source{margin:8px 0 0;font-size:12px;color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere}\n.dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}\n.dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}\n.dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}\n.dic-editor textarea::placeholder{color:var(--dsw-alias-label-secondary)}\n.dic-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px;margin-top:12px}\n.dic-footer .dic-hint{flex:1 1 100%;margin-bottom:3px}\n.dic-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}\n.dic-primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.88}\n.dic-hint{font-size:11px;color:var(--dsw-alias-label-secondary)}\n.dic-error{font-size:12px;color:var(--dsw-alias-state-error-primary);margin:8px 0}\n@media(max-width:480px){.dic-editor{padding:12px}}\n";
 
 // src/client.tsx
 var NS = "inlineComments";
@@ -444,6 +604,7 @@ var en = {
   title: "Comment on selection",
   editTitle: "Edit comment",
   label: "Your comment",
+  source: "Source: {location}",
   changed: "The draft changed or is unavailable. Your comment is still here; close and try again.",
   chip: "Comment: {preview}"
 };
@@ -456,6 +617,7 @@ var zh = {
   title: "\u8BC4\u8BBA\u6240\u9009\u5185\u5BB9",
   editTitle: "\u7F16\u8F91\u8BC4\u8BBA",
   label: "\u4F60\u7684\u8BC4\u8BBA",
+  source: "\u6765\u6E90\uFF1A{location}",
   changed: "\u8349\u7A3F\u5DF2\u66F4\u6539\u6216\u6682\u4E0D\u53EF\u7528\u3002\u8BC4\u8BBA\u4ECD\u4FDD\u7559\u5728\u8FD9\u91CC\uFF1B\u8BF7\u5173\u95ED\u540E\u91CD\u8BD5\u3002",
   chip: "\u8BC4\u8BBA\uFF1A{preview}"
 };
@@ -504,6 +666,7 @@ function CommentEditor({ popup, store, t }) {
   const [changed, setChanged] = React.useState(false);
   const textarea = React.useRef(null);
   const position = usePopupPosition(popup.anchor);
+  const location = popup.note.origin === "sidebar" ? popup.note.location : void 0;
   React.useLayoutEffect(() => {
     const previous = document.activeElement;
     textarea.current?.focus({ preventScroll: true });
@@ -552,6 +715,7 @@ function CommentEditor({ popup, store, t }) {
       }
     },
     /* @__PURE__ */ React.createElement("div", { className: "dic-title" }, /* @__PURE__ */ React.createElement(CommentIcon, null), t(popup.target ? "editTitle" : "title")),
+    location && /* @__PURE__ */ React.createElement("p", { className: "dic-source" }, t("source", { location: formatLocation(location) })),
     /* @__PURE__ */ React.createElement("blockquote", { className: "dic-quote" }, popup.note.quote),
     /* @__PURE__ */ React.createElement("label", { className: "dic-label", htmlFor: "dic-comment-text" }, t("label")),
     /* @__PURE__ */ React.createElement("textarea", { ref: textarea, id: "dic-comment-text", rows: 4, value: text, placeholder: t("placeholder"), onChange: (event) => {
@@ -622,7 +786,12 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
     if (pending) bridge.put(pending.note, pending);
   }, [state.draft, state.draftRev, state.occurrences, state.phase, bridge]);
   React.useEffect(() => {
-    const read = (selection) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current) : void 0;
+    const cwdOfResourceSession = (id) => {
+      const byId = ctx.sessions.list?.getSnapshot().byId;
+      const cwd = byId && Object.hasOwn(byId, id) ? byId[id]?.cwd : void 0;
+      return typeof cwd === "string" ? cwd : void 0;
+    };
+    const read = (selection) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : void 0;
     return observeSelection((selection) => {
       const current = store.getSnapshot();
       if (current?.mode === "edit") return;
@@ -645,7 +814,7 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       const popup = store.getSnapshot();
       if (popup?.mode === "selection" && popup.bridge === bridge) store.set(void 0);
     });
-  }, [sessionId, room, bridge, destination, store]);
+  }, [ctx, sessionId, room, bridge, destination, store]);
   return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });
 }
 var inject = ["slots", "sessions", "locale", "inputTriggers"];

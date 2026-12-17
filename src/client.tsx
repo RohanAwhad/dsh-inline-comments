@@ -6,20 +6,21 @@ import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
 import { foregroundConversation, observeSelection, resolveSelection, sameSelection } from './selection.ts';
 import type { Candidate } from './selection.ts';
+import { formatLocation } from './locations.ts';
 import CSS from './styles.css';
 
 const NS = 'inlineComments';
 const en = {
   add: 'Add comment', save: 'Save comment', cancel: 'Cancel',
   hint: 'Sent together with your next message.', placeholder: 'What would you like to say about this passage?',
-  title: 'Comment on selection', editTitle: 'Edit comment', label: 'Your comment',
+  title: 'Comment on selection', editTitle: 'Edit comment', label: 'Your comment', source: 'Source: {location}',
   changed: 'The draft changed or is unavailable. Your comment is still here; close and try again.',
   chip: 'Comment: {preview}',
 };
 const zh = {
   add: '添加评论', save: '保存评论', cancel: '取消',
   hint: '随下一条消息一起发送。', placeholder: '你想对这段内容说些什么？',
-  title: '评论所选内容', editTitle: '编辑评论', label: '你的评论',
+  title: '评论所选内容', editTitle: '编辑评论', label: '你的评论', source: '来源：{location}',
   changed: '草稿已更改或暂不可用。评论仍保留在这里；请关闭后重试。',
   chip: '评论：{preview}',
 };
@@ -75,6 +76,7 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
   const [changed, setChanged] = React.useState(false);
   const textarea = React.useRef<HTMLTextAreaElement>(null);
   const position = usePopupPosition(popup.anchor);
+  const location = popup.note.origin === 'sidebar' ? popup.note.location : undefined;
   React.useLayoutEffect(() => {
     const previous = document.activeElement;
     textarea.current?.focus({ preventScroll: true });
@@ -100,6 +102,7 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
         }
       }}>
       <div className="dic-title"><CommentIcon />{t(popup.target ? 'editTitle' : 'title')}</div>
+      {location && <p className="dic-source">{t('source', { location: formatLocation(location) })}</p>}
       <blockquote className="dic-quote">{popup.note.quote}</blockquote>
       <label className="dic-label" htmlFor="dic-comment-text">{t('label')}</label>
       <textarea ref={textarea} id="dic-comment-text" rows={4} value={text} placeholder={t('placeholder')} onChange={event => { setText(event.target.value); setChanged(false); }} />
@@ -118,6 +121,7 @@ function SelectionButton({ popup, store, t }: { popup: Popup; store: PopupStore;
     <button className="dic-button" type="button" onMouseDown={event => event.preventDefault()} onClick={() => {
       if (store.getSnapshot() !== popup) return;
       if (!popup.selection?.current()) { store.set(undefined); return; }
+      // Drop the live selection before focus; the note keeps the verified quote and source.
       store.set({ ...popup, mode: 'edit', selection: undefined });
     }}>
       <CommentIcon />{t('add')}
@@ -174,7 +178,13 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
   }, [state.draft, state.draftRev, state.occurrences, state.phase, bridge]);
 
   React.useEffect(() => {
-    const read = (selection: Selection | null) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current) : undefined;
+    const cwdOfResourceSession = (id: string): string | undefined => {
+      const byId = ctx.sessions.list?.getSnapshot().byId;
+      const cwd = byId && Object.hasOwn(byId, id) ? byId[id]?.cwd : undefined;
+      return typeof cwd === 'string' ? cwd : undefined;
+    };
+    const read = (selection: Selection | null) => selection && !selection.isCollapsed
+      ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : undefined;
     return observeSelection(selection => {
       const current = store.getSnapshot();
       if (current?.mode === 'edit') return;
@@ -191,7 +201,7 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       const popup = store.getSnapshot();
       if (popup?.mode === 'selection' && popup.bridge === bridge) store.set(undefined);
     });
-  }, [sessionId, room, bridge, destination, store]);
+  }, [ctx, sessionId, room, bridge, destination, store]);
 
   // The marker binds selections to this conversation; the composer renders the chips.
   return <section ref={dock} data-inline-comments-dock="" hidden />;

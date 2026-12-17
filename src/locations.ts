@@ -2,7 +2,7 @@ export type Lines = Readonly<{ first: number; last: number }>;
 type Filename = Readonly<{ kind: 'filename'; value: string }>;
 export type FileLabel = Filename | Readonly<{ kind: 'workspace-relative'; value: string }>;
 export type SidebarLocation = Readonly<
-  | { renderer: 'markdown'; file: Filename; lines?: never }
+  | { renderer: 'markdown' | 'pdf' | 'office'; file: Filename; lines?: never }
   | { renderer: 'code' | 'text'; file: FileLabel; lines?: Lines }
 >;
 
@@ -52,9 +52,7 @@ function rootedPath(path: string): { anchor: string; segments: string[]; safeAnc
 
 const startsWithParts = (parts: readonly string[], prefix: readonly string[]): boolean => prefix.every((part, i) => parts[i] === part);
 
-/** Header metadata only vetoes a candidate derived from the address and addressed session. */
-export function resolveFileLabel(resource: string | undefined, destinationSessionId: string,
-  cwdOfResourceSession: (sessionId: string) => string | undefined, headerPath?: string): FileLabel | undefined {
+function addressedFile(resource: string | undefined) {
   if (!resource?.startsWith(PREFIX)) return;
   const components = resource.slice(PREFIX.length).split(/[?#]/, 1)[0].split('/').map(decodeSegment);
   if (components.length < 2 || !components.every(part => part !== undefined)) return;
@@ -65,7 +63,19 @@ export function resolveFileLabel(resource: string | undefined, destinationSessio
   const segments = absolute?.segments ?? decoded;
   const basename = segments.at(-1);
   if (!basename || !safeSegment(basename)) return;
-  const filename: Filename = { kind: 'filename', value: basename };
+  return { sessionId, absolute, segments, filename: { kind: 'filename', value: basename } satisfies Filename };
+}
+
+export function resolveFilename(resource: string | undefined): Filename | undefined {
+  return addressedFile(resource)?.filename;
+}
+
+/** Header metadata only vetoes a candidate derived from the address and addressed session. */
+export function resolveFileLabel(resource: string | undefined, destinationSessionId: string,
+  cwdOfResourceSession: (sessionId: string) => string | undefined, headerPath?: string): FileLabel | undefined {
+  const addressed = addressedFile(resource);
+  if (!addressed) return;
+  const { sessionId, absolute, segments, filename } = addressed;
   const parts = cleanSegments(segments);
   if (!parts || absolute?.safeAnchor === false) return filename;
 
@@ -92,7 +102,9 @@ export function isSidebarLocation(value: unknown): value is SidebarLocation {
   const { renderer, file } = value;
   if (!file || typeof file !== 'object' || !('kind' in file) || !('value' in file) || typeof file.value !== 'string') return false;
   const lines = 'lines' in value ? value.lines : undefined;
-  if (renderer === 'markdown') return file.kind === 'filename' && lines === undefined && safeSegment(file.value);
+  if (renderer === 'markdown' || renderer === 'pdf' || renderer === 'office') {
+    return file.kind === 'filename' && lines === undefined && safeSegment(file.value);
+  }
   if (renderer !== 'code' && renderer !== 'text') return false;
   if (file.kind === 'filename' ? !safeSegment(file.value)
     : file.kind !== 'workspace-relative' || !file.value.split('/').every(safeSegment)) return false;

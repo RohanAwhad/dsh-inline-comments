@@ -301,6 +301,30 @@ test('v2 restore, repeated restore and one targeted edit preserve native refs an
   assert.deepEqual(edit.deletions, [{ start: 3, end: 4, draftRev: 5 }]);
 });
 
+test('a frozen rendered selection appends one native ref only to its original draft', () => {
+  const a = harness(), b = harness();
+  const states = new Map([['session-A', a], ['session-B', b]]);
+  const ctx = { sessions: { scope: (id: string) => states.get(id)?.ctx.sessions.scope(id) } } as PluginContext;
+  const bridge = createDraftBridge(ctx, 'session-A', () => 'comment');
+  const frozen: Comment = { ...sidebar, quote: '  two\n\n\tlines ', location: { renderer: 'office', file: { kind: 'filename', value: 'Slides %.pptx' } } };
+  const foreign = { source: 'files', occurrenceId: 1, offset: 0, ref: '@attachment', length: 11 };
+  a.state.draft = `${foreign.ref} keep this`; a.state.occurrences = [foreign];
+  b.state.draft = 'B draft untouched';
+  a.state.phase = 'submitting'; assert.equal(bridge.put(frozen), false);
+  states.delete('session-A'); assert.equal(bridge.put(frozen), false);
+  assert.deepEqual([a.calls, b.calls], [[], []]);
+  states.set('session-A', a); a.state.phase = 'plain'; assert.equal(bridge.put(frozen), true);
+  const [call] = a.calls;
+  assert.equal(a.calls.length, 1);
+  assert.deepEqual(parseComment(call.reference.ref), frozen);
+  assert.equal(call.reference.ref, call.reference.clipboardText);
+  assert.deepEqual(call.span, { start: 11, end: 11, draftRev: 4 });
+  assert.equal(a.state.draft, '@attachment keep this');
+  assert.deepEqual(a.state.occurrences, [foreign]);
+  assert.equal(b.state.draft, 'B draft untouched');
+  assert.deepEqual(b.calls, []);
+});
+
 test('does not mutate claimed/submitting or disposed sessions', () => {
   const h = harness();
   for (const phase of ['claimed', 'submitting', 'adjudicating'] as const) {

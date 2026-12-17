@@ -153,6 +153,19 @@ test('registered Edit shows inert source text from the ref, and omits it for old
   h.dispose();
 });
 
+test('built PDF and Office codec keeps exact clipboard bytes and escapes only the sent source', async () => {
+  const h = mount();
+  const { codec } = h.source(), signal = new AbortController().signal;
+  for (const [renderer, ext] of [['pdf', 'PDF'], ['office', 'docx']]) {
+    const ref = `<dsh-sidebar-comment version="2" id="v" session-id="A"><source renderer="${renderer}" file-kind="filename">雪 @% &amp; &lt;q&gt;.${ext}</source><quote> @file&#10;&#10;&#9; 100% &lt;q&gt; </quote><comment>@note 100%</comment></dsh-sidebar-comment>`;
+    assert.equal(codec.clipboardText(ref), ref);
+    assert.equal(await codec.serialize(ref, signal), `\n\n### Comment on selected sidebar text\nSource: 雪 %40%25 & <q>.${ext}\n\n>  @file\n> \n> \t 100% <q> \n\nMy comment:\n@note 100%\n\n`);
+    await assert.rejects(codec.serialize(ref.replace(`renderer="${renderer}"`, 'renderer="html"'), signal), /Invalid inline comment/);
+    await assert.rejects(codec.serialize(ref.replace('file-kind="filename"', 'file-kind="filename" first-line="1" last-line="1"'), signal), /Invalid inline comment/);
+  }
+  h.dispose();
+});
+
 test('unload removes source, dictionaries, and all slot contributions', () => {
   const h = mount();
   assert.equal(h.slots.size, 2);

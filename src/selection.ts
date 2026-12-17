@@ -1,28 +1,40 @@
 import type { Rect } from './comments.ts';
 import type { ChatNode } from './contracts.ts';
-import { resolveFileLabel } from './locations.ts';
+import { resolveFileLabel, resolveFilename } from './locations.ts';
 import type { Lines, SidebarLocation } from './locations.ts';
 
 const CONVERSATION = '[data-conversation-content][data-conversation-session]';
-const RENDERER = '[data-document-markdown],[data-code-preview],[data-textpreview-plain]';
+const PDF = '[data-pdf-preview]';
+const RENDERER = `[data-document-markdown],[data-code-preview],[data-textpreview-plain],${PDF}`;
 const CODE_SURFACE = '[data-code-block-content] pre code';
 const TAB = '[data-sidebar-right-tab][data-sidebar-right-occurrence]';
 const PANE = '[data-dockkit-pane],[data-dockkit-float]';
 const OWNER = `${RENDERER},[data-textpreview-body],[data-document-preview],${TAB},${PANE},[data-sidebar-right-panel],[data-sidebar-right-session],[data-rightbar-col]`;
 const CONTROL = 'button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="tab"],[role="toolbar"],[role="textbox"],[role="status"],[data-dockkit-float-title],[data-code-block-banner],[data-inline-comments-ui],iframe,object,embed,img,svg,canvas,video,audio';
 const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+const PDF_PAGE = '[data-pdf-page]', PDF_TEXT = '[data-pdf-text]';
+const ZOOM_FRAME = '[data-document-zoom-frame]', ZOOM_PORT = '[data-document-zoom-scrollport]', ZOOM_SURFACE = '[data-document-zoom-surface]';
+const PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[data-textpreview-meta-failed]';
+const PDF_SENTINEL = 'div.endOfContent:empty';
+const PDF_WRAPPER = 'span.markedContent';
 
 type Source = { origin: 'sidebar'; location?: SidebarLocation } | { messageId: string; seq: number };
 type Bounds = Pick<Range, 'startContainer' | 'startOffset' | 'endContainer' | 'endOffset'>;
 type CwdOfResourceSession = (sessionId: string) => string | undefined;
+interface PdfSnapshot {
+  body: Element; root: Element; pages: readonly Element[];
+  nodes: readonly Node[]; layout: readonly (number | string)[];
+}
 export interface Candidate {
   source: Source; quote: string; anchor: Rect;
-  owner: Element; version: string; bounds: Bounds;
+  owner: Element; version: string; bounds: Bounds; pdf?: PdfSnapshot;
 }
 interface OwnedPassage {
   renderer: SidebarLocation['renderer']; root: HTMLElement; surface: Element;
-  owner: HTMLElement; version: string; collapsedPanel?: HTMLElement;
+  owner: HTMLElement; body: HTMLElement; pane: HTMLElement; title: HTMLElement;
+  version: string; collapsedPanel?: HTMLElement;
 }
+type GlyphSlice = { text: Text; from: number; to: number };
 
 function concealed(el: Element, collapsedPanel?: Element): boolean {
   if (el.matches('[hidden],[inert]') || (el !== collapsedPanel && el.getAttribute('aria-hidden') === 'true')) return true;
@@ -120,12 +132,144 @@ function sidebar(start: Element, end: Element, room: HTMLElement): OwnedPassage 
     || (!float && heads[0].dataset.dockkitTab !== id) || (pane.dataset.dockkitContent !== undefined && pane.dataset.dockkitContent !== id)
     || !visible(title, collapsedPanel)) return;
   const plain = renderer.hasAttribute('data-textpreview-plain'), code = renderer.hasAttribute('data-code-preview');
-  const kind = plain ? 'text' : code ? 'code' : 'markdown';
-  if (preview.dataset.documentPreview !== PREVIEW + kind) return;
+  const selected = preview.dataset.documentPreview;
+  const kind = renderer.matches(PDF) ? (selected === PREVIEW + 'office' ? 'office' : 'pdf') : plain ? 'text' : code ? 'code' : 'markdown';
+  if (selected !== PREVIEW + kind) return;
   const surface = code ? start.closest(CODE_SURFACE) : renderer;
   if (!surface || !renderer.contains(surface) || !surface.contains(end)) return;
-  return { renderer: kind, root: renderer, surface, owner: preview, collapsedPanel,
+  return { renderer: kind, root: renderer, surface, owner: preview, body, pane, title, collapsedPanel,
     version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl]) };
+}
+
+const emptyNode = (node: Node): boolean => node.nodeType === Node.COMMENT_NODE || (node.nodeType === Node.TEXT_NODE && !node.nodeValue);
+const onlyRangeChildren = (range: Range, parent: Element, ...allowed: Element[]): boolean => [...parent.childNodes]
+  .every(node => emptyNode(node) || (node instanceof Element && allowed.includes(node)) || !range.intersectsNode(node));
+
+function pdfPage(range: Range, page: HTMLElement): { surface: HTMLElement; layer: HTMLElement; glyphs: GlyphSlice[] } | null | undefined {
+  if (page.matches(`${OWNER},${CONTROL}`)) return;
+  if (onlyRangeChildren(range, page)) return null; // e.g. a boundary at page offset zero
+  const surface = page.firstElementChild, canvas = surface?.firstElementChild, overlay = canvas?.nextElementSibling;
+  const layer = overlay?.firstElementChild;
+  if (!(surface instanceof HTMLElement) || !surface.matches(ZOOM_SURFACE) || !onlyRangeChildren(range, page, surface)
+    || !canvas?.matches('canvas') || canvas.hasChildNodes() || !overlay?.matches(PDF_TEXT) || surface.childElementCount !== 2
+    || !(layer instanceof HTMLElement) || !layer.matches('.textLayer') || overlay.childElementCount !== 1
+    || !onlyRangeChildren(range, surface, canvas, overlay) || !onlyRangeChildren(range, overlay, layer)
+    || [surface, overlay, layer].some(el => el.matches(`${OWNER},${CONTROL}`))) return;
+
+  const glyphs: GlyphSlice[] = [];
+  const walker = layer.ownerDocument.createTreeWalker(layer, NodeFilter.SHOW_ALL, {
+    acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  });
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (emptyNode(node)) continue;
+    if (node instanceof Text) {
+      const from = node === range.startContainer ? range.startOffset : 0;
+      const to = node === range.endContainer ? range.endOffset : node.length;
+      if (from >= to) continue;
+      const span = node.parentElement!;
+      if (!span.matches('span[role="presentation"]:not(.markedContent)') || span.childNodes.length !== 1
+        || getComputedStyle(span).userSelect === 'none') return;
+      glyphs.push({ text: node, from, to });
+    } else if (!(node instanceof HTMLElement) || node.matches(`${OWNER},${CONTROL},${PDF_PAGE},${PDF_TEXT},${ZOOM_FRAME},${ZOOM_PORT},${ZOOM_SURFACE}`)
+      || !(node.parentElement === layer || node.parentElement?.matches(PDF_WRAPPER))
+      || !(node.matches(`${PDF_WRAPPER},${PDF_SENTINEL},br[role="presentation"]:empty`)
+        || (node.matches('span[role="presentation"]') && node.childNodes.length === 1 && node.firstChild instanceof Text))) return;
+  }
+  if (!glyphs.length) return null;
+  // The renderer appends the sentinel only when PDF.js finishes the layer. A page can retain a surface on failure.
+  const sentinels = layer.querySelectorAll('.endOfContent');
+  if (page.childElementCount !== 1 || page.querySelector(PDF_STATUS) || page.querySelectorAll('.textLayer').length !== 1
+    || page.querySelectorAll(PDF_TEXT).length !== 1 || page.querySelectorAll(ZOOM_SURFACE).length !== 1
+    || sentinels.length !== 1 || !sentinels[0].matches(PDF_SENTINEL)
+    || !(sentinels[0].parentElement === layer || sentinels[0].parentElement?.matches(PDF_WRAPPER))) return;
+  return { surface, layer, glyphs };
+}
+
+function clipRect(a: Rect, b: Rect, x = true, y = true): Rect {
+  return {
+    left: x ? Math.max(a.left, b.left) : a.left, right: x ? Math.min(a.right, b.right) : a.right,
+    top: y ? Math.max(a.top, b.top) : a.top, bottom: y ? Math.min(a.bottom, b.bottom) : a.bottom,
+  };
+}
+const rectValues = ({ left, top, right, bottom }: Rect): number[] => [left, top, right, bottom];
+const hasArea = (r: Rect): boolean => r.right > r.left && r.bottom > r.top && rectValues(r).every(Number.isFinite);
+
+function clientRect(el: HTMLElement): Rect {
+  const { left, top, width, height } = el.getBoundingClientRect();
+  const x = el.offsetWidth ? width / el.offsetWidth : 0, y = el.offsetHeight ? height / el.offsetHeight : 0;
+  const l = left + el.clientLeft * x, t = top + el.clientTop * y;
+  return { left: l, top: t, right: l + el.clientWidth * x, bottom: t + el.clientHeight * y };
+}
+
+function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): { anchor: Rect; pdf: PdfSnapshot } | undefined {
+  const { root, body, owner, pane, title, collapsedPanel } = passage;
+  const port = root.parentElement, frame = port?.parentElement;
+  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL)
+    || body.parentElement !== owner || owner.querySelectorAll(':scope > [data-textpreview-body]').length !== 1
+    || (passage.renderer === 'pdf' ? frame.parentElement !== body : frame.parentElement?.parentElement !== body)
+    || [PDF, ZOOM_FRAME, ZOOM_PORT].some(marker => body.querySelectorAll(marker).length !== 1)
+    || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel)
+    || [...owner.querySelectorAll(PDF_STATUS)].some(el => !root.contains(el))) return;
+  const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue('--document-zoom'));
+  if ((mode !== 'fit-width' && mode !== 'fixed') || !Number.isFinite(zoom) || zoom <= 0) return;
+
+  const pages: HTMLElement[] = [], nodes = new Set<Node>();
+  const track = (el: Element) => {
+    for (let parent: Element | null = el; parent && !nodes.has(parent); parent = parent.parentElement) nodes.add(parent);
+  };
+  track(title); track(room);
+  const portBox = clientRect(port), paneBox = clientRect(pane);
+  if (!hasArea(portBox) || !hasArea(paneBox)) return;
+  const paneClip = clipRect(clipRect({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }, portBox), paneBox);
+  const layout: (number | string)[] = [mode, zoom, innerWidth, innerHeight, port.scrollLeft, port.scrollTop, ...rectValues(portBox), ...rectValues(paneBox)];
+  const numbers = new Map<string, number>();
+  for (const page of root.querySelectorAll<HTMLElement>(PDF_PAGE)) {
+    const number = page.dataset.pdfPage!;
+    numbers.set(number, (numbers.get(number) ?? 0) + 1);
+  }
+  const slice = root.ownerDocument.createRange();
+  let previous: number | undefined, anchor: Rect | undefined;
+  for (const page of root.childNodes) {
+    if (emptyNode(page) || !range.intersectsNode(page)) continue;
+    if (!(page instanceof HTMLElement) || !page.matches(PDF_PAGE)) return;
+    const selected = pdfPage(range, page);
+    if (selected === undefined) return;
+    if (!selected) {
+      // Being intersected does not select a character at offset zero (or at a preceding run's end).
+      if (!page.contains(range.startContainer) && !page.contains(range.endContainer)) return;
+      continue;
+    }
+    const number = positiveLine(page.dataset.pdfPage);
+    if (number === undefined || numbers.get(String(number)) !== 1 || (previous !== undefined && number !== previous + 1)) return;
+    previous = number;
+    pages.push(page);
+    const { layer, surface, glyphs } = selected;
+    if (!visible(layer, collapsedPanel)) return;
+    const box = surface.getBoundingClientRect();
+    if (!hasArea(box)) return;
+    layout.push(number, ...rectValues(box));
+    for (const { text, from, to } of glyphs) {
+      let clip = clipRect(paneClip, box);
+      const span = text.parentElement!;
+      for (let el: HTMLElement | null = span; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (el !== collapsedPanel && concealed(el, collapsedPanel)) return;
+        const x = style.overflowX !== 'visible', y = style.overflowY !== 'visible';
+        if ((x || y) && style.display !== 'contents') clip = clipRect(clip, clientRect(el), x, y);
+        if (style.position === 'fixed') break; // Do not clip a fixed float to the collapsed dock column.
+      }
+      track(span); nodes.add(text);
+      layout.push(from, to, text.data.slice(from, to), ...rectValues(clip));
+      slice.setStart(text, from); slice.setEnd(text, to);
+      for (const rect of slice.getClientRects()) {
+        if (!hasArea(rect)) continue;
+        layout.push(...rectValues(rect));
+        const fragment = clipRect(clip, rect);
+        if (!anchor && hasArea(fragment)) anchor = fragment;
+      }
+    }
+  }
+  if (anchor) return { anchor, pdf: { body, root, pages, nodes: [...nodes], layout } };
 }
 
 type TextSpan = Readonly<{ start: number; end: number }>;
@@ -207,6 +351,10 @@ function headerPath(owner: HTMLElement): string | undefined {
 function resolveSidebarLocation(passage: OwnedPassage, range: Range, length: number, destinationSessionId: string,
   cwdOfResourceSession: CwdOfResourceSession): SidebarLocation | undefined {
   const { owner, renderer, surface } = passage;
+  if (renderer === 'pdf' || renderer === 'office') {
+    const file = resolveFilename(owner.dataset.textpreviewUrl);
+    return file && { renderer, file };
+  }
   const file = resolveFileLabel(owner.dataset.textpreviewUrl, destinationSessionId, cwdOfResourceSession, headerPath(owner));
   if (!file) return;
   if (renderer === 'markdown') return { renderer, file: { kind: 'filename', value: file.value.slice(file.value.lastIndexOf('/') + 1) } };
@@ -215,15 +363,42 @@ function resolveSidebarLocation(passage: OwnedPassage, range: Range, length: num
   return lines ? { renderer, file, lines } : { renderer, file };
 }
 
+function pdfRootOf(range: Range): HTMLElement | null | undefined {
+  const common = elementOf(range.commonAncestorContainer);
+  return common?.closest<HTMLElement>(PDF) ?? (common?.matches(ZOOM_PORT) ? common.querySelector<HTMLElement>(`:scope > ${PDF}`) : undefined);
+}
+
+function rangeBounds(range: Range): Bounds {
+  const { startContainer, startOffset, endContainer, endOffset } = range;
+  // On older Chromium PDF.js relocates its empty sentinel even while endpoints stay selected.
+  const withoutSentinel = (node: Node, offset: number) => node instanceof HTMLElement && node.matches(`.textLayer,${PDF_WRAPPER}`)
+    && node.closest('.textLayer')?.parentElement?.matches(PDF_TEXT) && node.closest(PDF)
+    ? offset - [...node.children].filter(child => child.matches(PDF_SENTINEL) && [...node.childNodes].indexOf(child) < offset).length : offset;
+  return { startContainer, startOffset: withoutSentinel(startContainer, startOffset), endContainer, endOffset: withoutSentinel(endContainer, endOffset) };
+}
+
 /** Read only: a single native range in one live owner, or no pending action. */
 export function resolveSelection(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined },
   cwdOfResourceSession: CwdOfResourceSession = () => undefined): Candidate | undefined {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
+  if (!startContainer.isConnected || !endContainer.isConnected || startContainer.ownerDocument !== room.ownerDocument
+    || endContainer.ownerDocument !== room.ownerDocument) return;
+  const bounds = rangeBounds(range), pdfRoot = pdfRootOf(range);
+  if (pdfRoot) {
+    const passage = sidebar(pdfRoot, pdfRoot, room);
+    if (!passage) return;
+    const rendered = pdfSelection(range, passage, room);
+    if (!rendered) return;
+    const quote = selection.toString();
+    if (!quote.trim()) return;
+    const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession!, cwdOfResourceSession);
+    const source: Source = location ? { origin: 'sidebar', location } : { origin: 'sidebar' };
+    return { source, quote, owner: passage.owner, version: passage.version, bounds, ...rendered };
+  }
   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
-  const bounds = { startContainer, startOffset, endContainer, endOffset };
   const anchor = visibleAnchor(range, elementOf(range.commonAncestorContainer) ?? start);
   if (!anchor || anchor.right <= anchor.left || anchor.bottom <= anchor.top) return;
   const row = start.closest<HTMLElement>('[data-chat-flow-kind]');
@@ -238,7 +413,8 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
     return;
   }
   const passage = sidebar(start, end, room);
-  if (!passage || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel)) return;
+  if (!passage || passage.renderer === 'pdf' || passage.renderer === 'office'
+    || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel)) return;
   // DOM Range reads only the selected source characters in numbered code / plain lines.
   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
   const quote = passage.renderer === 'markdown' ? selection.toString() : range.toString();
@@ -260,22 +436,53 @@ function sameLocation(a: Source, b: Source): boolean {
     && left.lines?.first === right.lines?.first && left.lines?.last === right.lines?.last;
 }
 
+const sameItems = <T>(a: readonly T[], b: readonly T[]): boolean => a.length === b.length && a.every((value, i) => value === b[i]);
+
 export function sameSelection(a: Candidate, b: Candidate | undefined): boolean {
   return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source)
+    && (a.pdf === b.pdf || !!a.pdf && !!b.pdf && sameItems(a.pdf.nodes, b.pdf.nodes) && sameItems(a.pdf.layout, b.pdf.layout))
     && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+}
+
+const VIEW_ATTR = /^(?:style|class|role|hidden|inert|aria-hidden|aria-selected|data-(?:main-rotation|conversation-.+|sidebar-right-.+|dockkit-.+|document-(?:preview|zoom-.+)|pdf-.+|textpreview-(?:body|url|state|(?:meta-)?failed)))$/;
+
+/** A transient owner/visibility change can already have reverted when the observer or click runs. */
+export function invalidatedPdf(candidate: Candidate, records: readonly MutationRecord[]): boolean {
+  const pdf = candidate.pdf;
+  if (!pdf || !records.length) return false;
+  const tracked = new Set(pdf.nodes);
+  const statusArea = (node: Node) => (pdf.body.contains(node) && !pdf.root.contains(node)) || pdf.pages.some(page => page.contains(node));
+  return records.some(record => {
+    const { target, oldValue, attributeName } = record;
+    if (record.type === 'characterData') return tracked.has(target) && oldValue !== target.nodeValue;
+    if (record.type === 'childList') {
+      return [...record.removedNodes].some(node => tracked.has(node)) || (statusArea(target)
+        && [...record.addedNodes, ...record.removedNodes].some(node => node instanceof Element && (node.matches(PDF_STATUS) || node.querySelector(PDF_STATUS))));
+    }
+    if (!(target instanceof Element) || !attributeName || !VIEW_ATTR.test(attributeName)) return false;
+    const current = target.getAttribute(attributeName);
+    if (oldValue === current) return false;
+    if (!tracked.has(target)) return statusArea(target) && (target.matches(PDF_STATUS) || (attributeName === 'role' && (oldValue === 'alert' || oldValue === 'status'))
+      || attributeName === 'data-textpreview-failed' || attributeName === 'data-textpreview-meta-failed');
+    if (attributeName === 'class' && target.matches('.textLayer')) {
+      const withoutSelecting = (value: string | null) => value?.split(/\s+/).filter(name => name !== 'selecting').join(' ');
+      return withoutSelecting(oldValue) !== withoutSelecting(current);
+    }
+    return true;
+  });
 }
 
 /** Visibility changes can reveal a retained Range. Only changed endpoints or a new native selection gesture count. */
 export function observeSelection(change: (selection: Selection | null) => void, dismiss: () => void): () => void {
   const rangeOf = (s: Selection | null) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : undefined;
-  const snapshot = (r: Range | undefined): Bounds | undefined => r && ({ startContainer: r.startContainer, startOffset: r.startOffset, endContainer: r.endContainer, endOffset: r.endOffset });
+  const snapshot = (r: Range | undefined): Bounds | undefined => r && rangeBounds(r);
   const inPopup = (e: Event) => e.target instanceof Element && e.target.closest('[data-inline-comments-ui]');
   let seen = snapshot(rangeOf(document.getSelection()));
   let pressed: Node | undefined, started: Node | undefined;
   const sample = (from?: Node, freshStart?: Node) => {
-    const selection = document.getSelection(), range = rangeOf(selection);
-    const changed = !sameBounds(seen, range);
-    seen = snapshot(range); // Save offsets, not a live Range; even a hidden selection has endpoints.
+    const selection = document.getSelection(), range = rangeOf(selection), bounds = snapshot(range);
+    const changed = !sameBounds(seen, bounds);
+    seen = bounds; // Save offsets, not a live Range; even a hidden selection has endpoints.
     if ((!from || range?.intersectsNode(from)) && (changed || (freshStart && range?.intersectsNode(freshStart)))) change(selection);
   };
   const nativeChange = () => { if (!pressed) sample(); };

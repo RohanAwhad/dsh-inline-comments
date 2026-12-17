@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { resolveFileLabel } from '../src/locations.ts';
+import { resolveFileLabel, resolveFilename } from '../src/locations.ts';
 
 const address = (path: string, id = 'A') => `dsh-resource://file/session/${id}/${path}`;
 const filename = (value: string) => ({ kind: 'filename', value });
@@ -100,5 +100,19 @@ test('foreign, malformed and separator-injected addresses have no recoverable id
     address('bad%C0%AF/tool.ts'), address('bad%F0%9F%90/tool.ts'), address('bad%ED%A0%80/tool.ts'),
     address('bad%2Fparent/tool.ts'), address('bad%5cparent/tool.ts'), address('src/tool%2Fname.ts'), address('bad\\parent/tool.ts')]) {
     assert.equal(resolveFileLabel(resource, 'A', () => '/fixture/project', '/fixture/project/src/tool.ts'), undefined, resource);
+  }
+});
+
+test('rendered filenames keep only a safe decoded terminal component of the original session URI', () => {
+  for (const path of ['docs/Team%20%E9%9B%AA%25%23%3F%40%252F.Docx', '/private/cache/Team%20%E9%9B%AA%25%23%3F%40%252F.Docx',
+    'C:/Work/Team%20%E9%9B%AA%25%23%3F%40%252F.Docx', '//Server/share/Team%20%E9%9B%AA%25%23%3F%40%252F.Docx']) {
+    assert.deepEqual(resolveFilename(address(`${path}?query=%invalid#ignore`, 'B')), filename('Team 雪%#?@%2F.Docx'));
+  }
+  for (const path of ['docs/', 'docs/.', 'docs/%20', 'docs/%2e%2E', 'docs/C:report.pptx', 'docs/report%2F.PDF', 'docs/report%5c.PDF',
+    'docs/report%0A.PPTX', 'docs/report%E2%80%AE.docx', 'docs/bad%GG.pdf', 'docs/%C0%AF.pdf']) {
+    assert.equal(resolveFilename(address(path)), undefined, path);
+  }
+  for (const resource of [undefined, 'file:///private/cache/converted.pdf', address('docs/report.docx', '%0A')]) {
+    assert.equal(resolveFilename(resource), undefined);
   }
 });

@@ -44,7 +44,26 @@ function helpers() {
     owner.dataset.textpreviewUrl = `dsh-resource://file/session/${encodeURIComponent(id)}/${path}`;
     return owner;
   };
-  return { $, select, all, nodes, cwd, addressed, read, record, address, quote: () => read()?.quote ?? null };
+  const rendered = (kind: 'pdf' | 'office', pages: string[], id = 'A-md') => {
+    const owner = address(id, kind === 'pdf' ? 'docs/report.pdf' : 'docs/report.docx');
+    owner.dataset.documentPreview = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/' + kind;
+    const body = owner.querySelector('[data-textpreview-body]')!;
+    const frame = `<section data-document-zoom-frame data-document-zoom-mode="fit-width" style="--document-zoom:1"><div data-document-zoom-scrollport><section data-pdf-preview>${pages.map((text, i) => `<div data-pdf-page="${i + 1}"><div data-document-zoom-surface><canvas role="img"></canvas><div data-pdf-text><div class="textLayer">${text}<div class="endOfContent"></div></div></div></div></div>`).join('')}</section></div><button>Zoom</button></section>`;
+    body.innerHTML = kind === 'office' ? `<div>${frame}</div>` : frame;
+    const style = document.createElement('style');
+    style.textContent = `[data-document-zoom-scrollport]{width:280px;height:180px;overflow:auto}
+      [data-pdf-preview]{display:flex;flex-direction:column;gap:8px}
+      [data-document-zoom-surface]{position:relative;height:58px}
+      [data-document-zoom-surface] > canvas,[data-pdf-text]{position:absolute;inset:0;width:100%;height:100%}
+      [data-pdf-text],.textLayer{overflow:clip}.textLayer{height:100%;white-space:pre}
+      .textLayer [role=presentation]{user-select:text}.textLayer .markedContent{display:contents}.endOfContent{position:absolute;user-select:none}`;
+    document.head.append(style);
+    const port = body.querySelector<HTMLElement>('[data-document-zoom-scrollport]')!;
+    const root = port.firstElementChild as HTMLElement;
+    return { owner, body, port, root, frame: port.parentElement!, pages: [...root.children] as HTMLElement[],
+      layers: [...root.querySelectorAll<HTMLElement>('.textLayer')], glyphs: [...root.querySelectorAll<HTMLElement>('span[role=presentation]')] };
+  };
+  return { $, select, all, nodes, cwd, addressed, read, record, address, rendered, quote: () => read()?.quote ?? null };
 }
 
 // Resolver component tests use native DOM offsets/layout, not a mock CSS selector engine or a clipboard.
@@ -399,4 +418,170 @@ test('Pending located selection rechecks value, Range and owner; captured data i
   });
   assert.deepEqual(result, { same: true, changedMarker: false, changedAddress: false, changedRange: false, replacedOwner: false, hiddenOwner: null,
     quote: '  second tail\n', source: { origin: 'sidebar', location: { renderer: 'text', file: { kind: 'workspace-relative', value: 'data/one.txt' }, lines: { first: 2, last: 2 } } } });
+});
+
+const glyph = (text: string) => `<span role="presentation">${text}</span>`;
+const filename = (quote: string, renderer: 'pdf' | 'office', value: string) => ({ quote, location: { renderer, file: { kind: 'filename', value } } });
+
+test('Ready PDF and converted Office use native partial quotes and only the original owner basename', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(([left, right]) => {
+    const { $, rendered, select, record, address, addressed } = probe;
+    const content = `<span class="markedContent"><span class="markedContent">${left}</span>${right}</span>`;
+    const pdf = rendered('pdf', [content]);
+    address('A-md', '/fixture/project/docs/%E9%9B%AA%20Q%25%23%3F%40.PDF?view=1');
+    const [a, b] = pdf.glyphs.map(el => el.firstChild!);
+    select(a, 7, b, 7); const forward = record();
+    select(b, 7, a, 7); const reverse = record();
+    const office = rendered('office', [content], 'A-float');
+    const owner = address('A-float', 'nested/Team%20%252F.pptx', 'external-origin');
+    owner.insertAdjacentHTML('afterbegin', '<div><span data-textpreview-path data-path-label title="/private/cache/converted.pdf">converted.pdf</span></div>');
+    const panel = office.owner.closest('[data-sidebar-right-panel]')!;
+    panel.removeAttribute('data-sidebar-right-open'); panel.setAttribute('aria-hidden', 'true');
+    const [c, d] = office.glyphs.map(el => el.firstChild!);
+    select(c, 7, d, 7); const converted = record();
+    address('A-float', 'nested/bad%2Fcache.docx'); const unsafe = record();
+    delete owner.dataset.textpreviewUrl; const absent = record();
+    office.root.hidden = true; const hidden = record(); office.root.hidden = false;
+    owner.dataset.documentPreview += '-other'; const wrongRenderer = record();
+    $('#A-float').style.opacity = '0'; const muted = record();
+    return { forward, reverse, converted, unsafe, absent, hidden, wrongRenderer, muted, addressed };
+  }, [glyph('Choose second'), glyph(' phrase now.')]);
+  const pdf = filename('second phrase', 'pdf', '雪 Q%#?@.PDF');
+  const generic = { quote: 'second phrase', location: null };
+  assert.deepEqual(result, { forward: pdf, reverse: pdf, converted: filename('second phrase', 'office', 'Team %2F.pptx'),
+    unsafe: generic, absent: generic, hidden: null, wrongRenderer: null, muted: null, addressed: [] });
+});
+
+test('PDF cross-page and half-open edges preserve native separators and whitespace, not Range.toString or scaffolding', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(pages => {
+    const { rendered, select, record } = probe, pdf = rendered('pdf', pages);
+    const [a, b, c, d] = pdf.glyphs.map(el => el.firstChild! as Text);
+    const sentinel = pdf.layers[0].querySelector('.endOfContent')!;
+    b.parentElement!.before(sentinel); // older Chromium's PDF.js path can move this into markedContent
+    select(a, 0, c, c.length); const forward = record();
+    const native = getSelection()!.toString(), raw = getSelection()!.getRangeAt(0).toString();
+    select(c, c.length, a, 0); const reverse = record();
+    pdf.layers[2].hidden = true;
+    select(a, 0, d, 0); const zeroChar = record(); const zeroNative = getSelection()!.toString();
+    select(a, 0, pdf.pages[2], 0); const zeroElement = record(); const zeroElementNative = getSelection()!.toString();
+    select(b, b.length, c, c.length); const fromEnd = record(); const fromEndNative = getSelection()!.toString();
+    select(a, 0, a, 2); const blank = record();
+    select(a, 0, d, 1); const hidden = record();
+    return { native, raw, forward, reverse, zeroChar, zeroNative, zeroElement, zeroElementNative, fromEnd, fromEndNative, blank, hidden };
+  }, [`<span class="markedContent">${glyph('  lead  ')}<br role="presentation">${glyph('  tail  ')}</span>`, glyph('  next \tline  '), glyph('Unready')]);
+  assert.match(result.native, /^  lead  \n+  tail  \n+  next \tline  $/);
+  assert.notEqual(result.native, result.raw);
+  assert.deepEqual(result.forward, filename(result.native, 'pdf', 'report.pdf'));
+  assert.deepEqual(result.reverse, result.forward);
+  assert.deepEqual(result.zeroChar, filename(result.zeroNative, 'pdf', 'report.pdf'));
+  assert.deepEqual(result.zeroElement, filename(result.zeroElementNative, 'pdf', 'report.pdf'));
+  assert.deepEqual(result.fromEnd, filename(result.fromEndNative, 'pdf', 'report.pdf'));
+  assert.equal(result.blank, null);
+  assert.equal(result.hidden, null);
+});
+
+test('PDF rejects ambiguous, mixed, nonconsecutive, unready and hidden selected page content', async t => {
+  const page = await fixturePage(t);
+  const rejected = await page.evaluate(glyphs => {
+    const { $, rendered, select, quote } = probe, pdf = rendered('pdf', glyphs);
+    const [a, b, c] = pdf.glyphs.map(el => el.firstChild!);
+    const out: (string | null)[] = [];
+    select(a, 0, c, 4);
+    const middle = pdf.pages[1], layer = pdf.layers[1];
+    for (const number of ['4', '0', '2.0', '1', '3']) {
+      middle.dataset.pdfPage = number; out.push(quote());
+    }
+    middle.dataset.pdfPage = '2'; middle.hidden = true; out.push(quote()); middle.hidden = false;
+    layer.hidden = true; out.push(quote()); layer.hidden = false;
+    const pages = [...pdf.pages];
+    for (const [parent, html] of [[middle, '<div role="alert">Failed</div>'], [middle, '<div role="status">Loading</div>'],
+      [pdf.body, '<p data-textpreview-failed="read">Failed</p>'], [pdf.body, '<div role="status">Pending</div>'],
+      [pdf.root, '<div data-pdf-page="3" hidden></div>'], [middle, '<div data-document-zoom-surface hidden></div>'],
+      [pdf.frame, '<div data-document-zoom-scrollport></div>'], [pdf.body, '<section data-pdf-preview hidden></section>']] as const) {
+      parent.insertAdjacentHTML('beforeend', html); out.push(quote()); parent.lastElementChild!.remove();
+    }
+    const sentinel = layer.querySelector('.endOfContent')!;
+    sentinel.remove(); out.push(quote()); layer.append(sentinel);
+    for (const html of ['<button>Copy</button>', '<span>Fake glyph</span>', 'literal page chrome', '<span data-textpreview-body/>',
+      '<span role="presentation" aria-hidden="true">artifact</span>', '<span role="presentation" style="user-select:none">locked</span>']) {
+      layer.insertAdjacentHTML('beforeend', html); out.push(quote());
+      while (layer.lastChild !== sentinel) layer.lastChild!.remove();
+    }
+    const fallback = document.createTextNode('canvas fallback'); middle.querySelector('canvas')!.append(fallback);
+    out.push(quote()); fallback.remove();
+    layer.removeChild(b.parentElement!); out.push(quote()); // image-only intermediate page, not just missing coordinates
+    pages[1].remove(); out.push(quote());
+    const foreign = $('#A-float strong').firstChild!;
+    select(a, 1, foreign, 2); out.push(quote());
+    const button = pdf.frame.querySelector('button')!.firstChild!;
+    select(a, 1, button, 2); out.push(quote());
+    const mode = pdf.owner.dataset.documentPreview!;
+    for (const name of ['html', 'image', 'sheet']) {
+      pdf.owner.dataset.documentPreview = mode.replace(/pdf$/, name);
+      select(a, 1, a, 4); out.push(quote());
+    }
+    return out;
+  }, [glyph('First page'), glyph('Middle page'), glyph('Last page')]);
+  assert.deepEqual(rejected, Array(30).fill(null));
+});
+
+test('PDF anchors to a finite visible glyph fragment, not the full range, canvas or offscreen page', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(pages => {
+    const { rendered, select, read } = probe, pdf = rendered('pdf', pages);
+    const [a, b] = pdf.glyphs.map(el => el.firstChild! as Text);
+    pdf.port.style.height = '36px'; pdf.port.scrollTop = 66;
+    pdf.glyphs[1].style.cssText = 'position:relative;left:-10px';
+    select(a, 0, b, b.length); const candidate = read();
+    const glyph = document.createRange(); glyph.selectNodeContents(b);
+    const rect = glyph.getBoundingClientRect(), surface = pdf.layers[1].closest('[data-document-zoom-surface]')!.getBoundingClientRect();
+    const port = pdf.port.getBoundingClientRect();
+    const expected = { left: Math.max(rect.left, surface.left, port.left), top: Math.max(rect.top, surface.top, port.top),
+      right: Math.min(rect.right, surface.right, port.right), bottom: Math.min(rect.bottom, surface.bottom, port.bottom) };
+    pdf.port.scrollTop = 0; const different = capture.sameSelection(candidate!, read());
+    select(b, 0, b, b.length); const outsidePort = read() ?? null;
+    pdf.port.scrollTop = 66; pdf.glyphs[1].style.left = '-200px';
+    const outsideSurface = read() ?? null;
+    pdf.glyphs[1].style.cssText = 'font-size:0;line-height:0';
+    return { anchor: candidate?.anchor, expected, different, outsidePort, outsideSurface, zero: read() ?? null };
+  }, [glyph('First page'), glyph('Second page')]);
+  assert.deepEqual(result.anchor, result.expected);
+  assert.ok(result.anchor!.right > result.anchor!.left);
+  assert.deepEqual([result.different, result.outsidePort, result.outsideSurface, result.zero], [false, null, null, null]);
+});
+
+test('PDF pending identity checks reject retained zoom, page, content, visibility, and owner changes', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(content => {
+    const { $, rendered, select, read } = probe, pdf = rendered('pdf', [content]);
+    const layer = pdf.layers[0], text = pdf.glyphs[0].firstChild!;
+    $('aside').style.width = '160px';
+    select(text, 0, pdf.glyphs[1].firstChild!, 7);
+    const pending = read()!;
+    const observer = new MutationObserver(() => {});
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeOldValue: true,
+      characterData: true, characterDataOldValue: true });
+    const stale = () => capture.invalidatedPdf(pending, observer.takeRecords()) || !capture.sameSelection(pending, read());
+    $('aside').textContent = 'unrelated update';
+    layer.prepend(layer.querySelector('.endOfContent')!); layer.classList.add('selecting');
+    const sentinel = stale();
+    $('aside').style.width = '180px'; const movedPane = stale();
+    $('aside').style.width = '160px'; observer.takeRecords();
+    pdf.frame.dataset.documentZoomMode = 'fixed'; const zoom = stale();
+    pdf.frame.dataset.documentZoomMode = 'fit-width'; observer.takeRecords();
+    pdf.frame.style.setProperty('--document-zoom', '1.2'); pdf.frame.style.setProperty('--document-zoom', '1'); const restoredZoom = stale();
+    pdf.owner.hidden = true; pdf.owner.hidden = false; const restoredVisibility = stale();
+    pdf.owner.dataset.textpreviewUrl += '.changed'; pdf.owner.dataset.textpreviewUrl = 'dsh-resource://file/session/A/docs/report.pdf'; const restoredFile = stale();
+    const status = document.createElement('div'); status.setAttribute('role', 'alert'); pdf.pages[0].append(status); status.remove(); const failure = stale();
+    text.nodeValue = 'Changed'; text.nodeValue = 'First'; const restoredText = stale();
+    const originalPage = pdf.pages[0]; originalPage.remove(); pdf.root.append(originalPage);
+    const retired = capture.invalidatedPdf(pending, observer.takeRecords());
+    select(text, 0, text, 5); const fresh = read()?.quote;
+    observer.disconnect();
+    return { sentinel, movedPane, zoom, restoredZoom, restoredVisibility, restoredFile, failure, restoredText, retired, fresh };
+  }, glyph('First') + glyph(' second'));
+  assert.deepEqual(result, { sentinel: false, movedPane: true, zoom: true, restoredZoom: true, restoredVisibility: true, restoredFile: true,
+    failure: true, restoredText: true, retired: true, fresh: 'First' });
 });

@@ -41,7 +41,7 @@ const unescapeXml = (value: string): string => value.replace(ENTITY, entity => (
 })[entity]!);
 
 const PATTERN = '<dsh-(response|sidebar)-comment version="([12])" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*'
-  + '(?:<source renderer="(code|text|markdown)" file-kind="(workspace-relative|filename)"(?: first-line="([0-9]+)" last-line="([0-9]+)")?>([^<]*)<\\/source>\\s*)?'
+  + '(?:<source renderer="(code|text|markdown|pdf|office)" file-kind="(workspace-relative|filename)"(?: first-line="([0-9]+)" last-line="([0-9]+)")?>([^<]*)<\\/source>\\s*)?'
   + '<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
 const validSeq = (seq: number): boolean => Number.isFinite(seq) && seq >= 0 && seq <= Number.MAX_SAFE_INTEGER;
 

@@ -239,6 +239,38 @@ test('v2 rejects unsafe literal labels at parse, scan and write without repairin
   }
 });
 
+test('PDF and Office compact refs stay literal while invalid renderers, coordinates and filenames stay raw', () => {
+  for (const renderer of ['pdf', 'office'] as const) {
+    const value = renderer === 'pdf' ? 'Report @% & 雪.PDF' : 'Slides <q> #?.PPTX';
+    const escaped = renderer === 'pdf' ? 'Report @% &amp; 雪.PDF' : 'Slides &lt;q&gt; #?.PPTX';
+    const ref = `<dsh-sidebar-comment version="2" id="new" session-id="A"><source renderer="${renderer}" file-kind="filename">${escaped}</source><quote>  two&#10;&#10;&#9;lines  </quote><comment>Note</comment></dsh-sidebar-comment>`;
+    const captured = { id: 'new', sessionId: 'A', origin: 'sidebar', quote: '  two\n\n\tlines  ', comment: 'Note',
+      location: { renderer, file: { kind: 'filename', value } } } as const;
+    assert.deepEqual(parseComment(ref), captured);
+    assert.equal(serializeComment(captured), ref);
+    assert.deepEqual(persistedComments(state(`before ${ref} after`)).map(item => [item.ref, item.note]), [[ref, captured]]);
+    const changed = { ...parseComment(ref)!, comment: 'Updated & exact' };
+    assert.equal(serializeComment(changed), ref.replace('>Note</comment>', '>Updated &amp; exact</comment>'));
+    for (const unknown of ['html', 'unknown']) {
+      rejectsLocatedRef(ref.replace(`renderer="${renderer}"`, `renderer="${unknown}"`));
+      assert.throws(() => serializeComment({ ...captured, location: { ...captured.location, renderer: unknown } as SidebarLocation }), /Invalid sidebar comment location/);
+    }
+    for (const attrs of [' first-line="1"', ' last-line="1"', ' first-line="1" last-line="2"']) {
+      rejectsLocatedRef(ref.replace(`>${escaped}`, `${attrs}>${escaped}`));
+    }
+    for (const lines of [{ first: 1 }, { last: 1 }, { first: 1, last: 2 }]) {
+      assert.throws(() => serializeComment({ ...captured, location: { ...captured.location, lines } as unknown as SidebarLocation }), /Invalid sidebar comment location/);
+    }
+    for (const [raw, xml] of [['../docs/report.pdf', '../docs/report.pdf'], ['/private/report.docx', '/private/report.docx'],
+      ['docs\\report.pdf', 'docs\\report.pdf'], ['C:report.pdf', 'C:report.pdf'], ['report\n.pdf', 'report&#10;.pdf'], ['\u202Ereport.pdf', '\u202Ereport.pdf']]) {
+      rejectsLocatedRef(ref.replace(escaped, xml));
+      assert.throws(() => serializeComment({ ...captured, location: { renderer, file: { kind: 'filename', value: raw } } }), /Invalid sidebar comment location/);
+    }
+    rejectsLocatedRef(ref.replace('file-kind="filename"', 'file-kind="workspace-relative"'));
+    assert.throws(() => serializeComment({ ...captured, location: { renderer, file: { kind: 'workspace-relative', value: 'docs/report.pdf' } } as SidebarLocation }), /Invalid sidebar comment location/);
+  }
+});
+
 test('maps clipboard positions around multiple reference chips into native atomic coordinates', () => {
   const occurrences = [
     { occurrenceId: 1, source: 'other-source', ref: 'file', offset: 3, length: 10 },

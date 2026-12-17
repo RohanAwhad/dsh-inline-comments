@@ -1,0 +1,97 @@
+
+> @local/dsh-inline-comments@0.1.0 check
+> tsc --noEmit
+
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+
+> @local/dsh-inline-comments@0.1.0 test
+> node --test test/*.test.ts
+
+✔ built artifact imports only host React and contributes additive UI slots (2.799958ms)
+✔ reference codec sends exact quote/comment pairs without relying on transient state (2.452834ms)
+✔ pending assistant and sidebar chips leave only the hidden session marker in the dock (0.851959ms)
+✔ native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence (0.587ms)
+✔ built codec formats standalone sidebar refs; native activation requires exactly one owned match (4.215334ms)
+✔ built codec retains literal v2 clipboard bytes and emits only inert location text (1.785292ms)
+✔ registered Edit shows inert source text from the ref, and omits it for older sidebar and assistant notes (1.188416ms)
+✔ unload removes source, dictionaries, and all slot contributions (1.310625ms)
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (19.867666ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.588375ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (1.230583ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.469167ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (1.158792ms)
+✔ rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates (0.75625ms)
+✔ both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal (0.335292ms)
+✔ mixed restoration finds literal raw refs in order and never scans into owned or foreign chips (0.43975ms)
+✔ literal v2 is byte-stable in mixed drafts and an edit changes only escaped note text (1.820125ms)
+✔ bounded invalid wrappers stay raw across same- and cross-kind nesting without swallowing adjacent siblings (1.05925ms)
+✔ a lone unmatched opener leaves later refs recoverable and cannot borrow a foreign chip delimiter (0.229041ms)
+✔ quoted delimiters in rejected opening tags do not expose nested refs (0.253833ms)
+✔ dangling quotes and incomplete opening tags leave later refs recoverable (0.072542ms)
+✔ opaque quote and tag bytes cannot hide raw refs on either side of a chip (0.538708ms)
+✔ a bounded invalid wrapper masks nested raw refs across an opaque chip (0.242833ms)
+✔ v2 requires exactly one valid source and consistent kind, renderer and line bounds (1.420042ms)
+✔ v2 rejects unsafe literal labels at parse, scan and write without repairing to a basename (4.307209ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.225ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (0.091958ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (0.066583ms)
+✔ adds a self-contained native chip without replacing general text or sending a message (2.039375ms)
+✔ appends after existing chips using atomic coordinates, not expanded text lengths (0.796625ms)
+✔ edits one exact annotation and refuses to replace one that was removed or changed (0.125625ms)
+✔ rehydrates a saved range without touching unrelated draft content (0.279667ms)
+✔ unload demotes only owned chips in reverse order, preserving unrelated references (0.192875ms)
+✔ refuses stale or mismatched raw rehydration spans instead of overwriting new typing (0.075542ms)
+✔ appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips (0.183167ms)
+✔ raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing (0.417667ms)
+✔ passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds (0.718ms)
+✔ targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs (0.2865ms)
+✔ never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip (0.23525ms)
+✔ refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native (0.0705ms)
+✔ two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once (0.218541ms)
+✔ v2 restore rechecks the revision, original span and captured source (0.377708ms)
+✔ v2 restore, repeated restore and one targeted edit preserve native refs and text without extra spaces (0.1295ms)
+✔ does not mutate claimed/submitting or disposed sessions (0.051041ms)
+✔ literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes (1.690959ms)
+✔ sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates (0.126458ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (0.589583ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (0.298417ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (2.974166ms)
+✔ historical sidebar v1 retains its raw span, exact decoded data and legacy Send bytes (2.922541ms)
+✔ located Send adds one source line and renders ranges, single lines and file-only values (1.24875ms)
+✔ only the sent source percent-escapes mention syntax and UTF-8 whitespace before a slash (0.693667ms)
+✔ decodes pinned URI components once and strips only raw query and fragment suffixes (1.27125ms)
+✔ a relative transfer needs the addressed root, never the foreground root or the display path (0.179209ms)
+✔ rooted addresses subtract only provable complete POSIX, drive, or UNC components (0.245459ms)
+✔ repeated POSIX slashes preserve file identity and ambiguous UNC prefixes never expose directories (1.195875ms)
+✔ the scoped rooted header can veto both conflicting roots and same-root wrong suffixes (0.363666ms)
+✔ unsafe decoded parent segments yield only a safe terminal filename; unsafe terminal values yield none (0.587583ms)
+✔ foreign, malformed and separator-injected addresses have no recoverable identity (0.260584ms)
+✔ Markdown: exact inline slice, backward paragraph break and element child offsets (4161.418083ms)
+✔ Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are (428.537833ms)
+✔ Numbered syntax and plain text: partial source, Unicode, indentation and no gutter (176.184041ms)
+✔ Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners (143.488125ms)
+✔ Validate all selected material, but do not reject an unselected sibling control (125.203416ms)
+✔ Require matching live tab, occurrence, renderer, document and foreground dock (115.513625ms)
+✔ Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary (209.0305ms)
+✔ A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused (136.392209ms)
+✔ Ambiguous visible bodies or sidebar session owners cannot stand in for the current document (118.451125ms)
+✔ Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows (104.935709ms)
+✔ Code locations count a continuous prefix and use half-open text and element endpoints (150.376042ms)
+✔ Code wraps, blank rows, and empty nodes never invent additional source lines (115.253292ms)
+✔ Code without reliable numbered-row evidence preserves the quote and file only (125.418ms)
+✔ Plain source lines survive backward page crossing, column-zero endpoints, and later-page wrapping (129.606667ms)
+✔ Plain numbers must be safe page-relative integers and contiguous across contributing pages (122.704542ms)
+✔ Rendered Markdown never numbers prose or code fences; the raw view follows plain rules (144.159708ms)
+✔ Only the owned address and addressed cwd supply provenance; only its unique PathLabel can veto (131.85225ms)
+✔ Pending located selection rechecks value, Range and owner; captured data is independent of later previews (129.382833ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7646.099416

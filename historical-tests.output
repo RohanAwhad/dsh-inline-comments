@@ -1,0 +1,523 @@
+I-005 cwd=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations
+client.js sha256=2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa
+$ /usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN=/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome /usr/bin/sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\)\) /Applications/DeepSeek\ Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node --import ./logs/hai-build-loop/headless.mjs --test --test-reporter=tap logs/hai-build-loop/M1-codec.test.mjs 
+TAP version 13
+# Chromium launch verified via CDP: --headless
+# environment {"node":"v24.21.0","chrome":"159.0.8154.60","pid":88210,"isolatedTemporaryProfile":true,"playwright":"1.62.1","reactDOM":"19.2.8","clientSha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","offline":true,"serverCount":0}
+# registration {"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}
+# restore-0 {"raw":[{"span":{"start":380,"end":539,"draftRev":10},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>"},{"span":{"start":203,"end":374,"draftRev":11},"target":"<dsh-response-comment version=\\"1\\" id=\\"old\\" session-id=\\"A\\" message-id=\\"m&lt;2&gt;\\" seq=\\"12.125\\">\\n<quote>Old 雪\\n\\tline.</quote>\\n<comment>Why?</comment>\\n</dsh-response-comment>","ref":"<dsh-response-comment version=\\"1\\" id=\\"old\\" session-id=\\"A\\" message-id=\\"m&lt;2&gt;\\" seq=\\"12.125\\"><quote>Old 雪&\#10;&\#9;line.</quote><comment>Why?</comment></dsh-response-comment>"},{"span":{"start":31,"end":197,"draftRev":12},"target":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>","ref":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>"}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# dispose-0 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# restore-1 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# dispose-1 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# restore-2 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# registered-codec "\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m-1, sequence 4\\n\\n> One & two.\\n\\nMy comment:\\nKeep it.\\n\\n"
+# registered-codec "\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m<2>, sequence 12.125\\n\\n> Old 雪\\n> \\tline.\\n\\nMy comment:\\nWhy?\\n\\n"
+# registered-codec "\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> 🌱 <quote>\\n>   行\\t&lt;\\n\\nMy comment:\\nWhy this?\\n\\n"
+# invalid-aborted ["Invalid inline comment reference.","AbortError"]
+# edit {"blankDisabled":true,"cancelWrites":0,"refused":false,"typedRetained":true,"success":{"kind":"reference","value":{"source":"dsh-inline-comments","ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>","label":"Comment: Changed & checked. 次","clipboardText":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>"},"span":{"start":45,"end":46,"draftRev":13},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","targets":[8],"accepted":true,"beforeRev":13,"beforeCount":4},"occurrenceDelta":0,"reopened":true}
+# duplicate-and-stale {"duplicateOpen":false,"removalMode":"fixture cell edit, not native keyboard","removed":{"kind":"text","value":"","span":{"start":272,"end":273,"draftRev":15},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>","targets":[12],"accepted":true,"beforeRev":15,"beforeCount":5},"targetRemovedBeforeSave":true,"staleMutationCount":0,"typedRetained":true}
+# new-save {"successfulInserts":1,"occurrenceDelta":1,"span":{"start":272,"end":272,"draftRev":17},"source":"dsh-inline-comments","kind":"assistant","session":"A","seq":12.125,"Bwrites":0,"sends":0}
+# dispose-final {"demoted":[{"targets":[13],"span":{"start":272,"end":273,"draftRev":18}},{"targets":[11],"span":{"start":44,"end":45,"draftRev":19}},{"targets":[9],"span":{"start":37,"end":38,"draftRev":20}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# Subtest: I-001 | rebuilt client registration × per-session native projection in offline Chrome
+    # Subtest: UC-003/004/005: three mixed literal restores, two actual reloads, guarded edit/remove/append/teardown
+    ok 1 - UC-003/004/005: three mixed literal restores, two actual reloads, guarded edit/remove/append/teardown
+      ---
+      duration_ms: 1333.745583
+      type: 'test'
+      ...
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before typed instead after","currentRev":11,"mode":"newer-revision-and-replaced-range","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-newer-revision-and-replaced-range {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before !dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-byte-mismatch","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-same-revision-byte-mismatch {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-foreign-overlap","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-same-revision-foreign-overlap {"demoted":[],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after!","currentRev":11,"mode":"revision-only","writesBeforeFreshRender":0,"writesAfterFreshRender":1}
+# dispose-revision-only {"demoted":[{"targets":[1],"span":{"start":7,"end":8,"draftRev":12}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-005: native snapshot changes between raw scan and guarded restore
+    ok 2 - UC-005: native snapshot changes between raw scan and guarded restore
+      ---
+      duration_ms: 588.413458
+      type: 'test'
+      ...
+# malformed-codec {"xmlParserErrors":[true,true,false],"rawAssistant":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","registeredSidebar":"Invalid inline comment reference.","validControl":"\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m-1, sequence 4\\n\\n> A &undefined; entity.\\n\\nMy comment:\\nKeep it.\\n\\n"}
+# malformed-restore {"from":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","to":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","span":{"start":358,"end":535,"draftRev":10}}
+# malformed-result {"nativeWrites":1,"expectedNativeWrites":1,"draftBytesPreserved":true}
+# dispose-malformed {"demoted":[{"targets":[1],"span":{"start":358,"end":359,"draftRev":11}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid
+    ok 3 - UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid
+      ---
+      duration_ms: 100.3765
+      type: 'test'
+      ...
+# passive-restore-punctuation {"expectedTail":"!\\n\\nNext line.","actualTail":"!\\n\\nNext line.","acceptedOperations":[{"kind":"reference","span":{"start":5,"end":164,"draftRev":10}},{"kind":"text","span":{"start":6,"end":7,"draftRev":11}}],"sends":0}
+# dispose-punctuation {"demoted":[{"targets":[1],"span":{"start":5,"end":6,"draftRev":12}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-004: passive restore must not introduce a space into unrelated adjacent punctuation
+    ok 4 - UC-004: passive restore must not introduce a space into unrelated adjacent punctuation
+      ---
+      duration_ms: 113.450584
+      type: 'test'
+      ...
+# cleanup {"pid":88210,"alive":false,"temporaryProfileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"pageErrors":[],"console":[]}
+    1..4
+ok 1 - I-001 | rebuilt client registration × per-session native projection in offline Chrome
+  ---
+  duration_ms: 8788.952792
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9191.735333
+I-005 M1-codec.test.mjs: node_exit=0 audit_exit=0
+$ /usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN=/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome /usr/bin/sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\)\) /Applications/DeepSeek\ Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node --import ./logs/hai-build-loop/headless.mjs --test --test-reporter=tap logs/hai-build-loop/M1-r2/native-edit.test.mjs 
+TAP version 13
+# Chromium launch verified via CDP: --headless
+# environment {"node":"v24.21.0","chrome":"159.0.8154.60","pid":88454,"isolatedTemporaryProfile":true,"playwright":"1.62.1","reactDOM":"19.2.8","clientSha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","offline":true,"serverCount":0}
+# peer-restore {"id":"B","expectedTail":" file🌱?\\n\\nB untouched.","actualTail":" file🌱?\\n\\nB untouched.","foreignId":1,"ops":[{"kind":"reference","span":{"start":5,"end":146,"draftRev":1},"value":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>","ok":true},{"kind":"text","span":{"start":6,"end":7,"draftRev":2},"value":"","ok":true}]}
+# peer-edit {"wireSession":"A","activation":{"session":{"sessionId":"B"},"reference":{"ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>"},"ok":true},"actualSession":"B","expectedTail":" file🌱?\\n\\nB untouched.","actualTail":" file🌱?\\n\\nB untouched.","oldId":2,"newId":3,"foreignId":1,"otherWrites":0,"ops":[{"kind":"reference","span":{"start":5,"end":6,"draftRev":3},"value":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited B &amp; ok</comment></dsh-sidebar-comment>","ok":true},{"kind":"text","span":{"start":6,"end":7,"draftRev":4},"value":"","ok":true}]}
+# peer-restore {"id":"A","expectedTail":"!\\n\\nA untouched.","actualTail":"!\\n\\nA untouched.","ops":[{"kind":"reference","span":{"start":6,"end":147,"draftRev":1},"value":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>","ok":true},{"kind":"text","span":{"start":7,"end":8,"draftRev":2},"value":"","ok":true}]}
+# peer-edit {"wireSession":"A","activation":{"session":{"sessionId":"A"},"reference":{"ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>"},"ok":true},"actualSession":"A","expectedTail":"!\\n\\nA untouched.","actualTail":"!\\n\\nA untouched.","oldId":1,"newId":2,"otherWrites":0,"ops":[{"kind":"reference","span":{"start":6,"end":7,"draftRev":3},"value":"<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited A &amp; ok</comment></dsh-sidebar-comment>","ok":true},{"kind":"text","span":{"start":7,"end":8,"draftRev":4},"value":"","ok":true}]}
+# peer-native-key-receipt {"key":"Backspace","trusted":true,"focus":"peer-B","atChipBoundary":true,"prevented":true,"caret":23,"target":4,"remaining":[3,1]}
+# peer-native-keyboard-delete {"key":"Backspace","trusted":true,"focus":"peer-B","atChipBoundary":true,"prevented":true,"removed":4,"surviving":[["dsh-inline-comments","<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited B &amp; ok</comment></dsh-sidebar-comment>",3],["other-files","fixture:file-r2",1]],"draft":"B 文: <dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited B &amp; ok</comment></dsh-sidebar-comment> file🌱?\\n\\nB untouched. ","revision":[6,7],"recordedWrites":0,"otherUnchanged":true,"attachments":["attachment:B"],"sends":0}
+# peer-dispose {"sources":0,"slots":0,"roots":0,"sends":0,"drafts":[{"draft":"A 🧭: <dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited A &amp; ok</comment></dsh-sidebar-comment>!\\n\\nA untouched.","remaining":[]},{"draft":"B 文: <dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited B &amp; ok</comment></dsh-sidebar-comment> file🌱?\\n\\nB untouched. ","remaining":[["other-files","fixture:file-r2",1]]}],"editors":0}
+# Subtest: UC-004 repair: edit restored sidebar chips through the pinned native activation and editor
+    # Subtest: same source/ref in A and B; preserve punctuation, adjacent foreign chip and attachment
+    ok 1 - same source/ref in A and B; preserve punctuation, adjacent foreign chip and attachment
+      ---
+      duration_ms: 284.597041
+      type: 'test'
+      ...
+# cleanup {"pid":88454,"alive":false,"temporaryProfileExists":false,"requests":["/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"pageErrors":[],"console":[]}
+    1..1
+ok 1 - UC-004 repair: edit restored sidebar chips through the pinned native activation and editor
+  ---
+  duration_ms: 1219.739958
+  type: 'test'
+  ...
+# Chromium launch verified via CDP: --headless
+# environment {"node":"v24.21.0","chrome":"159.0.8154.60","pid":88488,"isolatedTemporaryProfile":true,"playwright":"1.62.1","reactDOM":"19.2.8","clientSha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","offline":true,"serverCount":0}
+# peer-restore {"id":"B","expectedTail":" file🌱?\\n\\nB untouched.","actualTail":" file🌱?\\n\\nB untouched.","foreignId":1,"ops":[{"kind":"reference","span":{"start":5,"end":179,"draftRev":1},"value":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-response-comment>","ok":true},{"kind":"text","span":{"start":6,"end":7,"draftRev":2},"value":"","ok":true}]}
+# peer-edit {"wireSession":"A","activation":{"session":{"sessionId":"B"},"reference":{"ref":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-response-comment>"},"ok":true},"actualSession":"B","expectedTail":" file🌱?\\n\\nB untouched.","actualTail":" file🌱?\\n\\nB untouched.","oldId":2,"newId":3,"foreignId":1,"otherWrites":0,"ops":[{"kind":"reference","span":{"start":5,"end":6,"draftRev":3},"value":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited B &amp; ok</comment></dsh-response-comment>","ok":true},{"kind":"text","span":{"start":6,"end":7,"draftRev":4},"value":"","ok":true}]}
+# peer-restore {"id":"A","expectedTail":"!\\n\\nA untouched.","actualTail":"!\\n\\nA untouched.","ops":[{"kind":"reference","span":{"start":6,"end":180,"draftRev":1},"value":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-response-comment>","ok":true},{"kind":"text","span":{"start":7,"end":8,"draftRev":2},"value":"","ok":true}]}
+# peer-edit {"wireSession":"A","activation":{"session":{"sessionId":"A"},"reference":{"ref":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-response-comment>"},"ok":true},"actualSession":"A","expectedTail":"!\\n\\nA untouched.","actualTail":"!\\n\\nA untouched.","oldId":1,"newId":2,"otherWrites":0,"ops":[{"kind":"reference","span":{"start":6,"end":7,"draftRev":3},"value":"<dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited A &amp; ok</comment></dsh-response-comment>","ok":true},{"kind":"text","span":{"start":7,"end":8,"draftRev":4},"value":"","ok":true}]}
+# peer-native-key-receipt {"key":"Delete","trusted":true,"focus":"peer-B","atChipBoundary":true,"prevented":true,"caret":7,"target":3,"remaining":[4,1]}
+# peer-native-keyboard-delete {"key":"Delete","trusted":true,"focus":"peer-B","atChipBoundary":true,"prevented":true,"removed":3,"surviving":[["dsh-inline-comments","<dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>",4],["other-files","fixture:file-r2",1]],"draft":"B 文: <dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>  file🌱?\\n\\nB untouched.","revision":[6,7],"recordedWrites":0,"otherUnchanged":true,"attachments":["attachment:B"],"sends":0}
+# peer-dispose {"sources":0,"slots":0,"roots":0,"sends":0,"drafts":[{"draft":"A 🧭: <dsh-response-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\" message-id=\\"m1\\" seq=\\"2.125\\"><quote>👋 &lt;quote&gt;</quote><comment>Edited A &amp; ok</comment></dsh-response-comment>!\\n\\nA untouched.","remaining":[]},{"draft":"B 文: <dsh-sidebar-comment version=\\"1\\" id=\\"r2-same\\" session-id=\\"A\\"><quote>👋 &lt;quote&gt;</quote><comment>Old note</comment></dsh-sidebar-comment>  file🌱?\\n\\nB untouched.","remaining":[["other-files","fixture:file-r2",1]]}],"editors":0}
+# Subtest: UC-004 repair: edit restored historical assistant chips through the pinned native activation and editor
+    # Subtest: same source/ref in A and B; preserve punctuation, adjacent foreign chip and attachment
+    ok 1 - same source/ref in A and B; preserve punctuation, adjacent foreign chip and attachment
+      ---
+      duration_ms: 280.854166
+      type: 'test'
+      ...
+# cleanup {"pid":88488,"alive":false,"temporaryProfileExists":false,"requests":["/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"pageErrors":[],"console":[]}
+    1..1
+ok 2 - UC-004 repair: edit restored historical assistant chips through the pinned native activation and editor
+  ---
+  duration_ms: 1309.9385
+  type: 'test'
+  ...
+1..2
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2755.7135
+I-005 M1-r2/native-edit.test.mjs: node_exit=0 audit_exit=0
+$ /usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN=/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome /usr/bin/sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\)\) /Applications/DeepSeek\ Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node --import ./logs/hai-build-loop/headless.mjs --test --test-reporter=tap logs/hai-build-loop/M2-sidebar.test.mjs 
+TAP version 13
+# Chromium launch verified via CDP: --headless
+# environment {"node":"v24.21.0","chrome":"159.0.8154.60","pid":88548,"isolatedTemporaryProfile":true,"playwright":"1.62.1","reactDOM":"19.2.8","clientSha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","offline":true,"serverCount":0}
+# registration {"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}
+# restore-0 {"raw":[{"span":{"start":380,"end":539,"draftRev":10},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>"},{"span":{"start":203,"end":374,"draftRev":11},"target":"<dsh-response-comment version=\\"1\\" id=\\"old\\" session-id=\\"A\\" message-id=\\"m&lt;2&gt;\\" seq=\\"12.125\\">\\n<quote>Old 雪\\n\\tline.</quote>\\n<comment>Why?</comment>\\n</dsh-response-comment>","ref":"<dsh-response-comment version=\\"1\\" id=\\"old\\" session-id=\\"A\\" message-id=\\"m&lt;2&gt;\\" seq=\\"12.125\\"><quote>Old 雪&\#10;&\#9;line.</quote><comment>Why?</comment></dsh-response-comment>"},{"span":{"start":31,"end":197,"draftRev":12},"target":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>","ref":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>One &amp; two.</quote><comment>Keep it.</comment></dsh-response-comment>"}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# dispose-0 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# restore-1 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# dispose-1 {"demoted":[{"targets":[8],"span":{"start":45,"end":46,"draftRev":13}},{"targets":[9],"span":{"start":38,"end":39,"draftRev":14}},{"targets":[10],"span":{"start":31,"end":32,"draftRev":15}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# restore-2 {"raw":[{"start":384,"end":543,"draftRev":10},{"start":203,"end":378,"draftRev":11},{"start":31,"end":197,"draftRev":12}],"fixtureChips":3,"stableGeneralAndForeign":true,"blankParagraphs":1,"Bwrites":0,"sends":0}
+# registered-codec "\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m-1, sequence 4\\n\\n> One & two.\\n\\nMy comment:\\nKeep it.\\n\\n"
+# registered-codec "\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m<2>, sequence 12.125\\n\\n> Old 雪\\n> \\tline.\\n\\nMy comment:\\nWhy?\\n\\n"
+# registered-codec "\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> 🌱 <quote>\\n>   行\\t&lt;\\n\\nMy comment:\\nWhy this?\\n\\n"
+# invalid-aborted ["Invalid inline comment reference.","AbortError"]
+# edit {"blankDisabled":true,"cancelWrites":0,"refused":false,"typedRetained":true,"success":{"kind":"reference","value":{"source":"dsh-inline-comments","ref":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>","label":"Comment: Changed & checked. 次","clipboardText":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>"},"span":{"start":45,"end":46,"draftRev":13},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment>","targets":[8],"accepted":true,"beforeRev":13,"beforeCount":4},"occurrenceDelta":0,"reopened":true}
+# duplicate-and-stale {"duplicateOpen":false,"removalMode":"fixture cell edit, not native keyboard","removed":{"kind":"text","value":"","span":{"start":272,"end":273,"draftRev":15},"target":"<dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Changed &amp; checked.&\#10;次</comment></dsh-sidebar-comment>","targets":[12],"accepted":true,"beforeRev":15,"beforeCount":5},"targetRemovedBeforeSave":true,"staleMutationCount":0,"typedRetained":true}
+# new-save {"successfulInserts":1,"occurrenceDelta":1,"span":{"start":272,"end":272,"draftRev":17},"source":"dsh-inline-comments","kind":"assistant","session":"A","seq":12.125,"Bwrites":0,"sends":0}
+# dispose-final {"demoted":[{"targets":[13],"span":{"start":272,"end":273,"draftRev":18}},{"targets":[11],"span":{"start":44,"end":45,"draftRev":19}},{"targets":[9],"span":{"start":37,"end":38,"draftRev":20}}],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# Subtest: I-001 | rebuilt client registration × per-session native projection in offline Chrome
+    # Subtest: UC-003/004/005: three mixed literal restores, two actual reloads, guarded edit/remove/append/teardown
+    ok 1 - UC-003/004/005: three mixed literal restores, two actual reloads, guarded edit/remove/append/teardown
+      ---
+      duration_ms: 938.218417
+      type: 'test'
+      ...
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before typed instead after","currentRev":11,"mode":"newer-revision-and-replaced-range","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-newer-revision-and-replaced-range {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before !dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-byte-mismatch","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-same-revision-byte-mismatch {"demoted":[],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","currentRev":10,"mode":"same-revision-foreign-overlap","writesBeforeFreshRender":0,"writesAfterFreshRender":0}
+# dispose-same-revision-foreign-overlap {"demoted":[],"unchangedDraft":true,"remaining":[["other-files",7]],"sources":0,"slots":0,"sends":0}
+# stale-raw {"captured":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after","capturedRev":10,"current":"before <dsh-sidebar-comment version=\\"1\\" id=\\"docs\\" session-id=\\"A\\"><quote>🌱 &lt;quote&gt;&\#10;  行&\#9;&amp;lt;</quote><comment>Why this?</comment></dsh-sidebar-comment> after!","currentRev":11,"mode":"revision-only","writesBeforeFreshRender":0,"writesAfterFreshRender":1}
+# dispose-revision-only {"demoted":[{"targets":[1],"span":{"start":7,"end":8,"draftRev":12}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-005: native snapshot changes between raw scan and guarded restore
+    ok 2 - UC-005: native snapshot changes between raw scan and guarded restore
+      ---
+      duration_ms: 556.641875
+      type: 'test'
+      ...
+# malformed-codec {"xmlParserErrors":[true,true,false],"rawAssistant":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","registeredSidebar":"Invalid inline comment reference.","validControl":"\\n\\n\#\#\# Comment on selected assistant text\\nSource: message m-1, sequence 4\\n\\n> A &undefined; entity.\\n\\nMy comment:\\nKeep it.\\n\\n"}
+# malformed-restore {"from":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","to":"<dsh-response-comment version=\\"1\\" id=\\"current\\" session-id=\\"A\\" message-id=\\"m-1\\" seq=\\"4\\"><quote>A &amp;undefined; entity.</quote><comment>Keep it.</comment></dsh-response-comment>","span":{"start":358,"end":535,"draftRev":10}}
+# malformed-result {"nativeWrites":1,"expectedNativeWrites":1,"draftBytesPreserved":true}
+# dispose-malformed {"demoted":[{"targets":[1],"span":{"start":358,"end":359,"draftRev":11}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid
+    ok 3 - UC-004: unknown entity is malformed, not promotable in either wire kind; escaped literal remains valid
+      ---
+      duration_ms: 102.320042
+      type: 'test'
+      ...
+# passive-restore-punctuation {"expectedTail":"!\\n\\nNext line.","actualTail":"!\\n\\nNext line.","acceptedOperations":[{"kind":"reference","span":{"start":5,"end":164,"draftRev":10}},{"kind":"text","span":{"start":6,"end":7,"draftRev":11}}],"sends":0}
+# dispose-punctuation {"demoted":[{"targets":[1],"span":{"start":5,"end":6,"draftRev":12}}],"unchangedDraft":true,"remaining":[],"sources":0,"slots":0,"sends":0}
+    # Subtest: UC-004: passive restore must not introduce a space into unrelated adjacent punctuation
+    ok 4 - UC-004: passive restore must not introduce a space into unrelated adjacent punctuation
+      ---
+      duration_ms: 115.136625
+      type: 'test'
+      ...
+# cleanup {"pid":88548,"alive":false,"temporaryProfileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"pageErrors":[],"console":[]}
+# shipped-ui {"sha256":"af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb","exports":{"DockLayout":"QS","MarkdownText":"z8","CodeBlock":"_8"},"originalDeclarations":443,"appBoot":false}
+    1..4
+ok 1 - I-001 | rebuilt client registration × per-session native projection in offline Chrome
+  ---
+  duration_ms: 2604.950083
+  type: 'test'
+  ...
+# Chromium launch verified via CDP: --headless
+# M2 fixture actual CDP mode: --headless
+# environment {"pid":88613,"chrome":"159.0.8154.60","node":"v24.21.0","playwright":"1.62.1","react":"19.2.8","sha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","isolatedProfile":true,"network":"offline; three intercepted assets only","servers":0}
+# peer-only-AX-control {"slots":0,"source":false,"roots":0,"focused":"A-floating","panelHidden":"true","observed":["Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/\#aria-hidden.\\nElement with focus: <section._tabHost_6nhg2_162 _float_6nhg2_156>\\nAncestor with aria-hidden: <div.P3OORG_panel>"]}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:UC-001 Markdown {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Why here?","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"113e2a63-e6cf-4443-8152-1f370771588e\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Why here?</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nWhy here?\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+# Subtest: I-002 | real DockLayout + MarkdownText / Shiki CodeBlock / TextBody → rebuilt React registration → session facade
+    # Subtest: UC-001: physical Markdown drag across strong/plain → exact note and current native draft A
+    ok 1 - UC-001: physical Markdown drag across strong/plain → exact note and current native draft A
+      ---
+      duration_ms: 953.179208
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:UC-002 reverse {"expected":"now.\\n\\nAnother","beforeRelease":"now.\\n\\nAnother","ranges":1,"collapsed":false,"platformDirection":"none","direction":"backward","visibleText":"now.\\n\\nAnother","rangeText":"now.\\nAnother","anchor":{"node":"\#text","text":"Another paragraph.","offset":7,"lineOffset":7,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":8,"lineOffset":21,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":692,"y":101,"width":195.046875,"height":48.796875,"top":101,"right":887.046875,"bottom":149.796875,"left":692},"events":[{"type":"pointerdown","trusted":true,"target":"P","tab":"A-md","x":746.389404296875,"y":142.5968780517578},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":856.1981201171875,"y":108.80000305175781}]}
+# add-hit {"x":789.5234375,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"now.\\n\\nAnother","actions":1,"buttonDistance":8}
+# rejected:cleared after reverse {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:set candidate for clear {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:clear current action {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:click without dragging {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:UC-002 left session-name {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second phrase","offset":0,"elem":"SPAN","owner":null,"occ":null,"content":null,"session":null},"focus":{"node":"\#text","text":"second phrase","offset":13,"elem":"SPAN","owner":null,"occ":null,"content":null,"session":null},"rect":{"x":12,"y":69.1875,"width":107.140625,"height":18,"top":69.1875,"right":119.140625,"bottom":87.1875,"left":12},"events":[{"type":"pointerdown","trusted":true,"target":"SPAN","tab":null,"x":12.220000267028809,"y":78.54750061035156},{"type":"pointerup","trusted":true,"target":"SPAN","tab":null,"x":119.07062530517578,"y":78.54750061035156}]}
+# rejected:same left-hand session name {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:whitespace only {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:range crossing two real panes {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:preview header/path {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:current tab title {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:preview status {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:imitation preview in main {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:Files row label {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:set candidate for scroll {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:native scroll dismissal {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-002: reverse paragraph gesture; clear, caret, left session, chrome, mixed range, imitation, scroll and normal Files navigation
+    ok 2 - UC-002: reverse paragraph gesture; clear, caret, left session, chrome, mixed range, imitation, scroll and normal Files navigation
+      ---
+      duration_ms: 1976.435125
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:UC-003 cancel/blank {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# blank-cancel {"disabled":true,"blankShortcutWrites":0,"escapeWrites":0}
+# before-add:UC-003 sidebar {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":20,"span":{"start":21,"end":21,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Sidebar note","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"e45be36b-d574-4128-845f-6f0dc0e812bf\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Sidebar note</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nSidebar note\\n\\n","otherWrites":0,"sends":0}
+# before-add:UC-003 assistant {"expected":"Finished assistant passage.","beforeRelease":"Finished assistant passage.","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"Finished assistant passage.","rangeText":"Finished assistant passage.","anchor":{"node":"\#text","text":"Finished assistant passage.","offset":0,"lineOffset":0,"elem":"P","owner":null,"occ":null,"content":null,"session":"A"},"focus":{"node":"\#text","text":"Finished assistant passage.","offset":27,"lineOffset":27,"elem":"P","owner":null,"occ":null,"content":null,"session":"A"},"rect":{"x":167,"y":72,"width":198.84375,"height":18,"top":72,"right":365.84375,"bottom":90,"left":167},"events":[{"type":"pointerdown","trusted":true,"target":"P","tab":null,"x":167.22000122070312,"y":81.36000061035156},{"type":"pointerup","trusted":true,"target":"P","tab":null,"x":365.77374267578125,"y":81.36000061035156}]}
+# add-hit {"x":266.4140625,"y":46.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["MAIN","pI_x6G_centerCol"],["DIV","pI_x6G_frame"],["BODY",""],["HTML",""]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"Finished assistant passage.","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":21,"span":{"start":23,"end":23,"draftRev":11},"fixtureChips":2,"quote":"Finished assistant passage.","note":"Assistant note","wire":"<dsh-response-comment version=\\"1\\" id=\\"08b2a8fd-9edb-48fd-87de-c71dff645e05\\" session-id=\\"A\\" message-id=\\"A-message\\" seq=\\"12.125\\"><quote>Finished assistant passage.</quote><comment>Assistant note</comment></dsh-response-comment>","codec":"\\n\\n\#\#\# Comment on selected assistant text\\nSource: message A-message, sequence 12.125\\n\\n> Finished assistant passage.\\n\\nMy comment:\\nAssistant note\\n\\n","otherWrites":0,"sends":0}
+# before-add:UC-003 running assistant {"expected":"Streaming","beforeRelease":"Streaming","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"Streaming","rangeText":"Streaming","anchor":{"node":"\#text","text":"Streaming assistant passage.","offset":0,"lineOffset":0,"elem":"P","owner":null,"occ":null,"content":null,"session":"A"},"focus":{"node":"\#text","text":"Streaming assistant passage.","offset":9,"lineOffset":9,"elem":"P","owner":null,"occ":null,"content":null,"session":"A"},"rect":{"x":167,"y":111.1875,"width":73.984375,"height":18,"top":111.1875,"right":240.984375,"bottom":129.1875,"left":167},"events":[{"type":"pointerdown","trusted":true,"target":"P","tab":null,"x":167.22000122070312,"y":120.54750061035156},{"type":"pointerup","trusted":true,"target":"P","tab":null,"x":240.91436767578125,"y":120.54750061035156}]}
+# rejected:running assistant row {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# targeted-edit-remove {"removalMode":"fixture cell edit, not native keyboard","edited":20,"removed":21,"foreignSurvivor":19,"assistantSeq":"12.125","remainingFixtureChips":1,"Bwrites":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-003: blank and Escape; sidebar and completed assistant coexist; targeted edit/remove and running-row exclusion
+    ok 3 - UC-003: blank and Escape; sidebar and completed assistant coexist; targeted edit/remove and running-row exclusion
+      ---
+      duration_ms: 1699.59975
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:UC-005 candidate A {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:A→B with selection (including stale click) {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:no resurrected A candidate {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:UC-005 editor A {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# rejected:A→B in editor (including stale Save) {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:UC-005 refused fresh sidebar insert {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":12},"fixtureChips":1,"quote":"second phrase","note":"Keep my typed note","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"e7d7295b-26b4-407d-8a42-9a6091e3f1d6\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Keep my typed note</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nKeep my typed note\\n\\n","otherWrites":0,"sends":0}
+# refused-save {"rejectedInsert":true,"typedRetained":true,"busyAdditionalWrites":0,"retryAccepted":1}
+# removed-duplicate-edit {"ambiguousRawActivation":false,"selectedTargetRemoved":true,"survivingDuplicate":2,"mutationsOnRefusedSave":0}
+# before-add:UC-005 unmount editor {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# unmounted {"newNoteWrites":0,"popup":0,"onlyDemotedExisting":true,"Bwrites":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-005: retained session before Add / before Save, refused and busy saves, removed edit target and unmount
+    ok 4 - UC-005: retained session before Add / before Save, refused and busy saves, removed edit target and unmount
+      ---
+      duration_ms: 1916.109042
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"steps.ts","opens":1,"writes":0,"action":0}
+# renderer:code {"lines":["const alpha = 1;","  return alpha + 2;"],"tokens":[5,5],"lineDisplay":"block","counter":"counter(source-line)","counterSelect":"none","numbers":"true","toolbar":true}
+# before-add:UC-006 code {"expected":"alpha = 1;\\n  return alpha","beforeRelease":"alpha = 1;\\n  return alpha","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"alpha = 1;\\n  return alpha","rangeText":"alpha = 1;\\n  return alpha","anchor":{"node":"\#text","text":" alpha","offset":1,"lineOffset":6,"elem":"SPAN","owner":"A-code","occ":"o:A-code:1","content":"A-code","session":"A"},"focus":{"node":"\#text","text":" alpha ","offset":6,"lineOffset":14,"elem":"SPAN","owner":"A-code","occ":"o:A-code:1","content":"A-code","session":"A"},"rect":{"x":727.203125,"y":141.59375,"width":153.640625,"height":41,"top":141.59375,"right":880.84375,"bottom":182.59375,"left":727.203125},"events":[{"type":"pointerdown","trusted":true,"target":"SPAN","tab":"A-code","x":785.032470703125,"y":150.95375061035156},{"type":"pointerup","trusted":true,"target":"SPAN","tab":"A-code","x":861.5549926757812,"y":173.95375061035156}]}
+# add-hit {"x":804.0234375,"y":115.84375,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_actions_1pq26_43"],["DIV","_header_1pq26_10"],["DIV","_bannerWrap_7gxqk_24"],["DIV","_block_7gxqk_4 md-code-block _numbered_7gxqk_122 _card_7gxqk_107 Java6a_code"],["DIV","Java6a_renderer"],["DIV","dhJKeW_body"],["DIV","dhJKeW_preview"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"alpha = 1;\\n  return alpha","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"alpha = 1;\\n  return alpha","note":"Check the return","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"281673e4-b175-402f-9367-73c6bf2b32c2\\" session-id=\\"A\\"><quote>alpha = 1;&\#10;  return alpha</quote><comment>Check the return</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> alpha = 1;\\n>   return alpha\\n\\nMy comment:\\nCheck the return\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-006: actual numbered/code or plain renderer (code); partial two-line gesture all the way to A
+    ok 5 - UC-006: actual numbered/code or plain renderer (code); partial two-line gesture all the way to A
+      ---
+      duration_ms: 738.273917
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"review.txt","opens":1,"writes":0,"action":0}
+# renderer:text [["1","prefix middle\\n","\#text","\#text"],["2","  second tail\\n","\#text","\#text"]]
+# before-add:UC-006 text {"expected":"middle\\n  second","beforeRelease":"middle\\n  second","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"middle\\n  second","rangeText":"middle\\n  second","anchor":{"node":"\#text","text":"prefix middle","offset":7,"lineOffset":7,"elem":"DIV","owner":"A-text","occ":"o:A-text:1","content":"A-text","session":"A"},"focus":{"node":"\#text","text":"  second tail","offset":8,"lineOffset":8,"elem":"DIV","owner":"A-text","occ":"o:A-text:1","content":"A-text","session":"A"},"rect":{"x":698,"y":86,"width":124.828125,"height":41,"top":86,"right":822.828125,"bottom":127,"left":698},"events":[{"type":"pointerdown","trusted":true,"target":"DIV","tab":"A-text","x":765.423095703125,"y":95.36000061035156},{"type":"pointerup","trusted":true,"target":"DIV","tab":"A-text","x":774.7424926757812,"y":118.36000061035156}]}
+# add-hit {"x":760.4140625,"y":60.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["SPAN",""],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"],["DIV","pI_x6G_rightbarCol"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"middle\\n  second","actions":1,"buttonDistance":8}
+# source-closed {"tab":"A-text","openEditor":true,"quote":"middle\\n  second"}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"middle\\n  second","note":"Keep the indent","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"8c0ca213-dcc9-4e34-ade6-03d6d07c2b95\\" session-id=\\"A\\"><quote>middle&\#10;  second</quote><comment>Keep the indent</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> middle\\n>   second\\n\\nMy comment:\\nKeep the indent\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-006: actual numbered/code or plain renderer (text); partial two-line gesture all the way to A
+    ok 6 - UC-006: actual numbered/code or plain renderer (text); partial two-line gesture all the way to A
+      ---
+      duration_ms: 597.664708
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:UC-006 identical second pane {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-twin","occ":"o:A-twin:1","content":"A-twin","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-twin","occ":"o:A-twin:1","content":"A-twin","session":"A"},"rect":{"x":1195,"y":101,"width":101.421875,"height":15,"top":101,"right":1296.421875,"bottom":116,"left":1195},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-twin","x":1195.219970703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-twin","x":1296.3519287109375,"y":108.80000305175781}]}
+# add-hit {"x":1245.7109375,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# rejected:identical pane cancel {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:before replaced occurrence {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:replaced occurrence before Add {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:before tab switch {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:2","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:2","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:retained now-inactive tab {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:hidden old tab body without revealing {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:before stale geometry {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:2","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:2","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:wholly offscreen before Add {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-006: split occurrence identity, stale tab/geometry and candidate owner changes
+    ok 7 - UC-006: split occurrence identity, stale tab/geometry and candidate owner changes
+      ---
+      duration_ms: 1622.136458
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:before retained Files navigation {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:Files active; former document hidden {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-002/006: Files click must not revive stale selection: real drag retained across tab switch
+    ok 8 - UC-002/006: Files click must not revive stale selection: real drag retained across tab switch
+      ---
+      duration_ms: 811.232417
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# rejected:Files active; former document hidden {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# rejected:range installed only for hidden negative {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-002/006: Files click must not revive stale selection: hidden range probe
+    ok 9 - UC-002/006: Files click must not revive stale selection: hidden range probe
+      ---
+      duration_ms: 464.414875
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# independent-concealed-control {"id":"A-md","range":"second phrase","inert":true,"hiddenSession":false,"visible":""}
+# rejected:A-md while concealed {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# independent-concealed-control {"id":"B-floating","range":"second phrase","inert":true,"hiddenSession":true,"visible":""}
+# rejected:B-floating while concealed {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-006: collapsed dock and retained float are ineligible without revealing either
+    ok 10 - UC-006: collapsed dock and retained float are ineligible without revealing either
+      ---
+      duration_ms: 334.247625
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# collapsed-pair {"samePanel":true,"sameResource":true,"columnWidth":0,"float":{"host":"float","sectionHidden":null,"inert":false,"hiddenSession":false,"panelHidden":"true","panelOpen":false,"display":"visible","position":"fixed","quote":"Choose second phrase now.","occ":"o:A-floating:1"},"dock":{"host":"dock","sectionHidden":"true","inert":true,"hiddenSession":false,"panelHidden":"true","panelOpen":false,"display":"hidden","position":"static","quote":"Choose second phrase now.","occ":"o:A-md:1"},"retained":{"host":"float","sectionHidden":"true","inert":true,"hiddenSession":true,"panelHidden":null,"panelOpen":true,"display":"visible","position":"fixed","quote":"Choose second phrase now.","occ":"o:B-floating:1"}}
+# before-add:UC-006 collapsed current float {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"rect":{"x":296.609375,"y":431,"width":101.421875,"height":15,"top":431,"right":398.03125,"bottom":446,"left":296.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-floating","x":296.8293762207031,"y":438.79998779296875},{"type":"pointerup","trusted":true,"target":"P","tab":"A-floating","x":397.96124267578125,"y":438.79998779296875}]}
+# add-hit {"x":347.3203125,"y":405.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _floatBody_6nhg2_795"],["SECTION","_tabHost_6nhg2_162 _float_6nhg2_156"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Visible float","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"2697c126-99d9-4044-8947-2019413c9d91\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Visible float</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nVisible float\\n\\n","otherWrites":0,"sends":0}
+# concealed-probe {"id":"A-md","nativeRange":"second phrase","rangeCount":1,"inert":true,"hiddenSession":false,"ariaHidden":"true"}
+# rejected:collapsed docked copy {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# concealed-probe {"id":"B-floating","nativeRange":"second phrase","rangeCount":1,"inert":true,"hiddenSession":true,"ariaHidden":null}
+# rejected:retained hidden-session float {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# before-add:float before independent aria-hidden {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"rect":{"x":296.609375,"y":431,"width":101.421875,"height":15,"top":431,"right":398.03125,"bottom":446,"left":296.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-floating","x":296.8293762207031,"y":438.79998779296875},{"type":"pointerup","trusted":true,"target":"P","tab":"A-floating","x":397.96124267578125,"y":438.79998779296875}]}
+# rejected:float with independently hidden body {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: UC-006: visible current float under collapsed aria-hidden host versus docked twin and retained B float
+    ok 11 - UC-006: visible current float under collapsed aria-hidden host versus docked twin and retained B float
+      ---
+      duration_ms: 1134.765708
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# files-open {"s":"B","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:foreground B {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"B-md","occ":"o:B-md:1","content":"B-md","session":"B"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"B-md","occ":"o:B-md:1","content":"B-md","session":"B"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"B-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"B-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"B","occurrenceId":1,"span":{"start":18,"end":18,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Only for B","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"d8d061be-0d01-49ea-ae35-a66b21d714fc\\" session-id=\\"B\\"><quote>second phrase</quote><comment>Only for B</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nOnly for B\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: Destination is foreground B when identical documents and dock in A remain mounted
+    ok 12 - Destination is foreground B when identical documents and dock in A remain mounted
+      ---
+      duration_ms: 717.750833
+      type: 'test'
+      ...
+# cleanup {"pid":88613,"alive":false,"profileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"matchedPeerAX":[]}
+    1..12
+ok 2 - I-002 | real DockLayout + MarkdownText / Shiki CodeBlock / TextBody → rebuilt React registration → session facade
+  ---
+  duration_ms: 14827.442833
+  type: 'test'
+  ...
+1..2
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17874.900833
+I-005 M2-sidebar.test.mjs: node_exit=0 audit_exit=0
+$ /usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN=/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome /usr/bin/sandbox-exec -p \(version\ 1\)\(allow\ default\)\(deny\ network-outbound\ \(remote\ ip\)\) /Applications/DeepSeek\ Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node --import ./logs/hai-build-loop/headless.mjs --test --test-reporter=tap logs/hai-build-loop/M2-r2/repair-controls.test.mjs 
+TAP version 13
+# shipped-ui {"sha256":"af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb","exports":{"DockLayout":"QS","MarkdownText":"z8","CodeBlock":"_8"},"originalDeclarations":443,"appBoot":false}
+# Chromium launch verified via CDP: --headless
+# M2 fixture actual CDP mode: --headless
+# environment {"pid":88717,"chrome":"159.0.8154.60","node":"v24.21.0","playwright":"1.62.1","react":"19.2.8","sha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","isolatedProfile":true,"network":"offline; three intercepted assets only","servers":0}
+# peer-only-AX-control {"slots":0,"source":false,"roots":0,"focused":"A-floating","panelHidden":"true","observed":["Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/\#aria-hidden.\\nElement with focus: <section._tabHost_6nhg2_162 _float_6nhg2_156>\\nAncestor with aria-hidden: <div.P3OORG_panel>"]}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:pre-reopen {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:document hidden {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# rejected:real Files reopen with no new selection {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# retained-range {"hidden":["second phrase","",0],"shown":["second phrase","second phrase",101.421875],"add":0,"writes":0}
+# before-add:genuine repeat forward {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Fresh forward","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"2cca1f73-b7ad-421b-8ba4-03cb5bafcc2a\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Fresh forward</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nFresh forward\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+# Subtest: R2: Files reopen, repeat pointer selection, and plugin-only top layer
+    # Subtest: same text after reopening, forward pointer drag
+    ok 1 - same text after reopening, forward pointer drag
+      ---
+      duration_ms: 1111.874916
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:pre-reopen {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:document hidden {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# rejected:real Files reopen with no new selection {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# retained-range {"hidden":["second phrase","",0],"shown":["second phrase","second phrase",101.421875],"add":0,"writes":0}
+# before-add:genuine repeat backward {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"backward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"P","tab":"A-md","x":847.811279296875,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"STRONG","tab":"A-md","x":746.9793701171875,"y":108.80000305175781}]}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Fresh backward","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"78a4b754-6eda-4ce3-b794-db2c0a39f5cd\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Fresh backward</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nFresh backward\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: same text after reopening, backward pointer drag
+    ok 2 - same text after reopening, backward pointer drag
+      ---
+      duration_ms: 1035.020334
+      type: 'test'
+      ...
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:top-layer float {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-floating","occ":"o:A-floating:1","content":"A-floating","session":"A"},"rect":{"x":296.609375,"y":431,"width":101.421875,"height":15,"top":431,"right":398.03125,"bottom":446,"left":296.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-floating","x":296.8293762207031,"y":438.79998779296875},{"type":"pointerup","trusted":true,"target":"P","tab":"A-floating","x":397.96124267578125,"y":438.79998779296875}]}
+# add-hit {"x":347.3203125,"y":405.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _floatBody_6nhg2_795"],["SECTION","_tabHost_6nhg2_162 _float_6nhg2_156"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Float with host overlays","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"fc68765f-bcbe-4d13-85df-df75c424676c\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Float with host overlays</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nFloat with host overlays\\n\\n","otherWrites":0,"sends":0}
+# layer-control {"add":{"tag":"BUTTON","hit":true,"open":"manual","owned":true},"editor":{"tag":"TEXTAREA","hit":true,"open":"manual","owned":true},"save":{"tag":"BUTTON","hit":true,"open":"manual","owned":true},"ordinaryRemainsBelowFloat":true,"otherPopoverStillOpen":true,"shell":["pI_x6G_overlayLayer",null,"20","none"],"closedPanel":["true",false,0],"foreignMutations":[],"afterSaveOwnedOpen":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+    # Subtest: collapsed float: unforced Add, editable textbox and Save above float; unrelated shell overlays unchanged
+    ok 3 - collapsed float: unforced Add, editable textbox and Save above float; unrelated shell overlays unchanged
+      ---
+      duration_ms: 779.076583
+      type: 'test'
+      ...
+# cleanup {"pid":88717,"alive":false,"profileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"matchedPeerAX":[]}
+# shipped-ui {"sha256":"af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb","exports":{"DockLayout":"QS","MarkdownText":"z8","CodeBlock":"_8"},"originalDeclarations":443,"appBoot":false}
+    1..3
+ok 1 - R2: Files reopen, repeat pointer selection, and plugin-only top layer
+  ---
+  duration_ms: 4550.193
+  type: 'test'
+  ...
+# Chromium launch verified via CDP: --headless
+# M2 fixture actual CDP mode: --headless
+# environment {"pid":88772,"chrome":"159.0.8154.60","node":"v24.21.0","playwright":"1.62.1","react":"19.2.8","sha256":"2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa","isolatedProfile":true,"network":"offline; three intercepted assets only","servers":0}
+# peer-only-AX-control {"slots":0,"source":false,"roots":0,"focused":"A-floating","panelHidden":"true","observed":["Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/\#aria-hidden.\\nElement with focus: <section._tabHost_6nhg2_162 _float_6nhg2_156>\\nAncestor with aria-hidden: <div.P3OORG_panel>"]}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# before-add:pre-reopen {"expected":"second phrase","beforeRelease":"second phrase","ranges":1,"collapsed":false,"platformDirection":"none","direction":"forward","visibleText":"second phrase","rangeText":"second phrase","anchor":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"rect":{"x":746.609375,"y":101,"width":101.421875,"height":15,"top":101,"right":848.03125,"bottom":116,"left":746.609375},"events":[{"type":"pointerdown","trusted":true,"target":"STRONG","tab":"A-md","x":746.829345703125,"y":108.80000305175781},{"type":"pointerup","trusted":true,"target":"P","tab":"A-md","x":847.9612426757812,"y":108.80000305175781}]}
+# rejected:document hidden {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# files-open {"s":"A","name":"notes.md","opens":1,"writes":0,"action":0}
+# rejected:real Files reopen with no new selection {"add":0,"editor":0,"AwriteDelta":0,"BwriteDelta":0,"sends":0}
+# retained-range {"hidden":["second phrase","",0],"shown":["second phrase","second phrase",101.421875],"add":0,"writes":0}
+# keyboard-control {"keys":13,"trusted":true,"caretOffset":20,"expected":"second phrase","actual":"second phrase","anchor":{"node":"\#text","text":" phrase now.","offset":7,"lineOffset":20,"elem":"P","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"focus":{"node":"\#text","text":"second","offset":0,"lineOffset":7,"elem":"STRONG","owner":"A-md","occ":"o:A-md:1","content":"A-md","session":"A"},"direction":"backward"}
+# add-hit {"x":797.3203125,"y":75.25,"hittable":true,"top":"BUTTON","interceptor":null,"stack":[["BUTTON","dic-button"],["DIV","dic-selection"],["DIV","_0RKuNG_document"],["DIV","dhJKeW_body"],["HEADER","dhJKeW_header"],["DIV","dhJKeW_preview"],["DIV","P3OORG_tabBody"],["DIV","_tabHostBody_6nhg2_181 _paneBody_6nhg2_318"],["SECTION","_tabHost_6nhg2_162 _pane_6nhg2_209"]],"overlayLayer":"20","floatLayer":"60"}
+# editor {"quote":"second phrase","actions":1,"buttonDistance":8}
+# saved {"destination":"A","occurrenceId":1,"span":{"start":0,"end":0,"draftRev":10},"fixtureChips":1,"quote":"second phrase","note":"Fresh keyboard","wire":"<dsh-sidebar-comment version=\\"1\\" id=\\"f7603638-6e21-4c13-a355-40e8246582dc\\" session-id=\\"A\\"><quote>second phrase</quote><comment>Fresh keyboard</comment></dsh-sidebar-comment>","codec":"\\n\\n\#\#\# Comment on selected sidebar text\\n\\n> second phrase\\n\\nMy comment:\\nFresh keyboard\\n\\n","otherWrites":0,"sends":0}
+# teardown {"roots":0,"slots":0,"sources":0,"sends":0,"ui":0,"peerSurfaces":0}
+# Subtest: R2: keyboard-only backward extension after normal Files reopen
+    # Subtest: native click places a caret; thirteen trusted Shift+Left keys produce exactly second phrase and save to A
+    ok 1 - native click places a caret; thirteen trusted Shift+Left keys produce exactly second phrase and save to A
+      ---
+      duration_ms: 913.981417
+      type: 'test'
+      ...
+# cleanup {"pid":88772,"alive":false,"profileExists":false,"requests":["/","/host.js","/client.js","/","/host.js","/client.js","/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"matchedPeerAX":[]}
+    1..1
+ok 2 - R2: keyboard-only backward extension after normal Files reopen
+  ---
+  duration_ms: 2265.538792
+  type: 'test'
+  ...
+1..2
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7161.96475
+I-005 M2-r2/repair-controls.test.mjs: node_exit=0 audit_exit=0

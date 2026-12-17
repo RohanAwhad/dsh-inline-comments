@@ -1,0 +1,9 @@
+Chrome 159.0.8154.60 Inline Comments e9483940f0874a9f4f4930a0004d72d0845eb200e880b8b45b5a0f318a82ec12
+{"mode":"raw","selected":"SelectToken","parentSelected":"SelectToken","addTooltip":true,"editorSource":"Source: sample.html:1","writes":0,"sends":0}
+{"mode":"code","selected":"SelectToken","parentSelected":"SelectToken","addTooltip":true,"editorSource":"Source: sample.html:1","writes":0,"sends":0}
+{"mode":"markdown","selected":"SelectToken","parentSelected":"SelectToken","addTooltip":true,"editorSource":"Source: sample.md","writes":0,"sends":0}
+{"mode":"static","selected":"SelectToken","parentSelected":"","addTooltip":false,"editorSource":null,"writes":0,"sends":0}
+{"mode":"interactive","selected":"SelectToken","parentSelected":"","addTooltip":false,"editorSource":null,"writes":0,"sends":0}
+{"mode":"pdf","selected":"SelectToken","parentSelected":"SelectToken","addTooltip":false,"editorSource":null,"writes":0,"sends":0}
+{"mode":"image","selected":"","parentSelected":"","addTooltip":false,"editorSource":null,"writes":0,"sends":0}
+All 7 synthetic browser controls passed; no external requests, errors, writes, or sends.

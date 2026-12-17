@@ -37,6 +37,25 @@ __export(client_exports, {
 module.exports = __toCommonJS(client_exports);
 var React = __toESM(require("react"), 1);
 
+// src/locations.ts
+var SEPARATOR = /[\\/]/;
+var UNSAFE = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\p{Bidi_Control}]/u;
+var SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+var safeSegment = (value) => !!value.trim() && value !== "." && value !== ".." && !SEPARATOR.test(value) && !UNSAFE.test(value) && !SCHEME.test(value.trimStart());
+function isSidebarLocation(value) {
+  if (!value || typeof value !== "object" || !("renderer" in value) || !("file" in value)) return false;
+  const { renderer, file } = value;
+  if (!file || typeof file !== "object" || !("kind" in file) || !("value" in file) || typeof file.value !== "string") return false;
+  const lines = "lines" in value ? value.lines : void 0;
+  if (renderer === "markdown") return file.kind === "filename" && lines === void 0 && safeSegment(file.value);
+  if (renderer !== "code" && renderer !== "text") return false;
+  if (file.kind === "filename" ? !safeSegment(file.value) : file.kind !== "workspace-relative" || !file.value.split("/").every(safeSegment)) return false;
+  return lines === void 0 || lines !== null && typeof lines === "object" && "first" in lines && "last" in lines && typeof lines.first === "number" && typeof lines.last === "number" && Number.isSafeInteger(lines.first) && Number.isSafeInteger(lines.last) && lines.first >= 1 && lines.first <= lines.last;
+}
+function formatLocation({ file, lines }) {
+  return file.value + (lines ? `:${lines.first}${lines.first === lines.last ? "" : `-${lines.last}`}` : "");
+}
+
 // src/comments.ts
 var SOURCE = "dsh-inline-comments";
 var escapeXml = (value) => value.replace(/[&<>"'\n\r\t]/g, (char) => ({
@@ -60,26 +79,32 @@ var unescapeXml = (value) => value.replace(ENTITY, (entity) => ({
   "&#13;": "\r",
   "&#9;": "	"
 })[entity]);
-var PATTERN = '<dsh-(response|sidebar)-comment version="1" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
+var PATTERN = '<dsh-(response|sidebar)-comment version="([12])" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*(?:<source renderer="(code|text|markdown)" file-kind="(workspace-relative|filename)"(?: first-line="([0-9]+)" last-line="([0-9]+)")?>([^<]*)<\\/source>\\s*)?<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
 var validSeq = (seq) => Number.isFinite(seq) && seq >= 0 && seq <= Number.MAX_SAFE_INTEGER;
 function serializeComment(note) {
   const sidebar2 = note.origin === "sidebar";
+  const location = sidebar2 ? note.location : void 0;
   const validSource = sidebar2 ? note.id.trim() && note.sessionId.trim() : note.id && note.sessionId && note.messageId && validSeq(note.seq);
   if (!validSource || !note.quote.trim() || !note.comment.trim()) {
     throw new Error("A comment needs source coordinates, a quote, and nonempty comment text.");
   }
+  if (location !== void 0 && !isSidebarLocation(location)) throw new Error("Invalid sidebar comment location.");
   const tag = sidebar2 ? "dsh-sidebar-comment" : "dsh-response-comment";
   const coordinates = sidebar2 ? "" : ` message-id="${escapeXml(note.messageId)}" seq="${note.seq}"`;
-  return `<${tag} version="1" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}"${coordinates}><quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></${tag}>`;
+  const lines = location?.lines ? ` first-line="${location.lines.first}" last-line="${location.lines.last}"` : "";
+  const source = location ? `<source renderer="${location.renderer}" file-kind="${location.file.kind}"${lines}>${escapeXml(location.file.value)}</source>` : "";
+  return `<${tag} version="${location ? 2 : 1}" id="${escapeXml(note.id)}" session-id="${escapeXml(note.sessionId)}"${coordinates}>${source}<quote>${escapeXml(note.quote)}</quote><comment>${escapeXml(note.comment)}</comment></${tag}>`;
 }
 function formatComment(note) {
   const sidebar2 = note.origin === "sidebar";
   const heading = sidebar2 ? "selected sidebar text" : `selected assistant text
 Source: message ${note.messageId}, sequence ${note.seq}`;
+  const source = sidebar2 && note.location ? `
+Source: ${formatLocation(note.location).replace(/[%@]|\s+(?=\/)/gu, encodeURIComponent)}` : "";
   const quote = note.quote.replace(sidebar2 ? /\r\n?|\n/g : /\r?\n/g, "\n> ");
   return `
 
-### Comment on ${heading}
+### Comment on ${heading}${source}
 
 > ${quote}
 
@@ -88,13 +113,21 @@ ${note.comment}
 
 `;
 }
-function fromMatch([ref, kind, id, sessionId, messageId, rawSeq, quote, comment]) {
+function fromMatch([ref, kind, version, id, sessionId, messageId, rawSeq, renderer, fileKind, first, last, file, quote, comment]) {
   if (ref.replace(ENTITY, "").includes("&")) return void 0;
+  const located = version === "2";
+  if (located !== (renderer !== void 0) || located && kind !== "sidebar") return void 0;
   const note = { id: unescapeXml(id), sessionId: unescapeXml(sessionId), quote: unescapeXml(quote), comment: unescapeXml(comment) };
   if (!note.quote.trim() || !note.comment.trim()) return void 0;
   if (kind === "sidebar") {
     if (messageId || !note.id.trim() || !note.sessionId.trim()) return void 0;
-    return { ...note, origin: "sidebar" };
+    if (!located) return { ...note, origin: "sidebar" };
+    const location = {
+      renderer,
+      file: { kind: fileKind, value: unescapeXml(file) },
+      ...first === void 0 ? {} : { lines: { first: Number(first), last: Number(last) } }
+    };
+    return isSidebarLocation(location) ? { ...note, origin: "sidebar", location } : void 0;
   }
   const seq = Number(rawSeq);
   return messageId && validSeq(seq) ? { ...note, messageId: unescapeXml(messageId), seq } : void 0;
@@ -108,13 +141,33 @@ function overlapsOccurrence(state, start, end) {
   return state.occurrences.some((item) => item.offset < end && item.offset + item.length > start);
 }
 function persistedComments(state) {
+  const response = [], sidebar2 = [];
+  const spans = [];
+  const opaque = [...state.occurrences].sort((a, b) => a.offset - b.offset);
+  let islandStart = 0;
+  for (const { offset, length } of [...opaque, { offset: state.draft.length, length: 0 }]) {
+    for (const match of state.draft.slice(islandStart, offset).matchAll(/<(\/?)dsh-(response|sidebar)-comment(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/g)) {
+      const [tag, closing, kind] = match;
+      const start = islandStart + match.index;
+      const end = start + tag.length;
+      if (overlapsOccurrence(state, start, end)) continue;
+      const open = kind === "response" ? response : sidebar2;
+      if (closing) {
+        const opening = open.pop();
+        if (opening !== void 0) spans.push({ start: opening, end });
+      } else if (!tag.endsWith("/>")) open.push(start);
+    }
+    islandStart = Math.max(islandStart, offset + length);
+  }
   const result = [];
-  for (const match of state.draft.matchAll(new RegExp(PATTERN, "g"))) {
-    const start = match.index;
-    const end = start + match[0].length;
-    if (overlapsOccurrence(state, start, end)) continue;
-    const note = fromMatch(match);
-    if (note) result.push({ note, start, end, draftRev: state.draftRev, ref: match[0] });
+  let coveredUntil = 0;
+  for (const { start, end } of spans.sort((a, b) => a.start - b.start)) {
+    const nested = start < coveredUntil;
+    coveredUntil = Math.max(coveredUntil, end);
+    if (nested || overlapsOccurrence(state, start, end)) continue;
+    const ref = state.draft.slice(start, end);
+    const note = parseComment(ref);
+    if (note) result.push({ note, start, end, draftRev: state.draftRev, ref });
   }
   return result;
 }

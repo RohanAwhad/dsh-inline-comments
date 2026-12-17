@@ -1,0 +1,6 @@
+node logs/hai-build-loop/INT-002-M1-opaque-boundary.mjs
+no atom {"expected":[[49,241]],"actual":[[49,241]]}
+opaque quote and tag end cannot hide raw sibling {"expected":[[49,241]],"actual":[[49,241]]}
+paired invalid raw delimiters still enclose an opaque atom {"expected":[[339,531]],"actual":[[339,531]]}
+opaque closer cannot finish raw orphan {"expected":[[60,252]],"actual":[[60,252]]}
+r4 opaque-boundary exit: 0

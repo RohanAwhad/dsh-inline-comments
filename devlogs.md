@@ -40,4 +40,5 @@
 
 ## 2026-12-17 — Sidebar comment locations intent
 
-- Checkpointed [issue #3](https://github.com/RohanAwhad/dsh-inline-comments/issues/3) as one active intent, [`INT-002`](.hai/state.yaml#L78-L92): file and reliable source lines for code/plain text, filename only for rendered Markdown, and source shown without a new panel. The intent document validated; no plugin code changed.
+- Checkpointed [issue #3](https://github.com/RohanAwhad/dsh-inline-comments/issues/3) as one active intent, [`INT-002`](.hai/state.yaml#L83-L101): file and reliable source lines for code/plain text, filename only for rendered Markdown, and source shown without a new panel. The intent document validated; no plugin code changed.
+- M1: the optional location codec passed independent review, with 68 component tests and all registered-codec and raw-boundary probes green. The fixes retain safe basenames, keep nested malformed refs raw, and prevent native chip bytes from consuming neighboring refs. See the [M1 evidence](logs/hai-build-loop/INT-002-M1-integration-r4.md). Selection and editor changes remain M2.

@@ -112,6 +112,22 @@ test('built codec formats standalone sidebar refs; native activation requires ex
   h.dispose();
 });
 
+test('built codec retains literal v2 clipboard bytes and emits only inert location text', async () => {
+  const ref = '<dsh-sidebar-comment version="2" id="s1" session-id="A"><source renderer="text" file-kind="workspace-relative">@label /skill%</source><quote>🧪&#10;  &lt;quote&gt;</quote><comment>Why?</comment></dsh-sidebar-comment>';
+  const invalid = ref.replace('@label /skill%', 'dir&#10;injected/review.txt');
+  const h = mount([{ source: 'dsh-inline-comments', ref, occurrenceId: 1 }, { source: 'dsh-inline-comments', ref: invalid, occurrenceId: 2 }]);
+  const { codec, openReference } = h.source();
+  const signal = new AbortController().signal;
+  assert.equal(codec.clipboardText(ref), ref);
+  assert.equal(codec.clipboardText(invalid), invalid);
+  assert.equal(await codec.serialize(ref, signal), '\n\n### Comment on selected sidebar text\nSource: %40label%20/skill%25\n\n> 🧪\n>   <quote>\n\nMy comment:\nWhy?\n\n');
+  await assert.rejects(codec.serialize(invalid, signal), /Invalid inline comment/);
+  await assert.rejects(codec.serialize(ref, AbortSignal.abort()), { name: 'AbortError' });
+  assert.equal(openReference({ sessionId: 'A' }, { ref }), true);
+  assert.equal(openReference({ sessionId: 'A' }, { ref: invalid }), false);
+  h.dispose();
+});
+
 test('unload removes source, dictionaries, and all slot contributions', () => {
   const h = mount();
   assert.equal(h.slots.size, 2);

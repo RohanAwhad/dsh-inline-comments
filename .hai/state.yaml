@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: 1934561f-bfc1-4196-b70d-492d0ea40736
+  captured_through: f8da9a80-60f5-4c3b-ae59-77b808bc8006
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -110,6 +110,23 @@ evidence:
     type: direct_instruction
     source_ref: 06339060-96be-41db-9049-85f2111fecea
     quote: "Once the PR is merged, pull the latest origin main, update the plugin."
+  H14:
+    actor: human
+    type: direct_instruction
+    source_ref: a0a552c5-69c9-465a-bf14-5aeda46f46c5
+    quote: "So in the assistant response, whenever there's a link or uh something like a link, I do not see the add comment tooltip. If I have like a normal text, I can do it, but if there's a link, I cannot. I added a screenshot of how I just selected the a particular text which had a link to GitHub, but I was unable to add comment to it because the add comment tooltip didn't appear. Uh this is figure out like audit or like figure out what are the cases can this happen in. Uh Try to test it out if those cases if it still happens in those cases. Uh and then put all of this research and recon and problem on in a new GitHub issue."
+  A6:
+    actor: agent
+    type: proposal
+    source_ref: 1b92731e-86a3-41b4-ab66-e67f7058cde8
+    summary: "Issue #7 as filed: offer inline comments on selections containing rendered links in assistant responses and rendered Markdown, with the exact quote and existing source attribution. Root cause, 9-case matrix, receipts and reproductions: https://github.com/RohanAwhad/dsh-inline-comments/issues/7"
+  H15:
+    actor: human
+    type: explicit_selection
+    source_ref: f8da9a80-60f5-4c3b-ae59-77b808bc8006
+    quote: "seems like what i saw. /hai-checkpoint-intent  into a single intent"
+    proposal_ref: A6
+
 
 human_approved:
   intents:
@@ -175,6 +192,21 @@ human_approved:
         - id: INS-006
           statement: Once the PR is merged, pull the latest origin main and update the installed plugin.
           evidence: [H13]
+    - id: INT-004
+      scope: project
+      lifecycle: active
+      statement: Let users add inline comments to selections that include rendered links in assistant responses and rendered Markdown file previews.
+      evidence: [H14, A6, H15]
+      decisions:
+        - id: DEC-009
+          statement: In assistant responses and rendered Markdown previews, a selection that includes a rendered link offers Add comment with the exact native selected text and the existing source attribution (assistant message and sequence; filename only for rendered previews, with no invented line numbers).
+          evidence: [H14, A6, H15]
+        - id: DEC-010
+          statement: Treat a rendered link's text and its leading icon as part of the commentable passage, so the link glyph does not disqualify a genuine selection.
+          evidence: [A6, H15]
+        - id: DEC-011
+          statement: "Keep existing exclusions and behavior: interactive controls such as buttons and file-reference chips, form fields, images and media, code-block toolbars and other non-commentable content still do not offer Add comment; no regressions for plain assistant text, Code, Plain text, rendered Markdown, or sidebar previews."
+          evidence: [A6, H15]
 
 agent_context:
   research:
@@ -188,6 +220,11 @@ agent_context:
       basis: installed_renderer_inspection
       source_ref: e62246ad-79f1-45b6-b75f-9bd39a7f0616
       statement: "The installed viewer audit found eight file renderers. Rendered HTML selection stays in its preview frame; PDF and converted Office offer a selectable text layer but are outside the current file renderer allowlist. Rendered images expose no passage and worksheets select cell ranges. Full matrix and source trace: https://github.com/RohanAwhad/dsh-inline-comments/blob/7c1e18fe4e8e21823a90b84dc6cba7fcf645692a/docs/RESEARCH_dsh_sidebar_viewers.md"
+    - id: RES-003
+      intent_ids: [INT-004]
+      basis: installed_renderer_inspection
+      source_ref: 1b92731e-86a3-41b4-ab66-e67f7058cde8
+      statement: "The installed-build probe found DSH's shared MarkdownText renders every external link as an anchor with a leading inline <svg aria-hidden> icon (file references render as <button>), and the plugin's cleanRange rejects selections intersecting CONTROL, which includes svg. A selection spanning a link always intersects the icon: Chrome creates no selection for gestures starting on an <a href>. Removing the svg or selecting in-link text without the icon makes Add comment work. Affects assistant responses, rendered sidebar Markdown and web-search source links; 9-case matrix and receipts: https://github.com/RohanAwhad/dsh-inline-comments/issues/7"
   assumptions: []
   observations:
     - id: OBS-001
@@ -206,6 +243,10 @@ agent_context:
       intent_ids: [INT-003]
       source_ref: 1934561f-bfc1-4196-b70d-492d0ea40736
       statement: "Independent reviewers passed the INT-003 PDF/Office milestone on the sealed implementation: T-009 87/87, I-007 prior suites 4/7/5/4/18/6, I-006 8/8 on both rc.2 and rc.5 renderer pins with zero skips and seals unchanged. Evidence: logs/hai-build-loop/INT-003/reviewerA-gates.md and reviewer-i006-evidence.md."
+    - id: OBS-005
+      intent_ids: [INT-004]
+      source_ref: 1b92731e-86a3-41b4-ab66-e67f7058cde8
+      statement: "Filed GitHub issue #7 for selections containing rendered links: https://github.com/RohanAwhad/dsh-inline-comments/issues/7 (redacted screenshot, synthetic reproductions, probe and bare-page receipts)."
   unapproved_actions: []
 
 open_questions: []

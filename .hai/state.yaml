@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: 3b0fd429-36f3-461d-987a-b8c7445844cd
+  captured_through: e2146758-37c4-4bb5-9f12-a547ec30cfb8
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -68,6 +68,22 @@ evidence:
     type: direct_instruction
     source_ref: ed3d919d-616e-4fc7-a89c-f1513e9e2566
     quote: "I authorize all the live testing that you will have to do for final pass. Loop on tests and behavioural tests till you get them right. \nMake sure to run all behavioural tests from previous intent implementations and spec.md too.\nand make sure they are all green"
+  H8:
+    actor: human
+    type: direct_instruction
+    source_ref: 6c480ef3-99f8-4b65-9da8-3c89d317f484
+    quote: "Okay, so it works, but what I found is when I opened an HTML in the sidebar track, I was unable to like the add comment tooltip never appeared when I tried to like when I selected some sort of text on the in the HTML, like it was displayed as an HTML file because it was an HTML file. When I go to plain text, it can I can I see the add comment and when I show view it as a code, I can see the comment, but when I view it as an HTML, I can't see the add comment button. So, let's try to fix that. We will have to create an issue for it, but let's be thorough. What all uh viewers are present? I presume that there's a markdown viewer, we can view an image, you can view an HTML. Um I don't know what else you can view over there. So, figure out what else you can view, figure out where you can select the text and then uh create an issue, a single issue, uh and like figure out where you can add comment and where you cannot add comment, like currently, and let's try to fix that. Uh we'll create an issue for it. The screenshot for what I tested should be in desktop. So, get that, add that screenshot as well to the issue. Uh and yeah."
+  A4:
+    actor: agent
+    type: proposal
+    source_ref: e62246ad-79f1-45b6-b75f-9bd39a7f0616
+    summary: "Issue #5 as filed: support selectable text in rendered local HTML, text-bearing PDF, and converted Office previews, without weakening isolation. https://github.com/RohanAwhad/dsh-inline-comments/issues/5"
+  H9:
+    actor: human
+    type: explicit_selection
+    source_ref: d8ce1639-1f55-4bb7-8a85-65f4fd930579
+    quote: "checkpoint /hai-checkpoint-intent the whole issue as a single intent. dont start implementing yet."
+    proposal_ref: A4
 
 human_approved:
   intents:
@@ -99,6 +115,24 @@ human_approved:
         - id: INS-001
           statement: Run all behavioral tests from previous intent implementations and the current spec for the final INT-002 pass, fixing and rerunning until all are green. The live testing necessary for that final pass is authorized for this run.
           evidence: [H7]
+    - id: INT-003
+      scope: project
+      lifecycle: active
+      statement: Let users add inline comments to selectable text in rendered right-sidebar file previews, covering local HTML, text-bearing PDFs, and converted Office documents.
+      evidence: [H8, A4, H9]
+      decisions:
+        - id: DEC-005
+          statement: In rendered local HTML, show one Add comment action near a genuine user selection, including selections spanning inline formatting, in both static and interactive preview modes. Preserve each mode's isolation, do not require scripts in static previews, and do not let page scripts create comments on their own.
+          evidence: [H8, A4, H9]
+        - id: DEC-006
+          statement: Support selectable text in ready PDF and successfully converted Office previews. Keep loading or failed previews, pages without selectable text, image and SVG renderings, spreadsheet cell ranges, and Browser, Terminal, Plan, and Changes Review content outside this file-preview scope.
+          evidence: [A4, H9]
+        - id: DEC-007
+          statement: Preserve the exact selected quote and original filename when safe in the existing editor and sent message, without inventing source line numbers. Only saving adds one native-style draft chip to the owning conversation. Selection alone must not write or send anything. Do not add a panel.
+          evidence: [A4, H9]
+        - id: DEC-008
+          statement: Preserve Code, Plain text, rendered Markdown, and assistant reply commenting. Support the active docked preview and visible floating preview. Clearing the selection or changing the file, mode, tab, or session dismisses pending Add; hidden, stale, or unrelated selections cannot create comments.
+          evidence: [A4, H9]
 
 agent_context:
   research:
@@ -107,12 +141,21 @@ agent_context:
       basis: source_inspection
       source_ref: c8b5cded-2677-499f-9abc-194a9e1c31bb
       statement: Sidebar selections are associated with their preview, but sent comments carry the quote and note without the source file or line numbers.
+    - id: RES-002
+      intent_ids: [INT-003]
+      basis: installed_renderer_inspection
+      source_ref: e62246ad-79f1-45b6-b75f-9bd39a7f0616
+      statement: "The installed viewer audit found eight file renderers. Rendered HTML selection stays in its preview frame; PDF and converted Office offer a selectable text layer but are outside the current file renderer allowlist. Rendered images expose no passage and worksheets select cell ranges. Full matrix and source trace: https://github.com/RohanAwhad/dsh-inline-comments/blob/7c1e18fe4e8e21823a90b84dc6cba7fcf645692a/docs/RESEARCH_dsh_sidebar_viewers.md"
   assumptions: []
   observations:
     - id: OBS-001
       intent_ids: [INT-002]
       source_ref: f1c740ef-1f45-4d3e-9b2e-a71045fd02ee
       statement: "The agreed scope was filed as GitHub issue #3: https://github.com/RohanAwhad/dsh-inline-comments/issues/3"
+    - id: OBS-002
+      intent_ids: [INT-003]
+      source_ref: e62246ad-79f1-45b6-b75f-9bd39a7f0616
+      statement: "Filed one GitHub issue #5 with the viewer matrix, a redacted Desktop screenshot, and an isolated browser reproduction. The installed plugin reproduced the missing HTML tooltip in both frame modes in the fixture; the full PDF and Office viewers were not tested live. https://github.com/RohanAwhad/dsh-inline-comments/issues/5"
   unapproved_actions: []
 
 open_questions: []

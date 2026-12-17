@@ -45,3 +45,7 @@
 - M2: sidebar selections now retain the original file and reliable source lines through save, restore, edit, and normal message serialization. Rendered Markdown uses the filename only. The source appears in the existing editor, with no new panel or change to composer chips.
 - Final independent PASS: 77/77 full-suite tests, 4/4 codec cases, 7/7 current browser cases, and all four archived INT-001 suites (5/4/18/6), with zero skips on the same sealed build. See the [integration evidence](logs/hai-build-loop/INT-002-M2-integration.md). No live DSH or model call was needed; the installed checkout was unchanged. The [publication tooling note](logs/hai-build-loop/M1-publication-environment.md) records the separate incidental npm probe.
 - PR #4 review: use the preview header's stable PathLabel markers instead of its generated CSS class. A renamed or unstyled header still vetoes a conflicting relative path; document-body labels cannot. Rebuilt and reran 78 plugin tests, 4 codec cases, 7 browser cases, and all four prior behavioral suites; zero skips.
+
+## 2026-12-17 — Rendered sidebar comments intent
+
+- Checkpointed [issue #5](https://github.com/RohanAwhad/dsh-inline-comments/issues/5) as one active intent, [`INT-003`](.hai/state.yaml#L118-L135): selectable HTML, PDF, and converted Office passages, preserving HTML isolation, exact quote and filename, and the existing draft flow. Validated the state and kept the viewer audit as supporting context. Implementation did not start.

@@ -1,0 +1,27 @@
+{
+  "plain-span": {
+    "dblclick": "second",
+    "drag-word": "second",
+    "drag-from-before": "Lead second"
+  },
+  "anchor-svg-onclick": {
+    "dblclick": "",
+    "drag-word": "",
+    "drag-from-before": "Lead second"
+  },
+  "anchor-svg": {
+    "dblclick": "",
+    "drag-word": "",
+    "drag-from-before": "Lead second"
+  },
+  "anchor-nosvg": {
+    "dblclick": "",
+    "drag-word": "",
+    "drag-from-before": "Lead second"
+  },
+  "anchor-nohref": {
+    "dblclick": "second",
+    "drag-word": "second",
+    "drag-from-before": "Lead second"
+  }
+}

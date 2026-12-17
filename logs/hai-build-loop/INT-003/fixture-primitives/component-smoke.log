@@ -1,0 +1,15 @@
+browser 159.0.8154.60 node v24.1.0
+{"pin":"rc2","loading":[true,true],"office":"pending, failed, retry, ready","textSpans":["Choose"," ","second"," ","phrase now."],"nativeQuote":"second phrase","imagePixel":[255,0,0,255],"scanSpans":[],"pdfFailure":"failed: Invalid PDF structure.\nretry","originalOffice":"dsh-resource://file/session/fixture-session/notes/Original%20brief.docx","workers":["blob:","blob:","blob:","blob:"],"routes":["https://int003-preview.invalid/"],"unexpected":[],"errors":[],"messages":[["warning","Warning: Indexing all PDF objects"]]}
+▶ component feasibility only (no plugin)
+  ✔ rc2 (3350.594833ms)
+{"pin":"rc5","loading":[true,true],"office":"pending, failed, retry, ready","textSpans":["Choose"," ","second"," ","phrase now."],"nativeQuote":"second phrase","imagePixel":[255,0,0,255],"scanSpans":[],"pdfFailure":"failed: Invalid PDF structure.\nretry","originalOffice":"dsh-resource://file/session/fixture-session/notes/Original%20brief.docx","workers":["blob:","blob:","blob:","blob:"],"routes":["https://int003-preview.invalid/"],"unexpected":[],"errors":[],"messages":[["warning","Warning: Indexing all PDF objects"]]}
+  ✔ rc5 (2321.334167ms)
+✔ component feasibility only (no plugin) (7338.360084ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7342.2695

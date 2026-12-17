@@ -81,7 +81,7 @@ function rootedPath(path) {
   if (anchor) return { anchor, segments: value.slice(anchor.length).split("/"), safeAnchor: true };
 }
 var startsWithParts = (parts, prefix) => prefix.every((part, i) => parts[i] === part);
-function resolveFileLabel(resource, destinationSessionId, cwdOfResourceSession, headerPath2) {
+function addressedFile(resource) {
   if (!resource?.startsWith(PREFIX)) return;
   const components = resource.slice(PREFIX.length).split(/[?#]/, 1)[0].split("/").map(decodeSegment);
   if (components.length < 2 || !components.every((part) => part !== void 0)) return;
@@ -91,7 +91,15 @@ function resolveFileLabel(resource, destinationSessionId, cwdOfResourceSession, 
   const segments = absolute?.segments ?? decoded;
   const basename = segments.at(-1);
   if (!basename || !safeSegment(basename)) return;
-  const filename = { kind: "filename", value: basename };
+  return { sessionId, absolute, segments, filename: { kind: "filename", value: basename } };
+}
+function resolveFilename(resource) {
+  return addressedFile(resource)?.filename;
+}
+function resolveFileLabel(resource, destinationSessionId, cwdOfResourceSession, headerPath2) {
+  const addressed = addressedFile(resource);
+  if (!addressed) return;
+  const { sessionId, absolute, segments, filename } = addressed;
   const parts = cleanSegments(segments);
   if (!parts || absolute?.safeAnchor === false) return filename;
   const cwd = rootedPath(cwdOfResourceSession(sessionId) ?? "");
@@ -113,7 +121,9 @@ function isSidebarLocation(value) {
   const { renderer, file } = value;
   if (!file || typeof file !== "object" || !("kind" in file) || !("value" in file) || typeof file.value !== "string") return false;
   const lines = "lines" in value ? value.lines : void 0;
-  if (renderer === "markdown") return file.kind === "filename" && lines === void 0 && safeSegment(file.value);
+  if (renderer === "markdown" || renderer === "pdf" || renderer === "office") {
+    return file.kind === "filename" && lines === void 0 && safeSegment(file.value);
+  }
   if (renderer !== "code" && renderer !== "text") return false;
   if (file.kind === "filename" ? !safeSegment(file.value) : file.kind !== "workspace-relative" || !file.value.split("/").every(safeSegment)) return false;
   return lines === void 0 || lines !== null && typeof lines === "object" && "first" in lines && "last" in lines && typeof lines.first === "number" && typeof lines.last === "number" && Number.isSafeInteger(lines.first) && Number.isSafeInteger(lines.last) && lines.first >= 1 && lines.first <= lines.last;
@@ -145,7 +155,7 @@ var unescapeXml = (value) => value.replace(ENTITY, (entity) => ({
   "&#13;": "\r",
   "&#9;": "	"
 })[entity]);
-var PATTERN = '<dsh-(response|sidebar)-comment version="([12])" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*(?:<source renderer="(code|text|markdown)" file-kind="(workspace-relative|filename)"(?: first-line="([0-9]+)" last-line="([0-9]+)")?>([^<]*)<\\/source>\\s*)?<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
+var PATTERN = '<dsh-(response|sidebar)-comment version="([12])" id="([^"<>]+)" session-id="([^"<>]+)"(?: message-id="([^"<>]+)" seq="([0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)")?>\\s*(?:<source renderer="(code|text|markdown|pdf|office)" file-kind="(workspace-relative|filename)"(?: first-line="([0-9]+)" last-line="([0-9]+)")?>([^<]*)<\\/source>\\s*)?<quote>([^<]*)<\\/quote>\\s*<comment>([^<]*)<\\/comment>\\s*<\\/dsh-\\1-comment>';
 var validSeq = (seq) => Number.isFinite(seq) && seq >= 0 && seq <= Number.MAX_SAFE_INTEGER;
 function serializeComment(note) {
   const sidebar2 = note.origin === "sidebar";
@@ -323,13 +333,22 @@ function demoteComments(bridge, insertText) {
 
 // src/selection.ts
 var CONVERSATION = "[data-conversation-content][data-conversation-session]";
-var RENDERER = "[data-document-markdown],[data-code-preview],[data-textpreview-plain]";
+var PDF = "[data-pdf-preview]";
+var RENDERER = `[data-document-markdown],[data-code-preview],[data-textpreview-plain],${PDF}`;
 var CODE_SURFACE = "[data-code-block-content] pre code";
 var TAB = "[data-sidebar-right-tab][data-sidebar-right-occurrence]";
 var PANE = "[data-dockkit-pane],[data-dockkit-float]";
 var OWNER = `${RENDERER},[data-textpreview-body],[data-document-preview],${TAB},${PANE},[data-sidebar-right-panel],[data-sidebar-right-session],[data-rightbar-col]`;
 var CONTROL = 'button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="tab"],[role="toolbar"],[role="textbox"],[role="status"],[data-dockkit-float-title],[data-code-block-banner],[data-inline-comments-ui],iframe,object,embed,img,svg,canvas,video,audio';
 var PREVIEW = "@deepseek-ai/dsh-client-ui-sidebar-documentpreview/";
+var PDF_PAGE = "[data-pdf-page]";
+var PDF_TEXT = "[data-pdf-text]";
+var ZOOM_FRAME = "[data-document-zoom-frame]";
+var ZOOM_PORT = "[data-document-zoom-scrollport]";
+var ZOOM_SURFACE = "[data-document-zoom-surface]";
+var PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[data-textpreview-meta-failed]';
+var PDF_SENTINEL = "div.endOfContent:empty";
+var PDF_WRAPPER = "span.markedContent";
 function concealed(el, collapsedPanel) {
   if (el.matches("[hidden],[inert]") || el !== collapsedPanel && el.getAttribute("aria-hidden") === "true") return true;
   const style = getComputedStyle(el);
@@ -413,8 +432,9 @@ function sidebar(start, end, room) {
   const { sidebarRightTab: id, sidebarRightOccurrence: occurrence } = tab.dataset;
   if (!id || !occurrence || heads.length !== 1 || !title || title.dataset.sidebarRightTab !== id || title.dataset.sidebarRightOccurrence !== occurrence || !float && heads[0].dataset.dockkitTab !== id || pane.dataset.dockkitContent !== void 0 && pane.dataset.dockkitContent !== id || !visible(title, collapsedPanel)) return;
   const plain = renderer.hasAttribute("data-textpreview-plain"), code = renderer.hasAttribute("data-code-preview");
-  const kind = plain ? "text" : code ? "code" : "markdown";
-  if (preview.dataset.documentPreview !== PREVIEW + kind) return;
+  const selected = preview.dataset.documentPreview;
+  const kind = renderer.matches(PDF) ? selected === PREVIEW + "office" ? "office" : "pdf" : plain ? "text" : code ? "code" : "markdown";
+  if (selected !== PREVIEW + kind) return;
   const surface = code ? start.closest(CODE_SURFACE) : renderer;
   if (!surface || !renderer.contains(surface) || !surface.contains(end)) return;
   return {
@@ -422,9 +442,122 @@ function sidebar(start, end, room) {
     root: renderer,
     surface,
     owner: preview,
+    body,
+    pane,
+    title,
     collapsedPanel,
     version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl])
   };
+}
+var emptyNode = (node) => node.nodeType === Node.COMMENT_NODE || node.nodeType === Node.TEXT_NODE && !node.nodeValue;
+var onlyRangeChildren = (range, parent, ...allowed) => [...parent.childNodes].every((node) => emptyNode(node) || node instanceof Element && allowed.includes(node) || !range.intersectsNode(node));
+function pdfPage(range, page) {
+  if (page.matches(`${OWNER},${CONTROL}`)) return;
+  if (onlyRangeChildren(range, page)) return null;
+  const surface = page.firstElementChild, canvas = surface?.firstElementChild, overlay = canvas?.nextElementSibling;
+  const layer = overlay?.firstElementChild;
+  if (!(surface instanceof HTMLElement) || !surface.matches(ZOOM_SURFACE) || !onlyRangeChildren(range, page, surface) || !canvas?.matches("canvas") || canvas.hasChildNodes() || !overlay?.matches(PDF_TEXT) || surface.childElementCount !== 2 || !(layer instanceof HTMLElement) || !layer.matches(".textLayer") || overlay.childElementCount !== 1 || !onlyRangeChildren(range, surface, canvas, overlay) || !onlyRangeChildren(range, overlay, layer) || [surface, overlay, layer].some((el) => el.matches(`${OWNER},${CONTROL}`))) return;
+  const glyphs = [];
+  const walker = layer.ownerDocument.createTreeWalker(layer, NodeFilter.SHOW_ALL, {
+    acceptNode: (node) => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (emptyNode(node)) continue;
+    if (node instanceof Text) {
+      const from = node === range.startContainer ? range.startOffset : 0;
+      const to = node === range.endContainer ? range.endOffset : node.length;
+      if (from >= to) continue;
+      const span = node.parentElement;
+      if (!span.matches('span[role="presentation"]:not(.markedContent)') || span.childNodes.length !== 1 || getComputedStyle(span).userSelect === "none") return;
+      glyphs.push({ text: node, from, to });
+    } else if (!(node instanceof HTMLElement) || node.matches(`${OWNER},${CONTROL},${PDF_PAGE},${PDF_TEXT},${ZOOM_FRAME},${ZOOM_PORT},${ZOOM_SURFACE}`) || !(node.parentElement === layer || node.parentElement?.matches(PDF_WRAPPER)) || !(node.matches(`${PDF_WRAPPER},${PDF_SENTINEL},br[role="presentation"]:empty`) || node.matches('span[role="presentation"]') && node.childNodes.length === 1 && node.firstChild instanceof Text)) return;
+  }
+  if (!glyphs.length) return null;
+  const sentinels = layer.querySelectorAll(".endOfContent");
+  if (page.childElementCount !== 1 || page.querySelector(PDF_STATUS) || page.querySelectorAll(".textLayer").length !== 1 || page.querySelectorAll(PDF_TEXT).length !== 1 || page.querySelectorAll(ZOOM_SURFACE).length !== 1 || sentinels.length !== 1 || !sentinels[0].matches(PDF_SENTINEL) || !(sentinels[0].parentElement === layer || sentinels[0].parentElement?.matches(PDF_WRAPPER))) return;
+  return { surface, layer, glyphs };
+}
+function clipRect(a, b, x = true, y = true) {
+  return {
+    left: x ? Math.max(a.left, b.left) : a.left,
+    right: x ? Math.min(a.right, b.right) : a.right,
+    top: y ? Math.max(a.top, b.top) : a.top,
+    bottom: y ? Math.min(a.bottom, b.bottom) : a.bottom
+  };
+}
+var rectValues = ({ left, top, right, bottom }) => [left, top, right, bottom];
+var hasArea = (r) => r.right > r.left && r.bottom > r.top && rectValues(r).every(Number.isFinite);
+function clientRect(el) {
+  const { left, top, width, height } = el.getBoundingClientRect();
+  const x = el.offsetWidth ? width / el.offsetWidth : 0, y = el.offsetHeight ? height / el.offsetHeight : 0;
+  const l = left + el.clientLeft * x, t = top + el.clientTop * y;
+  return { left: l, top: t, right: l + el.clientWidth * x, bottom: t + el.clientHeight * y };
+}
+function pdfSelection(range, passage, room) {
+  const { root, body, owner, pane, title, collapsedPanel } = passage;
+  const port = root.parentElement, frame = port?.parentElement;
+  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || body.parentElement !== owner || owner.querySelectorAll(":scope > [data-textpreview-body]").length !== 1 || (passage.renderer === "pdf" ? frame.parentElement !== body : frame.parentElement?.parentElement !== body) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
+  const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue("--document-zoom"));
+  if (mode !== "fit-width" && mode !== "fixed" || !Number.isFinite(zoom) || zoom <= 0) return;
+  const pages = [], nodes = /* @__PURE__ */ new Set();
+  const track = (el) => {
+    for (let parent = el; parent && !nodes.has(parent); parent = parent.parentElement) nodes.add(parent);
+  };
+  track(title);
+  track(room);
+  const portBox = clientRect(port), paneBox = clientRect(pane);
+  if (!hasArea(portBox) || !hasArea(paneBox)) return;
+  const paneClip = clipRect(clipRect({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }, portBox), paneBox);
+  const layout = [mode, zoom, innerWidth, innerHeight, port.scrollLeft, port.scrollTop, ...rectValues(portBox), ...rectValues(paneBox)];
+  const numbers = /* @__PURE__ */ new Map();
+  for (const page of root.querySelectorAll(PDF_PAGE)) {
+    const number = page.dataset.pdfPage;
+    numbers.set(number, (numbers.get(number) ?? 0) + 1);
+  }
+  const slice = root.ownerDocument.createRange();
+  let previous, anchor;
+  for (const page of root.childNodes) {
+    if (emptyNode(page) || !range.intersectsNode(page)) continue;
+    if (!(page instanceof HTMLElement) || !page.matches(PDF_PAGE)) return;
+    const selected = pdfPage(range, page);
+    if (selected === void 0) return;
+    if (!selected) {
+      if (!page.contains(range.startContainer) && !page.contains(range.endContainer)) return;
+      continue;
+    }
+    const number = positiveLine(page.dataset.pdfPage);
+    if (number === void 0 || numbers.get(String(number)) !== 1 || previous !== void 0 && number !== previous + 1) return;
+    previous = number;
+    pages.push(page);
+    const { layer, surface, glyphs } = selected;
+    if (!visible(layer, collapsedPanel)) return;
+    const box = surface.getBoundingClientRect();
+    if (!hasArea(box)) return;
+    layout.push(number, ...rectValues(box));
+    for (const { text, from, to } of glyphs) {
+      let clip = clipRect(paneClip, box);
+      const span = text.parentElement;
+      for (let el = span; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (el !== collapsedPanel && concealed(el, collapsedPanel)) return;
+        const x = style.overflowX !== "visible", y = style.overflowY !== "visible";
+        if ((x || y) && style.display !== "contents") clip = clipRect(clip, clientRect(el), x, y);
+        if (style.position === "fixed") break;
+      }
+      track(span);
+      nodes.add(text);
+      layout.push(from, to, text.data.slice(from, to), ...rectValues(clip));
+      slice.setStart(text, from);
+      slice.setEnd(text, to);
+      for (const rect of slice.getClientRects()) {
+        if (!hasArea(rect)) continue;
+        layout.push(...rectValues(rect));
+        const fragment = clipRect(clip, rect);
+        if (!anchor && hasArea(fragment)) anchor = fragment;
+      }
+    }
+  }
+  if (anchor) return { anchor, pdf: { body, root, pages, nodes: [...nodes], layout } };
 }
 var textOf = (node) => node instanceof Element || node.nodeType === Node.TEXT_NODE ? node.textContent ?? "" : "";
 function selectedTextSpan(surface, range, length) {
@@ -496,6 +629,10 @@ function headerPath(owner) {
 }
 function resolveSidebarLocation(passage, range, length, destinationSessionId, cwdOfResourceSession) {
   const { owner, renderer, surface } = passage;
+  if (renderer === "pdf" || renderer === "office") {
+    const file2 = resolveFilename(owner.dataset.textpreviewUrl);
+    return file2 && { renderer, file: file2 };
+  }
   const file = resolveFileLabel(owner.dataset.textpreviewUrl, destinationSessionId, cwdOfResourceSession, headerPath(owner));
   if (!file) return;
   if (renderer === "markdown") return { renderer, file: { kind: "filename", value: file.value.slice(file.value.lastIndexOf("/") + 1) } };
@@ -503,13 +640,34 @@ function resolveSidebarLocation(passage, range, length, destinationSessionId, cw
   const lines = renderer === "code" ? codeLines(passage, span) : plainLines(surface, span);
   return lines ? { renderer, file, lines } : { renderer, file };
 }
+function pdfRootOf(range) {
+  const common = elementOf(range.commonAncestorContainer);
+  return common?.closest(PDF) ?? (common?.matches(ZOOM_PORT) ? common.querySelector(`:scope > ${PDF}`) : void 0);
+}
+function rangeBounds(range) {
+  const { startContainer, startOffset, endContainer, endOffset } = range;
+  const withoutSentinel = (node, offset) => node instanceof HTMLElement && node.matches(`.textLayer,${PDF_WRAPPER}`) && node.closest(".textLayer")?.parentElement?.matches(PDF_TEXT) && node.closest(PDF) ? offset - [...node.children].filter((child) => child.matches(PDF_SENTINEL) && [...node.childNodes].indexOf(child) < offset).length : offset;
+  return { startContainer, startOffset: withoutSentinel(startContainer, startOffset), endContainer, endOffset: withoutSentinel(endContainer, endOffset) };
+}
 function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => void 0) {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
+  if (!startContainer.isConnected || !endContainer.isConnected || startContainer.ownerDocument !== room.ownerDocument || endContainer.ownerDocument !== room.ownerDocument) return;
+  const bounds = rangeBounds(range), pdfRoot = pdfRootOf(range);
+  if (pdfRoot) {
+    const passage2 = sidebar(pdfRoot, pdfRoot, room);
+    if (!passage2) return;
+    const rendered = pdfSelection(range, passage2, room);
+    if (!rendered) return;
+    const quote2 = selection.toString();
+    if (!quote2.trim()) return;
+    const location2 = resolveSidebarLocation(passage2, range, quote2.length, room.dataset.conversationSession, cwdOfResourceSession);
+    const source2 = location2 ? { origin: "sidebar", location: location2 } : { origin: "sidebar" };
+    return { source: source2, quote: quote2, owner: passage2.owner, version: passage2.version, bounds, ...rendered };
+  }
   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
-  const bounds = { startContainer, startOffset, endContainer, endOffset };
   const anchor = visibleAnchor(range, elementOf(range.commonAncestorContainer) ?? start);
   if (!anchor || anchor.right <= anchor.left || anchor.bottom <= anchor.top) return;
   const row = start.closest("[data-chat-flow-kind]");
@@ -522,7 +680,7 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
     return;
   }
   const passage = sidebar(start, end, room);
-  if (!passage || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel)) return;
+  if (!passage || passage.renderer === "pdf" || passage.renderer === "office" || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel)) return;
   const quote = passage.renderer === "markdown" ? selection.toString() : range.toString();
   if (!quote.trim()) return;
   const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession, cwdOfResourceSession);
@@ -536,19 +694,43 @@ function sameLocation(a, b) {
   const left = "origin" in a ? a.location : void 0, right = "origin" in b ? b.location : void 0;
   return left === right || !!left && !!right && left.renderer === right.renderer && left.file.kind === right.file.kind && left.file.value === right.file.value && left.lines?.first === right.lines?.first && left.lines?.last === right.lines?.last;
 }
+var sameItems = (a, b) => a.length === b.length && a.every((value, i) => value === b[i]);
 function sameSelection(a, b) {
-  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source) && (a.pdf === b.pdf || !!a.pdf && !!b.pdf && sameItems(a.pdf.nodes, b.pdf.nodes) && sameItems(a.pdf.layout, b.pdf.layout)) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+}
+var VIEW_ATTR = /^(?:style|class|role|hidden|inert|aria-hidden|aria-selected|data-(?:main-rotation|conversation-.+|sidebar-right-.+|dockkit-.+|document-(?:preview|zoom-.+)|pdf-.+|textpreview-(?:body|url|state|(?:meta-)?failed)))$/;
+function invalidatedPdf(candidate, records) {
+  const pdf = candidate.pdf;
+  if (!pdf || !records.length) return false;
+  const tracked = new Set(pdf.nodes);
+  const statusArea = (node) => pdf.body.contains(node) && !pdf.root.contains(node) || pdf.pages.some((page) => page.contains(node));
+  return records.some((record) => {
+    const { target, oldValue, attributeName } = record;
+    if (record.type === "characterData") return tracked.has(target) && oldValue !== target.nodeValue;
+    if (record.type === "childList") {
+      return [...record.removedNodes].some((node) => tracked.has(node)) || statusArea(target) && [...record.addedNodes, ...record.removedNodes].some((node) => node instanceof Element && (node.matches(PDF_STATUS) || node.querySelector(PDF_STATUS)));
+    }
+    if (!(target instanceof Element) || !attributeName || !VIEW_ATTR.test(attributeName)) return false;
+    const current = target.getAttribute(attributeName);
+    if (oldValue === current) return false;
+    if (!tracked.has(target)) return statusArea(target) && (target.matches(PDF_STATUS) || attributeName === "role" && (oldValue === "alert" || oldValue === "status") || attributeName === "data-textpreview-failed" || attributeName === "data-textpreview-meta-failed");
+    if (attributeName === "class" && target.matches(".textLayer")) {
+      const withoutSelecting = (value) => value?.split(/\s+/).filter((name) => name !== "selecting").join(" ");
+      return withoutSelecting(oldValue) !== withoutSelecting(current);
+    }
+    return true;
+  });
 }
 function observeSelection(change, dismiss) {
   const rangeOf = (s) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : void 0;
-  const snapshot = (r) => r && { startContainer: r.startContainer, startOffset: r.startOffset, endContainer: r.endContainer, endOffset: r.endOffset };
+  const snapshot = (r) => r && rangeBounds(r);
   const inPopup = (e) => e.target instanceof Element && e.target.closest("[data-inline-comments-ui]");
   let seen = snapshot(rangeOf(document.getSelection()));
   let pressed, started;
   const sample = (from, freshStart) => {
-    const selection = document.getSelection(), range = rangeOf(selection);
-    const changed = !sameBounds(seen, range);
-    seen = snapshot(range);
+    const selection = document.getSelection(), range = rangeOf(selection), bounds = snapshot(range);
+    const changed = !sameBounds(seen, bounds);
+    seen = bounds;
     if ((!from || range?.intersectsNode(from)) && (changed || freshStart && range?.intersectsNode(freshStart))) change(selection);
   };
   const nativeChange = () => {
@@ -725,11 +907,11 @@ function CommentEditor({ popup, store, t }) {
     /* @__PURE__ */ React.createElement("div", { className: "dic-footer" }, /* @__PURE__ */ React.createElement("span", { className: "dic-hint" }, t("hint")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "dic-button", onClick: () => store.set(void 0) }, t("cancel")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "dic-button dic-primary", disabled: !text.trim(), onClick: save }, t(popup.target ? "save" : "add")))
   ));
 }
-function SelectionButton({ popup, store, t }) {
+function SelectionButton({ popup, store, t, pendingRecords }) {
   const position = usePopupPosition(popup.anchor);
   return /* @__PURE__ */ React.createElement("div", { ...position, className: "dic-selection", popover: "manual", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", onMouseDown: (event) => event.preventDefault(), onClick: () => {
     if (store.getSnapshot() !== popup) return;
-    if (!popup.selection?.current()) {
+    if (!popup.selection?.current(pendingRecords())) {
       store.set(void 0);
       return;
     }
@@ -738,23 +920,35 @@ function SelectionButton({ popup, store, t }) {
 }
 function Overlay({ store, t }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const pending = React.useRef(null);
   React.useLayoutEffect(() => {
     if (!popup) return;
-    const verify = () => {
-      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current() : popup.destination())) store.set(void 0);
+    const verify = (records) => {
+      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current(records) : popup.destination())) store.set(void 0);
     };
     const observer = new MutationObserver((records) => {
-      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest("[data-inline-comments-ui]"))) verify();
+      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest("[data-inline-comments-ui]"))) verify(records);
     });
-    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    const history = !!popup.selection?.candidate.pdf;
+    observer.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+      attributeOldValue: history,
+      characterDataOldValue: history
+    });
+    pending.current = observer;
+    const resized = () => verify(observer.takeRecords());
     verify();
-    window.addEventListener("resize", verify);
+    window.addEventListener("resize", resized);
     return () => {
+      pending.current = null;
       observer.disconnect();
-      window.removeEventListener("resize", verify);
+      window.removeEventListener("resize", resized);
     };
   }, [popup, store]);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t, pendingRecords: () => pending.current?.takeRecords() ?? [] }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
 }
 function CommentsDock({ ctx, store, lifetime, ...props }) {
   const { sessionId, inputActions } = props;
@@ -806,7 +1000,7 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
         bridge,
         anchor: candidate.anchor,
         destination,
-        selection: { candidate, current: () => sameSelection(candidate, read(window.getSelection())) },
+        selection: { candidate, current: (records = []) => !invalidatedPdf(candidate, records) && sameSelection(candidate, read(window.getSelection())) },
         note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: "" }
       });
     }, () => {

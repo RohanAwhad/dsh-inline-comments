@@ -1,0 +1,27 @@
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-003-rendered-sidebar-comments",
+  "branch": "hai/INT-003-rendered-sidebar-comments",
+  "base_commit": "51c4a84545f38abc6ae93d4e622ce584dbe05f1c",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "e0e44662591fa224232113cb3f8bf7d92698212a64c8bce31aa97870a855edcb",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "e0e44662591fa224232113cb3f8bf7d92698212a64c8bce31aa97870a855edcb",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}

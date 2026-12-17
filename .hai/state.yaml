@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: e2146758-37c4-4bb5-9f12-a547ec30cfb8
+  captured_through: 1934561f-bfc1-4196-b70d-492d0ea40736
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -84,6 +84,32 @@ evidence:
     source_ref: d8ce1639-1f55-4bb7-8a85-65f4fd930579
     quote: "checkpoint /hai-checkpoint-intent the whole issue as a single intent. dont start implementing yet."
     proposal_ref: A4
+  A5:
+    actor: agent
+    type: proposal
+    source_ref: 75f233aa-a31b-43f3-8705-c04db5ae667d
+    summary: Choose between waiting for a supported HTML preview selection capability and implementing PDF and Office first while leaving HTML pending.
+  H10:
+    actor: human
+    type: explicit_selection
+    source_ref: dd3189a8-89e7-4f2b-9f78-eb4d36d83ea0
+    quote: "Do PDF and Office first. Uh mention that we cannot do HTML because like DSH capability is not supported. Uh and then create a new issue on GitHub for HTML. You can link back to the current issue and everything like figure out how to do that, but just to track that HTML is not yet supported, create a GitHub issue. And this will be raised in code review by the code review agent. So, make sure to like whenever you raise a PR in future uh to mention this capability is not supported, that's why we are not doing HTML like or something like that. And then link to the issue and stuff."
+    proposal_ref: A5
+  H11:
+    actor: human
+    type: direct_instruction
+    source_ref: 959d6eb1-020c-48e6-9f9f-b37cb81df1bd
+    quote: "Live testing is authorized. Test all the behaviors from this intent and previous intents based on the spec MD and everything. Um Make sure all tests are green. Integration, unit, and behavioral tests. Loop till you make them green."
+  H12:
+    actor: human
+    type: direct_instruction
+    source_ref: 3e0e83df-2782-4bd8-b54d-dd804bc8dce3
+    quote: "And once your once all the tests are green, please a PR using the draft PR workflow skill."
+  H13:
+    actor: human
+    type: direct_instruction
+    source_ref: 06339060-96be-41db-9049-85f2111fecea
+    quote: "Once the PR is merged, pull the latest origin main, update the plugin."
 
 human_approved:
   intents:
@@ -133,6 +159,22 @@ human_approved:
         - id: DEC-008
           statement: Preserve Code, Plain text, rendered Markdown, and assistant reply commenting. Support the active docked preview and visible floating preview. Clearing the selection or changing the file, mode, tab, or session dismisses pending Add; hidden, stale, or unrelated selections cannot create comments.
           evidence: [A4, H9]
+      instructions:
+        - id: INS-002
+          statement: "Implement DEC-006–008 for selectable text in ready PDF and converted Office previews first. Keep DEC-005 and INT-003 open for rendered HTML in GitHub issue #6; do not change preview isolation or claim INT-003 complete from this milestone."
+          evidence: [A5, H10]
+        - id: INS-003
+          statement: In any PR for the INT-003 PDF/Office delivery, explicitly explain that rendered HTML remains unsupported because shipped DSH provides no supported selection capability for its isolated previews. Link the HTML follow-up at https://github.com/RohanAwhad/dsh-inline-comments/issues/6.
+          evidence: [H10]
+        - id: INS-004
+          statement: Run all unit, integration, and behavioral tests for INT-003 and previous intents according to spec.md, looping until all are green. The live testing necessary for that final pass is authorized for this run.
+          evidence: [H11]
+        - id: INS-005
+          statement: Once all tests are green, open a PR using the draft-pr-workflow skill.
+          evidence: [H12]
+        - id: INS-006
+          statement: Once the PR is merged, pull the latest origin main and update the installed plugin.
+          evidence: [H13]
 
 agent_context:
   research:
@@ -156,6 +198,14 @@ agent_context:
       intent_ids: [INT-003]
       source_ref: e62246ad-79f1-45b6-b75f-9bd39a7f0616
       statement: "Filed one GitHub issue #5 with the viewer matrix, a redacted Desktop screenshot, and an isolated browser reproduction. The installed plugin reproduced the missing HTML tooltip in both frame modes in the fixture; the full PDF and Office viewers were not tested live. https://github.com/RohanAwhad/dsh-inline-comments/issues/5"
+    - id: OBS-003
+      intent_ids: [INT-003]
+      source_ref: 1c69d7ba-8c01-4264-b527-cd1ab0b72e4a
+      statement: "Opened the separate rendered HTML tracker at https://github.com/RohanAwhad/dsh-inline-comments/issues/6 and linked it from the PDF/Office milestone issue #5, preserving the original HTML report and viewer audit."
+    - id: OBS-004
+      intent_ids: [INT-003]
+      source_ref: 1934561f-bfc1-4196-b70d-492d0ea40736
+      statement: "Independent reviewers passed the INT-003 PDF/Office milestone on the sealed implementation: T-009 87/87, I-007 prior suites 4/7/5/4/18/6, I-006 8/8 on both rc.2 and rc.5 renderer pins with zero skips and seals unchanged. Evidence: logs/hai-build-loop/INT-003/reviewerA-gates.md and reviewer-i006-evidence.md."
   unapproved_actions: []
 
 open_questions: []

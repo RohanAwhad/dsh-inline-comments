@@ -4,15 +4,15 @@ Quote a passage from an assistant response or the right-hand document preview, a
 
 ## Usage
 
-1. Highlight text in a completed assistant response, or open a file in the right sidebar and highlight a passage in its **Markdown, code, or plain-text preview**. Choose **Add comment** near the highlight.
+1. Highlight text in a completed assistant response, or select a passage in a right-sidebar **Markdown, code, plain-text, PDF, or converted Office** preview. PDF and Office pages must have selectable text. Choose **Add comment** near the highlight.
 2. Write a comment, then choose **Add comment**. `Ctrl/Cmd + Enter` also saves; `Escape` cancels.
 3. Repeat for other passages. Each saved comment appears as a chip in the message box.
 4. Click a chip to edit its comment. To remove it, place the cursor just after the chip and press **Backspace** (⌫ on Mac), or just before it and press **Delete** (forward delete). You can type general feedback alongside the chips.
 5. Press the normal **Send** button, or use the normal composer submission shortcut. Comments and general text are delivered as **one user message**. Comments can also be sent without general text.
 
-Only the highlighted text is quoted; gutter numbers and toolbar labels are not part of the quote. The editor and sent message show a separate **Source** line for identifiable files. Code and plain text show a workspace-relative path when known (otherwise the filename), with source lines when reliable. Rendered Markdown shows only the filename. A comment keeps the source it had when you opened the editor, even if you switch or close the preview.
+Only the highlighted text is quoted; gutter numbers and toolbar labels are not part of the quote. The editor and sent message show a separate **Source** line for identifiable files. Code and plain text show a workspace-relative path when known (otherwise the filename), with source lines when reliable. Rendered Markdown, PDF, and converted Office show only the original filename. A comment keeps the source it had when you opened the editor, even if you switch or close the preview.
 
-A visible floating document also works when the right sidebar is collapsed. Left-hand project/session names, Files rows, tab titles, editors, terminals and embedded viewers (such as PDFs or web pages) are not comment sources.
+A visible floating document also works when the right sidebar is collapsed. Image-only scans, worksheet cell ranges, Files rows, tab titles, terminals, and Browser pages are not comment sources. Rendered HTML is [tracked separately in #6](https://github.com/RohanAwhad/dsh-inline-comments/issues/6): DSH does not expose a supported selection capability for its isolated HTML previews. HTML source in Code or Plain text still works.
 
 Selecting a passage does not change the draft. Saving adds a chip to the foreground conversation; it never starts a model request or annotates the file. The existing composer still owns attachments, queuing/steering, optimistic submission, and failure recovery.
 

@@ -4,7 +4,7 @@ import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
-import { foregroundConversation, observeSelection, resolveSelection, sameSelection } from './selection.ts';
+import { foregroundConversation, invalidatedPdf, observeSelection, resolveSelection, sameSelection } from './selection.ts';
 import type { Candidate } from './selection.ts';
 import { formatLocation } from './locations.ts';
 import CSS from './styles.css';
@@ -33,7 +33,7 @@ interface Popup {
   bridge: DraftBridge;
   target?: CommentTarget;
   destination(): boolean;
-  selection?: { candidate: Candidate; current(): boolean };
+  selection?: { candidate: Candidate; current(records?: readonly MutationRecord[]): boolean };
 }
 
 function createPopupStore() {
@@ -115,12 +115,12 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
   </div>;
 }
 
-function SelectionButton({ popup, store, t }: { popup: Popup; store: PopupStore; t: Translate }) {
+function SelectionButton({ popup, store, t, pendingRecords }: { popup: Popup; store: PopupStore; t: Translate; pendingRecords(): MutationRecord[] }) {
   const position = usePopupPosition(popup.anchor);
   return <div {...position} className="dic-selection" popover="manual" data-inline-comments-ui="">
     <button className="dic-button" type="button" onMouseDown={event => event.preventDefault()} onClick={() => {
       if (store.getSnapshot() !== popup) return;
-      if (!popup.selection?.current()) { store.set(undefined); return; }
+      if (!popup.selection?.current(pendingRecords())) { store.set(undefined); return; }
       // Drop the live selection before focus; the note keeps the verified quote and source.
       store.set({ ...popup, mode: 'edit', selection: undefined });
     }}>
@@ -131,22 +131,27 @@ function SelectionButton({ popup, store, t }: { popup: Popup; store: PopupStore;
 
 function Overlay({ store, t }: { store: PopupStore; t: Translate }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const pending = React.useRef<MutationObserver | null>(null);
   React.useLayoutEffect(() => {
     if (!popup) return;
     // Owners can switch or disappear without a selectionchange (retained sessions/tabs).
-    const verify = () => {
-      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current() : popup.destination())) store.set(undefined);
+    const verify = (records?: readonly MutationRecord[]) => {
+      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current(records) : popup.destination())) store.set(undefined);
     };
     const observer = new MutationObserver(records => {
-      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest('[data-inline-comments-ui]'))) verify();
+      if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest('[data-inline-comments-ui]'))) verify(records);
     });
-    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    const history = !!popup.selection?.candidate.pdf;
+    observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true,
+      attributeOldValue: history, characterDataOldValue: history });
+    pending.current = observer;
+    const resized = () => verify(observer.takeRecords());
     verify();
-    window.addEventListener('resize', verify);
-    return () => { observer.disconnect(); window.removeEventListener('resize', verify); };
+    window.addEventListener('resize', resized);
+    return () => { pending.current = null; observer.disconnect(); window.removeEventListener('resize', resized); };
   }, [popup, store]);
   return <><style>{CSS}</style>{popup && (popup.mode === 'selection'
-    ? <SelectionButton popup={popup} store={store} t={t} />
+    ? <SelectionButton popup={popup} store={store} t={t} pendingRecords={() => pending.current?.takeRecords() ?? []} />
     : <CommentEditor key={popup.note.id} popup={popup} store={store} t={t} />)}</>;
 }
 
@@ -195,7 +200,7 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       }
       if (current?.bridge === bridge && current.selection && sameSelection(current.selection.candidate, candidate)) return;
       store.set({ mode: 'selection', sessionId, bridge, anchor: candidate.anchor, destination,
-        selection: { candidate, current: () => sameSelection(candidate, read(window.getSelection())) },
+        selection: { candidate, current: (records = []) => !invalidatedPdf(candidate, records) && sameSelection(candidate, read(window.getSelection())) },
         note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: '' } });
     }, () => {
       const popup = store.getSnapshot();

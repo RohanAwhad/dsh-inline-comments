@@ -1,0 +1,18 @@
+== clone leftovers in worktree logs ==
+clone_count=0
+== replay leftovers under INT-003 ==
+replay_count=0
+== fixture source tree hash ==
+66eeba52e95cbeee4fbb0311e087e3441102b6b2dd537fe08713daf0cc4eb423
+== client after all I-007 runs ==
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+== tracked script ==
+f54e9386e40b6a5e86f88091c3587132b3094aae8a8a5d692c2709d5ff47b008  logs/hai-build-loop/INT-003-prior-behavior.sh
+== worktree status (concurrent log-script updates by other reviewers not mine) ==
+## hai/INT-004-rendered-links
+ M client.js
+ M logs/hai-build-loop/INT-004-links.test.mjs
+ M logs/hai-build-loop/INT-004-live.mjs
+ M src/selection.ts
+== reviewerH-i007 process leftovers ==
+none

@@ -3,13 +3,13 @@
   "intent": "INT-004",
   "sessionId": "session-766a1f34-7972-46ab-9776-5bafe428d564",
   "synthetic": true,
-  "generatedAt": "2026-12-17T22:43:31.390Z",
+  "generatedAt": "2026-12-17T22:58:27.367Z",
   "offline": true,
   "network": "No live server/network; pages loaded from route-fulfilled https://int004-visual.invalid; context offline + serviceWorkers blocked",
   "worktree": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links",
   "plugin": {
     "file": "client.js",
-    "sha256": "1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400",
+    "sha256": "9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27",
     "branch": "hai/INT-004-rendered-links",
     "head": "f5ca44108b8faf4c2a60d87f39323681e8c6ca94"
   },
@@ -116,13 +116,13 @@
     },
     {
       "name": "walkthrough.mp4",
-      "bytes": 139600,
-      "sha256": "2ba0a6260ed53a31c6d1585b7268d6c84e463ab3b4fc1f13d2c42dedd8c0f031"
+      "bytes": 139644,
+      "sha256": "49619732b5678f2df4901db590a4ad4a10cf793a0bcc9a91b68b37f0568eed44"
     },
     {
       "name": "visual.mjs",
       "bytes": 46515,
-      "sha256": "0994a9c1d22ee16eb0aeb1c7b8b0726a45b43324b82027b01e78117f9a488428"
+      "sha256": "92c7a03772fb9193b45d905cf9ff2b6fda9e0f187226dd04ee07083cde70eb95"
     }
   ]
 }

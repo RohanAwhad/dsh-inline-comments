@@ -1,0 +1,7 @@
+DATE 2026-12-17T22:59:22.731Z
+BEFORE status 200 turns 1 steps 1 tokenUsage {"uncachedInputTokens":4,"outputTokens":315,"cacheReadTokens":0,"cacheWriteTokens":29806} model {"lastUsed":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"},"next":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"}}
+UNARCHIVE http 200 ok true error null valueKeys [ 'archivedSessionIds' ]
+UNARCHIVE archiveSetSize 100 includesSession false
+LIST items 1456 targetFound true blank false running false
+AFTER status 200 turns 1 steps 1 tokenUsage {"uncachedInputTokens":4,"outputTokens":315,"cacheReadTokens":0,"cacheWriteTokens":29806} model {"lastUsed":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"},"next":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"}}
+UNCHANGED true

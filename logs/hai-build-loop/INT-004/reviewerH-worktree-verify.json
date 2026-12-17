@@ -1,0 +1,27 @@
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links",
+  "branch": "hai/INT-004-rendered-links",
+  "base_commit": "03346e0573dbbf1f4fe95217d177fa585302793c",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}

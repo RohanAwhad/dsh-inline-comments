@@ -1,0 +1,516 @@
+{
+  "startedAt": "2026-12-17T22:05:57.475Z",
+  "exitCode": 1,
+  "promptRequests": 0,
+  "results": [
+    {
+      "id": "served-plugin-loaded",
+      "expected": "browser loads the sealed worktree client bytes (no old backup bytes)",
+      "ok": true,
+      "actual": {
+        "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "expected": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "worktreeClientPresent": true,
+        "backupPresent": false,
+        "seen": true
+      },
+      "details": {
+        "seen": true,
+        "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "containsWorktree": true,
+        "containsBackup": false,
+        "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+      }
+    },
+    {
+      "id": "assistant-response-link",
+      "expected": "assistant-step row with rendered link",
+      "ok": false,
+      "actual": {
+        "rows": 0
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-add",
+      "expected": "one Add for rendered link selection (real drag starts outside anchor, includes glyph)",
+      "ok": true,
+      "actual": {
+        "selection": "Intro text with a DeepSeek link",
+        "popup": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 931.515625,
+            "y": 97.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 97.5,
+            "right": 1063,
+            "bottom": 135,
+            "left": 931.515625
+          }
+        },
+        "startInAnchor": false,
+        "endInAnchor": true,
+        "intersectsGlyph": true,
+        "intersectsAnchor": true
+      },
+      "details": {
+        "selection": {
+          "text": "Intro text with a DeepSeek link",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 838,
+              "top": 143,
+              "right": 988.09375,
+              "bottom": 169
+            },
+            {
+              "left": 988.09375,
+              "top": 145.3125,
+              "right": 1012.28125,
+              "bottom": 169.5
+            },
+            {
+              "left": 1017.28125,
+              "top": 143,
+              "right": 1156.53125,
+              "bottom": 169
+            }
+          ],
+          "startContainer": "Intro text with a ",
+          "endContainer": "DeepSeek link",
+          "intersects": {
+            "anchor": true,
+            "glyph": true,
+            "image": false
+          }
+        },
+        "popup": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 931.515625,
+            "y": 97.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 97.5,
+            "right": 1063,
+            "bottom": 135,
+            "left": 931.515625
+          }
+        },
+        "points": {
+          "start": {
+            "x": 840,
+            "y": 156,
+            "left": 838,
+            "top": 143,
+            "right": 843.140625,
+            "bottom": 169
+          },
+          "end": {
+            "x": 1154.53125,
+            "y": 156,
+            "left": 1145.078125,
+            "top": 143,
+            "right": 1156.53125,
+            "bottom": 169
+          },
+          "startNode": "Intro text with a ",
+          "endNode": "DeepSeek link",
+          "startInAnchor": false,
+          "endInAnchor": true,
+          "startParent": "P",
+          "endParent": "A"
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-editor",
+      "expected": "exact quote; Source: README.md filename only, no lines; zero chips before Save",
+      "ok": true,
+      "actual": {
+        "quote": "Intro text with a DeepSeek link",
+        "source": "Source: README.md",
+        "beforeChips": 0,
+        "editorComposerChips": 0
+      },
+      "details": {
+        "editor": {
+          "dialogs": [
+            {
+              "aria": "Comment on selection",
+              "quote": "Intro text with a DeepSeek link",
+              "source": "Source: README.md",
+              "textarea": "",
+              "text": "Comment on selection\n\nSource: README.md\n\nIntro text with a DeepSeek link\nYour comment\nSent together with your next message.\nCancel\nAdd comment"
+            }
+          ],
+          "composer": {
+            "chips": 0,
+            "text": ""
+          }
+        },
+        "before": {
+          "present": true,
+          "html": "",
+          "text": "",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": [
+            "Add comment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-save",
+      "expected": "exactly one chip after Save; zero before Save",
+      "ok": true,
+      "actual": {
+        "beforeChips": 0,
+        "editorChips": 0,
+        "afterChips": 1
+      },
+      "details": {
+        "before": {
+          "present": true,
+          "html": "",
+          "text": "",
+          "chips": 0,
+          "dialogs": 1,
+          "popups": [
+            "Comment on selection\n\nSource: README.md\n\nIntro text with a D"
+          ]
+        },
+        "after": {
+          "present": true,
+          "html": "<p dir=\"auto\"><span data-composer-chip=\"dsh-inline-comments\" contenteditable=\"false\" data-lexical-decorator=\"true\"><span class=\"gxtJRW_reference t-gGrq_chip\" title=\"Comment: Sidebar link note.\"><span class=\"t-gGrq_marker\" aria-hidden=\"true\">@</span><span class=\"t-gGrq_label\">Comment: Sidebar link note.</span></span></span><span data-lexical-text=\"true\"> </span></p>",
+          "text": "@\nComment: Sidebar link note.\n ",
+          "chips": 1,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-ref",
+      "expected": "saved sidebar v2 ref with filename-only markdown source, no line attributes, exact quote",
+      "ok": true,
+      "actual": {
+        "kind": "sidebar",
+        "version": "2",
+        "sessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "source": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        },
+        "quote": "Intro text with a DeepSeek link",
+        "comment": "Sidebar link note."
+      },
+      "details": {
+        "refAttrs": {
+          "version": "2",
+          "id": "99b17ad6-d2a9-40c6-9b56-4924c0c35720",
+          "session-id": "session-d9b2c480-7833-43bd-b468-83d986417f82"
+        },
+        "source": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        },
+        "quote": "Intro text with a DeepSeek link"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "rpcMethods": {
+    "settings/describe": 2,
+    "dynamicCordisRunner/syncInspectManifest": 2,
+    "credentials/describe": 8,
+    "dynamicCordisRunner/inventory": 2,
+    "session/modelCatalog": 3,
+    "session/list": 1,
+    "permissionPresets/catalog": 1,
+    "agentPresets/list": 5,
+    "experimental-inspector/bootstrap": 1,
+    "session/create": 2,
+    "llm/listProviders": 1,
+    "llm/listConfigurableProviders": 1,
+    "schedule/catalog": 1,
+    "commands/list": 2,
+    "skills/list": 2,
+    "workspaceFiles/list": 2,
+    "workspaceFiles/read": 1,
+    "workspaceFiles/stat": 1,
+    "session/canOpenWorkspacePath": 1,
+    "session/workspacePathApplications": 1,
+    "file": 1
+  },
+  "rpcRequests": [
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "aa71bce2-2bb4-4f03-ad55-285f40440786"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "b0405673-05ef-4a6a-81bb-15996d3460da"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "3c551a93-6ec5-499e-89c4-9e0ff95fa21d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "73feb7b6-5d8e-4ca6-9aa9-3c71613041ef"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "0952b0ec-5c07-4568-a6b8-e7283d5fc7a6"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "f90e685f-449d-4f4c-989d-54cc04fbf720"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "82344ad7-de58-4e7f-8487-789ea37e64e3"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "201e718b-abce-40dc-8cf5-7297d54f3560"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/list",
+      "rpcId": "1070309b-b292-4e23-8d9e-39288f61fffc"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "permissionPresets/catalog",
+      "rpcId": "2ec51911-006f-4941-a284-03ddf3f4c407"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "d5527730-a298-4473-a053-e0fcb3cd5cbc"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "f8a9d19b-850b-466b-9d61-d4df95c8cdb3"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "5c6e995f-d6c5-4318-a12d-7334dbf35b61"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "bb76266f-a303-4172-92af-affbcf05f32d"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "experimental-inspector/bootstrap"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "3a19eeb4-ecb6-4ae1-a5e4-8d8897469b88"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "df254f48-b467-47b9-87a5-be5cceb94749"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "8454933a-a0dd-4d92-a5ed-58d6240f47c7"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "bac26aad-ff25-42aa-ab4d-fe27487e8a07"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "e64845c8-cdf2-4097-985a-ccb05fd52b1a"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "a1430d1d-aa17-43dc-8a04-6e1d7b0c65b9"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "8ef2bc8b-ae65-44e4-86c1-d7e4abf1226e"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listProviders",
+      "rpcId": "7400dc67-1475-4831-b587-0aa41a5e5d33"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listConfigurableProviders",
+      "rpcId": "e08d0f48-dedc-4044-8dee-c46623996134"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "f1d86b6f-a042-41b3-b0b0-2f80a51427d8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "schedule/catalog",
+      "rpcId": "7433bd9e-9bbd-44a1-96b1-eb56ec859c09"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "74f4c5b0-8d5d-4828-80d3-1b91b86dc390"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "4519346d-c024-4ef6-ab6b-e5ecc9e4503d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "bc4c3c61-c89e-425f-938f-bb07964fcbeb"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "2899aeef-069b-4dcb-afd5-b9418e8bc6c3"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "e11aa3b1-d0c9-41e1-9a93-34215cf1eeb8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "e5d45da9-96b0-41a6-aa9f-6d3a16299ef8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "29f20cd4-cb68-4cb5-bd6f-362e251e2c98"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "10ff7864-0f6c-4e74-bbcd-879c5eb81dc6"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/list",
+      "rpcId": "d021bfb6-d1cb-4fc9-aff2-c0608152f174"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/list",
+      "rpcId": "77319817-2818-453b-9993-d2e8a26b8709"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/read",
+      "rpcId": "7c132b02-3f2b-4efe-b7d4-708701a38857"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "ecf26df6-8201-4bec-9033-da0a3eb99c97"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/canOpenWorkspacePath",
+      "rpcId": "7f21f421-336f-4fdb-bd5c-78dd9e860245"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "3ce26dd2-2dc1-41bf-977b-34ddea6814ef"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "file"
+    }
+  ],
+  "referencedSessionIds": [
+    "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7",
+    "session-d9b2c480-7833-43bd-b468-83d986417f82"
+  ],
+  "webSockets": [
+    "ws://127.0.0.1:52233/api/remote.mux",
+    "ws://127.0.0.1:9230/ingest"
+  ],
+  "browserCombo": {
+    "seen": true,
+    "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "containsWorktree": true,
+    "containsBackup": false,
+    "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+  },
+  "shell": {
+    "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "rev": "bc0f7c3582c1",
+    "stateSha": "c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5",
+    "specSha": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+    "head": "9513d11e9f860aaebd59bbeddd141118861793c6",
+    "state": [
+      "## hai/INT-004-rendered-links",
+      " M client.js",
+      " M src/selection.ts",
+      " M test/selection.test.ts"
+    ],
+    "diffstat": [
+      "client.js              |  97 ++++++++++--",
+      " src/selection.ts       |  95 ++++++++++--",
+      " test/selection.test.ts | 391 +++++++++++++++++++++++++++++++++++++++++++++++++",
+      " 3 files changed, 556 insertions(+), 27 deletions(-)"
+    ],
+    "pins": "logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"
+  },
+  "fixtureHashes": {
+    "README.md": "24a7582c36b3f1efbd2fed54e00495036a114173237f11790a5521f066f28c1e",
+    "code.ts": "799154205d93b98a47e188f9be4aaed7c9ac80001c3bd627cb6446fd18cefe40",
+    "plain.txt": "6047a9e70707074796c3787f973ed80dcd31f053d93a061d8ec3e81bdbe8be44",
+    "pixel.png": "a675311c00f6a23403f6a575da07f45be5ce32cda3d61992b6554bb16f0219ef",
+    "report.pdf": "02c4a288c442eb1dfac66ace9416a6f119487ea7c03f63d83de888ac857e0333",
+    "report.docx": "33c90666316cb39653b95555b7fbf2df8eb08eb03bf1775c4710c045fd271bd3"
+  },
+  "activeSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+  "clipboardInitialKind": "empty",
+  "envNames": [
+    "INT004_LIVE",
+    "INT004_LIVE_SESSION_ID",
+    "INT004_LIVE_KEEP_SESSION",
+    "INT004_LIVE_KEEP_FIXTURE",
+    "INT004_LIVE_FIXTURE_DIR",
+    "INT004_LIVE_LOG",
+    "INT004_LIVE_RESULTS",
+    "CHROME_BIN"
+  ],
+  "promptRequestsSanitized": []
+}

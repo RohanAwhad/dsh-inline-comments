@@ -1,0 +1,38 @@
+DATE 2026-12-17T23:03:17Z
+HEAD f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+STATUS
+## hai/INT-004-rendered-links
+ M client.js
+ M logs/hai-build-loop/INT-004-links.test.mjs
+ M logs/hai-build-loop/INT-004-live.mjs
+ M logs/hai-build-loop/INT-004/integration-i006.md
+ M logs/hai-build-loop/INT-004/integration-i008.md
+ M src/selection.ts
+DIFFNAMES
+M	client.js
+M	logs/hai-build-loop/INT-004-links.test.mjs
+M	logs/hai-build-loop/INT-004-live.mjs
+M	logs/hai-build-loop/INT-004/integration-i006.md
+M	logs/hai-build-loop/INT-004/integration-i008.md
+M	src/selection.ts
+CLIENT 9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27
+RUNNER f2c1a8e02584c3bd8032ebdc7c61f307450560c277c12b02770db3ec2e5dc0d8
+STATE c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5
+SPEC deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177
+INTEGRATION_I008 bc4a30277b93373acd9bd597f941d3335de85c7fce08c0e182856b7502cf0b88
+FIXTURE_ABSENT true
+PROCESSES
+none
+EVIDENCE_HASHES
+f2c1a8e02584c3bd8032ebdc7c61f307450560c277c12b02770db3ec2e5dc0d8  logs/hai-build-loop/INT-004-live.mjs
+f85df5eb6d8c24ec1b93a7159407d5b1dbdb837c55cbec92b58bec5812cd127f  logs/hai-build-loop/INT-004/reviewerL-runner.diff
+e764d0e37b05eba78df7bff72cf2f3f1d36cc2d134cadd4cefbbab6c32aa6621  logs/hai-build-loop/INT-004/reviewerL-preflight.log
+167115b385c4b9e47a3f02bace637a1075448be02a6db1cedd564f2244114041  logs/hai-build-loop/INT-004/reviewerL-worktree.log
+74d058442c8facde7df8ff9210dffb85fbb3548936a6fb4eb263b551d2d373c6  logs/hai-build-loop/INT-004/reviewerL-env.log
+01015b4f52336d1622d2b46de69657f131127fa370b5ee90becd75c0280ccead  logs/hai-build-loop/INT-004/reviewerL-unarchive.log
+1f6a299be8b90696005e2d910bb7d4ec100cc9c413533c7d3f47383e6c2d902d  logs/hai-build-loop/INT-004/reviewerL-skip.log
+7c06200f88cfb358ac83a6d77199e8ee159c62facfe0d0e3d53f81c9e8bf94f4  logs/hai-build-loop/INT-004/reviewerL-live.log
+788f76e09b02214b7e4299282ea8e91f53cf3f6284b16eb42374dc8384b5855a  logs/hai-build-loop/INT-004/reviewerL-live.json
+77b24b9b5431a4d6b9aa377a074f7431d26d4432c26bdd3d9a9d417dc67475ec  logs/hai-build-loop/INT-004/reviewerL-postcheck.log
+a4ee0021e4ee0e8239166db0b7c4fddd54360874260f7ee364450c4a7eca4248  logs/hai-build-loop/INT-004/reviewerL-rearchive.log
+bc4a30277b93373acd9bd597f941d3335de85c7fce08c0e182856b7502cf0b88  logs/hai-build-loop/INT-004/integration-i008.md

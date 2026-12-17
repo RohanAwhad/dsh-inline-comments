@@ -1,0 +1,154 @@
+== env ==
+node=v24.21.0
+chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+npm_offline=true
+sandbox=outbound-IP-denied via sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip))'
+head=f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+branch=hai/INT-004-rendered-links
+state=c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5
+spec=deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177
+prefix=e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061
+test_file=5c0d90be3e07a086a3c1b0b083bc9dbf817c529cebbd56509477729584ef405f
+selection_before=9c68f9a1f4383ddb1b8fe3c2b9003cf22a94f05a036d8c4bc83d3e3447f68129
+== client before ==
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+== npm run check ==
+
+> @local/dsh-inline-comments@0.1.0 check
+> tsc --noEmit
+
+check_rc=0
+== npm run build ==
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+build_rc=0
+== client after build ==
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+== npm test ==
+
+> @local/dsh-inline-comments@0.1.0 test
+> node --test test/*.test.ts
+
+✔ built artifact imports only host React and contributes additive UI slots (4.715667ms)
+✔ reference codec sends exact quote/comment pairs without relying on transient state (1.243667ms)
+✔ pending assistant and sidebar chips leave only the hidden session marker in the dock (0.8695ms)
+✔ native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence (0.325208ms)
+✔ built codec formats standalone sidebar refs; native activation requires exactly one owned match (0.594042ms)
+✔ built codec retains literal v2 clipboard bytes and emits only inert location text (0.642292ms)
+✔ registered Edit shows inert source text from the ref, and omits it for older sidebar and assistant notes (0.602ms)
+✔ built PDF and Office codec keeps exact clipboard bytes and escapes only the sent source (0.672375ms)
+✔ unload removes source, dictionaries, and all slot contributions (1.939333ms)
+✔ round-trips source identity, multiline code, Unicode, quotes, and XML-like text (1.460292ms)
+✔ supports native fractional sequence coordinates from interrupted assistant responses (0.246917ms)
+✔ rejects empty quotes/comments and unsafe coordinates at serialization boundary (0.128792ms)
+✔ does not interpret malformed or foreign markup as a draft comment (0.081ms)
+✔ rehydrates all persisted comments, preserving general text and excluding existing chips (0.295958ms)
+✔ rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates (0.200083ms)
+✔ both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal (0.181542ms)
+✔ mixed restoration finds literal raw refs in order and never scans into owned or foreign chips (0.304041ms)
+✔ literal v2 is byte-stable in mixed drafts and an edit changes only escaped note text (0.353125ms)
+✔ bounded invalid wrappers stay raw across same- and cross-kind nesting without swallowing adjacent siblings (0.273583ms)
+✔ a lone unmatched opener leaves later refs recoverable and cannot borrow a foreign chip delimiter (0.119208ms)
+✔ quoted delimiters in rejected opening tags do not expose nested refs (0.16125ms)
+✔ dangling quotes and incomplete opening tags leave later refs recoverable (0.062875ms)
+✔ opaque quote and tag bytes cannot hide raw refs on either side of a chip (0.067041ms)
+✔ a bounded invalid wrapper masks nested raw refs across an opaque chip (0.053708ms)
+✔ v2 requires exactly one valid source and consistent kind, renderer and line bounds (0.546917ms)
+✔ v2 rejects unsafe literal labels at parse, scan and write without repairing to a basename (1.036167ms)
+✔ PDF and Office compact refs stay literal while invalid renderers, coordinates and filenames stay raw (0.588833ms)
+✔ maps clipboard positions around multiple reference chips into native atomic coordinates (0.067125ms)
+✔ editing/removing addresses an exact occurrence and refuses stale or foreign references (0.055708ms)
+✔ positions popovers above selections and clamps them to narrow viewport edges (0.056667ms)
+✔ adds a self-contained native chip without replacing general text or sending a message (1.591917ms)
+✔ appends after existing chips using atomic coordinates, not expanded text lengths (0.092417ms)
+✔ edits one exact annotation and refuses to replace one that was removed or changed (0.093625ms)
+✔ rehydrates a saved range without touching unrelated draft content (0.237709ms)
+✔ unload demotes only owned chips in reverse order, preserving unrelated references (0.133834ms)
+✔ refuses stale or mismatched raw rehydration spans instead of overwriting new typing (0.057541ms)
+✔ appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips (0.155125ms)
+✔ raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing (0.27075ms)
+✔ passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds (0.470792ms)
+✔ targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs (0.206875ms)
+✔ never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip (0.216125ms)
+✔ refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native (0.060917ms)
+✔ two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once (0.182916ms)
+✔ v2 restore rechecks the revision, original span and captured source (0.318916ms)
+✔ v2 restore, repeated restore and one targeted edit preserve native refs and text without extra spaces (0.11925ms)
+✔ a frozen rendered selection appends one native ref only to its original draft (0.106458ms)
+✔ does not mutate claimed/submitting or disposed sessions (0.040209ms)
+✔ literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes (1.446041ms)
+✔ sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates (0.127958ms)
+✔ persisted chips stay on one physical line without losing quote/comment whitespace (0.472791ms)
+✔ accepts the earlier multiline envelope while canonicalizing newly saved chips (3.917083ms)
+✔ sent text is readable, source-linked feedback with every selected line quoted (0.145417ms)
+✔ historical sidebar v1 retains its raw span, exact decoded data and legacy Send bytes (0.204417ms)
+✔ located Send adds one source line and renders ranges, single lines and file-only values (0.309375ms)
+✔ only the sent source percent-escapes mention syntax and UTF-8 whitespace before a slash (0.133042ms)
+✔ decodes pinned URI components once and strips only raw query and fragment suffixes (1.510708ms)
+✔ a relative transfer needs the addressed root, never the foreground root or the display path (0.188ms)
+✔ rooted addresses subtract only provable complete POSIX, drive, or UNC components (0.262709ms)
+✔ repeated POSIX slashes preserve file identity and ambiguous UNC prefixes never expose directories (0.647875ms)
+✔ the scoped rooted header can veto both conflicting roots and same-root wrong suffixes (0.144375ms)
+✔ unsafe decoded parent segments yield only a safe terminal filename; unsafe terminal values yield none (0.224166ms)
+✔ foreign, malformed and separator-injected addresses have no recoverable identity (0.109875ms)
+✔ rendered filenames keep only a safe decoded terminal component of the original session URI (0.152833ms)
+✔ Markdown: exact inline slice, backward paragraph break and element child offsets (769.382542ms)
+✔ Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are (688.01775ms)
+✔ Numbered syntax and plain text: partial source, Unicode, indentation and no gutter (98.361417ms)
+✔ Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners (79.753792ms)
+✔ Validate all selected material, but do not reject an unselected sibling control (82.058958ms)
+✔ Require matching live tab, occurrence, renderer, document and foreground dock (77.025875ms)
+✔ Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary (77.477167ms)
+✔ A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused (84.139208ms)
+✔ Ambiguous visible bodies or sidebar session owners cannot stand in for the current document (83.712166ms)
+✔ Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows (84.209959ms)
+✔ Code locations count a continuous prefix and use half-open text and element endpoints (82.743583ms)
+✔ Code wraps, blank rows, and empty nodes never invent additional source lines (79.796125ms)
+✔ Code without reliable numbered-row evidence preserves the quote and file only (82.357875ms)
+✔ Plain source lines survive backward page crossing, column-zero endpoints, and later-page wrapping (87.035375ms)
+✔ Plain numbers must be safe page-relative integers and contiguous across contributing pages (87.413166ms)
+✔ Rendered Markdown never numbers prose or code fences; the raw view follows plain rules (84.371875ms)
+✔ Only the owned address and addressed cwd supply provenance; only its unique PathLabel can veto (74.564916ms)
+✔ Preview header veto uses stable PathLabel markers, never labels in the document body (79.56575ms)
+✔ Pending located selection rechecks value, Range and owner; captured data is independent of later previews (79.271292ms)
+✔ Ready PDF and converted Office use native partial quotes and only the original owner basename (83.922833ms)
+✔ PDF cross-page and half-open edges preserve native separators and whitespace, not Range.toString or scaffolding (68.285083ms)
+✔ PDF rejects ambiguous, mixed, nonconsecutive, unready and hidden selected page content (83.326083ms)
+✔ PDF anchors to a finite visible glyph fragment, not the full range, canvas or offscreen page (100.409666ms)
+✔ PDF pending identity checks reject retained zoom, page, content, visibility, and owner changes (143.356334ms)
+✔ Assistant rendered links: glyph-spanning selections keep the exact quote and assistant attribution (137.495833ms)
+✔ Rendered Markdown preview links: filename-only location without lines, in the active dock and visible float (119.250792ms)
+✔ Tolerated glyph allowlist: pinned GA and X3 icons, all listed shapes, shape-only g and listed attributes (105.618333ms)
+✔ Glyph predicate fails closed for placement, named disallowed children, attributes and concealed wrappers (128.135666ms)
+✔ Image-only links, anchor images, excluded elements mixed in and icon-only, blank or empty selections stay rejected (78.659375ms)
+✔ Non-glyph Code, Plain, assistant and Markdown selections keep visibleAnchor geometry unchanged (85.150917ms)
+✔ Glyph-spanning selections get the SD-015 text-slice anchor, never the glyph rect, and require a visible text rect (81.0055ms)
+✔ Glyph tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI or other surfaces (84.572625ms)
+✔ Glyph-spanning anchor clips the text-slice union to the same bounds visibleAnchor uses (84.416666ms)
+✔ PDF and Office accept the shipped host slot and OfficeBody wrapper chains (104.939875ms)
+✔ PDF and Office reject extra, wrong-slot, imitation, control and missing-container wrappers (108.723ms)
+ℹ tests 98
+ℹ suites 0
+ℹ pass 98
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4983.027541
+npm_test_rc=0
+== client after test ==
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+== build stability 1 ==
+stability1_rc=0
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+== build stability 2 ==
+stability2_rc=0
+9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27  client.js
+selection_after=9c68f9a1f4383ddb1b8fe3c2b9003cf22a94f05a036d8c4bc83d3e3447f68129
+test_file_after=5c0d90be3e07a086a3c1b0b083bc9dbf817c529cebbd56509477729584ef405f
+== status after ==
+## hai/INT-004-rendered-links
+ M client.js
+ M src/selection.ts

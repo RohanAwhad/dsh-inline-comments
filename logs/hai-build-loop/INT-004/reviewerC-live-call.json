@@ -1,0 +1,37 @@
+{
+  "sessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+  "promptRequestId": "7caba16c-bd21-413e-ae7d-24aecf9f92bb",
+  "userMessageId": "8eb4fb74-b6b5-4335-9599-e82f0e908d24",
+  "turnStartSeq": 4,
+  "assistantMessageId": "61c90f2d-cc66-40cc-9ea5-1ae6ed0a9a57",
+  "assistantSeq": 19,
+  "assistantTimeMs": 1797545344843,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "reasoningEffort": "max",
+  "providerResponseId": "msg_vrtx_011Ci84WhPb2BmyJVYGC8s96",
+  "assistantText": [
+    "Live check [DeepSeek](https://www.deepseek.com/)."
+  ],
+  "usage": {
+    "inputTokens": 4,
+    "outputTokens": 315,
+    "totalTokens": 30125,
+    "cacheWriteTokens": 29806
+  },
+  "modelCallStats": {
+    "turns": 1,
+    "steps": 1,
+    "llmMs": 4493,
+    "toolMs": 0,
+    "ttftMs": 3004,
+    "ttftSteps": 1,
+    "decodeMs": 1489,
+    "decodeTokens": 315
+  },
+  "runnerObservedSendAt": "2026-12-17T22:09:00.002Z",
+  "runnerObservedResponseAt": "2026-12-17T22:09:08.216Z",
+  "runnerElapsedMs": 8214,
+  "prompt": "Reply with exactly this Markdown and nothing else: Live check [DeepSeek](https://www.deepseek.com/).",
+  "note": "Assistant reasoning content and the host system/tool messages are omitted from this sanitized extract; raw session page is reviewerC-session-page.json."
+}

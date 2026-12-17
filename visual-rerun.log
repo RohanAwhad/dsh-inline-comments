@@ -1,0 +1,128 @@
+VISUAL_EVIDENCE_OK
+{
+  "out": "/private/tmp/opencode/dsh-int004-pr-evidence/",
+  "script": "/private/tmp/opencode/dsh-int004-pr-evidence/visual.mjs",
+  "clientSha": "9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27",
+  "video": "walkthrough.mp4",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "chrome": "159.0.8154.108",
+  "node": "v24.21.0",
+  "playwright": "1.62.1",
+  "manifestSha256": "afac42216c050ed3681950661bbb8a3768840b75f360d63e38bcbe2076d66a86",
+  "artifacts": [
+    {
+      "name": "assistant-add.png",
+      "bytes": 63583,
+      "sha256": "78886323fa351433e750fc16bb4bf35bd5d709275cfd40fd49898b78dbef5455"
+    },
+    {
+      "name": "assistant-editor.png",
+      "bytes": 79120,
+      "sha256": "28fc5aac9f3271359908c0273b466c381c338414dba7dadc50ea3822816826b1"
+    },
+    {
+      "name": "assistant-saved.png",
+      "bytes": 64685,
+      "sha256": "435a4aa90cbf470fc4496e33a9848e87e7c61f5a3f2ff049160c09d81dcd9f7b"
+    },
+    {
+      "name": "assistant-reopened.png",
+      "bytes": 71077,
+      "sha256": "36bec77ca64bc9f22fb652465965e776eab1d002fadc1c7034a73e1b062e0428"
+    },
+    {
+      "name": "markdown-add.png",
+      "bytes": 62130,
+      "sha256": "8aff6ae6dc1d3ec3fa6eec83507027b76dde1bd4ed955de1eba5621e7f66ceb7"
+    },
+    {
+      "name": "markdown-editor.png",
+      "bytes": 67827,
+      "sha256": "5942f32147a472b6b32fa236da1050e0d5e08d0660df2bb3a28cb237903592bb"
+    },
+    {
+      "name": "markdown-saved.png",
+      "bytes": 66139,
+      "sha256": "f5cbaaea00d63201a1a560e331a5e08c647492aa1a7280a8b6dd7b779008efd1"
+    },
+    {
+      "name": "walkthrough.mp4",
+      "bytes": 139644,
+      "sha256": "49619732b5678f2df4901db590a4ad4a10cf793a0bcc9a91b68b37f0568eed44"
+    },
+    {
+      "name": "visual.mjs",
+      "bytes": 46515,
+      "sha256": "92c7a03772fb9193b45d905cf9ff2b6fda9e0f187226dd04ee07083cde70eb95"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 4420,
+      "sha256": "afac42216c050ed3681950661bbb8a3768840b75f360d63e38bcbe2076d66a86"
+    }
+  ],
+  "checks": {
+    "assistantSelection": "See DeepSeek docs",
+    "assistantEditor": {
+      "quote": "See DeepSeek docs",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "assistantSaved": {
+      "chip": "Comment: Fix the stale link.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    },
+    "assistantReopened": {
+      "title": "Edit comment",
+      "quote": "See DeepSeek docs",
+      "note": "Fix the stale link."
+    },
+    "markdownSelection": "the release checklist",
+    "markdownEditor": {
+      "quote": "the release checklist",
+      "source": "Source: notes.md",
+      "title": "Comment on selection"
+    },
+    "markdownSaved": {
+      "chip": "Comment: Update before publishing.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    }
+  },
+  "audits": [
+    {
+      "label": "assistant",
+      "requests": [
+        "/",
+        "/fixture-host.js",
+        "/inline-comments.js"
+      ],
+      "unexpected": [],
+      "failed": [],
+      "sockets": [],
+      "errors": [],
+      "console": [],
+      "sends": 0
+    },
+    {
+      "label": "markdown",
+      "requests": [
+        "/",
+        "/fixture-host.js",
+        "/inline-comments.js"
+      ],
+      "unexpected": [],
+      "failed": [],
+      "sockets": [],
+      "errors": [],
+      "console": [],
+      "sends": 0
+    }
+  ]
+}

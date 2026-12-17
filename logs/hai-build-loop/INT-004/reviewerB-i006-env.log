@@ -1,0 +1,66 @@
+# INT-004 I-006 reviewer environment/gates
+date: 2026-12-17T21:38:41Z
+cwd: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links
+
+## worktree verify
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links",
+  "branch": "hai/INT-004-rendered-links",
+  "base_commit": "03346e0573dbbf1f4fe95217d177fa585302793c",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}
+worktree_verify_exit=0
+
+## state/spec/pins
+c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5  .hai/state.yaml
+deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177  spec.md
+spec_prefix_L1_278_sha256: e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061  -
+logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK
+pins_exit=0
+
+## repository/HEAD
+hai/INT-004-rendered-links
+9513d11e9f860aaebd59bbeddd141118861793c6
+## hai/INT-004-rendered-links
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+ client.js              |  97 ++++++++++--
+ src/selection.ts       |  95 ++++++++++--
+ test/selection.test.ts | 391 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 556 insertions(+), 27 deletions(-)
+
+## sealed client and runner
+fbd57d619452470a70f94abc61afe3d08612dc353e0b41463cc7fde393087cde  client.js
+1ec8126e71258a602d61b0bce903fe21cba61c77e541bda505a7adf381905883  logs/hai-build-loop/INT-004-links.test.mjs
+
+## state validation
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 4 intents, 11 decisions, 9 instructions, 3 research, 0 assumptions, 5 observations, 0 unapproved actions, 24 evidence, 0 open questions
+validate_state_exit=0

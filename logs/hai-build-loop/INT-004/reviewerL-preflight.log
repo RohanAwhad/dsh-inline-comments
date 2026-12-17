@@ -1,0 +1,28 @@
+DATE 2026-12-17T22:59:12Z
+CWD /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links
+HEAD f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+STATUS
+## hai/INT-004-rendered-links
+ M client.js
+ M logs/hai-build-loop/INT-004-links.test.mjs
+ M logs/hai-build-loop/INT-004-live.mjs
+ M src/selection.ts
+STATE c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5
+SPEC deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177
+CLIENT 9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27
+RUNNER f2c1a8e02584c3bd8032ebdc7c61f307450560c277c12b02770db3ec2e5dc0d8
+BACKUP 21f546983744761c7500d030739135af221e14510ddfbf767b41f2808d0eab98
+PINS
+logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK
+ROOT_SHA ae8a98b13bfdc734d145e9879d26e83733a64d5eeadb23216bfb6c00bfdc4cb9
+COMBO_URL plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=3341365a5320
+REV 3341365a5320
+COMBO_SHA 02810572d6523f1c7a2a66384c37fea85026dcdc38929914034ab358e7b8b681
+CONTAINS_SEALED True
+CONTAINS_OLD_21f54698 False
+SEALED_SHA 9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27 OLD_SHA 21f546983744761c7500d030739135af221e14510ddfbf767b41f2808d0eab98
+APP_VERSION 0.2.1-rc.5
+SHELL ./assets/index-BXV-oxvX.js
+SHELL_SHA 0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0

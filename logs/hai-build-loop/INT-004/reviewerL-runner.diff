@@ -1,0 +1,15 @@
+diff --git a/logs/hai-build-loop/INT-004-live.mjs b/logs/hai-build-loop/INT-004-live.mjs
+index 5545db0..526f5c3 100644
+--- a/logs/hai-build-loop/INT-004-live.mjs
++++ b/logs/hai-build-loop/INT-004-live.mjs
+@@ -33,8 +33,8 @@ const KEEP_FIXTURE = process.env.INT004_LIVE_KEEP_FIXTURE === '1';
+ const PROMPT = 'Reply with exactly this Markdown and nothing else: Live check [DeepSeek](https://www.deepseek.com/).';
+ const TARGET_LINK = 'https://www.deepseek.com/';
+ const EXPECTED = {
+-  client: '1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400',
+-  combo: '57f959ea72367828fb1bd5468b1c331b9163151ec6ed4377ebe6eb4209c2ff8c',
++  client: '9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27',
++  combo: '02810572d6523f1c7a2a66384c37fea85026dcdc38929914034ab358e7b8b681',
+   backup: '21f546983744761c7500d030739135af221e14510ddfbf767b41f2808d0eab98',
+   state: 'c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5',
+   spec: 'deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177',

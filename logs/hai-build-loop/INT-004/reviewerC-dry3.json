@@ -1,0 +1,1592 @@
+{
+  "startedAt": "2026-12-17T22:08:21.218Z",
+  "exitCode": 1,
+  "promptRequests": 0,
+  "results": [
+    {
+      "id": "served-plugin-loaded",
+      "expected": "browser loads the sealed worktree client bytes (no old backup bytes)",
+      "ok": true,
+      "actual": {
+        "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "expected": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "worktreeClientPresent": true,
+        "backupPresent": false,
+        "seen": true
+      },
+      "details": {
+        "seen": true,
+        "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "containsWorktree": true,
+        "containsBackup": false,
+        "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+      }
+    },
+    {
+      "id": "assistant-response-link",
+      "expected": "assistant-step row with rendered link",
+      "ok": false,
+      "actual": {
+        "rows": 0
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-add",
+      "expected": "one Add for rendered link selection (real drag starts outside anchor, includes glyph)",
+      "ok": true,
+      "actual": {
+        "selection": "Intro text with a DeepSeek link",
+        "popup": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 931.515625,
+            "y": 97.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 97.5,
+            "right": 1063,
+            "bottom": 135,
+            "left": 931.515625
+          }
+        },
+        "startInAnchor": false,
+        "endInAnchor": true,
+        "intersectsGlyph": true,
+        "intersectsAnchor": true
+      },
+      "details": {
+        "selection": {
+          "text": "Intro text with a DeepSeek link",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 838,
+              "top": 143,
+              "right": 988.09375,
+              "bottom": 169
+            },
+            {
+              "left": 988.09375,
+              "top": 145.3125,
+              "right": 1012.28125,
+              "bottom": 169.5
+            },
+            {
+              "left": 1017.28125,
+              "top": 143,
+              "right": 1156.53125,
+              "bottom": 169
+            }
+          ],
+          "startContainer": "Intro text with a ",
+          "endContainer": "DeepSeek link",
+          "intersects": {
+            "anchor": true,
+            "glyph": true,
+            "image": false
+          }
+        },
+        "popup": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 931.515625,
+            "y": 97.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 97.5,
+            "right": 1063,
+            "bottom": 135,
+            "left": 931.515625
+          }
+        },
+        "points": {
+          "start": {
+            "x": 840,
+            "y": 156,
+            "left": 838,
+            "top": 143,
+            "right": 843.140625,
+            "bottom": 169
+          },
+          "end": {
+            "x": 1154.53125,
+            "y": 156,
+            "left": 1145.078125,
+            "top": 143,
+            "right": 1156.53125,
+            "bottom": 169
+          },
+          "startNode": "Intro text with a ",
+          "endNode": "DeepSeek link",
+          "startInAnchor": false,
+          "endInAnchor": true,
+          "startParent": "P",
+          "endParent": "A"
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-editor",
+      "expected": "exact quote; Source: README.md filename only, no lines; zero chips before Save",
+      "ok": true,
+      "actual": {
+        "quote": "Intro text with a DeepSeek link",
+        "source": "Source: README.md",
+        "beforeChips": 0,
+        "editorComposerChips": 0
+      },
+      "details": {
+        "editor": {
+          "dialogs": [
+            {
+              "aria": "Comment on selection",
+              "quote": "Intro text with a DeepSeek link",
+              "source": "Source: README.md",
+              "textarea": "",
+              "text": "Comment on selection\n\nSource: README.md\n\nIntro text with a DeepSeek link\nYour comment\nSent together with your next message.\nCancel\nAdd comment"
+            }
+          ],
+          "composer": {
+            "chips": 0,
+            "text": ""
+          }
+        },
+        "before": {
+          "present": true,
+          "html": "",
+          "text": "",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": [
+            "Add comment"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-save",
+      "expected": "exactly one chip after Save; zero before Save",
+      "ok": true,
+      "actual": {
+        "beforeChips": 0,
+        "editorChips": 0,
+        "afterChips": 1
+      },
+      "details": {
+        "before": {
+          "present": true,
+          "html": "",
+          "text": "",
+          "chips": 0,
+          "dialogs": 1,
+          "popups": [
+            "Comment on selection\n\nSource: README.md\n\nIntro text with a D"
+          ]
+        },
+        "after": {
+          "present": true,
+          "html": "<p dir=\"auto\"><span data-composer-chip=\"dsh-inline-comments\" contenteditable=\"false\" data-lexical-decorator=\"true\"><span class=\"gxtJRW_reference t-gGrq_chip\" title=\"Comment: Sidebar link note.\"><span class=\"t-gGrq_marker\" aria-hidden=\"true\">@</span><span class=\"t-gGrq_label\">Comment: Sidebar link note.</span></span></span><span data-lexical-text=\"true\"> </span></p>",
+          "text": "@\nComment: Sidebar link note.\n ",
+          "chips": 1,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-ref",
+      "expected": "saved sidebar v2 ref with filename-only markdown source, no line attributes, exact quote",
+      "ok": true,
+      "actual": {
+        "kind": "sidebar",
+        "version": "2",
+        "sessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "source": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        },
+        "quote": "Intro text with a DeepSeek link",
+        "comment": "Sidebar link note."
+      },
+      "details": {
+        "refAttrs": {
+          "version": "2",
+          "id": "e8656a63-71a1-4c52-a795-e8501e184ae9",
+          "session-id": "session-d9b2c480-7833-43bd-b468-83d986417f82"
+        },
+        "source": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        },
+        "quote": "Intro text with a DeepSeek link"
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-reopen-edit",
+      "expected": "chip reopens Edit comment with filename source and edits one chip/ref",
+      "ok": true,
+      "actual": {
+        "dialog": {
+          "aria": "Edit comment",
+          "quote": "Intro text with a DeepSeek link",
+          "source": "Source: README.md",
+          "textarea": "Sidebar link note."
+        },
+        "chips": 1,
+        "editedComment": "Sidebar link note edited.",
+        "editedSource": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        },
+        "editedChips": 1
+      },
+      "details": {
+        "reopened": {
+          "dialog": [
+            {
+              "aria": "Edit comment",
+              "quote": "Intro text with a DeepSeek link",
+              "source": "Source: README.md",
+              "textarea": "Sidebar link note."
+            }
+          ],
+          "chips": 1
+        },
+        "editedSource": {
+          "attrs": " renderer=\"markdown\" file-kind=\"filename\"",
+          "value": "README.md"
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-link-clear",
+      "expected": "composer cleared after Markdown link check",
+      "ok": true,
+      "actual": {
+        "chips": 0,
+        "text": "\n",
+        "promptRequests": 0
+      },
+      "details": {
+        "cleared": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "sidebar-markdown-plain-add",
+      "expected": "Add/editor for non-link rendered Markdown text with filename source",
+      "ok": true,
+      "actual": {
+        "selection": "plain paragraph",
+        "quote": "plain paragraph",
+        "source": "Source: README.md",
+        "glyph": false
+      },
+      "details": {
+        "nonLinkEditor": {
+          "dialogs": [
+            {
+              "aria": "Comment on selection",
+              "quote": "plain paragraph",
+              "source": "Source: README.md",
+              "textarea": "",
+              "text": "Comment on selection\n\nSource: README.md\n\nplain paragraph\nYour comment\nSent together with your next message.\nCancel\nAdd comment"
+            }
+          ],
+          "composer": {
+            "chips": 0,
+            "text": "\n"
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-image",
+      "expected": "no Add/editor/chip for image included in native selection; native selection nonempty",
+      "ok": true,
+      "actual": {
+        "selection": "Image lead words beforewords after image.",
+        "intersects": {
+          "image": true
+        },
+        "popup": null,
+        "chips": 0,
+        "dialog": 0
+      },
+      "details": {
+        "negativePoints": {
+          "start": {
+            "x": 840,
+            "y": 360,
+            "left": 838,
+            "top": 347,
+            "right": 843.140625,
+            "bottom": 373
+          },
+          "end": {
+            "x": 1011.515625,
+            "y": 416,
+            "left": 1008.171875,
+            "top": 403,
+            "right": 1013.515625,
+            "bottom": 429
+          },
+          "startNode": "Image lead words before ",
+          "endNode": " words after image.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "P",
+          "endParent": "P"
+        },
+        "negativeSelection": {
+          "text": "Image lead words beforewords after image.",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 838,
+              "top": 347,
+              "right": 1070.8125,
+              "bottom": 373
+            },
+            {
+              "left": 838,
+              "top": 376,
+              "right": 862,
+              "bottom": 400
+            },
+            {
+              "left": 838,
+              "top": 403,
+              "right": 1013.515625,
+              "bottom": 429
+            }
+          ],
+          "startContainer": "Image lead words before ",
+          "endContainer": " words after image.",
+          "intersects": {
+            "image": true
+          }
+        },
+        "negativeComposer": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "negative-link-plus-image",
+      "expected": "no Add/editor/chip for link-plus-excluded image; native selection nonempty",
+      "ok": true,
+      "actual": {
+        "selection": "Linked context DeepSeek link next tocontrol.",
+        "intersects": {
+          "anchor": true,
+          "glyph": true,
+          "image": true
+        },
+        "popup": null,
+        "chips": 0,
+        "dialog": 0
+      },
+      "details": {
+        "negativePoints": {
+          "start": {
+            "x": 840,
+            "y": 464,
+            "left": 838,
+            "top": 451,
+            "right": 849.734375,
+            "bottom": 477
+          },
+          "end": {
+            "x": 907.296875,
+            "y": 520,
+            "left": 903.96875,
+            "top": 507,
+            "right": 909.296875,
+            "bottom": 533
+          },
+          "startNode": "Linked context ",
+          "endNode": " control.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "P",
+          "endParent": "P"
+        },
+        "negativeSelection": {
+          "text": "Linked context DeepSeek link next tocontrol.",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 838,
+              "top": 451,
+              "right": 982.1875,
+              "bottom": 477
+            },
+            {
+              "left": 979.1875,
+              "top": 449,
+              "right": 1153.625,
+              "bottom": 479
+            },
+            {
+              "left": 1011.375,
+              "top": 451,
+              "right": 1150.625,
+              "bottom": 477
+            },
+            {
+              "left": 1150.625,
+              "top": 451,
+              "right": 1220.40625,
+              "bottom": 477
+            },
+            {
+              "left": 838,
+              "top": 480,
+              "right": 862,
+              "bottom": 504
+            },
+            {
+              "left": 838,
+              "top": 507,
+              "right": 909.296875,
+              "bottom": 533
+            }
+          ],
+          "startContainer": "Linked context ",
+          "endContainer": " control.",
+          "intersects": {
+            "anchor": true,
+            "glyph": true,
+            "image": true
+          }
+        },
+        "negativeComposer": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "negative-code-toolbar",
+      "expected": "no Add/editor/chip for code-block toolbar/banner included; native selection nonempty",
+      "ok": true,
+      "actual": {
+        "selection": "ts\n\n\nconst answer = 42",
+        "intersects": {
+          "banner": true,
+          "button": true
+        },
+        "popup": null,
+        "chips": 0,
+        "dialog": 0
+      },
+      "details": {
+        "negativePoints": {
+          "start": {
+            "x": 862,
+            "y": 257.5,
+            "left": 860,
+            "top": 251,
+            "right": 866.625,
+            "bottom": 264
+          },
+          "end": {
+            "x": 1021.78125,
+            "y": 295.5,
+            "left": 1014.140625,
+            "top": 286,
+            "right": 1023.78125,
+            "bottom": 305
+          },
+          "startNode": "ts",
+          "endNode": " 42",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "SPAN",
+          "endParent": "SPAN"
+        },
+        "negativeSelection": {
+          "text": "ts\n\n\nconst answer = 42",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 860,
+              "top": 251,
+              "right": 873.25,
+              "bottom": 264
+            },
+            {
+              "left": 1418,
+              "top": 246,
+              "right": 1470,
+              "bottom": 270
+            },
+            {
+              "left": 860,
+              "top": 286,
+              "right": 908.171875,
+              "bottom": 305
+            },
+            {
+              "left": 860,
+              "top": 286,
+              "right": 908.171875,
+              "bottom": 305
+            },
+            {
+              "left": 908.171875,
+              "top": 286,
+              "right": 975.609375,
+              "bottom": 305
+            },
+            {
+              "left": 908.171875,
+              "top": 286,
+              "right": 975.609375,
+              "bottom": 305
+            },
+            {
+              "left": 975.609375,
+              "top": 286,
+              "right": 994.875,
+              "bottom": 305
+            },
+            {
+              "left": 975.609375,
+              "top": 286,
+              "right": 994.875,
+              "bottom": 305
+            },
+            {
+              "left": 994.875,
+              "top": 286,
+              "right": 1023.78125,
+              "bottom": 305
+            }
+          ],
+          "startContainer": "ts",
+          "endContainer": " 42",
+          "intersects": {
+            "banner": true,
+            "button": true
+          }
+        },
+        "negativeComposer": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "negative-file-reference-chip",
+      "expected": "file-reference chip/button negative if present",
+      "ok": true,
+      "actual": {
+        "count": 0,
+        "present": false
+      },
+      "details": {
+        "note": "no file-reference chip/button present in this live sidebar/assistant content; not feasible"
+      }
+    },
+    {
+      "id": "invalidation-switch-file",
+      "expected": "pending Add dismissed when switching preview file; no editor/chip",
+      "ok": true,
+      "actual": {
+        "popupBefore": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 1037.90625,
+            "y": 145.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 145.5,
+            "right": 1169.390625,
+            "bottom": 183,
+            "left": 1037.90625
+          }
+        },
+        "popupAfter": null,
+        "chips": 0,
+        "dialog": 0
+      },
+      "details": {
+        "invalidationPoints": {
+          "start": {
+            "x": 1057.0625,
+            "y": 204,
+            "left": 1055.0625,
+            "top": 191,
+            "right": 1065.671875,
+            "bottom": 217
+          },
+          "end": {
+            "x": 1150.25,
+            "y": 204,
+            "left": 1140.609375,
+            "top": 191,
+            "right": 1152.25,
+            "bottom": 217
+          },
+          "startNode": "A plain paragraph with selectable words.",
+          "endNode": "A plain paragraph with selectable words.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "P",
+          "endParent": "P"
+        },
+        "afterSwitchComposer": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "invalidation-selection-change",
+      "expected": "pending Add dismissed when native selection is collapsed/changed; no editor/chip",
+      "ok": true,
+      "actual": {
+        "popupBefore": {
+          "open": true,
+          "text": "Add comment",
+          "rect": {
+            "x": 860.140625,
+            "y": 40.5,
+            "width": 131.484375,
+            "height": 37.5,
+            "top": 40.5,
+            "right": 991.625,
+            "bottom": 78,
+            "left": 860.140625
+          }
+        },
+        "popupAfter": null
+      },
+      "details": {
+        "selectionChangePoints": {
+          "start": {
+            "x": 903.796875,
+            "y": 95.5,
+            "left": 901.796875,
+            "top": 86,
+            "right": 911.4375,
+            "bottom": 105
+          },
+          "end": {
+            "x": 947.96875,
+            "y": 95.5,
+            "left": 940.328125,
+            "top": 86,
+            "right": 949.96875,
+            "bottom": 105
+          },
+          "startNode": "Plain first line.",
+          "endNode": "Plain first line.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "DIV",
+          "endParent": "DIV"
+        }
+      }
+    },
+    {
+      "id": "prior-sidebar-code",
+      "expected": "Code preview Add, exact quote, workspace-relative source with line",
+      "ok": true,
+      "actual": {
+        "quote": "alpha",
+        "source": "Source: dsh-int004-live-fixtures-rC/code.ts:1",
+        "selection": "alpha"
+      },
+      "details": {
+        "codeSelection": {
+          "text": "alpha",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 998.484375,
+              "top": 136,
+              "right": 1046.65625,
+              "bottom": 155
+            }
+          ],
+          "startContainer": " alpha",
+          "endContainer": " alpha",
+          "intersects": {}
+        },
+        "codeEditor": {
+          "dialogs": [
+            {
+              "aria": "Comment on selection",
+              "quote": "alpha",
+              "source": "Source: dsh-int004-live-fixtures-rC/code.ts:1",
+              "textarea": "",
+              "text": "Comment on selection\n\nSource: dsh-int004-live-fixtures-rC/code.ts:1\n\nalpha\nYour comment\nSent together with your next message.\nCancel\nAdd comment"
+            }
+          ],
+          "composer": {
+            "chips": 0,
+            "text": "\n"
+          }
+        },
+        "expectedSource": "Source: dsh-int004-live-fixtures-rC/code.ts:1"
+      }
+    },
+    {
+      "id": "prior-sidebar-plain",
+      "expected": "Plain text preview Add, exact quote, workspace-relative source with line",
+      "ok": true,
+      "actual": {
+        "quote": "first",
+        "source": "Source: dsh-int004-live-fixtures-rC/plain.txt:1",
+        "selection": "first"
+      },
+      "details": {
+        "plainSelection": {
+          "text": "first",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 901.796875,
+              "top": 86,
+              "right": 949.96875,
+              "bottom": 105
+            }
+          ],
+          "startContainer": "Plain first line.",
+          "endContainer": "Plain first line.",
+          "intersects": {}
+        },
+        "plainEditor": {
+          "dialogs": [
+            {
+              "aria": "Comment on selection",
+              "quote": "first",
+              "source": "Source: dsh-int004-live-fixtures-rC/plain.txt:1",
+              "textarea": "",
+              "text": "Comment on selection\n\nSource: dsh-int004-live-fixtures-rC/plain.txt:1\n\nfirst\nYour comment\nSent together with your next message.\nCancel\nAdd comment"
+            }
+          ],
+          "composer": {
+            "chips": 0,
+            "text": "\n"
+          }
+        },
+        "expectedSource": "Source: dsh-int004-live-fixtures-rC/plain.txt:1"
+      }
+    },
+    {
+      "id": "prior-sidebar-pdf",
+      "expected": "PDF text-layer selection offers Add with exact quote and Source: report.pdf",
+      "ok": false,
+      "actual": {
+        "nativeSelection": "second phrase",
+        "intersectsPdf": true,
+        "popup": null,
+        "structuralAudit": {
+          "renderer": {
+            "tag": "SECTION",
+            "attrs": [
+              "class=YT9Ema_body",
+              "data-pdf-preview=true"
+            ]
+          },
+          "body": {
+            "tag": "DIV",
+            "attrs": [
+              "class=gLzERG_body gLzERG_wrap",
+              "data-textpreview-body=true",
+              "data-textpreview-wrap="
+            ]
+          },
+          "frameParent": {
+            "tag": "DIV",
+            "attrs": [
+              "data-slot=sidebar.right.tab.document",
+              "style=display: contents;"
+            ]
+          },
+          "frameParentIsBody": false,
+          "codePredicate": "frame.parentElement !== body (src/selection.ts PDF path)"
+        }
+      },
+      "details": {
+        "pdfPoints": {
+          "start": {
+            "x": 1062.375,
+            "y": 192.796875,
+            "left": 1060.375,
+            "top": 178.796875,
+            "right": 1073.403564453125,
+            "bottom": 206.796875
+          },
+          "end": {
+            "x": 1223.17138671875,
+            "y": 192.796875,
+            "left": 1211.678466796875,
+            "top": 178.796875,
+            "right": 1225.17138671875,
+            "bottom": 206.796875
+          },
+          "startNode": "second",
+          "endNode": "phrase now.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "SPAN",
+          "endParent": "SPAN"
+        },
+        "pdfSelection": {
+          "text": "second phrase",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 1060.375,
+              "top": 178.796875,
+              "right": 1144.3990478515625,
+              "bottom": 206.796875
+            },
+            {
+              "left": 1144.375,
+              "top": 180.796875,
+              "right": 1151.046875,
+              "bottom": 204.796875
+            },
+            {
+              "left": 1144.375,
+              "top": 178.796875,
+              "right": 1151.046875,
+              "bottom": 206.796875
+            },
+            {
+              "left": 1151.046875,
+              "top": 178.796875,
+              "right": 1225.17138671875,
+              "bottom": 206.796875
+            }
+          ],
+          "startContainer": "second",
+          "endContainer": "phrase now.",
+          "intersects": {
+            "pdf": true
+          }
+        },
+        "pdfAudit": {
+          "renderer": {
+            "tag": "SECTION",
+            "attrs": [
+              "class=YT9Ema_body",
+              "data-pdf-preview=true"
+            ]
+          },
+          "body": {
+            "tag": "DIV",
+            "attrs": [
+              "class=gLzERG_body gLzERG_wrap",
+              "data-textpreview-body=true",
+              "data-textpreview-wrap="
+            ]
+          },
+          "frameParent": {
+            "tag": "DIV",
+            "attrs": [
+              "data-slot=sidebar.right.tab.document",
+              "style=display: contents;"
+            ]
+          },
+          "frameParentIsBody": false,
+          "codePredicate": "frame.parentElement !== body (src/selection.ts PDF path)"
+        }
+      }
+    },
+    {
+      "id": "prior-sidebar-office",
+      "expected": "Office converted preview selection offers Add with exact quote and Source: report.docx",
+      "ok": false,
+      "actual": {
+        "nativeSelection": "converted passage",
+        "intersectsPdf": true,
+        "popup": null,
+        "structuralAudit": {
+          "previewKind": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office",
+          "body": {
+            "tag": "DIV",
+            "attrs": [
+              "class=gLzERG_body gLzERG_wrap",
+              "data-textpreview-body=true",
+              "data-textpreview-wrap="
+            ]
+          },
+          "frameParent": {
+            "tag": "DIV",
+            "attrs": [
+              "data-slot=sidebar.right.tab.document.office.pdf",
+              "style=display: contents;"
+            ]
+          },
+          "frameGrandparent": {
+            "tag": "DIV",
+            "attrs": [
+              "class=QRQHxG_body"
+            ]
+          },
+          "frameGrandparentIsBody": false,
+          "codePredicate": "frame.parentElement?.parentElement !== body (src/selection.ts Office path)"
+        }
+      },
+      "details": {
+        "officePoints": {
+          "start": {
+            "x": 967.843017578125,
+            "y": 216.07329559326172,
+            "left": 965.843017578125,
+            "top": 209.30245971679688,
+            "right": 971.044189453125,
+            "bottom": 222.84413146972656
+          },
+          "end": {
+            "x": 1049.307373046875,
+            "y": 216.07329559326172,
+            "left": 1046.106201171875,
+            "top": 209.30245971679688,
+            "right": 1051.307373046875,
+            "bottom": 222.84413146972656
+          },
+          "startNode": "Office converted passage for inline comment checks.",
+          "endNode": "Office converted passage for inline comment checks.",
+          "startInAnchor": false,
+          "endInAnchor": false,
+          "startParent": "SPAN",
+          "endParent": "SPAN"
+        },
+        "officeSelection": {
+          "text": "converted passage",
+          "rangeCount": 1,
+          "collapsed": false,
+          "rects": [
+            {
+              "left": 965.843017578125,
+              "top": 209.30245971679688,
+              "right": 1051.307373046875,
+              "bottom": 222.84413146972656
+            }
+          ],
+          "startContainer": "Office converted passage for inline comment checks.",
+          "endContainer": "Office converted passage for inline comment checks.",
+          "intersects": {
+            "pdf": true
+          }
+        },
+        "officeAudit": {
+          "previewKind": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office",
+          "body": {
+            "tag": "DIV",
+            "attrs": [
+              "class=gLzERG_body gLzERG_wrap",
+              "data-textpreview-body=true",
+              "data-textpreview-wrap="
+            ]
+          },
+          "frameParent": {
+            "tag": "DIV",
+            "attrs": [
+              "data-slot=sidebar.right.tab.document.office.pdf",
+              "style=display: contents;"
+            ]
+          },
+          "frameGrandparent": {
+            "tag": "DIV",
+            "attrs": [
+              "class=QRQHxG_body"
+            ]
+          },
+          "frameGrandparentIsBody": false,
+          "codePredicate": "frame.parentElement?.parentElement !== body (src/selection.ts Office path)"
+        }
+      }
+    },
+    {
+      "id": "single-prompt-no-comment-send",
+      "expected": "exactly one session/prompt for this live run (the authorized prompt), no comment message sent, draft chips cleared at end",
+      "ok": true,
+      "actual": {
+        "sessionPromptRequests": 0,
+        "expectedPromptRequests": 0,
+        "finalChips": 0,
+        "finalText": "\n",
+        "finalDialogs": 0,
+        "sessionIdsReferencedByRpc": [
+          "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7",
+          "session-d9b2c480-7833-43bd-b468-83d986417f82"
+        ]
+      },
+      "details": {
+        "finalComposer": {
+          "present": true,
+          "html": "<p dir=\"auto\"><br data-lexical-managed-linebreak=\"true\"></p>",
+          "text": "\n",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        },
+        "promptRequests": 0,
+        "expectedPromptRequests": 0
+      }
+    },
+    {
+      "id": "no-extra-model-call",
+      "expected": "assistant turn/steps/token stats unchanged after all draft checks (comments were never sent)",
+      "ok": true,
+      "actual": {
+        "turnsBefore": 0,
+        "turnsAfter": 0,
+        "stepsBefore": 0,
+        "stepsAfter": 0,
+        "tokenUsageBefore": {
+          "uncachedInputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        },
+        "tokenUsageAfter": {
+          "uncachedInputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        },
+        "promptRequests": 0,
+        "expectedPromptRequests": 0
+      },
+      "details": {
+        "afterResponseStats": {
+          "turns": 0,
+          "steps": 0,
+          "llmMs": 0,
+          "toolMs": 0,
+          "ttftMs": 0,
+          "ttftSteps": 0,
+          "decodeMs": 0,
+          "decodeTokens": 0
+        },
+        "endStats": {
+          "turns": 0,
+          "steps": 0,
+          "llmMs": 0,
+          "toolMs": 0,
+          "ttftMs": 0,
+          "ttftSteps": 0,
+          "decodeMs": 0,
+          "decodeTokens": 0
+        },
+        "promptRequests": 0,
+        "expectedPromptRequests": 0
+      }
+    },
+    {
+      "id": "no-other-session-used",
+      "expected": "no session other than the disposable session is targeted by browser RPCs, except the app startup blank session for the previously selected workspace (session/create only)",
+      "ok": false,
+      "actual": {
+        "referencedSessionIds": [
+          "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7",
+          "session-d9b2c480-7833-43bd-b468-83d986417f82"
+        ],
+        "activeSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "otherSessionIds": [
+          "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7"
+        ],
+        "otherSessionMethods": {
+          "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7": [
+            "session/create",
+            "commands/list",
+            "skills/list"
+          ]
+        },
+        "allowedBootstrapMethods": {}
+      },
+      "details": {
+        "rpcMethods": {
+          "settings/describe": 2,
+          "dynamicCordisRunner/syncInspectManifest": 2,
+          "credentials/describe": 8,
+          "dynamicCordisRunner/inventory": 2,
+          "session/modelCatalog": 3,
+          "session/list": 1,
+          "permissionPresets/catalog": 1,
+          "agentPresets/list": 5,
+          "experimental-inspector/bootstrap": 1,
+          "session/create": 2,
+          "llm/listProviders": 1,
+          "llm/listConfigurableProviders": 1,
+          "schedule/catalog": 1,
+          "commands/list": 2,
+          "skills/list": 2,
+          "workspaceFiles/list": 2,
+          "workspaceFiles/read": 3,
+          "workspaceFiles/stat": 6,
+          "session/canOpenWorkspacePath": 1,
+          "file": 1,
+          "session/workspacePathApplications": 7,
+          "workspaceFiles/readBytes": 2,
+          "officeToPdf/generation": 1,
+          "officeToPdf/render": 1
+        },
+        "note": "the initially selected workspace blank is created/reused by the app before this runner chooses dsh_plugins; it was never clicked, prompted, or opened"
+      }
+    },
+    {
+      "id": "browser-diagnostics",
+      "expected": "no page errors, console errors, failed requests or non-local browser requests",
+      "ok": true,
+      "actual": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": [],
+        "externalRequests": [],
+        "webSockets": [
+          "ws://127.0.0.1:52233/api/remote.mux",
+          "ws://127.0.0.1:9230/ingest"
+        ],
+        "rpcMethods": {
+          "settings/describe": 2,
+          "dynamicCordisRunner/syncInspectManifest": 2,
+          "credentials/describe": 8,
+          "dynamicCordisRunner/inventory": 2,
+          "session/modelCatalog": 3,
+          "session/list": 1,
+          "permissionPresets/catalog": 1,
+          "agentPresets/list": 5,
+          "experimental-inspector/bootstrap": 1,
+          "session/create": 2,
+          "llm/listProviders": 1,
+          "llm/listConfigurableProviders": 1,
+          "schedule/catalog": 1,
+          "commands/list": 2,
+          "skills/list": 2,
+          "workspaceFiles/list": 2,
+          "workspaceFiles/read": 3,
+          "workspaceFiles/stat": 6,
+          "session/canOpenWorkspacePath": 1,
+          "file": 1,
+          "session/workspacePathApplications": 7,
+          "workspaceFiles/readBytes": 2,
+          "officeToPdf/generation": 1,
+          "officeToPdf/render": 1
+        }
+      },
+      "details": {
+        "consoleErrorLines": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "rpcMethods": {
+    "settings/describe": 2,
+    "dynamicCordisRunner/syncInspectManifest": 2,
+    "credentials/describe": 8,
+    "dynamicCordisRunner/inventory": 2,
+    "session/modelCatalog": 3,
+    "session/list": 1,
+    "permissionPresets/catalog": 1,
+    "agentPresets/list": 5,
+    "experimental-inspector/bootstrap": 1,
+    "session/create": 2,
+    "llm/listProviders": 1,
+    "llm/listConfigurableProviders": 1,
+    "schedule/catalog": 1,
+    "commands/list": 2,
+    "skills/list": 2,
+    "workspaceFiles/list": 2,
+    "workspaceFiles/read": 3,
+    "workspaceFiles/stat": 6,
+    "session/canOpenWorkspacePath": 1,
+    "file": 1,
+    "session/workspacePathApplications": 7,
+    "workspaceFiles/readBytes": 2,
+    "officeToPdf/generation": 1,
+    "officeToPdf/render": 1
+  },
+  "rpcRequests": [
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "e4428637-4266-47cd-bd62-bd4738e042b9"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "1d4a6764-d0d1-42ac-86a7-584634dfad03"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "d803969f-16c5-4a09-924f-647fc5bbdf5b"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "ba911e7e-134e-46f6-a2f5-3d5d6420fee4"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "f333c740-9eb7-425a-8037-35648eb0c2ee"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "77a00ef5-ed4c-4dce-86be-9aebe009b0ad"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "16f5e866-8748-4ce6-a12b-5cb05cdf0923"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "e6dbb442-879b-449d-82b2-9ea633eaaf42"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/list",
+      "rpcId": "cf7f8407-7495-4cac-8133-c78d8fe4d746"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "permissionPresets/catalog",
+      "rpcId": "96ffeec0-ac06-4404-9858-a1e8a69a7d53"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "f016db4e-5a6b-41c6-a23c-8b4d288b9904"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "b96ab4b8-8c58-43fb-ab0c-04dd5e7c1a4d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "f7919561-0a1f-4565-8811-58d2365a019d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "19d8b4d0-6534-41fb-bedc-003c18ff102a"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "experimental-inspector/bootstrap"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "bbf77e32-d386-4e91-a24a-510a41e68a48"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "db4f8022-591e-4b78-9c79-dceab6211b29"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "1db666c6-f74f-42ad-9577-4db8ca403f29"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "39b13d42-0bb1-4a6f-a9b0-11d07f127342"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "183bdb85-b525-4072-b558-a6bd29b8acf7"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "87730654-776c-46e7-b69b-c908376956f8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "02b7bfea-e7f8-4d66-bb5f-dfd5dc7b86ce"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listProviders",
+      "rpcId": "92142640-6c2f-40ce-8b31-e484d393bdd0"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listConfigurableProviders",
+      "rpcId": "8bdfc601-b701-4886-a51b-e2513c97c10b"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "57b1c92d-a457-41d2-903b-1e85b3dc152c"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "schedule/catalog",
+      "rpcId": "1caea80b-2eb8-4290-ba3c-841e9f258218"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "5167ddee-1ff7-41a4-badd-be6b839e6653"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "417a3d1c-33b3-4b0d-adb8-420792a77e6c"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "3c2ecc9a-6747-4027-a156-510444739064"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "4a1b484b-840b-4e76-b3df-cde421cb0bde"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "b4dfea4d-9997-42c5-876d-fc144d2e2a07"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "31ba3623-68a8-47a4-89b4-0903e20a5391"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "482a92ce-9c90-4f84-a381-703c40a17724"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "ee0d0f9b-ada7-42d4-b37c-fb65a6dec2c8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/list",
+      "rpcId": "4b04574d-5fa4-4c56-b8f4-ce4ddb7f2cef"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/list",
+      "rpcId": "9d0e1158-1208-4bdf-91d7-420bced31842"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/read",
+      "rpcId": "4afef510-fc3e-4595-843f-80a0b88406be"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "554bfcee-8be4-402c-a149-09c6cbbe34b2"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/canOpenWorkspacePath",
+      "rpcId": "24ef0dfc-c08c-40a6-a393-c84bf7503e10"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "file"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "0fd1d77d-07b2-4b50-aa84-4d8e04c2d90f"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/read",
+      "rpcId": "8674871e-64f2-406f-9d75-bfddaccf3997"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "02f521c5-6c39-4b4a-a1f1-3ef3062f7993"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "a93cad3a-6daa-4067-870c-ac30232b97a4"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/read",
+      "rpcId": "c7c6714b-0355-4058-b513-55bdf388d331"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "c69ab7a1-91dc-4a0b-9d58-e9a8917623e5"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "5ec51974-53fb-44db-90f6-4311fe7ef84f"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "fd666622-1351-44a3-8e08-4d0e0878c9a2"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "d709f5dc-1512-4aea-b67e-ee3d392c947a"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/readBytes",
+      "rpcId": "6899c117-4440-4459-b14b-eaeb23ce439c"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "20d5e3d4-5ba6-4adc-b042-e45efa136868"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "88429c98-383b-4ad2-ab56-19570ccf9548"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "officeToPdf/generation",
+      "rpcId": "d194da0e-71d8-48b0-ac8b-77091bb8515f"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/readBytes",
+      "rpcId": "a584b942-df58-461e-8596-15402d9f907d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "76015c77-ee1b-4df1-bd48-e02e8a076cda"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/workspacePathApplications",
+      "rpcId": "76a1399f-0331-42d0-96e4-93de4f7e85c5"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "workspaceFiles/stat",
+      "rpcId": "f3347998-5085-4d03-a2bf-7d2609c30607"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "officeToPdf/render",
+      "rpcId": "7b3442d8-28ed-4607-97b0-d2d12f6cee97"
+    }
+  ],
+  "referencedSessionIds": [
+    "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7",
+    "session-d9b2c480-7833-43bd-b468-83d986417f82"
+  ],
+  "webSockets": [
+    "ws://127.0.0.1:52233/api/remote.mux",
+    "ws://127.0.0.1:9230/ingest"
+  ],
+  "browserCombo": {
+    "seen": true,
+    "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "containsWorktree": true,
+    "containsBackup": false,
+    "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+  },
+  "shell": {
+    "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "rev": "bc0f7c3582c1",
+    "stateSha": "c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5",
+    "specSha": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+    "head": "9513d11e9f860aaebd59bbeddd141118861793c6",
+    "state": [
+      "## hai/INT-004-rendered-links",
+      " M client.js",
+      " M src/selection.ts",
+      " M test/selection.test.ts"
+    ],
+    "diffstat": [
+      "client.js              |  97 ++++++++++--",
+      " src/selection.ts       |  95 ++++++++++--",
+      " test/selection.test.ts | 391 +++++++++++++++++++++++++++++++++++++++++++++++++",
+      " 3 files changed, 556 insertions(+), 27 deletions(-)"
+    ],
+    "pins": "logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"
+  },
+  "fixtureHashes": {
+    "README.md": "24a7582c36b3f1efbd2fed54e00495036a114173237f11790a5521f066f28c1e",
+    "code.ts": "799154205d93b98a47e188f9be4aaed7c9ac80001c3bd627cb6446fd18cefe40",
+    "plain.txt": "6047a9e70707074796c3787f973ed80dcd31f053d93a061d8ec3e81bdbe8be44",
+    "pixel.png": "a675311c00f6a23403f6a575da07f45be5ce32cda3d61992b6554bb16f0219ef",
+    "report.pdf": "02c4a288c442eb1dfac66ace9416a6f119487ea7c03f63d83de888ac857e0333",
+    "report.docx": "33c90666316cb39653b95555b7fbf2df8eb08eb03bf1775c4710c045fd271bd3"
+  },
+  "activeSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+  "clipboardInitialKind": "empty",
+  "envNames": [
+    "INT004_LIVE",
+    "INT004_LIVE_SESSION_ID",
+    "INT004_LIVE_KEEP_SESSION",
+    "INT004_LIVE_KEEP_FIXTURE",
+    "INT004_LIVE_FIXTURE_DIR",
+    "INT004_LIVE_LOG",
+    "INT004_LIVE_RESULTS",
+    "CHROME_BIN"
+  ],
+  "promptRequestsSanitized": []
+}

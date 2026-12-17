@@ -1,0 +1,49 @@
+DATE 2026-12-17T23:01:07Z
+HEAD f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+STATUS
+## hai/INT-004-rendered-links
+ M client.js
+ M logs/hai-build-loop/INT-004-links.test.mjs
+ M logs/hai-build-loop/INT-004-live.mjs
+ M logs/hai-build-loop/INT-004/integration-i006.md
+ M src/selection.ts
+DIFFNAMES
+M	client.js
+M	logs/hai-build-loop/INT-004-links.test.mjs
+M	logs/hai-build-loop/INT-004-live.mjs
+M	logs/hai-build-loop/INT-004/integration-i006.md
+M	src/selection.ts
+DIFFSTAT
+ client.js                                       |  8 +--
+ logs/hai-build-loop/INT-004-links.test.mjs      |  2 +-
+ logs/hai-build-loop/INT-004-live.mjs            |  4 +-
+ logs/hai-build-loop/INT-004/integration-i006.md | 77 ++++++++++++++++++++++++-
+ src/selection.ts                                |  8 +--
+ 5 files changed, 87 insertions(+), 12 deletions(-)
+CLIENT 9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27
+RUNNER f2c1a8e02584c3bd8032ebdc7c61f307450560c277c12b02770db3ec2e5dc0d8
+STATE c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5
+SPEC deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177
+FIXTURE_ABSENT true
+STRAY_FIXTURE_DIRS
+none
+PROCESSES
+none
+EVIDENCE_HASHES
+e764d0e37b05eba78df7bff72cf2f3f1d36cc2d134cadd4cefbbab6c32aa6621  logs/hai-build-loop/INT-004/reviewerL-preflight.log
+167115b385c4b9e47a3f02bace637a1075448be02a6db1cedd564f2244114041  logs/hai-build-loop/INT-004/reviewerL-worktree.log
+74d058442c8facde7df8ff9210dffb85fbb3548936a6fb4eb263b551d2d373c6  logs/hai-build-loop/INT-004/reviewerL-env.log
+01015b4f52336d1622d2b46de69657f131127fa370b5ee90becd75c0280ccead  logs/hai-build-loop/INT-004/reviewerL-unarchive.log
+1f6a299be8b90696005e2d910bb7d4ec100cc9c413533c7d3f47383e6c2d902d  logs/hai-build-loop/INT-004/reviewerL-skip.log
+7c06200f88cfb358ac83a6d77199e8ee159c62facfe0d0e3d53f81c9e8bf94f4  logs/hai-build-loop/INT-004/reviewerL-live.log
+788f76e09b02214b7e4299282ea8e91f53cf3f6284b16eb42374dc8384b5855a  logs/hai-build-loop/INT-004/reviewerL-live.json
+f2c1a8e02584c3bd8032ebdc7c61f307450560c277c12b02770db3ec2e5dc0d8  logs/hai-build-loop/INT-004-live.mjs
+POST_RPC session/list items 1456 targetFound true blank false running false cwd /Users/rawhad/1_Projects/dsh_plugins
+POST_RPC projections turns 1 steps 1 tokenUsage {"uncachedInputTokens":4,"outputTokens":315,"cacheReadTokens":0,"cacheWriteTokens":29806} model {"lastUsed":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"},"next":{"provider":"anthropic","model":"claude-opus-5-5","reasoningEffort":"max"}} llmMs 4493 ttftMs 3004 decodeMs 1489
+POSTCHECK_NOTE the initial postcheck script accidentally called workspace/unarchiveSession; no product/test/session data was changed. The session was immediately re-archived with workspace/archiveSession (see reviewerL-rearchive.log) and the final archive state is recorded below.
+REARCHIVE http 200 ok true error null archivedSessionIds 101 includesSession true
+POST_REARCHIVE projections turns 1 steps 1 tokenUsage {"uncachedInputTokens":4,"outputTokens":315,"cacheReadTokens":0,"cacheWriteTokens":29806}
+SERVED_FINAL root_sha ae8a98b13bfdc734d145e9879d26e83733a64d5eeadb23216bfb6c00bfdc4cb9
+SERVED_FINAL combo_url_rev rev=3341365a5320
+SERVED_FINAL combo_sha 02810572d6523f1c7a2a66384c37fea85026dcdc38929914034ab358e7b8b681
+SERVED_FINAL contains_sealed True contains_old False

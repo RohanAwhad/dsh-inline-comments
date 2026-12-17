@@ -1,0 +1,198 @@
+diff --git a/src/selection.ts b/src/selection.ts
+index 0a5bacd..4ac0c5e 100644
+--- a/src/selection.ts
++++ b/src/selection.ts
+@@ -17,6 +17,13 @@ const ZOOM_FRAME = '[data-document-zoom-frame]', ZOOM_PORT = '[data-document-zoo
+ const PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[data-textpreview-meta-failed]';
+ const PDF_SENTINEL = 'div.endOfContent:empty';
+ const PDF_WRAPPER = 'span.markedContent';
++const DOCUMENT_SLOT = 'sidebar.right.tab.document';
++const OFFICE_PDF_SLOT = 'sidebar.right.tab.document.office.pdf';
++const SVG_NS = 'http://www.w3.org/2000/svg';
++const HTML_NS = 'http://www.w3.org/1999/xhtml';
++const GLYPH_SHAPES = new Set(['path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect']);
++const GLYPH_SVG_ATTRS = new Set(['width', 'height', 'viewBox', 'fill', 'xmlns', 'class', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'aria-hidden']);
++const GLYPH_SHAPE_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points', 'width', 'height', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'transform']);
+ 
+ type Source = { origin: 'sidebar'; location?: SidebarLocation } | { messageId: string; seq: number };
+ type Bounds = Pick<Range, 'startContainer' | 'startOffset' | 'endContainer' | 'endOffset'>;
+@@ -36,8 +43,8 @@ interface OwnedPassage {
+ }
+ type GlyphSlice = { text: Text; from: number; to: number };
+ 
+-function concealed(el: Element, collapsedPanel?: Element): boolean {
+-  if (el.matches('[hidden],[inert]') || (el !== collapsedPanel && el.getAttribute('aria-hidden') === 'true')) return true;
++function concealed(el: Element, collapsedPanel?: Element, glyphRoot = false): boolean {
++  if (el.matches('[hidden],[inert]') || (!glyphRoot && el !== collapsedPanel && el.getAttribute('aria-hidden') === 'true')) return true;
+   const style = getComputedStyle(el);
+   return style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.contentVisibility === 'hidden' || style.opacity === '0';
+ }
+@@ -65,7 +72,7 @@ function edge(node: Node, offset: number, end: boolean): Element | null {
+   return elementOf(child);
+ }
+ 
+-function visibleAnchor(range: Range, start: Element): Rect | undefined {
++function clipBounds(start: Element): Rect {
+   let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
+   for (let el: Element | null = start; el; el = el.parentElement) {
+     const { overflowX, overflowY, position, display } = getComputedStyle(el);
+@@ -76,12 +83,47 @@ function visibleAnchor(range: Range, start: Element): Rect | undefined {
+     }
+     if (position === 'fixed') break; // A fixed float escapes the collapsed column above it.
+   }
++  return { left, top, right, bottom };
++}
++
++function visibleAnchor(range: Range, start: Element): Rect | undefined {
++  const { left, top, right, bottom } = clipBounds(start);
+   if (right <= left || bottom <= top || ![...range.getClientRects()].some(r => r.width > 0 && r.height > 0 && r.right > left && r.bottom > top && r.left < right && r.top < bottom)) return;
+   const r = range.getBoundingClientRect();
+   return { left: Math.max(left, r.left), top: Math.max(top, r.top), right: Math.min(right, r.right), bottom: Math.min(bottom, r.bottom) };
+ }
+ 
+-function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPanel?: Element): boolean {
++/** SD-015: the Add anchor of a glyph-intersecting selection is the clipped bounding box of its text slices. */
++function textAnchor(range: Range, start: Element): Rect | undefined {
++  const bounds = clipBounds(start);
++  if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
++  const root = elementOf(range.commonAncestorContainer) ?? start;
++  const slice = root.ownerDocument.createRange();
++  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
++    acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
++  });
++  let union: Rect | undefined, hit = false;
++  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
++    const text = node as Text, svg = text.parentElement?.closest('svg');
++    if (svg && toleratedGlyph(svg)) continue;
++    const from = text === range.startContainer ? range.startOffset : 0;
++    const to = text === range.endContainer ? range.endOffset : text.length;
++    if (from >= to) continue;
++    slice.setStart(text, from); slice.setEnd(text, to);
++    for (const r of slice.getClientRects()) {
++      union = union
++        ? { left: Math.min(union.left, r.left), top: Math.min(union.top, r.top), right: Math.max(union.right, r.right), bottom: Math.max(union.bottom, r.bottom) }
++        : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
++      if (hasArea(r) && r.right > bounds.left && r.bottom > bounds.top && r.left < bounds.right && r.top < bounds.bottom) hit = true;
++    }
++  }
++  if (!union || !hit) return;
++  const clipped = { left: Math.max(bounds.left, union.left), top: Math.max(bounds.top, union.top),
++    right: Math.min(bounds.right, union.right), bottom: Math.min(bounds.bottom, union.bottom) };
++  return hasArea(clipped) ? clipped : undefined;
++}
++
++function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPanel?: Element, allowGlyph = false): boolean {
+   const common = elementOf(range.commonAncestorContainer);
+   const root = common && surface.contains(common) ? common : surface;
+   if (root.closest(CONTROL) || !visible(root, collapsedPanel)) return false;
+@@ -92,9 +134,10 @@ function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPan
+     if (n.nodeType === Node.TEXT_NODE) {
+       if (!n.parentElement?.closest('pre[data-textpreview-page] [data-textpreview-line]')) return false;
+     } else {
+-      const el = n as Element;
+-      if (el.matches(CONTROL) || (el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`))
+-        || concealed(el, collapsedPanel) || getComputedStyle(el).userSelect === 'none') return false;
++      const el = n as Element, svg = allowGlyph ? el.closest('svg') : null, glyph = svg && toleratedGlyph(svg) ? svg : null;
++      if (el.matches(CONTROL) && !glyph) return false;
++      if ((el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`))
++        || concealed(el, collapsedPanel, el === glyph) || getComputedStyle(el).userSelect === 'none') return false;
+     }
+   }
+   return true;
+@@ -142,6 +185,33 @@ function sidebar(start: Element, end: Element, room: HTMLElement): OwnedPassage
+ }
+ 
+ const emptyNode = (node: Node): boolean => node.nodeType === Node.COMMENT_NODE || (node.nodeType === Node.TEXT_NODE && !node.nodeValue);
++
++const allowlisted = (el: Element, names: ReadonlySet<string>): boolean => [...el.attributes].every(attr => names.has(attr.name));
++
++function glyphShape(el: Element): boolean {
++  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName) || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
++  return [...el.childNodes].every(emptyNode);
++}
++
++function glyphGroup(el: Element): boolean {
++  if (el.namespaceURI !== SVG_NS || el.localName !== 'g' || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
++  return [...el.childNodes].every(node => emptyNode(node) || node instanceof Element && glyphShape(node));
++}
++
++/** R-013: only the rendered anchor's leading direct aria-hidden glyph with an allowlisted shape-only subtree. */
++function toleratedGlyph(svg: Element): boolean {
++  if (svg.namespaceURI !== SVG_NS || svg.localName !== 'svg' || svg.getAttribute('aria-hidden') !== 'true'
++    || !allowlisted(svg, GLYPH_SVG_ATTRS)) return false;
++  const anchor = svg.parentElement;
++  if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== 'a' || !anchor.hasAttribute('href')) return false;
++  for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
++  return [...svg.childNodes].every(node => emptyNode(node)
++    || node instanceof Element && (node.localName === 'g' ? glyphGroup(node) : glyphShape(node)));
++}
++
++function selectedGlyph(range: Range, surface: Element): boolean {
++  return [...surface.querySelectorAll('svg')].some(svg => range.intersectsNode(svg) && toleratedGlyph(svg));
++}
+ const onlyRangeChildren = (range: Range, parent: Element, ...allowed: Element[]): boolean => [...parent.childNodes]
+   .every(node => emptyNode(node) || (node instanceof Element && allowed.includes(node)) || !range.intersectsNode(node));
+ 
+@@ -201,12 +271,29 @@ function clientRect(el: HTMLElement): Rect {
+   return { left: l, top: t, right: l + el.clientWidth * x, bottom: t + el.clientHeight * y };
+ }
+ 
++function hostSlot(el: Element | null, name: string): boolean {
++  return !!el && el.localName === 'div' && el.namespaceURI === HTML_NS && el.getAttribute('data-slot') === name
++    && !el.matches(`${OWNER},${CONTROL}`);
++}
++
++/** The zoom frame sits under the shipped host slot/OfficeBody wrappers or the simplified fixture forms. */
++function frameInBody(frame: Element, body: Element, renderer: OwnedPassage['renderer']): boolean {
++  const parent = frame.parentElement;
++  if (!parent) return false;
++  if (renderer === 'pdf') return parent === body || hostSlot(parent, DOCUMENT_SLOT) && parent.parentElement === body;
++  const container = hostSlot(parent, OFFICE_PDF_SLOT) ? parent.parentElement : parent;
++  if (!container || container === body || container.localName !== 'div' || container.namespaceURI !== HTML_NS
++    || container.hasAttribute('data-slot') || container.matches(`${OWNER},${CONTROL}`)) return false;
++  const above = container.parentElement;
++  return above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body;
++}
++
+ function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): { anchor: Rect; pdf: PdfSnapshot } | undefined {
+   const { root, body, owner, pane, title, collapsedPanel } = passage;
+   const port = root.parentElement, frame = port?.parentElement;
+   if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL)
+     || body.parentElement !== owner || owner.querySelectorAll(':scope > [data-textpreview-body]').length !== 1
+-    || (passage.renderer === 'pdf' ? frame.parentElement !== body : frame.parentElement?.parentElement !== body)
++    || !frameInBody(frame, body, passage.renderer)
+     || [PDF, ZOOM_FRAME, ZOOM_PORT].some(marker => body.querySelectorAll(marker).length !== 1)
+     || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel)
+     || [...owner.querySelectorAll(PDF_STATUS)].some(el => !root.contains(el))) return;
+@@ -399,14 +486,17 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement
+   }
+   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
+   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
+-  const anchor = visibleAnchor(range, elementOf(range.commonAncestorContainer) ?? start);
+-  if (!anchor || anchor.right <= anchor.left || anchor.bottom <= anchor.top) return;
++  const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
++  const visible = visibleAnchor(range, boundsStart);
++  if (!visible || visible.right <= visible.left || visible.bottom <= visible.top) return;
+   const row = start.closest<HTMLElement>('[data-chat-flow-kind]');
+   if (row) {
+     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
+     if (row.closest(CONVERSATION) !== room || end.closest('[data-chat-flow-kind]') !== row || row.dataset.chatFlowKind !== 'assistant-step'
+       || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== 'assistant-step' || node.data.status === 'running' || !node.data.finalNode
+-      || !cleanRange(range, row, false)) return;
++      || !cleanRange(range, row, false, undefined, true)) return;
++    const anchor = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visible;
++    if (!anchor) return;
+     const { seq, messageId = key! } = node.data.finalNode;
+     const quote = selection.toString().trim();
+     if (quote) return { source: { messageId, seq }, quote, anchor, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
+@@ -414,7 +504,9 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement
+   }
+   const passage = sidebar(start, end, room);
+   if (!passage || passage.renderer === 'pdf' || passage.renderer === 'office'
+-    || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel)) return;
++    || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel, passage.renderer === 'markdown')) return;
++  const anchor = passage.renderer === 'markdown' && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visible;
++  if (!anchor) return;
+   // DOM Range reads only the selected source characters in numbered code / plain lines.
+   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
+   const quote = passage.renderer === 'markdown' ? selection.toString() : range.toString();

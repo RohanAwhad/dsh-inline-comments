@@ -1,0 +1,87 @@
+== worktree ==
+head=f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+branch=hai/INT-004-rendered-links
+== status at verification start (recorded before gates) ==
+ M client.js
+ M src/selection.ts
+== current product diff names ==
+client.js
+src/selection.ts
+== diff stat product/test ==
+ client.js        | 8 ++++----
+ src/selection.ts | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+== test file unchanged from HEAD ==
+head=5c0d90be3e07a086a3c1b0b083bc9dbf817c529cebbd56509477729584ef405f
+worktree=5c0d90be3e07a086a3c1b0b083bc9dbf817c529cebbd56509477729584ef405f
+== source local-variable check ==
+const_visible_matches=0
+const_visibleRect_matches=1
+module_visible_calls=10
+== src diff hash ==
+d1975c09c2d5e377c9e0ba3cf841788d7de273bbf8a655feb245894635d4d48d  logs/hai-build-loop/INT-004/reviewerH-delta.diff
+== src diff ==
+diff --git a/src/selection.ts b/src/selection.ts
+index 4ac0c5e..ebd4b48 100644
+--- a/src/selection.ts
++++ b/src/selection.ts
+@@ -487,15 +487,15 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement
+   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
+   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
+   const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
+-  const visible = visibleAnchor(range, boundsStart);
+-  if (!visible || visible.right <= visible.left || visible.bottom <= visible.top) return;
++  const visibleRect = visibleAnchor(range, boundsStart);
++  if (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top) return;
+   const row = start.closest<HTMLElement>('[data-chat-flow-kind]');
+   if (row) {
+     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
+     if (row.closest(CONVERSATION) !== room || end.closest('[data-chat-flow-kind]') !== row || row.dataset.chatFlowKind !== 'assistant-step'
+       || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== 'assistant-step' || node.data.status === 'running' || !node.data.finalNode
+       || !cleanRange(range, row, false, undefined, true)) return;
+-    const anchor = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visible;
++    const anchor = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visibleRect;
+     if (!anchor) return;
+     const { seq, messageId = key! } = node.data.finalNode;
+     const quote = selection.toString().trim();
+@@ -505,7 +505,7 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement
+   const passage = sidebar(start, end, room);
+   if (!passage || passage.renderer === 'pdf' || passage.renderer === 'office'
+     || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel, passage.renderer === 'markdown')) return;
+-  const anchor = passage.renderer === 'markdown' && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visible;
++  const anchor = passage.renderer === 'markdown' && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visibleRect;
+   if (!anchor) return;
+   // DOM Range reads only the selected source characters in numbered code / plain lines.
+   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
+== client diff ==
+diff --git a/client.js b/client.js
+index bb69e13..976b32b 100644
+--- a/client.js
++++ b/client.js
+@@ -743,13 +743,13 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
+   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
+   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
+   const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
+-  const visible2 = visibleAnchor(range, boundsStart);
+-  if (!visible2 || visible2.right <= visible2.left || visible2.bottom <= visible2.top) return;
++  const visibleRect = visibleAnchor(range, boundsStart);
++  if (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top) return;
+   const row = start.closest("[data-chat-flow-kind]");
+   if (row) {
+     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
+     if (row.closest(CONVERSATION) !== room || end.closest("[data-chat-flow-kind]") !== row || row.dataset.chatFlowKind !== "assistant-step" || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== "assistant-step" || node.data.status === "running" || !node.data.finalNode || !cleanRange(range, row, false, void 0, true)) return;
+-    const anchor2 = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visible2;
++    const anchor2 = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visibleRect;
+     if (!anchor2) return;
+     const { seq, messageId = key } = node.data.finalNode;
+     const quote2 = selection.toString().trim();
+@@ -758,7 +758,7 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
+   }
+   const passage = sidebar(start, end, room);
+   if (!passage || passage.renderer === "pdf" || passage.renderer === "office" || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel, passage.renderer === "markdown")) return;
+-  const anchor = passage.renderer === "markdown" && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visible2;
++  const anchor = passage.renderer === "markdown" && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visibleRect;
+   if (!anchor) return;
+   const quote = passage.renderer === "markdown" ? selection.toString() : range.toString();
+   if (!quote.trim()) return;
+== note: logs/hai-build-loop/INT-004-links.test.mjs and INT-004-live.mjs were concurrently updated by other reviewers after this verification started (not product/test; I-006/I-008 scope) ==

@@ -1,0 +1,79 @@
+== env ==
+time=2026-12-17T22:58:48Z
+node=v24.21.0
+chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+npm_config_offline=true npm_config_audit=false npm_config_fund=false
+sandbox=/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip))'
+head=f5ca44108b8faf4c2a60d87f39323681e8c6ca94
+branch=hai/INT-004-rendered-links
+status= M client.js; M logs/hai-build-loop/INT-004-links.test.mjs; M src/selection.ts;
+staged=
+unstaged_diff=client.js,logs/hai-build-loop/INT-004-links.test.mjs,src/selection.ts,
+unstaged_numstat=4	4	client.js;1	1	logs/hai-build-loop/INT-004-links.test.mjs;4	4	src/selection.ts;
+state=c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5
+spec=deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177
+prefix=e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061
+client=9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27
+selection=9c68f9a1f4383ddb1b8fe3c2b9003cf22a94f05a036d8c4bc83d3e3447f68129
+test_file=5c0d90be3e07a086a3c1b0b083bc9dbf817c529cebbd56509477729584ef405f
+runner_before=51bf4f2bbd47cb34057b020d04270284e8c8ee81f99bb96029d0da44674afe76
+runner_after=7700711aabff637a6824475b8ca5c14f537e868ff56bda73922e23c1154547eb
+live_runner=7f92edb57ea1f39431cda749721336a16a1c68ad54a66abc2cc66228929473c5
+env_names=CHROME_BIN,INT004_CLIENT_SHA256,npm_config_audit,npm_config_fund,npm_config_offline,
+HAI_LEGACY_CLIENT=<unset>
+worktree_verify_rc=0
+state_validate_rc=0
+state_validate=valid: 4 intents, 11 decisions, 9 instructions, 3 research, 0 assumptions, 5 observations, 0 unapproved actions, 24 evidence, 0 open questions
+pins_rc=0
+logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK
+worktree_verify:
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links",
+  "branch": "hai/INT-004-rendered-links",
+  "base_commit": "03346e0573dbbf1f4fe95217d177fa585302793c",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "84c1730b1c36c3bdb95b02970c9153bf5a1fc6a351c22cab7300f3402fae8208",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "e5d26d867d0a3eff0925bdd45c67a7af0666a719a8b34efc3bfc314f29149061",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}
+== runner digest references after edit ==
+19:const SEALED_CLIENT_SHA256 = '9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27';
+56:assert.equal(clientSha, SEALED_CLIENT_SHA256, 'loaded client.js must be the sealed T-009 artifact');
+57:if (process.env.INT004_CLIENT_SHA256) assert.equal(process.env.INT004_CLIENT_SHA256, SEALED_CLIENT_SHA256, 'INT004_CLIENT_SHA256 must match the sealed digest');
+508:    clientSha, sealedClientSha: SEALED_CLIENT_SHA256, pins: pinOk, origin: ORIGIN, offline: true, serviceWorkers: 'block',
+727:  assert.equal(clientSha, SEALED_CLIENT_SHA256);
+730:    pins: pinOk, clientSha, expectedClientSha: SEALED_CLIENT_SHA256,
+== runner delta vs HEAD ==
+diff --git a/logs/hai-build-loop/INT-004-links.test.mjs b/logs/hai-build-loop/INT-004-links.test.mjs
+index 5e3a907..f68ae57 100644
+--- a/logs/hai-build-loop/INT-004-links.test.mjs
++++ b/logs/hai-build-loop/INT-004-links.test.mjs
+@@ -16,7 +16,7 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+ const LOOP = fileURLToPath(new URL('./', import.meta.url));
+ const ORIGIN = 'https://int004-links.invalid';
+ const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+-const SEALED_CLIENT_SHA256 = '1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400';
++const SEALED_CLIENT_SHA256 = '9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27';
+ const PIN_FILE = 'logs/hai-spec-loop/INT-004/pins.sha256';
+ 
+ assert.equal(process.version, 'v24.21.0', 'I-006 requires the bundled Node v24.21.0');

@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: 9b0e8344-7b86-4974-aaa8-34bbc53939e7
+  captured_through: 3b0fd429-36f3-461d-987a-b8c7445844cd
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -63,6 +63,11 @@ evidence:
     type: direct_instruction
     source_ref: e0446ddb-1ce3-4d8e-b7f8-fe492ed1002b
     quote: "checkpoint /hai-checkpoint-intent the whole issue as a single intent"
+  H7:
+    actor: human
+    type: direct_instruction
+    source_ref: ed3d919d-616e-4fc7-a89c-f1513e9e2566
+    quote: "I authorize all the live testing that you will have to do for final pass. Loop on tests and behavioural tests till you get them right. \nMake sure to run all behavioural tests from previous intent implementations and spec.md too.\nand make sure they are all green"
 
 human_approved:
   intents:
@@ -90,6 +95,10 @@ human_approved:
         - id: DEC-004
           statement: Show the source of the original selection in the existing comment editor and sent message, even if another file is opened before sending. Keep the composer chip, click-to-edit behavior, and assistant-message comments unchanged. Do not add a panel.
           evidence: [A3, H5, H6]
+      instructions:
+        - id: INS-001
+          statement: Run all behavioral tests from previous intent implementations and the current spec for the final INT-002 pass, fixing and rerunning until all are green. The live testing necessary for that final pass is authorized for this run.
+          evidence: [H7]
 
 agent_context:
   research:

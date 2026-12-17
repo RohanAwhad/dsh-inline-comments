@@ -1,0 +1,11 @@
+PASS — independent INT-002 spec review, round 2 (`cf6fa821-3dfb-4305-a4ff-6810de690f6d`).
+
+Workspace verified: `/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations`, `hai/INT-002-sidebar-comment-locations`, base/HEAD `96840c48286e5d409566380fc868d246d4e26d52`, no source drift. Human session `session-766a1f34-7972-46ab-9776-5bafe428d564`, `captured_through` `3b0fd429-36f3-461d-987a-b8c7445844cd`. State SHA-256 `5c9bcf7680bbd47042e6b391d39ed004ea99d1c2222e78752834211ca58b69e7`; spec v2 SHA-256 `732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d`.
+
+- Exact §10 initialization passed independently: Node v24.21.0, worktree identity, state validation (2 intents, 4 decisions, 1 instruction, 0 assumptions/questions), unchanged hashes, pinned rc.2 assets and Chrome/React/Playwright availability.
+- Trace: R-003/R-004 → INT-002/DEC-002; R-005 → INT-002/DEC-003; R-006/R-007 → INT-002/DEC-004 with INT-001/DEC-001 preserved. H7/INS-001 → I-005/G-INT002-3. No unresolved authority or spec blocker.
+- SR1-01 and SR1-02 closed: strict safety on every decoded path segment at capture/codec boundaries, safe fallback, multiline v1 raw guard → compact stable clipboard and distinct exact legacy Send, canonical v2 note-only edit. SR1-03 and SR1-04 closed: session-only opener/claim/owner and actual paged code prefix, plus literal sent source checked against a positive unescaped mention control.
+- Verbatim-pinned archived INT-001 runners match `5347c1f3d5260d77e216219f3dbdf651d7969cb3`: 5/4/18/6 counts including containing tests. Replaying them requires no skips, same surviving draft/renderer/keyboard/float/cleanup assertions, and only the necessary changes for current native chips/no panel.
+- WARN INT002-SR2-01: in historical UC-005 open the unique native chip before introducing the duplicate, then retain both ambiguous activation refusal and stale Save refusal after removing the original. Preserve headless attestation. This is a replay adaptation, not permission to weaken assertions. NIT INT002-SR2-02: authority links shifted after H7; cited IDs still resolve. Left the exact reviewed bytes intact.
+
+The reviewer returned the evidence directly after its report write was rejected by the tool validator. No product, integration or live-service PASS is claimed by this spec review.

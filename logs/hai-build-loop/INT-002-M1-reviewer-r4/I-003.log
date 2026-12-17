@@ -1,0 +1,16 @@
+I-003: node --test logs/hai-build-loop/INT-002-M1-codec.test.mjs
+I-003 VM; offline fixture; reviewed client SHA-256=0c7f8806148bc11e084eba2144d16dbd680ab483bbdabb6e5bfa23e88eda4d48; v24.21.0; no browser, server, network or live Send
+✔ UC-012 registered codec: exact legacy/v2 Send, identity clipboard, source-only escaping, invalid and aborted (3.552709ms)
+✔ UC-012 guarded raw restore -> exact compact ref, two stable restores, targeted native edits and teardown (7.068333ms)
+ℹ Raw SHA-256=e85e6929e702a9b53d32dcafcacd39ed531893ed100f5c6aa0d213222faef3f2; first/second/third restored clipboard SHA-256=efc4cd26b9a05359f285c20065b08700a265c8f37b4890382022612657115fd0
+✔ UC-012 raw guard refuses stale revision/mismatched bytes; native Save refuses busy and stale targets (1.476833ms)
+✔ UC-012 bounded malformed v2 stays atomic raw even when it contains a valid historical v1 (0.585584ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.067667
+I-003 exit: 0

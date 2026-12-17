@@ -23,7 +23,10 @@ export interface DockProps {
 }
 export interface PluginContext {
   effect(callback: () => (() => void), label?: string): void;
-  sessions: { scope(sessionId: string): SessionScope | undefined };
+  sessions: {
+    scope(sessionId: string): SessionScope | undefined;
+    readonly list?: { getSnapshot(): { readonly byId: Readonly<Record<string, { readonly cwd?: string } | undefined>> } };
+  };
   slots: {
     inject(name: string, callback: () => (() => void)): void;
     register<P>(options: { name: string; id: string; order?: number; locale?: string }, component: ComponentType<P>): () => void;

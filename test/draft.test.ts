@@ -267,6 +267,40 @@ test('two restore/demote cycles preserve mixed draft text, normalizing the histo
   }
 });
 
+const located = '<dsh-sidebar-comment version="2" id="s1" session-id="session-A"><source renderer="code" file-kind="workspace-relative" first-line="2" last-line="3">src/tool.ts</source><quote>same&#10;  passage</quote><comment>Why?</comment></dsh-sidebar-comment>';
+
+test('v2 restore rechecks the revision, original span and captured source', () => {
+  const h = harness();
+  h.state.draft = `Keep ${located} text.`;
+  const [pending] = persistedComments(h.state);
+  assert.ok(pending.note.origin === 'sidebar' && pending.note.location);
+  assert.equal(h.bridge.put({ ...pending.note, location: { renderer: 'code', file: { kind: 'filename', value: 'another.ts' } } }, pending), false);
+  h.state.draftRev++;
+  assert.equal(h.bridge.put(pending.note, pending), false);
+  h.state.draftRev--;
+  h.state.draft = h.state.draft.replace('src/tool.ts', 'old/tool.ts');
+  assert.equal(h.bridge.put(pending.note, pending), false);
+  h.state.draft = `Keep ${located} text.`;
+  h.state.phase = 'submitting';
+  assert.equal(h.bridge.put(pending.note, pending), false);
+  h.state.phase = 'plain';
+  assert.equal(h.bridge.put(pending.note, pending), true);
+  assert.deepEqual(h.calls, [{ reference: { source: SOURCE, ref: located, clipboardText: located, label: 'Comment: Why?' },
+    span: { start: 5, end: 5 + located.length, draftRev: 4 } }]);
+});
+
+test('v2 restore, repeated restore and one targeted edit preserve native refs and text without extra spaces', () => {
+  const first = replaceWithTail(located, ' adjacent file', true);
+  const restored = replaceWithTail(first.state.occurrences[1].ref, ' adjacent file', true);
+  assert.deepEqual(restored, first);
+  const edit = replaceWithTail(located, ' adjacent file', true, undefined, { ...parseComment(located)!, comment: 'New & note\nline' });
+  const changed = located.replace('<comment>Why?</comment>', '<comment>New &amp; note&#10;line</comment>');
+  assert.equal(edit.state.draft, `FILE:${changed} adjacent file`);
+  assert.equal(edit.state.occurrences[1].ref, changed);
+  assert.deepEqual(edit.state.occurrences.filter(item => item.source === 'files').map(({ ref, occurrenceId }) => [ref, occurrenceId]), [['left', 1], ['right', 2]]);
+  assert.deepEqual(edit.deletions, [{ start: 3, end: 4, draftRev: 5 }]);
+});
+
 test('does not mutate claimed/submitting or disposed sessions', () => {
   const h = harness();
   for (const phase of ['claimed', 'submitting', 'adjudicating'] as const) {

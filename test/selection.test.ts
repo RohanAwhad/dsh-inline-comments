@@ -12,7 +12,7 @@ declare const capture: typeof import('../src/selection.ts');
 declare const probe: ReturnType<typeof helpers>;
 const renderer = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
 const md = '<div data-document-markdown><p>Choose <strong>second</strong> phrase now.</p><p>Another paragraph.</p></div>';
-const code = '<div data-code-preview><div data-code-block-banner>TypeScript <button>Copy</button></div><div data-code-block-content><pre><code><span class="line">const <i>alpha</i> = 1;</span>\n<span class="line">  return <i>alpha</i> + 2;</span></code></pre></div></div>';
+const code = '<div data-code-preview><div data-line-numbers="true"><div data-code-block-banner>TypeScript <button>Copy</button></div><div data-code-block-content><pre><code><span class="line">const <i>alpha</i> = 1;</span>\n<span class="line">  return <i>alpha</i> + 2;</span></code></pre></div></div></div>';
 const plain = '<div data-textpreview-plain><pre data-textpreview-page="1"><div data-textpreview-line="1">prefix middle\n</div><div data-textpreview-line="2">  second tail\n</div></pre></div>';
 function pane(id: string, kind: string, content: string, float = false) {
   const marker = `data-sidebar-right-tab="tab-${id}" data-sidebar-right-occurrence="occ-${id}"`;
@@ -31,8 +31,20 @@ function helpers() {
   const select = (a: Node, from: number, b: Node, to: number) => getSelection()!.setBaseAndExtent(a, from, b, to);
   const all = (el: Element) => getSelection()!.selectAllChildren(el);
   const nodes = new Map([['done', { kind: 'assistant-step', data: { status: 'done', finalNode: { messageId: 'm1', seq: 2.125 } } }]]);
-  const read = (session = 'A') => capture.resolveSelection(getSelection(), capture.foregroundConversation($('#dock-' + session), session), nodes);
-  return { $, select, all, nodes, read, quote: () => read()?.quote ?? null };
+  const cwd = new Map([['A', '/fixture/project'], ['B', '/fixture/origin']]);
+  const addressed: string[] = [];
+  const read = (session = 'A') => capture.resolveSelection(getSelection(), capture.foregroundConversation($('#dock-' + session), session), nodes,
+    id => { addressed.push(id); return cwd.get(id); });
+  const record = () => {
+    const value = read();
+    return value ? { quote: value.quote, location: 'origin' in value.source ? value.source.location ?? null : null } : null;
+  };
+  const address = (pane: string, path: string, id = 'A') => {
+    const owner = $(`#${pane} [data-document-preview]`);
+    owner.dataset.textpreviewUrl = `dsh-resource://file/session/${encodeURIComponent(id)}/${path}`;
+    return owner;
+  };
+  return { $, select, all, nodes, cwd, addressed, read, record, address, quote: () => read()?.quote ?? null };
 }
 
 // Resolver component tests use native DOM offsets/layout, not a mock CSS selector engine or a clipboard.
@@ -204,4 +216,187 @@ test('Completed assistant rows use native coordinates; refuse running, reasoning
     row.dataset.chatFlowKind = 'assistant-step'; delete (node.data.finalNode as {messageId?: string}).messageId; all(row); return [source,running,reasoning,hidden,other,read()?.source];
   });
   assert.deepEqual(results, [{ messageId:'m1', seq:2.125 }, null, null, null, null, { messageId:'done', seq:2.125 }]);
+});
+
+function located(quote: string, renderer: 'code' | 'text' | 'markdown', value: string, first?: number, last = first,
+  kind = renderer === 'markdown' ? 'filename' : 'workspace-relative') {
+  return { quote, location: { renderer, file: { kind, value }, ...(first === undefined ? {} : { lines: { first, last } }) } };
+}
+
+test('Code locations count a continuous prefix and use half-open text and element endpoints', async t => {
+  const results = await inDOM(t, () => {
+    const { $, address, select, record } = probe, code = $('#code code');
+    address('code', 'src/steps.ts');
+    const intro = document.createElement('span'); intro.className = 'line'; intro.textContent = '// intro'; code.prepend(intro, '\n');
+    const rows = code.querySelectorAll('.line'), a = rows[1].querySelector('i')!.firstChild!, b = rows[2].querySelector('i')!.firstChild!;
+    select(a, 0, b, 5); const forward = record();
+    select(b, 5, a, 0); const reverse = record();
+    select(a, 0, rows[2].firstChild!, 0); const atTextStart = record();
+    select(a, 0, code, 4); const atChildGap = record();
+    select(code, 3, b, 5); const fromSeparator = record();
+    select(rows[2], 0, rows[2], 3); const later = record();
+    return [forward, reverse, atTextStart, atChildGap, fromSeparator, later];
+  });
+  const path = 'src/steps.ts';
+  const both = located('alpha = 1;\n  return alpha', 'code', path, 2, 3);
+  const prefix = located('alpha = 1;\n', 'code', path, 2);
+  assert.deepEqual(results, [both, both, prefix, prefix, located('\n  return alpha', 'code', path, 2, 3), located('  return alpha + 2;', 'code', path, 3)]);
+});
+
+test('Code wraps, blank rows, and empty nodes never invent additional source lines', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, all, record, select } = probe, code = $('#code code');
+    address('code', 'src/steps.ts');
+    const [one, two] = code.querySelectorAll<HTMLElement>('.line');
+    code.style.width = '9ch'; one.style.overflowWrap = 'anywhere';
+    all(one);
+    const rects = [...getSelection()!.getRangeAt(0).getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    const wrapped = new Set(rects.map(r => r.top)).size > 1, slice = record();
+    const blank = document.createElement('span'); blank.className = 'line';
+    two.before(blank, document.createComment('empty marker'), document.createTextNode(''), '\n');
+    code.append(document.createElement('br'));
+    select(one, 0, code, code.childNodes.length);
+    return { wrapped, slice, across: record() };
+  });
+  assert.deepEqual(result, { wrapped: true, slice: located('const alpha = 1;', 'code', 'src/steps.ts', 1),
+    across: located('const alpha = 1;\n\n  return alpha + 2;', 'code', 'src/steps.ts', 1, 3) });
+});
+
+test('Code without reliable numbered-row evidence preserves the quote and file only', async t => {
+  const results = await inDOM(t, () => {
+    const { $, address, select, record } = probe, code = $('#code code'), block = $('#code [data-line-numbers]');
+    address('code', 'src/steps.ts');
+    const [one, two] = code.querySelectorAll('.line'), word = two.querySelector('i')!.firstChild!;
+    select(word, 0, word, 5);
+    block.removeAttribute('data-line-numbers'); const unnumbered = record(); block.dataset.lineNumbers = 'true';
+    const twin = code.parentElement!.cloneNode(true); code.parentElement!.after(twin);
+    const ambiguous = record(); twin.parentNode!.removeChild(twin);
+    const gap = one.nextSibling!; gap.textContent = ' '; const noLF = record(); gap.textContent = '\n';
+    one.firstChild!.textContent = 'one\ntwo'; const fusedRows = record(); one.firstChild!.textContent = 'const ';
+    one.classList.remove('line'); const missing = record();
+    return [unnumbered, ambiguous, noLF, fusedRows, missing];
+  });
+  assert.deepEqual(results, Array(5).fill(located('alpha', 'code', 'src/steps.ts')));
+});
+
+test('Plain source lines survive backward page crossing, column-zero endpoints, and later-page wrapping', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, select, record } = probe, surface = $('#plain [data-textpreview-plain]');
+    address('plain', 'data/review.txt');
+    surface.innerHTML = '<pre data-textpreview-page="1"><div data-textpreview-line="1">intro\n</div><div data-textpreview-line="2">prefix middle\n</div></pre><pre data-textpreview-page="3"><div data-textpreview-line="3">  second tail\n</div></pre>';
+    const lines = surface.querySelectorAll('[data-textpreview-line]');
+    const a = lines[1].firstChild!, b = lines[2].firstChild!, later = lines[2].parentElement!;
+    select(b, 8, a, 7); const reverse = record();
+    select(a, 7, later, 0); const atPageStart = record();
+    select(a, 7, b, 0); const atTextStart = record();
+    later.previousElementSibling!.remove();
+    later.style.cssText = 'width:6ch;white-space:pre-wrap;overflow-wrap:anywhere';
+    select(b, 0, b, 13);
+    const rects = [...getSelection()!.getRangeAt(0).getClientRects()].filter(r => r.width && r.height);
+    return { reverse, atPageStart, atTextStart, later: record(), wrapped: new Set(rects.map(r => r.top)).size > 1 };
+  });
+  const path = 'data/review.txt';
+  assert.deepEqual(result, { reverse: located('middle\n  second', 'text', path, 2, 3), atPageStart: located('middle\n', 'text', path, 2),
+    atTextStart: located('middle\n', 'text', path, 2), later: located('  second tail', 'text', path, 3), wrapped: true });
+});
+
+test('Plain numbers must be safe page-relative integers and contiguous across contributing pages', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, select, record } = probe, surface = $('#plain [data-textpreview-plain]');
+    address('plain', 'data/review.txt');
+    surface.firstElementChild!.outerHTML = '<pre data-textpreview-page="10"><div data-textpreview-line="10">prefix middle\n</div></pre><pre data-textpreview-page="11"><div data-textpreview-line="11">  second tail\n</div></pre>';
+    const [one, two] = surface.querySelectorAll<HTMLElement>('[data-textpreview-line]');
+    const page = two.parentElement!, a = one.firstChild!, b = two.firstChild!;
+    select(a, 7, b, 8);
+    const valid = record(), invalid = [];
+    for (const [start, line] of [['12', '12'], ['10', '10'], ['8', '8'], ['11', '12'], ['11', ''], ['11', '11\n'], ['11.5', '11'], ['9007199254740992', '9007199254740992']]) {
+      page.dataset.textpreviewPage = start; two.dataset.textpreviewLine = line; invalid.push(record());
+    }
+    select(a, 7, b, 0); const excluded = record();
+    select(a, 7, b, 8); page.dataset.textpreviewPage = '11'; delete two.dataset.textpreviewLine; const lostEligibility = record();
+    page.dataset.textpreviewPage = two.dataset.textpreviewLine = '9007199254740991';
+    select(b, 2, b, 8); const later = record();
+    return { valid, invalid, excluded, lostEligibility, later };
+  });
+  const path = 'data/review.txt';
+  assert.deepEqual(result, { valid: located('middle\n  second', 'text', path, 10, 11), invalid: Array(8).fill(located('middle\n  second', 'text', path)),
+    excluded: located('middle\n', 'text', path, 10), lostEligibility: null, later: located('second', 'text', path, Number.MAX_SAFE_INTEGER) });
+});
+
+test('Rendered Markdown never numbers prose or code fences; the raw view follows plain rules', async t => {
+  const results = await inDOM(t, () => {
+    const { $, address, select, record } = probe;
+    address('A-md', 'docs/review.md'); address('plain', 'docs/review.md');
+    const p = $('#A-md p');
+    select(p.querySelector('strong')!.firstChild!, 0, p.lastChild!, 7); const prose = record();
+    $('#A-md [data-document-markdown]').insertAdjacentHTML('beforeend', '<div data-line-numbers="true"><div data-code-block-content><pre><code><span class="line">let alpha</span>\n<span class="line">beta</span></code></pre></div></div>');
+    const fence = $('#A-md code .line').firstChild!;
+    select(fence, 4, fence, 9); const codeFence = record();
+    const raw = $('#plain [data-textpreview-line="2"]').firstChild!;
+    select(raw, 2, raw, 8); return [prose, codeFence, record()];
+  });
+  assert.deepEqual(results, [located('second phrase', 'markdown', 'review.md'), located('alpha', 'markdown', 'review.md'),
+    located('second', 'text', 'docs/review.md', 2)]);
+});
+
+test('Only the owned address and addressed cwd supply provenance; only its unique PathLabel can veto', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, select, record, cwd, addressed } = probe, word = $('#code i').firstChild!;
+    const owner = address('code', '/fixture/origin/src/steps.ts', 'B');
+    $('#code [role=tab]').setAttribute('title', '/wrong/src/steps.ts');
+    owner.insertAdjacentHTML('afterbegin', '<div class="dhJKeW_header"><span data-textpreview-path data-path-label title="/fixture/origin/src/steps.ts">title</span></div>');
+    $('[data-rightbar-col]').insertAdjacentHTML('afterbegin', '<span data-textpreview-path data-path-label title="/wrong/file.ts"></span>');
+    select(word, 0, word, 5);
+    const exact = record(), lookups = [...addressed], label = $('#code .dhJKeW_header span');
+    label.title = '/fixture/origin/other/steps.ts'; const veto = record();
+    label.after(label.cloneNode(true)); const ambiguous = record(); label.nextElementSibling!.remove();
+    label.title = '/fixture/origin/src/steps.ts'; cwd.delete('B'); const unknown = record();
+    address('code', '/fixture/project/src/steps.ts', 'B'); const foreground = record();
+    owner.dataset.textpreviewUrl = 'file:fixture'; const foreign = record();
+    address('code', 'src/bad%0Aparent/steps.ts'); const unsafeParent = record();
+    address('code', 'src/steps%0A.ts'); const unsafeName = record();
+    return { exact, lookups, veto, ambiguous, unknown, foreground, foreign, unsafeParent, unsafeName };
+  });
+  const relative = located('alpha', 'code', 'src/steps.ts', 1), name = located('alpha', 'code', 'steps.ts', 1, 1, 'filename');
+  assert.deepEqual(result, { exact: relative, lookups: ['B'], veto: name, ambiguous: relative, unknown: name, foreground: name,
+    foreign: { quote: 'alpha', location: null }, unsafeParent: name, unsafeName: { quote: 'alpha', location: null } });
+});
+
+test('Preview header veto uses stable PathLabel markers, never labels in the document body', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, select, record } = probe, word = $('#code i').firstChild!;
+    const owner = address('code', 'src/steps.ts');
+    const body = owner.querySelector('[data-textpreview-body]')!;
+    const label = '<span data-textpreview-path data-path-label title="/fixture/project/other/steps.ts"></span>';
+    const header = document.createElement('div');
+    header.className = 'new-preview-header-hash';
+    header.innerHTML = label;
+    owner.insertBefore(header, body);
+    body.insertAdjacentHTML('beforeend', label);
+    select(word, 0, word, 5);
+    const renamedHeader = record();
+    header.removeAttribute('class'); const unstyledHeader = record();
+    header.remove(); const documentBodyOnly = record();
+    return { renamedHeader, unstyledHeader, documentBodyOnly };
+  });
+  const file = located('alpha', 'code', 'steps.ts', 1, 1, 'filename');
+  assert.deepEqual(result, { renamedHeader: file, unstyledHeader: file,
+    documentBodyOnly: located('alpha', 'code', 'src/steps.ts', 1) });
+});
+
+test('Pending located selection rechecks value, Range and owner; captured data is independent of later previews', async t => {
+  const result = await inDOM(t, () => {
+    const { $, address, read, all, select } = probe, row = $('#plain [data-textpreview-line="2"]');
+    const owner = address('plain', 'data/one.txt'); all(row);
+    const initial = read()!, same = capture.sameSelection(initial, read());
+    row.dataset.textpreviewLine = '3'; const changedMarker = capture.sameSelection(initial, read()); row.dataset.textpreviewLine = '2';
+    address('plain', 'other/one.txt'); const changedAddress = capture.sameSelection(initial, read()); address('plain', 'data/one.txt');
+    const text = row.firstChild!; select(text, 1, text, 8); const changedRange = capture.sameSelection(initial, read());
+    const clone = owner.cloneNode(true) as HTMLElement; owner.replaceWith(clone); all(clone.querySelector('[data-textpreview-line="2"]')!);
+    const replacedOwner = capture.sameSelection(initial, read()); clone.hidden = true;
+    const hiddenOwner = read() ?? null;
+    return { same, changedMarker, changedAddress, changedRange, replacedOwner, hiddenOwner, quote: initial.quote, source: initial.source };
+  });
+  assert.deepEqual(result, { same: true, changedMarker: false, changedAddress: false, changedRange: false, replacedOwner: false, hiddenOwner: null,
+    quote: '  second tail\n', source: { origin: 'sidebar', location: { renderer: 'text', file: { kind: 'workspace-relative', value: 'data/one.txt' }, lines: { first: 2, last: 2 } } } });
 });

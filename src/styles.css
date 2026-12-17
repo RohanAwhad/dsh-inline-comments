@@ -8,6 +8,7 @@
 .dic-scrim{position:fixed;inset:0;margin:0;width:auto;height:auto;padding:0;border:0;pointer-events:auto;z-index:1101;background:color-mix(in srgb,var(--dsw-alias-bg-base) 20%,transparent)}
 .dic-editor{position:fixed;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-overlay);padding:16px}
 .dic-title{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.dic-source{margin:8px 0 0;font-size:12px;color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere}
 .dic-quote{margin:10px 0;padding:3px 0 3px 10px;border-left:2px solid var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-secondary);white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}
 .dic-label{display:block;margin:12px 0 5px;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .dic-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:90px;max-height:220px;resize:vertical;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;line-height:1.5;padding:9px}

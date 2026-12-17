@@ -1,19 +1,27 @@
 import type { Rect } from './comments.ts';
 import type { ChatNode } from './contracts.ts';
+import { resolveFileLabel } from './locations.ts';
+import type { Lines, SidebarLocation } from './locations.ts';
 
 const CONVERSATION = '[data-conversation-content][data-conversation-session]';
 const RENDERER = '[data-document-markdown],[data-code-preview],[data-textpreview-plain]';
+const CODE_SURFACE = '[data-code-block-content] pre code';
 const TAB = '[data-sidebar-right-tab][data-sidebar-right-occurrence]';
 const PANE = '[data-dockkit-pane],[data-dockkit-float]';
 const OWNER = `${RENDERER},[data-textpreview-body],[data-document-preview],${TAB},${PANE},[data-sidebar-right-panel],[data-sidebar-right-session],[data-rightbar-col]`;
 const CONTROL = 'button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="tab"],[role="toolbar"],[role="textbox"],[role="status"],[data-dockkit-float-title],[data-code-block-banner],[data-inline-comments-ui],iframe,object,embed,img,svg,canvas,video,audio';
 const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
 
-type Source = { origin: 'sidebar' } | { messageId: string; seq: number };
+type Source = { origin: 'sidebar'; location?: SidebarLocation } | { messageId: string; seq: number };
 type Bounds = Pick<Range, 'startContainer' | 'startOffset' | 'endContainer' | 'endOffset'>;
+type CwdOfResourceSession = (sessionId: string) => string | undefined;
 export interface Candidate {
   source: Source; quote: string; anchor: Rect;
   owner: Element; version: string; bounds: Bounds;
+}
+interface OwnedPassage {
+  renderer: SidebarLocation['renderer']; root: HTMLElement; surface: Element;
+  owner: HTMLElement; version: string; collapsedPanel?: HTMLElement;
 }
 
 function concealed(el: Element, collapsedPanel?: Element): boolean {
@@ -81,7 +89,7 @@ function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPan
 }
 
 /** Only pinned host boundaries count. In particular the selected title and its body share a tab AND occurrence. */
-function sidebar(start: Element, end: Element, room: HTMLElement) {
+function sidebar(start: Element, end: Element, room: HTMLElement): OwnedPassage | undefined {
   const above = (el?: Element | null) => el?.parentElement?.closest<HTMLElement>(OWNER);
   const renderer = start.closest<HTMLElement>(OWNER), body = above(renderer), preview = above(body), tab = above(preview);
   const pane = above(tab), panel = above(pane), view = above(panel), column = above(view);
@@ -112,14 +120,104 @@ function sidebar(start: Element, end: Element, room: HTMLElement) {
     || (!float && heads[0].dataset.dockkitTab !== id) || (pane.dataset.dockkitContent !== undefined && pane.dataset.dockkitContent !== id)
     || !visible(title, collapsedPanel)) return;
   const plain = renderer.hasAttribute('data-textpreview-plain'), code = renderer.hasAttribute('data-code-preview');
-  if (preview.dataset.documentPreview !== PREVIEW + (plain ? 'text' : code ? 'code' : 'markdown')) return;
-  const surface = code ? start.closest('[data-code-block-content] pre code') : renderer;
+  const kind = plain ? 'text' : code ? 'code' : 'markdown';
+  if (preview.dataset.documentPreview !== PREVIEW + kind) return;
+  const surface = code ? start.closest(CODE_SURFACE) : renderer;
   if (!surface || !renderer.contains(surface) || !surface.contains(end)) return;
-  return { surface, owner: preview, version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl]), plain, literal: code || plain, collapsedPanel };
+  return { renderer: kind, root: renderer, surface, owner: preview, collapsedPanel,
+    version: JSON.stringify([paneId, id, occurrence, preview.dataset.documentPreview, preview.dataset.textpreviewUrl]) };
+}
+
+type TextSpan = Readonly<{ start: number; end: number }>;
+const textOf = (node: Node): string => node instanceof Element || node.nodeType === Node.TEXT_NODE ? node.textContent ?? '' : '';
+
+function selectedTextSpan(surface: Element, range: Range, length: number): TextSpan {
+  // A boundary above the owned surface is before all its text at the start edge.
+  const prefix = surface.ownerDocument.createRange();
+  prefix.selectNodeContents(surface);
+  if (!surface.contains(range.startContainer)) return { start: 0, end: length };
+  prefix.setEnd(range.startContainer, range.startOffset);
+  const start = prefix.toString().length;
+  return { start, end: start + length };
+}
+
+function codeLines({ root, surface }: OwnedPassage, { start, end }: TextSpan): Lines | undefined {
+  const block = surface.closest('[data-code-block-content]')?.parentElement;
+  if (!surface.parentElement?.matches('pre') || !block?.matches('[data-line-numbers="true"]')
+    || !root.contains(block) || root.querySelectorAll(CODE_SURFACE).length !== 1) return;
+
+  // The pinned renderer's numbered block is one accumulated prefix from line 1.
+  // A direct LF is part of the preceding row; visual wraps and token spans are not rows.
+  let offset = 0, line = 0, first = 0, last = 0, expectRow = true;
+  for (const node of surface.childNodes) {
+    const text = textOf(node);
+    if (node instanceof Element && node.matches('span.line')) {
+      if (!expectRow || text.includes('\n')) return;
+      line++;
+      expectRow = false;
+    } else if (text) {
+      if (expectRow || node.nodeType !== Node.TEXT_NODE || text !== '\n') return;
+      expectRow = true;
+    }
+    offset += text.length;
+    if (text && offset > start) { first ||= line; last = line; }
+    if (offset >= end) return first ? { first, last } : undefined;
+  }
+}
+
+function positiveLine(raw: string | undefined): number | undefined {
+  const line = Number(raw);
+  if (Number.isSafeInteger(line) && line > 0 && String(line) === raw) return line;
+}
+
+function plainLines(surface: Element, { start, end }: TextSpan): Lines | undefined {
+  let offset = 0, first = 0, last = 0;
+  for (const page of surface.childNodes) {
+    const size = textOf(page).length;
+    if (!size || offset + size <= start) { offset += size; continue; }
+    if (!(page instanceof HTMLElement) || !page.matches('pre[data-textpreview-page]')) return;
+    const pageStart = positiveLine(page.dataset.textpreviewPage);
+    if (pageStart === undefined) return;
+    let index = 0;
+    for (const row of page.childNodes) {
+      const text = textOf(row);
+      if (row instanceof HTMLElement && row.matches('div[data-textpreview-line]')) {
+        // TextBody contributes one LF, including on a blank source row.
+        if (!text.endsWith('\n') || text.indexOf('\n') !== text.length - 1) return;
+        if (offset + text.length > start) {
+          const line = positiveLine(row.dataset.textpreviewLine);
+          if (line === undefined || line !== pageStart + index || (last && line !== last + 1)) return;
+          first ||= line;
+          last = line;
+        }
+        index++;
+      } else if (text) return;
+      offset += text.length;
+      if (offset >= end) return first ? { first, last } : undefined;
+    }
+  }
+}
+
+function headerPath(owner: HTMLElement): string | undefined {
+  // TextPreview gives its header PathLabel both markers; a label inside the document cannot veto.
+  const labels = owner.querySelectorAll(':scope > :not([data-textpreview-body]) > span[data-textpreview-path][data-path-label]');
+  if (labels.length === 1) return labels[0].getAttribute('title') ?? undefined;
+}
+
+function resolveSidebarLocation(passage: OwnedPassage, range: Range, length: number, destinationSessionId: string,
+  cwdOfResourceSession: CwdOfResourceSession): SidebarLocation | undefined {
+  const { owner, renderer, surface } = passage;
+  const file = resolveFileLabel(owner.dataset.textpreviewUrl, destinationSessionId, cwdOfResourceSession, headerPath(owner));
+  if (!file) return;
+  if (renderer === 'markdown') return { renderer, file: { kind: 'filename', value: file.value.slice(file.value.lastIndexOf('/') + 1) } };
+  const span = selectedTextSpan(surface, range, length);
+  const lines = renderer === 'code' ? codeLines(passage, span) : plainLines(surface, span);
+  return lines ? { renderer, file, lines } : { renderer, file };
 }
 
 /** Read only: a single native range in one live owner, or no pending action. */
-export function resolveSelection(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined }): Candidate | undefined {
+export function resolveSelection(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined },
+  cwdOfResourceSession: CwdOfResourceSession = () => undefined): Candidate | undefined {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
@@ -140,11 +238,14 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
     return;
   }
   const passage = sidebar(start, end, room);
-  if (!passage || !cleanRange(range, passage.surface, passage.plain, passage.collapsedPanel)) return;
+  if (!passage || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel)) return;
   // DOM Range reads only the selected source characters in numbered code / plain lines.
   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
-  const quote = passage.literal ? range.toString() : selection.toString();
-  if (quote.trim()) return { source: { origin: 'sidebar' }, quote, anchor, owner: passage.owner, version: passage.version, bounds };
+  const quote = passage.renderer === 'markdown' ? selection.toString() : range.toString();
+  if (!quote.trim()) return;
+  const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession!, cwdOfResourceSession);
+  const source: Source = location ? { origin: 'sidebar', location } : { origin: 'sidebar' };
+  return { source, quote, anchor, owner: passage.owner, version: passage.version, bounds };
 }
 
 function sameBounds(a: Bounds | undefined, b: Bounds | undefined): boolean {
@@ -152,8 +253,15 @@ function sameBounds(a: Bounds | undefined, b: Bounds | undefined): boolean {
     && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
 }
 
+function sameLocation(a: Source, b: Source): boolean {
+  const left = 'origin' in a ? a.location : undefined, right = 'origin' in b ? b.location : undefined;
+  return left === right || !!left && !!right && left.renderer === right.renderer
+    && left.file.kind === right.file.kind && left.file.value === right.file.value
+    && left.lines?.first === right.lines?.first && left.lines?.last === right.lines?.last;
+}
+
 export function sameSelection(a: Candidate, b: Candidate | undefined): boolean {
-  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds)
+  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source)
     && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
 }
 

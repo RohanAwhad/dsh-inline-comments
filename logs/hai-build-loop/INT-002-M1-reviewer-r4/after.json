@@ -1,0 +1,21 @@
+{
+  "branch": "hai/INT-002-sidebar-comment-locations",
+  "head": "846ddb3a39e62fbac7e76925dfa7da5787830334",
+  "spec_sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d",
+  "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "state_sha256": "5c9bcf7680bbd47042e6b391d39ed004ea99d1c2222e78752834211ca58b69e7",
+  "unstaged_diff_sha256": "2a3a88766e6ef97434e1ea3f8f69fd40280f437ecce64e3539481d226b5bd782",
+  "untracked": {
+    "src/locations.ts": {
+      "kind": "file",
+      "mode": "0o644",
+      "sha256": "4c723b8eeb5a6998847960c0f8367435884a2971a539422655ffd6fbaed1d065"
+    },
+    "test/locations.test.ts": {
+      "kind": "file",
+      "mode": "0o644",
+      "sha256": "bfa4b23a1bb606be6d4ea9a4e2d49ecf716a63774d88f96ac19ccfb77694c922"
+    }
+  },
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations"
+}

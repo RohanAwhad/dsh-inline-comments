@@ -1,0 +1,6 @@
+node logs/hai-build-loop/INT-002-M1-reviewer-r2/ref-boundary.mjs
+{"version":2,"id":"outer","strictParse":"rejected","expected":[],"nativeAttempts":[]}
+{"version":53,"id":"outer","strictParse":"rejected","expected":[],"nativeAttempts":[]}
+{"version":2,"id":"outer<doc","strictParse":"rejected","expected":[],"nativeAttempts":[]}
+{"version":53,"id":"outer<doc","strictParse":"rejected","expected":[],"nativeAttempts":[]}
+r2 ref-boundary exit: 0

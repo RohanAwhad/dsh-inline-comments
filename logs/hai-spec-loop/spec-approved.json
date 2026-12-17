@@ -1,0 +1,204 @@
+{
+  "category": "SPEC_APPROVED",
+  "workspace": {
+    "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+    "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations",
+    "branch": "hai/INT-002-sidebar-comment-locations",
+    "base_commit": "96840c48286e5d409566380fc868d246d4e26d52"
+  },
+  "session_id": "session-766a1f34-7972-46ab-9776-5bafe428d564",
+  "spec_path": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations/spec.md",
+  "spec_version": 2,
+  "spec_sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d",
+  "hai_state_path": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations/.hai/state.yaml",
+  "hai_state_sha256": "5c9bcf7680bbd47042e6b391d39ed004ea99d1c2222e78752834211ca58b69e7",
+  "hai_captured_through": "3b0fd429-36f3-461d-987a-b8c7445844cd",
+  "hai_version_or_commit": "Reviewed worktree state at 96840c48286e5d409566380fc868d246d4e26d52",
+  "reviewed_snapshot": {
+    "branch": "hai/INT-002-sidebar-comment-locations",
+    "head": "96840c48286e5d409566380fc868d246d4e26d52",
+    "spec_sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "state_sha256": "5c9bcf7680bbd47042e6b391d39ed004ea99d1c2222e78752834211ca58b69e7",
+    "unstaged_diff_sha256": "5974f0d064d1bf464af8ed47997c868943a4986b79fcdacce1a5965b9df6c84d",
+    "untracked": {
+      "spec.md": {
+        "kind": "file",
+        "mode": "0o600",
+        "sha256": "732beb87312d83475c8b59068d877f9ad09fdb0bc41ee0bc70e8b00f2b5cb76d"
+      }
+    },
+    "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations"
+  },
+  "trace_coverage": {
+    "R-003": [
+      "INT-002",
+      "DEC-002"
+    ],
+    "R-004": [
+      "INT-002",
+      "DEC-002"
+    ],
+    "R-005": [
+      "INT-002",
+      "DEC-003"
+    ],
+    "R-006": [
+      "INT-002",
+      "DEC-004",
+      "INT-001",
+      "DEC-001"
+    ],
+    "R-007": [
+      "DEC-004",
+      "INT-001",
+      "DEC-001"
+    ],
+    "G-INT002-3": [
+      "INS-001",
+      "H7"
+    ]
+  },
+  "automated_tests": [
+    {
+      "id": "T-005",
+      "command": "node --test test/locations.test.ts test/comments.test.ts test/format.test.ts",
+      "coverage": "Pure value/provenance/codec: real grammar, origin vs draft session, inside/outside/POSIX/drive/UNC/prefix/escaping, range validity, mixed literal v1/v2, malformed/no location, unchanged controls/quotes. Check decoded CR, LF, U+2028 and U+202E in parents vs filenames and reject unsafe v2 at parse/scan/write (include entity-encoded CR/LF). Assert the literal multiline v1 raw span, exact decoded note/quote, expected compact bytes and their idempotence, exact legacy Send bytes, and canonical v2 note-only byte delta. R-003–007; F-006/008/009; UC-010/012."
+    },
+    {
+      "id": "T-006",
+      "command": "node --test test/draft.test.ts test/bundle.test.ts",
+      "coverage": "After build. Native reference, clipboard, foreign refs/spans, exact target/refusal/cleanup, no duplicate whitespace/panel, unchanged assistant bytes. R-006/007; F-007–010; UC-011–013."
+    },
+    {
+      "id": "T-007",
+      "command": "node --test test/selection.test.ts",
+      "coverage": "DOM/component cases for both line schemes, wraps and page edges, boundary direction, invalid metadata and unchanged ownership. R-003–007; F-006/010; UC-007–010/013."
+    },
+    {
+      "id": "T-008",
+      "command": "npm run check && npm run build && npm test",
+      "coverage": "Strict type check, freshly built artifact, complete locked suite with all legacy assertions."
+    },
+    {
+      "id": "I-003",
+      "command": "node --test logs/hai-build-loop/INT-002-M1-codec.test.mjs",
+      "coverage": "Reviewer-owned rebuilt-registration test with literal v1/v2/invalid inputs independent of product writer. Compare raw span → first guarded compact restore → stable ref/clipboard draft byte snapshots, exact decoded quote/note and legacy Send output, canonical v2 note-only edit, surrounding user text and refusal/cleanup as in UC-012. No DOM origin claim."
+    },
+    {
+      "id": "I-004",
+      "command": "node --test logs/hai-build-loop/INT-002-M2-sidebar.test.mjs",
+      "coverage": "Reviewer-owned §11 UCs through actual browser selection/editor/native refs/registered codec. Include UC-010's CR/LF/U+2028/bidi parent-vs-filename fallback, inert projection control and UC-012's unsafe v2 staying raw. Exact location + quote, no actual Send."
+    },
+    {
+      "id": "I-005",
+      "command": "bash logs/hai-build-loop/INT-002-prior-behavior.sh",
+      "coverage": "INS-001: independently re-run all four prior INT-001 behavioral suites against this run's final built client, as detailed below."
+    }
+  ],
+  "manual_use_cases": [
+    {
+      "id": "UC-007",
+      "steps": [
+        "Open `src/steps.ts` through pinned opener and eligible owner, with `// intro\\nconst alpha = 1;\\n  return alpha + 2;`. Drag from first `alpha` through second `alpha`, Add, type `Why?`, Save and inspect sent. Test a soft-wrapped fragment and a range ending at the next line start. Exercise settled and fallback/streaming code rows; append page 2 through the shipped prefix projection and select across the page join and within page 2."
+      ],
+      "expected_outcomes": [
+        "`src/steps.ts:2-3` and `alpha = 1;\\n  return alpha`; wrapped/column-zero check does not add a line. Appended code rows continue counting from 1, not from the start of page 2. No gutter/text beyond selection."
+      ]
+    },
+    {
+      "id": "UC-008",
+      "steps": [
+        "Open `data/review.txt` with line 2 `prefix middle` at end of page 1, line 3 `  second tail` first in page 2. Reverse-drag from end of `second` to `middle`, Add/Save. Repeat only up to the start of line 3, then with a broken/gapped marker in an otherwise eligible range; include a wrapped line 3."
+      ],
+      "expected_outcomes": [
+        "`data/review.txt:2-3`, quote `middle\\n  second`; boundary is `:2`; invalid metadata shows `data/review.txt` with exact quote, not an inferred number. Wrap remains `:3`."
+      ]
+    },
+    {
+      "id": "UC-009",
+      "steps": [
+        "Open `docs/review.md`, drag `second phrase` across formatting in `Choose **second** phrase now.` and separately select from a Markdown code fence. Switch to raw/plain view and select a source line."
+      ],
+      "expected_outcomes": [
+        "`review.md` only for both rendered cases and exact rendered quote; raw view follows path/line rules."
+      ]
+    },
+    {
+      "id": "UC-010",
+      "steps": [
+        "Try `session` addresses with POSIX absolute payload within `/fixture/project`, outside or in `/fixture/project-other`, unknown cwd, B-origin preview in A with different/unknown roots, invalid/foreign addresses (including separate `absolute` scope) and conflicting header (including same-root/different-suffix). Try CR, LF, U+2028 and U+202E encoded separately in a parent of `tool.ts` and in a terminal filename. Open a real producer-encoded name containing spaces, `&`, `<q>`, backticks, `@`, `%`, `#`, `?` and Unicode. Project the sent source for file-only `@label /skill` and the unescaped control with known session `label` and skill `skill`."
+      ],
+      "expected_outcomes": [
+        "Relative only when proven for the selected resource's workspace. Unsafe parent → `tool.ts` with lines only if proven and applicable; unsafe leaf → generic without lines. No absolute path, raw URI, unexpected link/ref/node or injected line. The escaped source projects as plain text and reverses to the safe label; the unescaped control yields a session chip and a skill chip. Quote/note unchanged."
+      ]
+    },
+    {
+      "id": "UC-011",
+      "steps": [
+        "Select the same quote in `src/steps.ts` and `other/steps.ts`. Open Add editor for first, switch file before saving, save first and second. Reload twice with first closed, click first native chip, edit only note; serialize both."
+      ],
+      "expected_outcomes": [
+        "Each comment keeps its own origin/line/quote. One targeted edit; general text/foreign refs/attachments and normal chip affordances stay; no panel."
+      ]
+    },
+    {
+      "id": "UC-012",
+      "steps": [
+        "Seed literal compact and historical multiline v1 (assistant and sidebar), canonical v2 and malformed/unknown envelopes (including unsafe v2 path segments) among regular text and a foreign chip. Snapshot raw input, first guarded restore and two subsequent reloads. Check pre-edit serialization without sidebar; reopen/edit v1 and v2, try invalid/aborted codec, then unmount/demote."
+      ],
+      "expected_outcomes": [
+        "First restore replaces only each valid raw span with its compact ref; subsequent ref/clipboard draft byte snapshots match the first restore with no spacing growth. Decoded v1 note/quote and old Send output are exact before edits; v1 edits retain the old format and generic sidebar attribution. Canonical v2 is byte-exact on restore and only its targeted note text bytes change on edit. Invalid stays raw."
+      ]
+    },
+    {
+      "id": "UC-013",
+      "steps": [
+        "Collapse A's dock, drag in its visible current float; probe hidden dock/retained B/preview chrome/left name/Files row. Replace the owner or switch session before Add, switch session with editor open. Add/edit a completed assistant comment; probe running/reasoning rows."
+      ],
+      "expected_outcomes": [
+        "One located note from float to A only; no stale or cross-session write, no extra action on excluded surfaces; assistant behaves as before; hidden binding marker only outside composer, no Send or remote calls."
+      ]
+    }
+  ],
+  "done_gates": [
+    "1. **G-INT002-0 · Authority:** lead/spec reviewer re-run §10 preflight, match all four workspace fields, exact state and spec hashes, and captured-through. A fresh independent spec PASS precedes build; writer does not approve it. Record review evidence under `logs/hai-spec-loop/`.",
+    "2. **G-INT002-1 · M1 contract/codec:** builder and independent reviewer each run T-008 → T-005 → T-006; reviewer runs I-003. All exit zero. Record `logs/hai-build-loop/INT-002-M1-codec.test.mjs`, `logs/hai-build-loop/INT-002-M1-integration.md` and raw logs with native-ref, legacy/located codec, invalid/refusal and preservation checks. Capture/editor is not yet verified.",
+    "3. **G-INT002-2 · M2 selection/editor:** builder and independent reviewer each run T-008 → T-005 → T-006 → T-007. Reviewer runs I-004 for all seven UCs and repeats I-003 against final bytes. All exit zero. Record `logs/hai-build-loop/INT-002-M2-sidebar.test.mjs`, fixture sources, `logs/hai-build-loop/INT-002-M2-integration.md` and raw logs with exact quotes/locations, pinned assets, offline isolation and cleanup. Screenshots, base PASS and synthetic `file:` DOM alone are not sufficient.",
+    "4. **G-INT002-3 · Integrated PASS (INS-001):** run I-005 together with I-003/I-004 on the exact final built client. The reviewer reports all current and prior behavioral cases green with no skipped cases, after repeating affected checks on fixes. Record all current R/F/UC coverage against exact state/spec hashes and tested HEAD/index/working-tree snapshot incl. new file hashes/modes. Re-run worktree verification and `git status --short --branch`. No omitted gates, stray runtime services or changes to source checkout, accepted authority, peer pins or installed app/plugin. Require PASS for each milestone and final integration, not a warning-only verdict."
+  ],
+  "unresolved_soft_assumptions": [],
+  "reviewer_pass_evidence": [
+    "logs/hai-spec-loop/INT-002-review-2.md"
+  ],
+  "exact_command_list": {
+    "preflight": [
+      "set -euo pipefail",
+      "cd '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations'",
+      "export PATH='/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin':\"$PATH\"",
+      "export npm_config_offline=true npm_config_audit=false npm_config_fund=false",
+      "export DSH_PINNED='/Users/rawhad/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai'",
+      "export CHROME_BIN='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'",
+      "python3 \"$HOME/.dsh/skills/hai-build-loop/scripts/worktree.py\" verify --worktree-root \"$PWD\"",
+      "node --version",
+      "test \"$(node --version)\" = v24.21.0",
+      "npm --prefix .hai run validate-state -- state.yaml",
+      "shasum -a 256 .hai/state.yaml spec.md"
+    ],
+    "M1": [
+      "npm run check && npm run build && npm test",
+      "node --test test/locations.test.ts test/comments.test.ts test/format.test.ts",
+      "node --test test/draft.test.ts test/bundle.test.ts",
+      "node --test logs/hai-build-loop/INT-002-M1-codec.test.mjs"
+    ],
+    "M2_final": [
+      "npm run check && npm run build && npm test",
+      "node --test test/locations.test.ts test/comments.test.ts test/format.test.ts",
+      "node --test test/draft.test.ts test/bundle.test.ts",
+      "node --test test/selection.test.ts",
+      "node --test logs/hai-build-loop/INT-002-M1-codec.test.mjs",
+      "node --test logs/hai-build-loop/INT-002-M2-sidebar.test.mjs",
+      "bash logs/hai-build-loop/INT-002-prior-behavior.sh"
+    ]
+  }
+}

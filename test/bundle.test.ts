@@ -12,8 +12,10 @@ function mount(occurrences: { source: string; ref: string; occurrenceId: number 
   const plugin = registration.factory(name => {
     assert.equal(name, 'react');
     return {
-      createElement: (type, props, ...children) => typeof type === 'function' ? type(props) : { props, children },
+      Fragment: Symbol('Fragment'),
+      createElement: (type, props, ...children) => typeof type === 'function' ? type(props) : { type, props, children },
       useRef: current => ({ current }), useMemo: factory => factory(), useCallback: fn => fn,
+      useState: initial => [initial, () => {}], useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot(),
       useEffect() {}, useLayoutEffect() {},
     };
   });
@@ -109,6 +111,45 @@ test('built codec formats standalone sidebar refs; native activation requires ex
   assert.equal(openReference({ sessionId: 'A' }, { ref }), true);
   occurrences.push({ source: 'dsh-inline-comments', ref, occurrenceId: 3 });
   assert.equal(openReference({ sessionId: 'A' }, { ref }), false);
+  h.dispose();
+});
+
+test('built codec retains literal v2 clipboard bytes and emits only inert location text', async () => {
+  const ref = '<dsh-sidebar-comment version="2" id="s1" session-id="A"><source renderer="text" file-kind="workspace-relative">@label /skill%</source><quote>🧪&#10;  &lt;quote&gt;</quote><comment>Why?</comment></dsh-sidebar-comment>';
+  const invalid = ref.replace('@label /skill%', 'dir&#10;injected/review.txt');
+  const h = mount([{ source: 'dsh-inline-comments', ref, occurrenceId: 1 }, { source: 'dsh-inline-comments', ref: invalid, occurrenceId: 2 }]);
+  const { codec, openReference } = h.source();
+  const signal = new AbortController().signal;
+  assert.equal(codec.clipboardText(ref), ref);
+  assert.equal(codec.clipboardText(invalid), invalid);
+  assert.equal(await codec.serialize(ref, signal), '\n\n### Comment on selected sidebar text\nSource: %40label%20/skill%25\n\n> 🧪\n>   <quote>\n\nMy comment:\nWhy?\n\n');
+  await assert.rejects(codec.serialize(invalid, signal), /Invalid inline comment/);
+  await assert.rejects(codec.serialize(ref, AbortSignal.abort()), { name: 'AbortError' });
+  assert.equal(openReference({ sessionId: 'A' }, { ref }), true);
+  assert.equal(openReference({ sessionId: 'A' }, { ref: invalid }), false);
+  h.dispose();
+});
+
+test('registered Edit shows inert source text from the ref, and omits it for older sidebar and assistant notes', () => {
+  const refs = [
+    '<dsh-sidebar-comment version="2" id="s1" session-id="A"><source renderer="code" file-kind="workspace-relative" first-line="2" last-line="3">src/@ &lt;b&gt;.ts</source><quote>Exact quote</quote><comment>Note</comment></dsh-sidebar-comment>',
+    '<dsh-sidebar-comment version="1" id="s2" session-id="A"><quote>Exact quote</quote><comment>Note</comment></dsh-sidebar-comment>',
+    '<dsh-response-comment version="1" id="a1" session-id="A" message-id="m1" seq="2.125"><quote>Exact quote</quote><comment>Note</comment></dsh-response-comment>',
+  ];
+  const h = mount(refs.map((ref, index) => ({ source: 'dsh-inline-comments', ref, occurrenceId: index + 1 })));
+  const { component: overlay } = h.slots.get('shell.overlay');
+  const t = (key, args) => h.dictionaries().en[key].replace('{location}', args?.location ?? '');
+  const editors = refs.map(ref => {
+    assert.equal(h.source().openReference({ sessionId: 'A' }, { ref }), true);
+    const [, popup] = overlay({ t }).children;
+    const children = popup.children[0].children;
+    return {
+      source: children.filter(child => child?.props?.className === 'dic-source').map(child => [child.type, ...child.children]),
+      quote: children.find(child => child?.type === 'blockquote').children[0],
+    };
+  });
+  assert.deepEqual(editors.map(({ source }) => source), [[['p', 'Source: src/@ <b>.ts:2-3']], [], []]);
+  assert.deepEqual(editors.map(({ quote }) => quote), ['Exact quote', 'Exact quote', 'Exact quote']);
   h.dispose();
 });
 

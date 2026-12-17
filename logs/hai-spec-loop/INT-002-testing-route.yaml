@@ -1,0 +1,18 @@
+route: PROCEED
+workspace:
+  source_root: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments
+  worktree_root: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations
+  branch: hai/INT-002-sidebar-comment-locations
+  base_commit: 96840c48286e5d409566380fc868d246d4e26d52
+session_id: session-766a1f34-7972-46ab-9776-5bafe428d564
+caller_phase: spec-loop
+authority: human_approved
+decision: Re-run the current and prior intent behavioral gates until all pass. Necessary live testing is authorized for this run; use isolated verification and avoid unnecessary external calls.
+evidence:
+  - INT-002/INS-001
+  - H7/ed3d919d-616e-4fc7-a89c-f1513e9e2566
+assumption_update_ids: []
+next_skill: hai-checkpoint-intent
+resume_after_checkpoint: hai-spec-loop
+checkpoint_status: validated in the execution worktree; no project behavior altered
+checkpoint_state_sha256: 5c9bcf7680bbd47042e6b391d39ed004ea99d1c2222e78752834211ca58b69e7

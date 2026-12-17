@@ -1,0 +1,37 @@
+MODE=fail-probe
+worktree=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links
+head=9513d11e9f860aaebd59bbeddd141118861793c6
+sealed_client_sha256=1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+tracked_script=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links/logs/hai-build-loop/INT-003-prior-behavior.sh
+tracked_script_sha256=f54e9386e40b6a5e86f88091c3587132b3094aae8a8a5d692c2709d5ff47b008
+fixture_src=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-003-rendered-sidebar-comments/logs/hai-build-loop/M1-r1/fixture-deps
+fixture_src_tree_sha256=66eeba52e95cbeee4fbb0311e087e3441102b6b2dd537fe08713daf0cc4eb423
+clone=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links/logs/hai-build-loop/INT-004/reviewerD-i007-clone.3MYUUE
+clone_head=9513d11e9f860aaebd59bbeddd141118861793c6
+clone_branch=hai/INT-003-rendered-sidebar-comments
+STAGING skip_fixture_deps=true (intentional failure cleanup probe)
+clone_client_before=1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+clone_script_before=f54e9386e40b6a5e86f88091c3587132b3094aae8a8a5d692c2709d5ff47b008
+M1-codec.test.mjs: OK
+M1-r1/browser-host.js: OK
+M1-r1/fixture.mjs: OK
+M1-r2/native-edit.test.mjs: OK
+M1-r2/pinned-peer.mjs: OK
+M2-sidebar.test.mjs: OK
+M2-r1/17-peer-frame.css: OK
+M2-r1/fixture.mjs: OK
+M2-r1/gesture-control.mjs: OK
+M2-r1/oracle.mjs: OK
+M2-r1/peer-source.mjs: OK
+M2-r1/review-host.jsx: OK
+M2-r2/repair-controls.test.mjs: OK
+headless.mjs: OK
+INT-002-prior-behavior.sh: OK
+Replay installed-artifact SHA-256: 1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+cp: logs/hai-build-loop/M1-r1/fixture-deps/node_modules: No such file or directory
+Removed verified run-owned replay directory (replay.Yycovy exit: 1).
+tracked_script_exit=1
+clone_client_after=1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+clone_script_after=f54e9386e40b6a5e86f88091c3587132b3094aae8a8a5d692c2709d5ff47b008
+worktree_client_after=1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+CLEANUP clone_removed=true path=/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links/logs/hai-build-loop/INT-004/reviewerD-i007-clone.3MYUUE exit=1

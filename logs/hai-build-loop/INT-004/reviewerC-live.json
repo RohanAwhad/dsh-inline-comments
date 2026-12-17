@@ -1,0 +1,402 @@
+{
+  "startedAt": "2026-12-17T22:09:41.419Z",
+  "exitCode": 1,
+  "promptRequests": 1,
+  "results": [
+    {
+      "id": "served-plugin-loaded",
+      "expected": "browser loads the sealed worktree client bytes (no old backup bytes)",
+      "ok": true,
+      "actual": {
+        "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "expected": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "worktreeClientPresent": true,
+        "backupPresent": false,
+        "seen": true
+      },
+      "details": {
+        "seen": true,
+        "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+        "containsWorktree": true,
+        "containsBackup": false,
+        "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+      }
+    },
+    {
+      "id": "prompt-response",
+      "expected": "single authorized model prompt produces an assistant-step response with rendered https://www.deepseek.com/ link; no second prompt",
+      "ok": true,
+      "actual": {
+        "promptRequests": 1,
+        "promptSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "promptRequestId": "7caba16c-bd21-413e-ae7d-24aecf9f92bb",
+        "linkSeen": true,
+        "running": false,
+        "elapsedMs": 8214,
+        "assistantRows": 2,
+        "linkText": "DeepSeek",
+        "responseText": "\nLive check DeepSeek.",
+        "sendButtons": [
+          {
+            "aria": "Send message",
+            "disabled": true
+          }
+        ]
+      },
+      "details": {
+        "domState": {
+          "rows": 2,
+          "link": true,
+          "linkText": "DeepSeek",
+          "text": "\nLive check DeepSeek.",
+          "send": [
+            {
+              "aria": "Send message",
+              "disabled": true
+            }
+          ]
+        },
+        "promptRequests": [
+          {
+            "at": "2026-12-17T22:09:00.101Z",
+            "method": "session/prompt",
+            "requestId": "7caba16c-bd21-413e-ae7d-24aecf9f92bb",
+            "sessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prompt-target-disposable-session",
+      "expected": "the authorized prompt request targets the disposable session",
+      "ok": true,
+      "actual": {
+        "promptSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "activeSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+        "requestId": "7caba16c-bd21-413e-ae7d-24aecf9f92bb"
+      },
+      "details": {
+        "promptRequests": [
+          {
+            "sessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+            "requestId": "7caba16c-bd21-413e-ae7d-24aecf9f92bb",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reply with exactly this Markdown and nothing else: Live check [DeepSeek](https://www.deepseek.com/)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "assistant-link-positive",
+      "expected": "one Add near selected text, exact quote, assistant source, editor, Save/chip/reopen, zero pre-Save writes/sends",
+      "ok": false,
+      "actual": {
+        "selection": "",
+        "popup": null
+      },
+      "details": {
+        "selection": {
+          "text": "",
+          "intersects": {}
+        },
+        "points": {
+          "error": "anchor not found: https://www.deepseek.com/"
+        }
+      }
+    },
+    {
+      "id": "cleanup-user-sessions-preserved",
+      "expected": "no pre-existing user session disappeared from session/list during this run",
+      "ok": true,
+      "actual": {
+        "preExistingCount": 1444,
+        "missingCount": 0,
+        "missingSample": []
+      },
+      "details": {
+        "note": "missing entries could also be concurrent user activity; no RPC from this run referenced any session other than the disposable one"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "rpcMethods": {
+    "settings/describe": 2,
+    "dynamicCordisRunner/syncInspectManifest": 2,
+    "credentials/describe": 8,
+    "dynamicCordisRunner/inventory": 3,
+    "session/modelCatalog": 3,
+    "agentPresets/list": 6,
+    "session/list": 1,
+    "permissionPresets/catalog": 1,
+    "experimental-inspector/bootstrap": 1,
+    "session/create": 2,
+    "llm/listProviders": 1,
+    "llm/listConfigurableProviders": 1,
+    "schedule/catalog": 1,
+    "commands/list": 2,
+    "skills/list": 2,
+    "schedule/list": 1,
+    "session/prompt": 1,
+    "dsh-next-prompt/v1/result": 1
+  },
+  "rpcRequests": [
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "f9d3336a-3179-407e-9b9b-fc5aad2267e3"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "c215fb18-9d27-48a1-80f1-b1184f724bf8"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "768bad04-366d-4b9e-b20b-66425dbb0e90"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "d9d5b55a-8234-4408-b5e6-c0732ff456bd"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "06538b3c-f553-46fc-be02-f27228c31488"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "b0f99a56-716e-4e71-b4d2-54a61c89f586"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "b3613fff-cffc-4dcf-8327-2f80fd547b60"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "dbbcfd99-6d07-4e81-a22e-88ff934da34b"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "24de22fc-63f0-4e91-927d-502ba43da390"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "d3d98b20-d2d3-43f6-9cd0-3b71306ca9ed"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/list",
+      "rpcId": "26b074a5-0dd9-466f-8c71-3ebd07483f41"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "permissionPresets/catalog",
+      "rpcId": "4a5c2c9d-8e54-4242-bd18-d4297b1fb769"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/inventory",
+      "rpcId": "5b416460-333b-4b1c-9163-eb1f4300fbdc"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "3a08a819-dd6e-43e4-840b-88ec858e4895"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "1f498f96-519a-4e7a-a3a5-ef0cc06fe2f6"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "555c7d84-f5b5-48fc-9ce6-c4ac7f31e5e8"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "experimental-inspector/bootstrap"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "settings/describe",
+      "rpcId": "1284d71a-2312-4820-ad96-a76633925ea7"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "dynamicCordisRunner/syncInspectManifest",
+      "rpcId": "80cb1add-b47a-4152-953b-de6546c16fe5"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "9835c7a0-124f-4c93-bc9b-277c4f2b25da"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "c6fc1c76-461b-4352-888b-cbb2306d605e"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "6d284eba-b529-49b7-8ad5-c186ea2fbcf9"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "59676d92-b33f-4da1-8c3b-9e7efa4a6503"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listProviders",
+      "rpcId": "fbcb074e-4bfb-497d-93e5-71a189aaefa3"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "llm/listConfigurableProviders",
+      "rpcId": "6734fb56-b366-405f-8390-1edaac305d3a"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "bbdb4b6e-feaa-4162-8d19-588e4444895c"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "schedule/catalog",
+      "rpcId": "ba879f51-753e-468f-827a-0e79f89e9ffd"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/modelCatalog",
+      "rpcId": "69a45488-d572-4594-89ed-2f12f93f8fdf"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "68775ba3-6afc-47b3-8367-0ef6e645a290"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "5aaaf9f2-db7b-4f71-a49e-34f8b10f9558"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "credentials/describe",
+      "rpcId": "768b1053-dec0-43c6-bbb8-1c465214cf24"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/create",
+      "rpcId": "b99d01e6-5485-4f2e-9d8c-91587ecf43e2"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "dab1f6bc-5c1b-4add-8b8a-a47be8df98c4"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "commands/list",
+      "rpcId": "21510e55-0b02-4b91-9b73-b32d0c84cdbe"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "skills/list",
+      "rpcId": "eb030ae4-07f7-4427-a8ad-93b4a493f62b"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "agentPresets/list",
+      "rpcId": "57e4f412-5c54-448a-9f65-aa0c23031b1d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "schedule/list",
+      "rpcId": "ab95aaf4-0287-429a-8d34-c2369512b81d"
+    },
+    {
+      "method": "POST",
+      "rpcMethod": "session/prompt",
+      "rpcId": "471401e4-7ac0-4c56-ae8d-3a9b37570c7b"
+    },
+    {
+      "method": "GET",
+      "rpcMethod": "dsh-next-prompt/v1/result"
+    }
+  ],
+  "referencedSessionIds": [
+    "session-d37f5a2c-9038-4d94-9cf5-4136d0f179b7",
+    "session-d9b2c480-7833-43bd-b468-83d986417f82"
+  ],
+  "webSockets": [
+    "ws://127.0.0.1:52233/api/remote.mux",
+    "ws://127.0.0.1:9230/ingest"
+  ],
+  "browserCombo": {
+    "seen": true,
+    "hash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "containsWorktree": true,
+    "containsBackup": false,
+    "url": "http://127.0.0.1:52233/plugins/??@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-experimental-inspector/client.js,@deepseek-ai/dsh-experimental-session-inspector/client.js,@local/dsh-inline-comments/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@local/dsh-files-tab/client.js,@local/dsh-next-prompt/client.js,@local/dsh-macos-notify/client.js,@local/dsh-session-unread/client.js&rev=bc0f7c3582c1"
+  },
+  "shell": {
+    "comboHash": "f512b9ea2631f01c49036fe300d9fc1beafa29fdb6965f83276c5bfd806790fc",
+    "rev": "bc0f7c3582c1",
+    "stateSha": "c367524da47b96b715a080ab4920a07c6e913d1711d12603c48111f78e313da5",
+    "specSha": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+    "head": "9513d11e9f860aaebd59bbeddd141118861793c6",
+    "state": [
+      "## hai/INT-004-rendered-links",
+      " M client.js",
+      " M src/selection.ts",
+      " M test/selection.test.ts"
+    ],
+    "diffstat": [
+      "client.js              |  97 ++++++++++--",
+      " src/selection.ts       |  95 ++++++++++--",
+      " test/selection.test.ts | 391 +++++++++++++++++++++++++++++++++++++++++++++++++",
+      " 3 files changed, 556 insertions(+), 27 deletions(-)"
+    ],
+    "pins": "logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK\nlogs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"
+  },
+  "fixtureHashes": {
+    "README.md": "24a7582c36b3f1efbd2fed54e00495036a114173237f11790a5521f066f28c1e",
+    "code.ts": "799154205d93b98a47e188f9be4aaed7c9ac80001c3bd627cb6446fd18cefe40",
+    "plain.txt": "6047a9e70707074796c3787f973ed80dcd31f053d93a061d8ec3e81bdbe8be44",
+    "pixel.png": "a675311c00f6a23403f6a575da07f45be5ce32cda3d61992b6554bb16f0219ef",
+    "report.pdf": "02c4a288c442eb1dfac66ace9416a6f119487ea7c03f63d83de888ac857e0333",
+    "report.docx": "33c90666316cb39653b95555b7fbf2df8eb08eb03bf1775c4710c045fd271bd3"
+  },
+  "activeSessionId": "session-d9b2c480-7833-43bd-b468-83d986417f82",
+  "clipboardInitialKind": "empty",
+  "envNames": [
+    "INT004_LIVE",
+    "INT004_LIVE_FIXTURE_DIR",
+    "INT004_LIVE_LOG",
+    "INT004_LIVE_RESULTS",
+    "CHROME_BIN"
+  ],
+  "promptRequestsSanitized": [
+    {
+      "at": "2026-12-17T22:09:00.101Z",
+      "method": "session/prompt"
+    }
+  ]
+}

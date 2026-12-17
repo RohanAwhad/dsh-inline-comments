@@ -1,0 +1,185 @@
+diff --git a/client.js b/client.js
+index 4a43b3d..bb69e13 100644
+--- a/client.js
++++ b/client.js
+@@ -349,8 +349,15 @@ var ZOOM_SURFACE = "[data-document-zoom-surface]";
+ var PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[data-textpreview-meta-failed]';
+ var PDF_SENTINEL = "div.endOfContent:empty";
+ var PDF_WRAPPER = "span.markedContent";
+-function concealed(el, collapsedPanel) {
+-  if (el.matches("[hidden],[inert]") || el !== collapsedPanel && el.getAttribute("aria-hidden") === "true") return true;
++var DOCUMENT_SLOT = "sidebar.right.tab.document";
++var OFFICE_PDF_SLOT = "sidebar.right.tab.document.office.pdf";
++var SVG_NS = "http://www.w3.org/2000/svg";
++var HTML_NS = "http://www.w3.org/1999/xhtml";
++var GLYPH_SHAPES = /* @__PURE__ */ new Set(["path", "circle", "ellipse", "line", "polyline", "polygon", "rect"]);
++var GLYPH_SVG_ATTRS = /* @__PURE__ */ new Set(["width", "height", "viewBox", "fill", "xmlns", "class", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "fill-rule", "clip-rule", "aria-hidden"]);
++var GLYPH_SHAPE_ATTRS = /* @__PURE__ */ new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "points", "width", "height", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "fill-rule", "clip-rule", "transform"]);
++function concealed(el, collapsedPanel, glyphRoot = false) {
++  if (el.matches("[hidden],[inert]") || !glyphRoot && el !== collapsedPanel && el.getAttribute("aria-hidden") === "true") return true;
+   const style = getComputedStyle(el);
+   return style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || style.contentVisibility === "hidden" || style.opacity === "0";
+ }
+@@ -372,28 +379,63 @@ function edge(node, offset, end) {
+   while (end ? child.lastChild : child.firstChild) child = end ? child.lastChild : child.firstChild;
+   return elementOf(child);
+ }
+-function visibleAnchor(range, start) {
++function clipBounds(start) {
+   let left = 0, top = 0, right = innerWidth, bottom = innerHeight;
+   for (let el = start; el; el = el.parentElement) {
+     const { overflowX, overflowY, position, display } = getComputedStyle(el);
+     if (display !== "contents" && (overflowX !== "visible" || overflowY !== "visible")) {
+-      const r2 = el.getBoundingClientRect();
++      const r = el.getBoundingClientRect();
+       if (overflowX !== "visible") {
+-        left = Math.max(left, r2.left);
+-        right = Math.min(right, r2.right);
++        left = Math.max(left, r.left);
++        right = Math.min(right, r.right);
+       }
+       if (overflowY !== "visible") {
+-        top = Math.max(top, r2.top);
+-        bottom = Math.min(bottom, r2.bottom);
++        top = Math.max(top, r.top);
++        bottom = Math.min(bottom, r.bottom);
+       }
+     }
+     if (position === "fixed") break;
+   }
++  return { left, top, right, bottom };
++}
++function visibleAnchor(range, start) {
++  const { left, top, right, bottom } = clipBounds(start);
+   if (right <= left || bottom <= top || ![...range.getClientRects()].some((r2) => r2.width > 0 && r2.height > 0 && r2.right > left && r2.bottom > top && r2.left < right && r2.top < bottom)) return;
+   const r = range.getBoundingClientRect();
+   return { left: Math.max(left, r.left), top: Math.max(top, r.top), right: Math.min(right, r.right), bottom: Math.min(bottom, r.bottom) };
+ }
+-function cleanRange(range, surface, plain, collapsedPanel) {
++function textAnchor(range, start) {
++  const bounds = clipBounds(start);
++  if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
++  const root = elementOf(range.commonAncestorContainer) ?? start;
++  const slice = root.ownerDocument.createRange();
++  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
++    acceptNode: (node) => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
++  });
++  let union, hit = false;
++  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
++    const text = node, svg = text.parentElement?.closest("svg");
++    if (svg && toleratedGlyph(svg)) continue;
++    const from = text === range.startContainer ? range.startOffset : 0;
++    const to = text === range.endContainer ? range.endOffset : text.length;
++    if (from >= to) continue;
++    slice.setStart(text, from);
++    slice.setEnd(text, to);
++    for (const r of slice.getClientRects()) {
++      union = union ? { left: Math.min(union.left, r.left), top: Math.min(union.top, r.top), right: Math.max(union.right, r.right), bottom: Math.max(union.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
++      if (hasArea(r) && r.right > bounds.left && r.bottom > bounds.top && r.left < bounds.right && r.top < bounds.bottom) hit = true;
++    }
++  }
++  if (!union || !hit) return;
++  const clipped = {
++    left: Math.max(bounds.left, union.left),
++    top: Math.max(bounds.top, union.top),
++    right: Math.min(bounds.right, union.right),
++    bottom: Math.min(bounds.bottom, union.bottom)
++  };
++  return hasArea(clipped) ? clipped : void 0;
++}
++function cleanRange(range, surface, plain, collapsedPanel, allowGlyph = false) {
+   const common = elementOf(range.commonAncestorContainer);
+   const root = common && surface.contains(common) ? common : surface;
+   if (root.closest(CONTROL) || !visible(root, collapsedPanel)) return false;
+@@ -404,8 +446,9 @@ function cleanRange(range, surface, plain, collapsedPanel) {
+     if (n.nodeType === Node.TEXT_NODE) {
+       if (!n.parentElement?.closest("pre[data-textpreview-page] [data-textpreview-line]")) return false;
+     } else {
+-      const el = n;
+-      if (el.matches(CONTROL) || el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`) || concealed(el, collapsedPanel) || getComputedStyle(el).userSelect === "none") return false;
++      const el = n, svg = allowGlyph ? el.closest("svg") : null, glyph = svg && toleratedGlyph(svg) ? svg : null;
++      if (el.matches(CONTROL) && !glyph) return false;
++      if (el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`) || concealed(el, collapsedPanel, el === glyph) || getComputedStyle(el).userSelect === "none") return false;
+     }
+   }
+   return true;
+@@ -450,6 +493,25 @@ function sidebar(start, end, room) {
+   };
+ }
+ var emptyNode = (node) => node.nodeType === Node.COMMENT_NODE || node.nodeType === Node.TEXT_NODE && !node.nodeValue;
++var allowlisted = (el, names) => [...el.attributes].every((attr) => names.has(attr.name));
++function glyphShape(el) {
++  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName) || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
++  return [...el.childNodes].every(emptyNode);
++}
++function glyphGroup(el) {
++  if (el.namespaceURI !== SVG_NS || el.localName !== "g" || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
++  return [...el.childNodes].every((node) => emptyNode(node) || node instanceof Element && glyphShape(node));
++}
++function toleratedGlyph(svg) {
++  if (svg.namespaceURI !== SVG_NS || svg.localName !== "svg" || svg.getAttribute("aria-hidden") !== "true" || !allowlisted(svg, GLYPH_SVG_ATTRS)) return false;
++  const anchor = svg.parentElement;
++  if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== "a" || !anchor.hasAttribute("href")) return false;
++  for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
++  return [...svg.childNodes].every((node) => emptyNode(node) || node instanceof Element && (node.localName === "g" ? glyphGroup(node) : glyphShape(node)));
++}
++function selectedGlyph(range, surface) {
++  return [...surface.querySelectorAll("svg")].some((svg) => range.intersectsNode(svg) && toleratedGlyph(svg));
++}
+ var onlyRangeChildren = (range, parent, ...allowed) => [...parent.childNodes].every((node) => emptyNode(node) || node instanceof Element && allowed.includes(node) || !range.intersectsNode(node));
+ function pdfPage(range, page) {
+   if (page.matches(`${OWNER},${CONTROL}`)) return;
+@@ -493,10 +555,22 @@ function clientRect(el) {
+   const l = left + el.clientLeft * x, t = top + el.clientTop * y;
+   return { left: l, top: t, right: l + el.clientWidth * x, bottom: t + el.clientHeight * y };
+ }
++function hostSlot(el, name) {
++  return !!el && el.localName === "div" && el.namespaceURI === HTML_NS && el.getAttribute("data-slot") === name && !el.matches(`${OWNER},${CONTROL}`);
++}
++function frameInBody(frame, body, renderer) {
++  const parent = frame.parentElement;
++  if (!parent) return false;
++  if (renderer === "pdf") return parent === body || hostSlot(parent, DOCUMENT_SLOT) && parent.parentElement === body;
++  const container = hostSlot(parent, OFFICE_PDF_SLOT) ? parent.parentElement : parent;
++  if (!container || container === body || container.localName !== "div" || container.namespaceURI !== HTML_NS || container.hasAttribute("data-slot") || container.matches(`${OWNER},${CONTROL}`)) return false;
++  const above = container.parentElement;
++  return above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body;
++}
+ function pdfSelection(range, passage, room) {
+   const { root, body, owner, pane, title, collapsedPanel } = passage;
+   const port = root.parentElement, frame = port?.parentElement;
+-  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || body.parentElement !== owner || owner.querySelectorAll(":scope > [data-textpreview-body]").length !== 1 || (passage.renderer === "pdf" ? frame.parentElement !== body : frame.parentElement?.parentElement !== body) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
++  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || body.parentElement !== owner || owner.querySelectorAll(":scope > [data-textpreview-body]").length !== 1 || !frameInBody(frame, body, passage.renderer) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
+   const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue("--document-zoom"));
+   if (mode !== "fit-width" && mode !== "fixed" || !Number.isFinite(zoom) || zoom <= 0) return;
+   const pages = [], nodes = /* @__PURE__ */ new Set();
+@@ -668,19 +742,24 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
+   }
+   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
+   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
+-  const anchor = visibleAnchor(range, elementOf(range.commonAncestorContainer) ?? start);
+-  if (!anchor || anchor.right <= anchor.left || anchor.bottom <= anchor.top) return;
++  const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
++  const visible2 = visibleAnchor(range, boundsStart);
++  if (!visible2 || visible2.right <= visible2.left || visible2.bottom <= visible2.top) return;
+   const row = start.closest("[data-chat-flow-kind]");
+   if (row) {
+     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
+-    if (row.closest(CONVERSATION) !== room || end.closest("[data-chat-flow-kind]") !== row || row.dataset.chatFlowKind !== "assistant-step" || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== "assistant-step" || node.data.status === "running" || !node.data.finalNode || !cleanRange(range, row, false)) return;
++    if (row.closest(CONVERSATION) !== room || end.closest("[data-chat-flow-kind]") !== row || row.dataset.chatFlowKind !== "assistant-step" || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== "assistant-step" || node.data.status === "running" || !node.data.finalNode || !cleanRange(range, row, false, void 0, true)) return;
++    const anchor2 = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visible2;
++    if (!anchor2) return;
+     const { seq, messageId = key } = node.data.finalNode;
+     const quote2 = selection.toString().trim();
+-    if (quote2) return { source: { messageId, seq }, quote: quote2, anchor, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
++    if (quote2) return { source: { messageId, seq }, quote: quote2, anchor: anchor2, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
+     return;
+   }
+   const passage = sidebar(start, end, room);
+-  if (!passage || passage.renderer === "pdf" || passage.renderer === "office" || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel)) return;
++  if (!passage || passage.renderer === "pdf" || passage.renderer === "office" || !cleanRange(range, passage.surface, passage.renderer === "text", passage.collapsedPanel, passage.renderer === "markdown")) return;
++  const anchor = passage.renderer === "markdown" && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visible2;
++  if (!anchor) return;
+   const quote = passage.renderer === "markdown" ? selection.toString() : range.toString();
+   if (!quote.trim()) return;
+   const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession, cwdOfResourceSession);

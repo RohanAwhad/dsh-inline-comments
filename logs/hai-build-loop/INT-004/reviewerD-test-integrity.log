@@ -1,0 +1,30 @@
+== per-file test() counts ==
+test/bundle.test.ts 9
+test/comments.test.ts 21
+test/draft.test.ts 17
+test/format.test.ts 8
+test/locations.test.ts 8
+test/selection.test.ts 35
+== selection test line arithmetic ==
+base_selection_lines=587
+current_selection_lines=1122
+diff_added=535 diff_deleted=0
+prior_reviewerA_added=391 prior_total_lines=978
+new_test_starts: positive=980 negative=1028
+== prior new-test line citations still at same lines ==
+561:test('PDF pending identity checks reject retained zoom, page, content, visibility, and owner changes', async t => {
+595:test('Assistant rendered links: glyph-spanning selections keep the exact quote and assistant attribution', async t => {
+644:test('Rendered Markdown preview links: filename-only location without lines, in the active dock and visible float', async t => {
+664:test('Tolerated glyph allowlist: pinned GA and X3 icons, all listed shapes, shape-only g and listed attributes', async t => {
+696:test('Glyph predicate fails closed for placement, named disallowed children, attributes and concealed wrappers', async t => {
+760:test('Image-only links, anchor images, excluded elements mixed in and icon-only, blank or empty selections stay rejected', async t => {
+800:test('Non-glyph Code, Plain, assistant and Markdown selections keep visibleAnchor geometry unchanged', async t => {
+821:test('Glyph-spanning selections get the SD-015 text-slice anchor, never the glyph rect, and require a visible text rect', async t => {
+892:test('Glyph tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI or other surfaces', async t => {
+938:test('Glyph-spanning anchor clips the text-slice union to the same bounds visibleAnchor uses', async t => {
+980:test('PDF and Office accept the shipped host slot and OfficeBody wrapper chains', async t => {
+1028:test('PDF and Office reject extra, wrong-slot, imitation, control and missing-container wrappers', async t => {
+== skip/only/todo search ==
+none
+== diff deletion check ==
+535	0	test/selection.test.ts

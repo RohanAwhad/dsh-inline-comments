@@ -1,0 +1,20 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"159.0.8154.108","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"fbd57d619452470a70f94abc61afe3d08612dc353e0b41463cc7fde393087cde","sealedClientSha":"fbd57d619452470a70f94abc61afe3d08612dc353e0b41463cc7fde393087cde","pins":["logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"],"origin":"https://int004-links.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT004_CLIENT_SHA256","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links/","browserPid":6652,"profileCaptured":true}
+# I006_CASE {"case":"UC-021-invalidation","expected":"file/mode/tab/session/content/visibility dismiss pending Add; fresh drag works; Save adds one chip","actual":{"dismissed":["content","mode","file","tab","session","visibility"],"fresh":{"native":"Intro Preview link","quote":"Intro Preview link","source":"Source: live.md","writes":1,"chips":1,"sends":0}}}
+# I006_PAGE {"label":"markdown-invalidation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-021 invalidation: pending Markdown preview Add dismissed by file/mode/tab/session/content/visibility changes; fresh selection and Save work
+ok 1 - UC-021 invalidation: pending Markdown preview Add dismissed by file/mode/tab/session/content/visibility changes; fresh selection and Save work
+  ---
+  duration_ms: 2834.066083
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":6652,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3720.640292

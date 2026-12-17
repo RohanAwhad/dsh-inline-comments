@@ -1,0 +1,26 @@
+# INT-004 I-006 reviewer cleanup checks
+date: 2026-12-17T21:38:55Z
+cwd: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-004-rendered-links
+
+## browser/test processes
+no matching browser/test processes
+
+## isolated fixture dependency temp dirs
+(none listed above means removed)
+
+## runner/evidence files
+-rw------- 94977 logs/hai-build-loop/INT-004-links.test.mjs
+-rw-r--r--@ 1 rawhad  staff    391 Dec 17 16:38 logs/hai-build-loop/INT-004/reviewerB-i006-cleanup.log
+-rw-r--r--@ 1 rawhad  staff   3298 Dec 17 16:37 logs/hai-build-loop/INT-004/reviewerB-i006-debug-content.log
+-rw-r--r--@ 1 rawhad  staff   2376 Dec 17 16:37 logs/hai-build-loop/INT-004/reviewerB-i006-debug-invalidation.log
+-rw-r--r--@ 1 rawhad  staff   2453 Dec 17 16:38 logs/hai-build-loop/INT-004/reviewerB-i006-env.log
+-rw-r--r--@ 1 rawhad  staff  23884 Dec 17 16:35 logs/hai-build-loop/INT-004/reviewerB-i006-run1.log
+-rw-r--r--@ 1 rawhad  staff  24326 Dec 17 16:37 logs/hai-build-loop/INT-004/reviewerB-i006-run2.log
+-rw-r--r--@ 1 rawhad  staff  23817 Dec 17 16:38 logs/hai-build-loop/INT-004/reviewerB-i006-run3.log
+
+## final hashes
+1ec8126e71258a602d61b0bce903fe21cba61c77e541bda505a7adf381905883  logs/hai-build-loop/INT-004-links.test.mjs
+fbd57d619452470a70f94abc61afe3d08612dc353e0b41463cc7fde393087cde  client.js
+
+## listener check (node processes owned by this run)
+no runner node process

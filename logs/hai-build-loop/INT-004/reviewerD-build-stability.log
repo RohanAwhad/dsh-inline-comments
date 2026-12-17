@@ -1,0 +1,20 @@
+== build 2 ==
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+rc=0
+1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400  client.js
+== build 3 ==
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+rc=0
+1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400  client.js
+== git diff --check ==
+rc=0
+== status ==
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts

@@ -1,0 +1,13 @@
+== reviewerE cleanup check: 2026-12-17T22:28:56Z ==
+matching_processes:
+none
+matching_temp_dirs:
+none
+runner_sha256=51bf4f2bbd47cb34057b020d04270284e8c8ee81f99bb96029d0da44674afe76
+client_sha256=1dfc894813584b9b55f2fe40759a8085768ad5cddc69b9b939947b43a4912400
+run1_log_sha256=b5f0bd5d0eba76f42757d2bc0ab8e38e06a4ead40213df3cb2898255142b3c4d
+git_status_porcelain:
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+runner_mode=600

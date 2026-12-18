@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: f8da9a80-60f5-4c3b-ae59-77b808bc8006
+  captured_through: ceacd1b9-4ac3-4653-a87d-4ff1e1ed33f8
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -127,6 +127,24 @@ evidence:
     quote: "seems like what i saw. /hai-checkpoint-intent  into a single intent"
     proposal_ref: A6
 
+  H16:
+    actor: human
+    type: direct_instruction
+    source_ref: 42960537-54a8-441e-9847-f359663b4748
+    quote: "then run live tests. I authorize. loop till all tests are green, and make sure there is no regression"
+
+  H17:
+    actor: human
+    type: direct_instruction
+    source_ref: 39077f36-4073-4596-9b9f-aee50512cb04
+    quote: "Once all of the tests pass, raise a pr /draft-pr-workflow"
+
+  H18:
+    actor: human
+    type: direct_instruction
+    source_ref: ceacd1b9-4ac3-4653-a87d-4ff1e1ed33f8
+    quote: "And then after raising the pr, babysit it /babysit-pr"
+
 
 human_approved:
   intents:
@@ -207,6 +225,16 @@ human_approved:
         - id: DEC-011
           statement: "Keep existing exclusions and behavior: interactive controls such as buttons and file-reference chips, form fields, images and media, code-block toolbars and other non-commentable content still do not offer Add comment; no regressions for plain assistant text, Code, Plain text, rendered Markdown, or sidebar previews."
           evidence: [A6, H15]
+      instructions:
+        - id: INS-007
+          statement: Run the live tests for INT-004 and previous intents against the accepted spec, looping until all unit, integration, and behavioral tests are green with no regressions. Live testing is authorized for this run.
+          evidence: [H16]
+        - id: INS-008
+          statement: Once all tests are green, open a draft PR using the draft-pr-workflow skill.
+          evidence: [H17]
+        - id: INS-009
+          statement: After opening the draft PR, babysit it with the babysit-pr workflow until it is merged or closed.
+          evidence: [H18]
 
 agent_context:
   research:

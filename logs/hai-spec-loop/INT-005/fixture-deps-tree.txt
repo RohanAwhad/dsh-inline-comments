@@ -1,0 +1,3 @@
+tree_sha256 3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28
+source /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-003-rendered-sidebar-comments/logs/hai-build-loop/M1-r1/fixture-deps/node_modules
+files 86

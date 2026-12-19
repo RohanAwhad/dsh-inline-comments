@@ -1,0 +1,846 @@
+INT-005 visible quote projection probe (v12, round 6)
+Date: 2026-12-19 America/New_York; Node v24.21.0; Playwright headless Chrome; KaTeX 0.18.7 vendor asset c14ba1089d78f48b8959a7bc42c9013b4a57aa4122e053d54f74c0a4d1d156a7
+Fixtures use pinned renderer shapes: root div class _markdown_1ypvv_5 with literal root "\n" nodes (gU/streaming/footnotes), blockquote/li h4/fw newline nodes, break <br>+"\n", tight/loose lists, empty li, headings, tables aU/J8 incl empty cells and tableScroll wrapper, trailing empty rows, hr, math raw KaTeX 0.18.7 HTML.
+
+SD-016 v12 rule probed:
+1. Select text-node slices in document order; skip .katex-mathml; inside .katex-html omit U+200B.
+2. Skip renderer scaffolding newline nodes: literal "\n" direct child of pinned Markdown root div._markdown_1ypvv_5, direct child of blockquote/li, and the post-<br> newline.
+3. Between consecutive visible slices: no separator within nearest block except one "\n" per middle <br>; on block change: "\t" per cell boundary between td/th cells of same tr (cell index difference, counting empty cells); "\n\n" when preceding nearest block is p or blockquote; otherwise "\n" (including preceding .katex-display, headings, li, td/th across rows, pre). A br run before a block change contributes max(0,k-1) newlines before the block separator.
+4. Table cell boundary: leading empty cells before first visible content in a row emit no tab; trailing empty selected cells after last visible content emit one "\t" per boundary up to last selected cell; rows with no visible content emit nothing between/leading; trailing selected contentless rows after last visible slice emit exactly one "\n" (no tabs, regardless of trailing row/cell count), including when Range ends at the trailing row/cell start boundary.
+5. Selection edges: leading <br> run emits one "\n" per break; trailing <br> run k>=1 emits max(0,k-1) newlines; trailing selected <hr> emits "\n\n" if preceding block p/blockquote else "\n"; leading/middle hr and trailing empty p add nothing; empty li: leading selected empty li(s) emit one "\n" once, middle adds nothing, trailing selected empty li(s) emit one separator based on preceding block (p/blockquote -> "\n\n", else "\n"); empty-only list emits "". Empty blockquotes/headings/pre/p add nothing.
+6. Nearest block ancestors: p, li, h1-h6, blockquote, td, th, pre, .katex-display.
+7. Naive "keep every text-node verbatim and concatenate" was probed and REJECTED; all 104 goldens pass and all non-math goldens equal native Selection.toString().
+
+Results: 104/104 match golden; non-math goldens equal native Selection.toString(); math goldens are the SD-016 text-node projection plus explicit block/cell/edge separators (not native Selection.toString filtered). Naive differs from native in 86/104 cases.
+
+### top-paragraphs
+golden="a\n\nb"
+native="a\n\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### top-three-paragraphs
+golden="a\n\nb\n\nc"
+native="a\n\nb\n\nc"
+range="a\nb\nc"
+naive="a\nb\nc"
+v12="a\n\nb\n\nc"
+pass=True nativeEqGolden=True
+
+### streaming-top-paragraphs
+golden="a\n\nb"
+native="a\n\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### streaming-frozen-tail-nomath
+golden="frozen1\n\nfrozen2\n\ntail"
+native="frozen1\n\nfrozen2\n\ntail"
+range="frozen1\nfrozen2\ntail"
+naive="frozen1\nfrozen2\ntail"
+v12="frozen1\n\nfrozen2\n\ntail"
+pass=True nativeEqGolden=True
+
+### streaming-frozen-tail-math
+golden="frozen1\n\nfrozen2\n\ntail x2"
+native="frozen1\n\nfrozen2\n\ntail \n𝑥\n2\nx \n2"
+range="frozen1\nfrozen2\ntail x2x^2x2"
+naive="frozen1\nfrozen2\ntail x2"
+v12="frozen1\n\nfrozen2\n\ntail x2"
+pass=True nativeEqGolden=False
+
+### blockquote
+golden="a\n\nb"
+native="a\n\nb"
+range="\na\nb\n"
+naive="\na\nb\n"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### br
+golden="a\nb"
+native="a\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### tight-list
+golden="a\nb"
+native="a\nb"
+range="ab"
+naive="ab"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### loose-list
+golden="a\n\nb"
+native="a\n\nb"
+range="\na\n\nb\n"
+naive="\na\n\nb\n"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### loose-list-same-li
+golden="a\n\nb"
+native="a\n\nb"
+range="\na\nb\n"
+naive="\na\nb\n"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### heading-paragraph
+golden="a\nb"
+native="a\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### table
+golden="a\tb\nc\td"
+native="a\tb\nc\td"
+range="abcd"
+naive="abcd"
+v12="a\tb\nc\td"
+pass=True nativeEqGolden=True
+
+### nested-blockquote-list
+golden="a\n\nb"
+native="a\n\nb"
+range="\n\na\n\nb\n\n"
+naive="\n\na\n\nb\n\n"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### p-ul
+golden="a\n\nx\ny"
+native="a\n\nx\ny"
+range="a\nxy"
+naive="a\nxy"
+v12="a\n\nx\ny"
+pass=True nativeEqGolden=True
+
+### ul-p
+golden="a\nb"
+native="a\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### p-table
+golden="a\n\nb"
+native="a\n\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### table-p
+golden="a\nb"
+native="a\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### h3-p
+golden="a\nb"
+native="a\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### p-h2
+golden="a\n\nb"
+native="a\n\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### blockquote-p
+golden="a\n\nb"
+native="a\n\nb"
+range="\na\n\nb"
+naive="\na\n\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### top-inline-math
+golden="a x2 end\n\nb"
+native="a \n𝑥\n2\nx \n2\n  end\n\nb"
+range="a x2x^2x2 end\nb"
+naive="a x2 end\nb"
+v12="a x2 end\n\nb"
+pass=True nativeEqGolden=False
+
+### top-display-math
+golden="a\n\nx2\nb"
+native="a\n\n𝑥\n2\nx \n2\n \nb"
+range="a\nx2x^2x2\nb"
+naive="a\nx2\nb"
+v12="a\n\nx2\nb"
+pass=True nativeEqGolden=False
+
+### before-display-after
+golden="Before para.\n\nx2\nAfter para."
+native="Before para.\n\n𝑥\n2\nx \n2\n \nAfter para."
+range="Before para.\nx2x^2x2\nAfter para."
+naive="Before para.\nx2\nAfter para."
+v12="Before para.\n\nx2\nAfter para."
+pass=True nativeEqGolden=False
+
+### see-inline-here
+golden="See x2 here"
+native="See \n𝑥\n2\nx \n2\n  here"
+range="See x2x^2x2 here"
+naive="See x2 here"
+v12="See x2 here"
+pass=True nativeEqGolden=False
+
+### blockquote-inline-math
+golden="a x2\n\nb"
+native="a \n𝑥\n2\nx \n2\n \n\nb"
+range="\na x2x^2x2\nb\n"
+naive="\na x2\nb\n"
+v12="a x2\n\nb"
+pass=True nativeEqGolden=False
+
+### blockquote-display-math
+golden="a\n\nx2\nb"
+native="a\n\n𝑥\n2\nx \n2\n \nb"
+range="\na\nx2x^2x2\nb\n"
+naive="\na\nx2\nb\n"
+v12="a\n\nx2\nb"
+pass=True nativeEqGolden=False
+
+### br-math
+golden="a\nx2 b"
+native="a\n𝑥\n2\nx \n2\n  b"
+range="a\nx2x^2x2 b"
+naive="a\nx2 b"
+v12="a\nx2 b"
+pass=True nativeEqGolden=False
+
+### tight-list-math
+golden="a x2\nb"
+native="a \n𝑥\n2\nx \n2\n \nb"
+range="a x2x^2x2b"
+naive="a x2b"
+v12="a x2\nb"
+pass=True nativeEqGolden=False
+
+### loose-list-math
+golden="a x2\n\nb"
+native="a \n𝑥\n2\nx \n2\n \n\nb"
+range="\na x2x^2x2\n\nb\n"
+naive="\na x2\n\nb\n"
+v12="a x2\n\nb"
+pass=True nativeEqGolden=False
+
+### heading-paragraph-math
+golden="a\nx2 b"
+native="a\n𝑥\n2\nx \n2\n  b"
+range="a\nx2x^2x2 b"
+naive="a\nx2 b"
+v12="a\nx2 b"
+pass=True nativeEqGolden=False
+
+### table-math
+golden="a\tx2\nc\td"
+native="a\t\n𝑥\n2\nx \n2\n \nc\td"
+range="ax2x^2x2cd"
+naive="ax2cd"
+v12="a\tx2\nc\td"
+pass=True nativeEqGolden=False
+
+### math-only-inline
+golden="x2"
+native="𝑥\n2\nx \n2"
+range="x2x^2x2"
+naive="x2"
+v12="x2"
+pass=True nativeEqGolden=False
+
+### math-only-display
+golden="x2"
+native="𝑥\n2\nx \n2"
+range="x2x^2x2"
+naive="x2"
+v12="x2"
+pass=True nativeEqGolden=False
+
+### partial-superscript
+golden="2"
+native="2"
+range="2"
+naive="2"
+v12="2"
+pass=True nativeEqGolden=True
+
+### fraction
+golden="Before 21 after"
+native="Before \n1\n2\n2\n1\n​\n  after"
+range="Before 12\\frac{1}{2}21​ after"
+naive="Before 21 after"
+v12="Before 21 after"
+pass=True nativeEqGolden=False
+
+### phantom
+golden="Before x after"
+native="Before \nx after"
+range="Before x\\phantom{x}x after"
+naive="Before x after"
+v12="Before x after"
+pass=True nativeEqGolden=False
+
+### display-p
+golden="x2\nb"
+native="𝑥\n2\nx \n2\n \nb"
+range="x2x^2x2b"
+naive="x2b"
+v12="x2\nb"
+pass=True nativeEqGolden=False
+
+### p-display
+golden="a\n\nx2"
+native="a\n\n𝑥\n2\nx \n2"
+range="ax2x^2x2"
+naive="ax2"
+v12="a\n\nx2"
+pass=True nativeEqGolden=False
+
+### display-heading
+golden="x2\nb"
+native="𝑥\n2\nx \n2\n \nb"
+range="x2x^2x2b"
+naive="x2b"
+v12="x2\nb"
+pass=True nativeEqGolden=False
+
+### display-list
+golden="x2\nb\nc"
+native="𝑥\n2\nx \n2\n \nb\nc"
+range="x2x^2x2bc"
+naive="x2bc"
+v12="x2\nb\nc"
+pass=True nativeEqGolden=False
+
+### display-blockquote
+golden="x2\nb"
+native="𝑥\n2\nx \n2\n \nb"
+range="x2x^2x2b"
+naive="x2b"
+v12="x2\nb"
+pass=True nativeEqGolden=False
+
+### display-table
+golden="x2\nb"
+native="𝑥\n2\nx \n2\n \nb"
+range="x2x^2x2b"
+naive="x2b"
+v12="x2\nb"
+pass=True nativeEqGolden=False
+
+### display-pre
+golden="x2\nb"
+native="𝑥\n2\nx \n2\n \nb"
+range="x2x^2x2b"
+naive="x2b"
+v12="x2\nb"
+pass=True nativeEqGolden=False
+
+### heading-display
+golden="a\nx2\nb"
+native="a\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\nx2\nb"
+pass=True nativeEqGolden=False
+
+### list-display
+golden="a\nx2\nb"
+native="a\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\nx2\nb"
+pass=True nativeEqGolden=False
+
+### blockquote-display
+golden="a\n\nx2\nb"
+native="a\n\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\n\nx2\nb"
+pass=True nativeEqGolden=False
+
+### table-display
+golden="a\nx2\nb"
+native="a\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\nx2\nb"
+pass=True nativeEqGolden=False
+
+### p-display-list
+golden="a\n\nx2\nb"
+native="a\n\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\n\nx2\nb"
+pass=True nativeEqGolden=False
+
+### blockquote-p-display-p
+golden="a\n\nx2\nb"
+native="a\n\n𝑥\n2\nx \n2\n \nb"
+range="ax2x^2x2b"
+naive="ax2b"
+v12="a\n\nx2\nb"
+pass=True nativeEqGolden=False
+
+### tight-list-display
+golden="a x2\nx2\nb"
+native="a \n𝑥\n2\nx \n2\n \n𝑥\n2\nx \n2\n \nb"
+range="a x2x^2x2x2x^2x2b"
+naive="a x2x2b"
+v12="a x2\nx2\nb"
+pass=True nativeEqGolden=False
+
+### table-empty-middle
+golden="a\t\tb"
+native="a\t\tb"
+range="ab"
+naive="ab"
+v12="a\t\tb"
+pass=True nativeEqGolden=True
+
+### table-empty-first
+golden="b"
+native="b"
+range="b"
+naive="b"
+v12="b"
+pass=True nativeEqGolden=True
+
+### table-empty-last
+golden="a\t"
+native="a\t"
+range="a"
+naive="a"
+v12="a\t"
+pass=True nativeEqGolden=True
+
+### table-empty-last-row
+golden="a\tb\t\nc\td\te"
+native="a\tb\t\nc\td\te"
+range="abcde"
+naive="abcde"
+v12="a\tb\t\nc\td\te"
+pass=True nativeEqGolden=True
+
+### table-empty-head
+golden="a\t\tb\nc\t\td"
+native="a\t\tb\nc\t\td"
+range="abcd"
+naive="abcd"
+v12="a\t\tb\nc\t\td"
+pass=True nativeEqGolden=True
+
+### table-empty-all
+golden=""
+native=""
+range=""
+naive=""
+v12=""
+pass=True nativeEqGolden=True
+
+### table-math-empty
+golden="a\t\tx2\nd\t"
+native="a\t\t\n𝑥\n2\nx \n2\n \nd\t"
+range="ax2x^2x2d"
+naive="ax2d"
+v12="a\t\tx2\nd\t"
+pass=True nativeEqGolden=False
+
+### table-in-list
+golden="a\t\tb"
+native="a\t\tb"
+range="ab"
+naive="ab"
+v12="a\t\tb"
+pass=True nativeEqGolden=True
+
+### table-in-blockquote
+golden="a\t\tb"
+native="a\t\tb"
+range="ab"
+naive="ab"
+v12="a\t\tb"
+pass=True nativeEqGolden=True
+
+### leading-br
+golden="\na\n\nb"
+native="\na\n\nb"
+range="\nab"
+naive="\nab"
+v12="\na\n\nb"
+pass=True nativeEqGolden=True
+
+### trailing-br
+golden="a\n\nb"
+native="a\n\nb"
+range="ab"
+naive="ab"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### trailing-br-alone
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### trailing-hr
+golden="a\n\n"
+native="a\n\n"
+range="a"
+naive="a"
+v12="a\n\n"
+pass=True nativeEqGolden=True
+
+### leading-hr
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### hr-middle
+golden="a\n\nb"
+native="a\n\nb"
+range="ab"
+naive="ab"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### empty-p-middle
+golden="a\n\nb"
+native="a\n\nb"
+range="ab"
+naive="ab"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### empty-p-end
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### trailing-empty-cell
+golden="a\t"
+native="a\t"
+range="a"
+naive="a"
+v12="a\t"
+pass=True nativeEqGolden=True
+
+### leading-empty-cell
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### leading-br-math
+golden="\nx2 b"
+native="\n𝑥\n2\nx \n2\n  b"
+range="\nx2x^2x2 b"
+naive="\nx2 b"
+v12="\nx2 b"
+pass=True nativeEqGolden=False
+
+### trailing-hr-math
+golden="a x2\n\n"
+native="a \n𝑥\n2\nx \n2\n \n\n"
+range="a x2x^2x2"
+naive="a x2"
+v12="a x2\n\n"
+pass=True nativeEqGolden=False
+
+### table-trailing-empty-row
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### table-trailing-empty-row-two
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### table-trailing-empty-row-twocell
+golden="a\tb\n"
+native="a\tb\n"
+range="ab"
+naive="ab"
+v12="a\tb\n"
+pass=True nativeEqGolden=True
+
+### table-trailing-empty-after-empty-cell
+golden="a\t\n"
+native="a\t\n"
+range="a"
+naive="a"
+v12="a\t\n"
+pass=True nativeEqGolden=True
+
+### table-empty-middle-row
+golden="a\nc"
+native="a\nc"
+range="ac"
+naive="ac"
+v12="a\nc"
+pass=True nativeEqGolden=True
+
+### table-leading-empty-row
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### table-trailing-empty-row-math
+golden="a\t\tx2\nd\t\n"
+native="a\t\t\n𝑥\n2\nx \n2\n \nd\t\n"
+range="ax2x^2x2d"
+naive="ax2d"
+v12="a\t\tx2\nd\t\n"
+pass=True nativeEqGolden=False
+
+### table-trailing-empty-row-scroll
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### table-end-row-start
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### table-end-td-start
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### table-end-before-row
+golden="a"
+native="a"
+range="a"
+naive="a"
+v12="a"
+pass=True nativeEqGolden=True
+
+### br-double-middle
+golden="a\n\nb"
+native="a\n\nb"
+range="a\n\nb"
+naive="a\n\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### br-triple-middle
+golden="a\n\n\nb"
+native="a\n\n\nb"
+range="a\n\n\nb"
+naive="a\n\n\nb"
+v12="a\n\n\nb"
+pass=True nativeEqGolden=True
+
+### br-double-trailing
+golden="a\n"
+native="a\n"
+range="a\n\n"
+naive="a\n\n"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### br-triple-trailing
+golden="a\n\n"
+native="a\n\n"
+range="a\n\n\n"
+naive="a\n\n\n"
+v12="a\n\n"
+pass=True nativeEqGolden=True
+
+### br-double-before-p
+golden="a\n\n\nb"
+native="a\n\n\nb"
+range="a\n\nb"
+naive="a\n\nb"
+v12="a\n\n\nb"
+pass=True nativeEqGolden=True
+
+### br-one-before-p
+golden="a\n\nb"
+native="a\n\nb"
+range="a\nb"
+naive="a\nb"
+v12="a\n\nb"
+pass=True nativeEqGolden=True
+
+### br-double-before-heading
+golden="a\n\n\nb"
+native="a\n\n\nb"
+range="a\n\nb"
+naive="a\n\nb"
+v12="a\n\n\nb"
+pass=True nativeEqGolden=True
+
+### br-double-before-list
+golden="a\n\n\nb"
+native="a\n\n\nb"
+range="a\n\nb"
+naive="a\n\nb"
+v12="a\n\n\nb"
+pass=True nativeEqGolden=True
+
+### br-leading-double
+golden="\n\na"
+native="\n\na"
+range="\n\na"
+naive="\n\na"
+v12="\n\na"
+pass=True nativeEqGolden=True
+
+### br-double-trailing-math
+golden="a x2\n"
+native="a \n𝑥\n2\nx \n2\n \n"
+range="a x2x^2x2\n\n"
+naive="a x2\n\n"
+v12="a x2\n"
+pass=True nativeEqGolden=False
+
+### br-double-middle-math
+golden="a\n\nx2"
+native="a\n\n𝑥\n2\nx \n2"
+range="a\n\nx2x^2x2"
+naive="a\n\nx2"
+v12="a\n\nx2"
+pass=True nativeEqGolden=False
+
+### li-leading-empty
+golden="\na"
+native="\na"
+range="a"
+naive="a"
+v12="\na"
+pass=True nativeEqGolden=True
+
+### li-leading-two-empty
+golden="\na"
+native="\na"
+range="a"
+naive="a"
+v12="\na"
+pass=True nativeEqGolden=True
+
+### li-trailing-empty
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### li-trailing-two-empty
+golden="a\n"
+native="a\n"
+range="a"
+naive="a"
+v12="a\n"
+pass=True nativeEqGolden=True
+
+### li-middle-empty
+golden="a\nb"
+native="a\nb"
+range="ab"
+naive="ab"
+v12="a\nb"
+pass=True nativeEqGolden=True
+
+### li-loose-trailing-empty
+golden="a\n\n"
+native="a\n\n"
+range="\na\n\n"
+naive="\na\n\n"
+v12="a\n\n"
+pass=True nativeEqGolden=True
+
+### li-after-p
+golden="a\n\n"
+native="a\n\n"
+range="a"
+naive="a"
+v12="a\n\n"
+pass=True nativeEqGolden=True
+
+### li-after-blockquote
+golden="a\n\n"
+native="a\n\n"
+range="a"
+naive="a"
+v12="a\n\n"
+pass=True nativeEqGolden=True
+
+### li-empty-only
+golden=""
+native=""
+range=""
+naive=""
+v12=""
+pass=True nativeEqGolden=True
+
+### li-trailing-empty-math
+golden="a x2\n"
+native="a \n𝑥\n2\nx \n2\n \n"
+range="a x2x^2x2"
+naive="a x2"
+v12="a x2\n"
+pass=True nativeEqGolden=False
+
+### li-leading-empty-math
+golden="\nx2 b"
+native="\n𝑥\n2\nx \n2\n  b"
+range="x2x^2x2 b"
+naive="x2 b"
+v12="\nx2 b"
+pass=True nativeEqGolden=False

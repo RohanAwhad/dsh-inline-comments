@@ -1,0 +1,86 @@
+INT-005 KaTeX 0.18.7 / Chromium selection probe
+Date: 2026-12-19 America/New_York
+Node: v24.21.0; Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome (Playwright headless, offline)
+Installed DSH app.asar extracted read-only:
+  vendor asset: dsh/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-DcuzkuQH.js
+  vendor asset SHA-256: c14ba1089d78f48b8959a7bc42c9013b4a57aa4122e053d54f74c0a4d1d156a7
+  vendor css:   dsh/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-DV2921Zo.css
+  vendor css SHA-256: 4cea59483551208ce61ff27251da83d5f7a0893ef34cfe4b808d61be6e13ebc7
+  KaTeX version reported by module: 0.18.7
+
+## Rendered MathML/HTML snippets (full outputs pinned in pins/katex-0.18.7-renders.json)
+### x^2 | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>
+### \frac{1}{2} | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>
+### a\\b | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace linebreak="newline"></mspace><mi>b</mi></mrow><annotation encoding="application/x-tex">a\\b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span><span class="mspace katex-newline"></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>
+### a\newline b | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace linebreak="newline"></mspace><mi>b</mi></mrow><annotation encoding="application/x-tex">a\newline b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span><span class="mspace katex-newline"></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>
+### \smallint | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo largeop="false">∫</mo></mrow><annotation encoding="application/x-tex">\smallint</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1111em;vertical-align:-0.3061em;"></span><span class="mop op-symbol small-op" style="margin-right:0.1945em;position:relative;top:-0.0006em;">∫</span></span></span></span>
+### \pmb{x} | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle style="text-shadow: 0.02em 0.01em 0.04px"><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\pmb{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord" style="text-shadow:0.02em 0.01em 0.04px;"><span class="mord mathnormal">x</span></span></span></span></span>
+### \fcolorbox{red}{blue}{x} | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mpadded width="+6pt" height="+6pt" lspace="3pt" voffset="3pt" style="border: 0.04em solid red" mathbackground="blue"><mstyle scriptlevel="0" displaystyle="false"><mtext>x</mtext></mstyle></mpadded></mrow><annotation encoding="application/x-tex">\fcolorbox{red}{blue}{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1106em;vertical-align:-0.34em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7706em;"><span style="top:-2.7706em;"><span class="pstrut" style="height:3.1106em;"></span><span class="katex-stretchy fcolorbox" style="height:1.1106em;border-style:solid;border-width:0.04em;background-color:blue;border-color:red;"></span></span><span style="top:-3.1106em;"><span class="pstrut" style="height:3.1106em;"></span><span class="boxpad"><span class="mord"><span class="mord">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.34em;"><span></span></span></span></span></span></span></span></span>
+### \sqrt{x} | display=false
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.2397em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">x</span></span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span></span></span></span>
+
+## Native Selection.toString() / Range.toString() on real KaTeX DOM with extracted vendored CSS
+### inline-prose
+Selection.toString(): "See \n𝑥\n2\nx \n2\n  here"
+Range.toString():     "See x2x^2x2 here"
+katex-html textContent: "x2"
+### display-between-paragraphs
+Selection.toString(): "Before para.\n\n𝑥\n2\nx \n2\n \nAfter para."
+Range.toString():     "Before para.x2x^2x2After para."
+### display-node-p1
+Selection.toString(): "Before para."
+Range.toString():     "Before para."
+### display-node-p2
+Selection.toString(): "After para."
+Range.toString():     "After para."
+### display-node-display
+Selection.toString(): "𝑥\n2\nx \n2"
+Range.toString():     "x2x^2x2"
+### math-only-inline
+Selection.toString(): "𝑥\n2\nx \n2"
+Range.toString():     "x2x^2x2"
+### math-only-display
+Selection.toString(): "𝑥\n2\nx \n2"
+Range.toString():     "x2x^2x2"
+### fraction-prose
+Selection.toString(): "Before \n1\n2\n2\n1\n​\n  after"
+Range.toString():     "Before 12\\frac{1}{2}21​ after"
+katex-html textContent: "21​"
+katex-html codepoints: U+0032, U+0031, U+200B
+### partial-superscript-2
+Selection.toString(): "2"
+Range.toString():     "2"
+### display-start-to-after
+Selection.toString(): "𝑥\n2\nx \n2\n \nAfter para."
+Range.toString():     "x2x^2x2After para."
+### before-to-display-end
+Selection.toString(): "Before para.\n\n𝑥\n2\nx \n2"
+Range.toString():     "Before para.x2x^2x2"
+
+## SD-016 expected visible projection (derived from selected text-node slices, no live DOM mutation)
+- inline prose: "See x2 here" (assistant trim and markdown no-trim)
+- display between paragraphs: "Before para.\n\nx2\n\nAfter para."
+- math-only inline .katex: "x2"; math-only display .katex-display: "x2" (both surfaces)
+- partial superscript 2: "2"
+- \frac{1}{2} in "Before ... after": katex-html textContent is "21\u200B"; U+200B omitted -> "Before 21 after"
+- \sqrt{x} katex-html contains svg/path; visible projection "x"
+- block boundary rule: different nearest block (p/li/h1-h6/blockquote/td/th/pre/.katex-display) -> "\n\n"; <br> -> "\n"; inline elements add no separator
+- hidden MathML (.katex-mathml, MathML+annotation) and U+200B in .katex-html are omitted; all other selected text characters preserved in DOM order

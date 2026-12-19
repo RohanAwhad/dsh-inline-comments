@@ -6,7 +6,7 @@ project:
 
 snapshot:
   source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: ceacd1b9-4ac3-4653-a87d-4ff1e1ed33f8
+  captured_through: 61a48c57-61b3-491a-9587-8208d488803c
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -144,6 +144,27 @@ evidence:
     type: direct_instruction
     source_ref: ceacd1b9-4ac3-4653-a87d-4ff1e1ed33f8
     quote: "And then after raising the pr, babysit it /babysit-pr"
+  H19:
+    actor: human
+    type: direct_instruction
+    source_ref: 7ec113d7-b54c-406b-807a-429daeb16b3b
+    quote: "it works on links, but only on href links, on other links like filepaths or $ symbols i still cannot add comment."
+  A7:
+    actor: agent
+    type: proposal
+    source_ref: a43d596a-910f-407b-b557-29f5cf095ea2
+    summary: "Explained the two remaining excluded classes: rendered file-path chips (inline-code paths and relative file links render as clickable button chips with an icon) and rendered $...$ math (KaTeX MathML, aria-hidden HTML and svg); user messages are not eligible. Proposed a follow-up intent covering file-path chips, rendered math, or both, noting math quoting may need a decision because native selection can include KaTeX hidden MathML."
+  H20:
+    actor: human
+    type: explicit_selection
+    source_ref: 61a48c57-61b3-491a-9587-8208d488803c
+    quote: "yes both - filepath chips and $ math like $x^2$ in assistant/markdown output. go ahead and open the issue and checkpoint it and go through the same flow"
+    proposal_ref: A7
+  A8:
+    actor: agent
+    type: proposal
+    source_ref: 196ae562-bd58-4e55-b853-0614adc620e4
+    summary: "Opened issue #10 for the confirmed scope (both file-path chips and $...$ math in assistant responses and rendered Markdown previews): exact quote and existing attribution, existing exclusions unchanged, same flow to be run."
 
 
 human_approved:
@@ -235,6 +256,25 @@ human_approved:
         - id: INS-009
           statement: After opening the draft PR, babysit it with the babysit-pr workflow until it is merged or closed.
           evidence: [H18]
+    - id: INT-005
+      scope: project
+      lifecycle: active
+      statement: Let users add inline comments to selections that include rendered file-path chips and rendered math in assistant responses and rendered Markdown previews.
+      evidence: [H19, A7, H20, A8]
+      decisions:
+        - id: DEC-012
+          statement: In assistant responses and rendered Markdown previews, a selection that includes rendered file-path chips and/or rendered math offers Add comment with the exact quote and existing source attribution (assistant message and sequence; filename only for rendered previews, with no invented line numbers).
+          evidence: [H19, H20, A8]
+        - id: DEC-013
+          statement: "Treat rendered file-path chips (their label and leading icon) and rendered math as part of the commentable passage, using a fail-closed allowlist; keep existing exclusions (images and media, form fields, code-block toolbars, other interactive controls, other surfaces) and preserve all prior behavior without regressions."
+          evidence: [A7, H20, A8]
+      instructions:
+        - id: INS-010
+          statement: "Run the same INT-004 flow for this intent: independent spec review, independent build review, live verification authorized in the real DSH app, looping unit, integration, behavioral and live tests until green with no regressions."
+          evidence: [H20]
+        - id: INS-011
+          statement: Once all tests are green, open a draft PR with the draft-pr-workflow skill and babysit it with babysit-pr until merged or closed.
+          evidence: [H20]
 
 agent_context:
   research:
@@ -253,7 +293,17 @@ agent_context:
       basis: installed_renderer_inspection
       source_ref: 1b92731e-86a3-41b4-ab66-e67f7058cde8
       statement: "The installed-build probe found DSH's shared MarkdownText renders every external link as an anchor with a leading inline <svg aria-hidden> icon (file references render as <button>), and the plugin's cleanRange rejects selections intersecting CONTROL, which includes svg. A selection spanning a link always intersects the icon: Chrome creates no selection for gestures starting on an <a href>. Removing the svg or selecting in-link text without the icon makes Add comment work. Affects assistant responses, rendered sidebar Markdown and web-search source links; 9-case matrix and receipts: https://github.com/RohanAwhad/dsh-inline-comments/issues/7"
-  assumptions: []
+    - id: RES-004
+      intent_ids: [INT-005]
+      basis: installed_renderer_inspection
+      source_ref: a43d596a-910f-407b-b557-29f5cf095ea2
+      statement: "Rendered file-path chips come from inline-code file mentions and relative markdown links in assistant/Markdown output: clickable button controls with a leading svg icon. $...$ math renders through KaTeX with MathML, aria-hidden HTML and svg nodes. The selection guard rejects button, svg and aria-hidden nodes, so selections across either offer no Add; user-message text is not an eligible surface."
+  assumptions:
+    - id: ASM-001
+      intent_ids: [INT-005]
+      statement: "For selections containing rendered math, the comment quote will be derived from the selected visible text; how to handle KaTeX hidden MathML duplicate text in the native selection is not yet decided."
+      status: unverified
+      consequence: "If the native selection duplicates math text, the spec must define the quote rule or the human must decide it before implementation."
   observations:
     - id: OBS-001
       intent_ids: [INT-002]
@@ -275,6 +325,10 @@ agent_context:
       intent_ids: [INT-004]
       source_ref: 1b92731e-86a3-41b4-ab66-e67f7058cde8
       statement: "Filed GitHub issue #7 for selections containing rendered links: https://github.com/RohanAwhad/dsh-inline-comments/issues/7 (redacted screenshot, synthetic reproductions, probe and bare-page receipts)."
+    - id: OBS-006
+      intent_ids: [INT-005]
+      source_ref: 196ae562-bd58-4e55-b853-0614adc620e4
+      statement: "Opened follow-up issue #10 for selections containing rendered file-path chips and rendered math: https://github.com/RohanAwhad/dsh-inline-comments/issues/10"
   unapproved_actions: []
 
 open_questions: []

@@ -1,0 +1,23 @@
+HEAD=136399cde721d3168780a160c98f5a37d1d453e6
+## hai/INT-005-file-math-comments
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+--- diffstat ---
+ client.js              | 398 +++++++++++++++++++--
+ src/selection.ts       | 435 +++++++++++++++++++++--
+ test/selection.test.ts | 911 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1684 insertions(+), 60 deletions(-)
+--- numstat ---
+371	27	client.js
+402	33	src/selection.ts
+911	0	test/selection.test.ts
+--- diff check ---
+diffcheck_exit=0
+--- added try/catch/any/ts-ignore ---
+NONE
+--- added imports/exports ---
+NONE
+--- changed files vs spec/.hai/deps/API files ---
+--- tracked replay script diff ---
+replay_script_diff_exit=0

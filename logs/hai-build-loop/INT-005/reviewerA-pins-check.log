@@ -1,0 +1,9 @@
+logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK
+logs/hai-spec-loop/INT-005/katex-probe.log: OK
+logs/hai-spec-loop/INT-005/katex-probe.mjs: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK

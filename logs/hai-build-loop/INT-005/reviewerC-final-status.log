@@ -1,0 +1,7 @@
+HEAD=136399cde721d3168780a160c98f5a37d1d453e6
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+8d308aa2f1ffb001c58b2c762f1b3f0ba1cb93b57f123e8cf4173c7097d89a3b  src/selection.ts
+2828c4d8754557809a4aa36459902aa2fec62ef438af78abd173347cc04f574c  test/selection.test.ts
+53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f  client.js

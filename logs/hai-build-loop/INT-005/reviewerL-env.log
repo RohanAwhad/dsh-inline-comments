@@ -1,0 +1,13 @@
+DATE 2026-12-19T07:34:13Z
+NODE v24.21.0
+CHROME_BIN /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+CHROME Google Chrome 159.0.8154.108 
+PLAYWRIGHT 1.62.1
+HOST http://127.0.0.1:52233
+APP DSH 0.2.1-rc.5
+FINAL_RUNNER_SHA 29d7f5a95dfa15b191f5f613a8e4d5bc9b66e014275744d4fcfa3bb13416fb38
+CHIP_PROMPT_RUNNER_SHA 8f9377a8fe1f3594d899a4f255e3ab4825fa3d479966320de3c547265530667f
+INITIAL_RUNNER_SHA 6ac17dcdf18be685ea3f0a05b3ce2e5c1b19fc254e16d490d1d58b56a7a1fdde (run1 only; preserved in reviewerL-live-run1.log)
+FIXTURE_DEFAULT dsh-int005-live-fixtures-reviewerL-20261219
+COOKIE_FILE_PRESENT true (value not recorded)
+SANDBOX loopback-only browser sandbox-exec; no HTTP listener

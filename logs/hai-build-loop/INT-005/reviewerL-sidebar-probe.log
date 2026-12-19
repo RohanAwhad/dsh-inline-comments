@@ -1,0 +1,55 @@
+2026-12-19T07:25:50.896Z TABS initial [{"text":"Chat","selected":"true","aria":null,"title":null,"cls":"kiGsTW_tab kiGsTW_tabActive"},{"text":"Files","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"},{"text":"Trajectory","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"}]
+2026-12-19T07:25:50.910Z FILES initial []
+2026-12-19T07:25:50.918Z BUTTONS initial [{"aria":"Collapse sidebar","title":null,"text":"","cls":"kB3qhq_iconButton kB3qhq_toggle"},{"aria":"Add workspace","title":null,"text":"","cls":"Kjh-qa_iconButton"},{"aria":"Workspace actions for realtime-voice-assistant-macos","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for realtime-voice-assistant","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for airpods_sensor_testing","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for personal_projects","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for looped-transformers","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for lean_pack","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for pyrigs","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for refactory-dsh","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for explorations","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for agents-python-dashboard","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for matt_agents","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for camera_testing","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for xm4_sensor_testing","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for refactory-dsh","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for rev_engg_raycast","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for rev_engg_echo","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for perf_testing","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for concur_travel_expense_automation","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for dsh_plugins","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Session actions for Create INT-005 Chip Check File","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for refactory-midstream","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for superwhisper","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for rawhad","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Workspace actions for lightwell","title":null,"text":"","cls":"JoiKIa_iconButton"},{"aria":"Open in Finder","title":null,"text":"","cls":"ga5fXW_main"},{"aria":"More ways to open","title":null,"text":"","cls":"ga5fXW_chevron"},{"aria":"Open right sidebar","title":null,"text":"","cls":"_button_1rv3m_2 _ghost_1rv3m_45 _sm_1rv3m_28 Eh-_ZW_button"},{"aria":null,"title":null,"text":"Files","cls":"kiGsTW_tab"},{"aria":"Open /Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in sidebar","title":"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md","text":"int005-chip-file.md","cls":"_fileMention_1ypvv_85"},{"aria":"View changes to dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md","title":null,"text":"Edited int005-chip-file.md\n+1\n-0","cls":"vdszpW_header"},{"aria":"Add files or run commands","title":null,"text":"","cls":"JZLxKW_add"},{"aria":"New tab","title":null,"text":"","cls":"_addTab_6nhg2_449"},{"aria":"Collapse right sidebar","title":null,"text":"","cls":"Dv5QdW_iconButton"},{"aria":"Collapse","title":null,"text":"","cls":"_button_1rv3m_2 _ghost_1rv3m_45 _sm_1rv3m_28 nOwKkW_close"}]
+2026-12-19T07:25:50.919Z CHIPS [{"cls":"_fileMention_1ypvv_85","text":"int005-chip-file.md","rect":{"x":608.515625,"y":565,"width":246.375,"height":24,"top":565,"right":854.890625,"bottom":589,"left":608.515625},"userSelect":"auto","pointerEvents":"auto","parentTag":"CODE","parentRect":{"x":602.515625,"y":564,"width":258.375,"height":26,"top":564,"right":860.890625,"bottom":590,"left":602.515625}},{"cls":"_fileMention_1ypvv_85 _fileLink_1ypvv_59","text":"README","rect":{"x":867.703125,"y":557,"width":122.578125,"height":36,"top":557,"right":990.28125,"bottom":593,"left":867.703125},"userSelect":"auto","pointerEvents":"auto","parentTag":"P","parentRect":{"x":496.09375,"y":557,"width":780.796875,"height":36,"top":557,"right":1276.890625,"bottom":593,"left":496.09375}}]
+2026-12-19T07:25:50.922Z POINTS combined {"start":{"x":582.828125,"y":575},"end":{"x":985.28125,"y":575},"label":"README","startNode":" in ","chipRect":{"x":867.703125,"y":557,"width":122.578125,"height":36,"top":557,"right":990.28125,"bottom":593,"left":867.703125}}
+2026-12-19T07:25:52.511Z COMBINED selection {"text":"in int005-chip-file.md\n, README","collapsed":false,"rangeCount":1} popup [{"open":true,"text":"Add comment"}]
+2026-12-19T07:25:52.515Z TABS after combined drag [{"text":"Chat","selected":"true","aria":null,"title":null,"cls":"kiGsTW_tab kiGsTW_tabActive"},{"text":"Files","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"},{"text":"Trajectory","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"}]
+2026-12-19T07:25:52.517Z FILES after combined drag []
+2026-12-19T07:25:53.378Z TABS after Files tab click [{"text":"Chat","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"},{"text":"Files","selected":"true","aria":null,"title":null,"cls":"kiGsTW_tab kiGsTW_tabActive"},{"text":"Trajectory","selected":"false","aria":null,"title":null,"cls":"kiGsTW_tab"}]
+2026-12-19T07:25:53.379Z FILES after Files tab click []
+2026-12-19T07:25:53.380Z collapse count 1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('button[aria-label="Collapse right sidebar"]').first()
+    - locator resolved to <button type="button" class="Dv5QdW_iconButton" aria-keyshortcuts="Shift+Meta+B" data-sidebar-right-toggle="true" aria-label="Collapse right sidebar">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005/reviewerL-sidebar-probe.mjs:54:51 {
+  log: [
+    `  - waiting for locator('button[aria-label="Collapse right sidebar"]').first()`,
+    '    - locator resolved to <button type="button" class="Dv5QdW_iconButton" aria-keyshortcuts="Shift+Meta+B" data-sidebar-right-toggle="true" aria-label="Collapse right sidebar">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    56 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

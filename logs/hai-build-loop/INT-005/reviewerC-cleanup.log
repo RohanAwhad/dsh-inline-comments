@@ -1,0 +1,6 @@
+ABSENT /var/folders/_m/kkg08lr546569zj8__2dqfkc0000gn/T/tmp.KdN0Khaz7s
+ABSENT /var/folders/_m/kkg08lr546569zj8__2dqfkc0000gn/T/tmp.77dkLs2VOI
+worktree status:
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts

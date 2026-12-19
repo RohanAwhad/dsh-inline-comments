@@ -1,0 +1,44 @@
+# INT-005 I-006 reviewerB cleanup check
+date: 2026-12-19T06:59:56Z
+--- runner/client hashes and mode
+8277fd347929947ca774c8f705e45cf0d972a2cba0852061f084e4488ca612ac  logs/hai-build-loop/INT-005-file-math.test.mjs
+53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f  client.js
+8d308aa2f1ffb001c58b2c762f1b3f0ba1cb93b57f123e8cf4173c7097d89a3b  src/selection.ts
+2828c4d8754557809a4aa36459902aa2fec62ef438af78abd173347cc04f574c  test/selection.test.ts
+3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103  .hai/state.yaml
+29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed  spec.md
+600 162783 logs/hai-build-loop/INT-005-file-math.test.mjs
+--- temp deps dirs
+none
+--- browser/test processes matching this runner or its browser pid
+browser pid 67730 gone
+no runner/browser processes
+--- listener check for runner (none started)
+no runner listener
+--- git status
+## hai/INT-005-file-math-comments
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+--- git diff --check
+git_diff_check_exit=0
+--- worktree verify
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments",
+  "branch": "hai/INT-005-file-math-comments",
+  "base_commit": "8efc4311f70bbc7761b0cd353c932db288181eb8",
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+  "source_changes": []
+worktree_verify_exit=0
+--- log counts
+22
+15
+# tests 12
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

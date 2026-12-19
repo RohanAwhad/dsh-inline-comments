@@ -1,0 +1,12 @@
+{
+  "assistant plain": "Lead plain tail",
+  "assistant math": "Lead x2 tail",
+  "assistant form": null,
+  "assistant refchip": null,
+  "markdown plain": "Lead plain tail",
+  "markdown math": "Lead x2 tail",
+  "markdown form": null,
+  "markdown refchip": null,
+  "assistant valid chip cU": "Lead label tail",
+  "assistant valid inline-code chip": "Lead label tail"
+}

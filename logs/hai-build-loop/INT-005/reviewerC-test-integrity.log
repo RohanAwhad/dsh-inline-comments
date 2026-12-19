@@ -1,0 +1,24 @@
+selection_current=44 selection_head=35
+--- test diff hunk headers ---
+5:@@ -1120,3 +1120,914 @@ test('PDF and Office reject extra, wrong-slot, imitation, control and missing-co
+--- test diff added test() lines ---
++test('Math: pinned KaTeX output quotes the simplified visible text in assistant and Markdown surfaces', async t => {
++test('Math: SD-016 renderer scaffolding, structural edges and display transitions quote the simplified visible text', async t => {
++test('Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges', async t => {
++test('Math allowlist fails closed for katex-error, wrapper structure, MathML and katex-html attributes, styles and children', async t => {
++test('Assistant file chips: both shipped shapes, recursive labels, icon variants, contexts and endpoints quote the visible label', async t => {
++test('Assistant file chips fail closed for ordinary controls, images, forms, previews and every malformed chip shape', async t => {
++test('Math and chip tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI, user rows or unowned surfaces', async t => {
++test('SD-019 geometry: chip and math selections use the clipped text-slice anchor, non-affected selections keep visibleAnchor', async t => {
++test('Reference chips, form elements and whitespace-only chip labels fail closed in assistant and Markdown surfaces', async t => {
+--- skip/only/todo in tracked test files ---
+NONE
+--- test diff skip/only/todo introductions ---
+NONE
+--- pass/fail summary ---
+112:ℹ tests 107
+114:ℹ pass 107
+115:ℹ fail 0
+116:ℹ cancelled 0
+117:ℹ skipped 0
+118:ℹ todo 0

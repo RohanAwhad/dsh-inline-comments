@@ -1,0 +1,724 @@
+{
+  "startedAt": "2026-12-19T07:21:23.506Z",
+  "completedAt": "2026-12-19T07:21:39.194Z",
+  "elapsedMs": 15688,
+  "exitCode": 0,
+  "results": [
+    {
+      "id": "chip-prompt-response",
+      "expected": "one authorized prompt produces an assistant final reply with rendered inline math, an inline-code file-mention chip (not fileLink), and the DeepSeek link; turn idle",
+      "ok": true,
+      "actual": {
+        "promptRequests": 1,
+        "sessionId": "session-7af8cc8d-5601-4ace-bcd6-86e0d81f47e6",
+        "requestId": "0cf94e61-a44e-4fc3-99d5-cdf83ac536af",
+        "rpcId": "d96bf685-9d74-43f3-aad8-ec6d18c08c6c",
+        "elapsedMs": 15688,
+        "running": false,
+        "math": 1,
+        "codeChips": [
+          {
+            "cls": "_fileMention_1ypvv_85",
+            "text": "int005-chip-file.md",
+            "title": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md",
+            "aria": "Open /Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in sidebar"
+          }
+        ],
+        "linkChips": [
+          {
+            "cls": "_fileMention_1ypvv_85 _fileLink_1ypvv_59",
+            "text": "README",
+            "inCode": false
+          }
+        ],
+        "link": true,
+        "allAssistantText": "\nMath \n𝑥\n2\nx\n2\n in \nint005-chip-file.md\n, README, and DeepSeek."
+      },
+      "details": {
+        "domState": {
+          "rows": 2,
+          "math": 1,
+          "codeChips": [
+            {
+              "cls": "_fileMention_1ypvv_85",
+              "text": "int005-chip-file.md",
+              "title": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md",
+              "aria": "Open /Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in sidebar"
+            }
+          ],
+          "linkChips": [
+            {
+              "cls": "_fileMention_1ypvv_85 _fileLink_1ypvv_59",
+              "text": "README",
+              "inCode": false
+            }
+          ],
+          "link": true,
+          "linkText": "DeepSeek",
+          "send": [
+            {
+              "aria": "Send message",
+              "disabled": true
+            }
+          ],
+          "text": "\nMath \n𝑥\n2\nx\n2\n in \nint005-chip-file.md\n, README, and DeepSeek.",
+          "approval": []
+        },
+        "promptRequests": [
+          {
+            "at": "2026-12-19T07:21:23.572Z",
+            "rpcId": "d96bf685-9d74-43f3-aad8-ec6d18c08c6c",
+            "requestId": "0cf94e61-a44e-4fc3-99d5-cdf83ac536af",
+            "sessionId": "session-7af8cc8d-5601-4ace-bcd6-86e0d81f47e6",
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your file tools to create the file dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in the workspace with exactly this content: Created for the INT-005 live chip check.\nDo not modify any other file.\n\nAfter the file is created, reply with exactly this Markdown and nothing else: Math $x^2$ in `int005-chip-file.md`, [README](dsh-int005-live-fixtures-reviewerL-20261219/README.md), and [DeepSeek](https://www.deepseek.com/)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip-prompt-tool-path",
+      "expected": "the assistant used a normal file tool to produce the fixture file inside the disposable fixture directory",
+      "ok": true,
+      "actual": {
+        "toolEventCount": 9,
+        "assistantEvents": [
+          {
+            "seq": 19,
+            "messageId": "40226e80-5900-4e75-89c7-6dc3f16c5dcc",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307434c087d2bdaebfb7368d31b9",
+            "contentTypes": [
+              "reasoning",
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 24,
+            "messageId": "37aaab77-913f-4ccb-a31f-653595a52769",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b263078ddf487d283e0f16883860d1c",
+            "contentTypes": [
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 29,
+            "messageId": "57d59060-b236-477a-b45c-8ee783a869ea",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307a7a2487d2b55850b4db78ca25",
+            "contentTypes": [
+              "reasoning",
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 34,
+            "messageId": "8dded9fc-e8b3-41c3-a476-b74d6c7c459a",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307c11b487d2b3eea58c983356b2",
+            "contentTypes": [
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 39,
+            "messageId": "82459c14-4757-44d5-84a1-0f9deaf104ce",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307daf2087d2af3676dd66d38129",
+            "contentTypes": [
+              "reasoning",
+              "text"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          }
+        ],
+        "toolEvents": [
+          {
+            "type": "tool/call",
+            "seq": 20,
+            "dataSummary": "{\"turn\":1,\"step\":1,\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"name\":\"read\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"offset\\\":1,\\\"limit\\\":5}\"}"
+          },
+          {
+            "type": "tool/result",
+            "seq": 21,
+            "dataSummary": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\"},\"toolCallId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"content\":[{\"type\":\"text\",\"text\":\"Error: cannot read \\\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\": not found\"}],\"isError\":true,\"id\":\"2403ff8e-a2f6-40e3-a2cb-fe0ce9ba17c8\"},\"error\":{\"name\":\"FsError\",\"code\":\"FS_NOT_FOUND\"}}"
+          },
+          {
+            "type": "tool/call",
+            "seq": 25,
+            "dataSummary": "{\"turn\":1,\"step\":2,\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"workspace-write\\\",\\\"justification\\\":\\\"Write only the requested Markdown fixture in the workspace.\\\"}\"}"
+          },
+          {
+            "type": "tool/result",
+            "seq": 26,
+            "dataSummary": "{\"turn\":1,\"step\":2,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\"},\"toolCallId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"content\":[{\"type\":\"text\",\"text\":\"Error: sandbox escalation to \\\"workspace-write\\\" is not strictly wider than this call's current \\\"danger-full-access\\\" mode\"}],\"isError\":true,\"id\":\"54630def-68f3-427d-894a-65c00a9b7f05\"}}"
+          },
+          {
+            "type": "tool/call",
+            "seq": 30,
+            "dataSummary": "{\"turn\":1,\"step\":3,\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"\\\"}\"}"
+          },
+          {
+            "type": "tool/result",
+            "seq": 31,
+            "dataSummary": "{\"turn\":1,\"step\":3,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\"},\"toolCallId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"content\":[{\"type\":\"text\",\"text\":\"Error: invalid justification: expected a non-empty sentence\"}],\"isError\":true,\"id\":\"1ebc35c8-8cf5-4468-8f70-6d791b5f7496\"}}"
+          },
+          {
+            "type": "tool/call",
+            "seq": 35,
+            "dataSummary": "{\"turn\":1,\"step\":4,\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"Create the single Markdown file requested by the user.\\\"}\"}"
+          },
+          {
+            "type": "tool/result",
+            "seq": 36,
+            "dataSummary": "{\"turn\":1,\"step\":4,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\"},\"toolCallId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"content\":[{\"type\":\"text\",\"text\":\"<path>/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md</path>\\n<type>file</type>\\n<content>\\nCreated file\\n</content>\"}],\"isError\":false,\"id\":\"2f6e3b73-6ab2-456c-9f78-8cb8029b2f3f\"},\"meta\":{\"operation\":\"create\",\"path\":\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\",\"diffs\":[]}}"
+          },
+          {
+            "type": "workspace/changes",
+            "seq": 41,
+            "dataSummary": "{\"turn\":1}"
+          }
+        ]
+      },
+      "details": {
+        "toolEvents": [
+          {
+            "seq": 20,
+            "type": "tool/call",
+            "dataSummary": "{\"turn\":1,\"step\":1,\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"name\":\"read\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"offset\\\":1,\\\"limit\\\":5}\"}"
+          },
+          {
+            "seq": 21,
+            "type": "tool/result",
+            "dataSummary": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\"},\"toolCallId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"content\":[{\"type\":\"text\",\"text\":\"Error: cannot read \\\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\": not found\"}],\"isError\":true,\"id\":\"2403ff8e-a2f6-40e3-a2cb-fe0ce9ba17c8\"},\"error\":{\"name\":\"FsError\",\"code\":\"FS_NOT_FOUND\"}}"
+          },
+          {
+            "seq": 25,
+            "type": "tool/call",
+            "dataSummary": "{\"turn\":1,\"step\":2,\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"workspace-write\\\",\\\"justification\\\":\\\"Write only the requested Markdown fixture in the workspace.\\\"}\"}"
+          },
+          {
+            "seq": 26,
+            "type": "tool/result",
+            "dataSummary": "{\"turn\":1,\"step\":2,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\"},\"toolCallId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"content\":[{\"type\":\"text\",\"text\":\"Error: sandbox escalation to \\\"workspace-write\\\" is not strictly wider than this call's current \\\"danger-full-access\\\" mode\"}],\"isError\":true,\"id\":\"54630def-68f3-427d-894a-65c00a9b7f05\"}}"
+          },
+          {
+            "seq": 30,
+            "type": "tool/call",
+            "dataSummary": "{\"turn\":1,\"step\":3,\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"\\\"}\"}"
+          },
+          {
+            "seq": 31,
+            "type": "tool/result",
+            "dataSummary": "{\"turn\":1,\"step\":3,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\"},\"toolCallId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"content\":[{\"type\":\"text\",\"text\":\"Error: invalid justification: expected a non-empty sentence\"}],\"isError\":true,\"id\":\"1ebc35c8-8cf5-4468-8f70-6d791b5f7496\"}}"
+          },
+          {
+            "seq": 35,
+            "type": "tool/call",
+            "dataSummary": "{\"turn\":1,\"step\":4,\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"Create the single Markdown file requested by the user.\\\"}\"}"
+          },
+          {
+            "seq": 36,
+            "type": "tool/result",
+            "dataSummary": "{\"turn\":1,\"step\":4,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\"},\"toolCallId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"content\":[{\"type\":\"text\",\"text\":\"<path>/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md</path>\\n<type>file</type>\\n<content>\\nCreated file\\n</content>\"}],\"isError\":false,\"id\":\"2f6e3b73-6ab2-456c-9f78-8cb8029b2f3f\"},\"meta\":{\"operation\":\"create\",\"path\":\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\",\"diffs\":[]}}"
+          },
+          {
+            "seq": 41,
+            "type": "workspace/changes",
+            "dataSummary": "{\"turn\":1}"
+          }
+        ],
+        "assistantEvents": [
+          {
+            "seq": 19,
+            "messageId": "40226e80-5900-4e75-89c7-6dc3f16c5dcc",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307434c087d2bdaebfb7368d31b9",
+            "contentTypes": [
+              "reasoning",
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 24,
+            "messageId": "37aaab77-913f-4ccb-a31f-653595a52769",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b263078ddf487d283e0f16883860d1c",
+            "contentTypes": [
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 29,
+            "messageId": "57d59060-b236-477a-b45c-8ee783a869ea",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307a7a2487d2b55850b4db78ca25",
+            "contentTypes": [
+              "reasoning",
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 34,
+            "messageId": "8dded9fc-e8b3-41c3-a476-b74d6c7c459a",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307c11b487d2b3eea58c983356b2",
+            "contentTypes": [
+              "tool-call"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          },
+          {
+            "seq": 39,
+            "messageId": "82459c14-4757-44d5-84a1-0f9deaf104ce",
+            "role": "assistant",
+            "model": "gpt-6.2-sol",
+            "provider": "enmaas-openai",
+            "responseId": "resp_0c7ac9e5893c5493016b26307daf2087d2af3676dd66d38129",
+            "contentTypes": [
+              "reasoning",
+              "text"
+            ],
+            "keys": [
+              "role",
+              "content",
+              "source",
+              "id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip-file-created",
+      "expected": "the authorized prompt created exactly the requested fixture file via the normal tool path",
+      "ok": true,
+      "actual": {
+        "exists": true,
+        "content": "Created for the INT-005 live chip check.",
+        "expectedContent": "Created for the INT-005 live chip check."
+      },
+      "details": {
+        "chipFile": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md"
+      }
+    },
+    {
+      "id": "chip-prompt-no-comment-send",
+      "expected": "one prompt request only, no comment Send, composer final empty of chips",
+      "ok": true,
+      "actual": {
+        "promptRequests": 1,
+        "composer": {
+          "present": true,
+          "text": "",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      },
+      "details": {
+        "composer": {
+          "present": true,
+          "text": "",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "chip-prompt-browser-diagnostics",
+      "expected": "no page errors, console errors, failed requests or non-local browser requests",
+      "ok": true,
+      "actual": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": [],
+        "externalRequests": [],
+        "webSockets": [
+          "ws://127.0.0.1:52233/api/remote.mux",
+          "ws://127.0.0.1:9230/ingest"
+        ],
+        "rpcMethods": {
+          "settings/describe": 2,
+          "dynamicCordisRunner/syncInspectManifest": 2,
+          "credentials/describe": 8,
+          "dynamicCordisRunner/inventory": 3,
+          "session/modelCatalog": 3,
+          "agentPresets/list": 5,
+          "session/list": 1,
+          "permissionPresets/catalog": 1,
+          "experimental-inspector/bootstrap": 1,
+          "session/create": 1,
+          "llm/listProviders": 1,
+          "llm/listConfigurableProviders": 1,
+          "schedule/catalog": 1,
+          "commands/list": 1,
+          "skills/list": 1,
+          "schedule/list": 1,
+          "session/prompt": 1,
+          "dsh-next-prompt/v1/result": 1,
+          "changes.summary": 1,
+          "present.host": 1
+        }
+      },
+      "details": {
+        "consoleErrorLines": []
+      }
+    }
+  ],
+  "sessionId": "session-7af8cc8d-5601-4ace-bcd6-86e0d81f47e6",
+  "promptRequests": [
+    {
+      "at": "2026-12-19T07:21:23.572Z",
+      "rpcId": "d96bf685-9d74-43f3-aad8-ec6d18c08c6c",
+      "requestId": "0cf94e61-a44e-4fc3-99d5-cdf83ac536af",
+      "sessionId": "session-7af8cc8d-5601-4ace-bcd6-86e0d81f47e6",
+      "content": [
+        {
+          "type": "text",
+          "text": "Use your file tools to create the file dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in the workspace with exactly this content: Created for the INT-005 live chip check.\nDo not modify any other file.\n\nAfter the file is created, reply with exactly this Markdown and nothing else: Math $x^2$ in `int005-chip-file.md`, [README](dsh-int005-live-fixtures-reviewerL-20261219/README.md), and [DeepSeek](https://www.deepseek.com/)."
+        }
+      ]
+    }
+  ],
+  "modelSelection": {
+    "provider": "enmaas-openai",
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "xhigh"
+  },
+  "sessionStats": {
+    "turns": 1,
+    "steps": 5,
+    "llmMs": 11724,
+    "toolMs": 43,
+    "ttftMs": 9032,
+    "ttftSteps": 5,
+    "decodeMs": 2692,
+    "decodeTokens": 654
+  },
+  "tokenUsage": {
+    "uncachedInputTokens": 15,
+    "outputTokens": 654,
+    "cacheReadTokens": 69679,
+    "cacheWriteTokens": 17767
+  },
+  "turnOutline": [
+    {
+      "turn": 1,
+      "seq": 4,
+      "prompt": "Use your file tools to create the file dsh-int005…",
+      "response": "Math $x^2$ in `int005-chip-file.md`, [README](dsh-int005-live-fixtures-reviewerL-20261219/README.md), and [DeepSeek](ht…"
+    }
+  ],
+  "assistantEvents": [
+    {
+      "seq": 19,
+      "messageId": "40226e80-5900-4e75-89c7-6dc3f16c5dcc",
+      "role": "assistant",
+      "model": "gpt-6.2-sol",
+      "provider": "enmaas-openai",
+      "responseId": "resp_0c7ac9e5893c5493016b26307434c087d2bdaebfb7368d31b9",
+      "contentTypes": [
+        "reasoning",
+        "tool-call"
+      ],
+      "keys": [
+        "role",
+        "content",
+        "source",
+        "id"
+      ]
+    },
+    {
+      "seq": 24,
+      "messageId": "37aaab77-913f-4ccb-a31f-653595a52769",
+      "role": "assistant",
+      "model": "gpt-6.2-sol",
+      "provider": "enmaas-openai",
+      "responseId": "resp_0c7ac9e5893c5493016b263078ddf487d283e0f16883860d1c",
+      "contentTypes": [
+        "tool-call"
+      ],
+      "keys": [
+        "role",
+        "content",
+        "source",
+        "id"
+      ]
+    },
+    {
+      "seq": 29,
+      "messageId": "57d59060-b236-477a-b45c-8ee783a869ea",
+      "role": "assistant",
+      "model": "gpt-6.2-sol",
+      "provider": "enmaas-openai",
+      "responseId": "resp_0c7ac9e5893c5493016b26307a7a2487d2b55850b4db78ca25",
+      "contentTypes": [
+        "reasoning",
+        "tool-call"
+      ],
+      "keys": [
+        "role",
+        "content",
+        "source",
+        "id"
+      ]
+    },
+    {
+      "seq": 34,
+      "messageId": "8dded9fc-e8b3-41c3-a476-b74d6c7c459a",
+      "role": "assistant",
+      "model": "gpt-6.2-sol",
+      "provider": "enmaas-openai",
+      "responseId": "resp_0c7ac9e5893c5493016b26307c11b487d2b3eea58c983356b2",
+      "contentTypes": [
+        "tool-call"
+      ],
+      "keys": [
+        "role",
+        "content",
+        "source",
+        "id"
+      ]
+    },
+    {
+      "seq": 39,
+      "messageId": "82459c14-4757-44d5-84a1-0f9deaf104ce",
+      "role": "assistant",
+      "model": "gpt-6.2-sol",
+      "provider": "enmaas-openai",
+      "responseId": "resp_0c7ac9e5893c5493016b26307daf2087d2af3676dd66d38129",
+      "contentTypes": [
+        "reasoning",
+        "text"
+      ],
+      "keys": [
+        "role",
+        "content",
+        "source",
+        "id"
+      ]
+    }
+  ],
+  "toolEvents": [
+    {
+      "seq": 20,
+      "type": "tool/call",
+      "dataSummary": "{\"turn\":1,\"step\":1,\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"name\":\"read\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"offset\\\":1,\\\"limit\\\":5}\"}"
+    },
+    {
+      "seq": 21,
+      "type": "tool/result",
+      "dataSummary": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\"},\"toolCallId\":\"call_b22d52ac48f74a6fa4b1ea2a0e9a3f8a|fc_0c7ac9e5893c5493016b26307871c887d28d980388cabeea45\",\"content\":[{\"type\":\"text\",\"text\":\"Error: cannot read \\\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\": not found\"}],\"isError\":true,\"id\":\"2403ff8e-a2f6-40e3-a2cb-fe0ce9ba17c8\"},\"error\":{\"name\":\"FsError\",\"code\":\"FS_NOT_FOUND\"}}"
+    },
+    {
+      "seq": 25,
+      "type": "tool/call",
+      "dataSummary": "{\"turn\":1,\"step\":2,\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"workspace-write\\\",\\\"justification\\\":\\\"Write only the requested Markdown fixture in the workspace.\\\"}\"}"
+    },
+    {
+      "seq": 26,
+      "type": "tool/result",
+      "dataSummary": "{\"turn\":1,\"step\":2,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\"},\"toolCallId\":\"call_29f250571bbe4ae185055712a1ed0621|fc_0c7ac9e5893c5493016b2630798e2c87d2ad767d3cf99f2934\",\"content\":[{\"type\":\"text\",\"text\":\"Error: sandbox escalation to \\\"workspace-write\\\" is not strictly wider than this call's current \\\"danger-full-access\\\" mode\"}],\"isError\":true,\"id\":\"54630def-68f3-427d-894a-65c00a9b7f05\"}}"
+    },
+    {
+      "seq": 30,
+      "type": "tool/call",
+      "dataSummary": "{\"turn\":1,\"step\":3,\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"\\\"}\"}"
+    },
+    {
+      "seq": 31,
+      "type": "tool/result",
+      "dataSummary": "{\"turn\":1,\"step\":3,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\"},\"toolCallId\":\"call_4ecc5b35173e4f14b49bf62339b12aaf|fc_0c7ac9e5893c5493016b26307b502487d2aea6aca80a7c9628\",\"content\":[{\"type\":\"text\",\"text\":\"Error: invalid justification: expected a non-empty sentence\"}],\"isError\":true,\"id\":\"1ebc35c8-8cf5-4468-8f70-6d791b5f7496\"}}"
+    },
+    {
+      "seq": 35,
+      "type": "tool/call",
+      "dataSummary": "{\"turn\":1,\"step\":4,\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"name\":\"write\",\"arguments\":\"{\\\"file_path\\\":\\\"dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\\\",\\\"content\\\":\\\"Created for the INT-005 live chip check.\\\",\\\"sandbox_permissions\\\":\\\"danger-full-access\\\",\\\"justification\\\":\\\"Create the single Markdown file requested by the user.\\\"}\"}"
+    },
+    {
+      "seq": 36,
+      "type": "tool/result",
+      "dataSummary": "{\"turn\":1,\"step\":4,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\"},\"toolCallId\":\"call_82d252baad30471cb77471de68e61411|fc_0c7ac9e5893c5493016b26307cc9e487d2bc14c2f4852cc50b\",\"content\":[{\"type\":\"text\",\"text\":\"<path>/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md</path>\\n<type>file</type>\\n<content>\\nCreated file\\n</content>\"}],\"isError\":false,\"id\":\"2f6e3b73-6ab2-456c-9f78-8cb8029b2f3f\"},\"meta\":{\"operation\":\"create\",\"path\":\"/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md\",\"diffs\":[]}}"
+    },
+    {
+      "seq": 41,
+      "type": "workspace/changes",
+      "dataSummary": "{\"turn\":1}"
+    }
+  ],
+  "assistantFinal": {
+    "seq": 39,
+    "messageId": "82459c14-4757-44d5-84a1-0f9deaf104ce",
+    "role": "assistant",
+    "model": "gpt-6.2-sol",
+    "provider": "enmaas-openai",
+    "responseId": "resp_0c7ac9e5893c5493016b26307daf2087d2af3676dd66d38129",
+    "contentTypes": [
+      "reasoning",
+      "text"
+    ],
+    "keys": [
+      "role",
+      "content",
+      "source",
+      "id"
+    ]
+  },
+  "domState": {
+    "rows": 2,
+    "math": 1,
+    "codeChips": [
+      {
+        "cls": "_fileMention_1ypvv_85",
+        "text": "int005-chip-file.md",
+        "title": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md",
+        "aria": "Open /Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md in sidebar"
+      }
+    ],
+    "linkChips": [
+      {
+        "cls": "_fileMention_1ypvv_85 _fileLink_1ypvv_59",
+        "text": "README",
+        "inCode": false
+      }
+    ],
+    "link": true,
+    "linkText": "DeepSeek",
+    "send": [
+      {
+        "aria": "Send message",
+        "disabled": true
+      }
+    ],
+    "text": "\nMath \n𝑥\n2\nx\n2\n in \nint005-chip-file.md\n, README, and DeepSeek.",
+    "approval": []
+  },
+  "chipFile": {
+    "path": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219/int005-chip-file.md",
+    "exists": true,
+    "content": "Created for the INT-005 live chip check.",
+    "sha256": "93e36698e360c607f6d6cc5c7a00b00663f8db2f4b8e5524129ce680f97cfed5"
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "externalRequests": [],
+  "webSockets": [
+    "ws://127.0.0.1:52233/api/remote.mux",
+    "ws://127.0.0.1:9230/ingest"
+  ],
+  "rpcMethods": {
+    "settings/describe": 2,
+    "dynamicCordisRunner/syncInspectManifest": 2,
+    "credentials/describe": 8,
+    "dynamicCordisRunner/inventory": 3,
+    "session/modelCatalog": 3,
+    "agentPresets/list": 5,
+    "session/list": 1,
+    "permissionPresets/catalog": 1,
+    "experimental-inspector/bootstrap": 1,
+    "session/create": 1,
+    "llm/listProviders": 1,
+    "llm/listConfigurableProviders": 1,
+    "schedule/catalog": 1,
+    "commands/list": 1,
+    "skills/list": 1,
+    "schedule/list": 1,
+    "session/prompt": 1,
+    "dsh-next-prompt/v1/result": 1,
+    "changes.summary": 1,
+    "present.host": 1
+  },
+  "createCombo": {
+    "client": "53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f",
+    "state": "3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103",
+    "spec": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed"
+  },
+  "fixtureDir": "/Users/rawhad/1_Projects/dsh_plugins/dsh-int005-live-fixtures-reviewerL-20261219",
+  "preExistingCount": 1514,
+  "missingPre": [],
+  "afterItem": {
+    "id": "session-7af8cc8d-5601-4ace-bcd6-86e0d81f47e6",
+    "blank": false,
+    "running": false,
+    "title": "Create INT-005 Chip Check File"
+  },
+  "keptForFullRunner": true
+}

@@ -1,0 +1,4 @@
+before items 1510 hasNew false
+create session-fb3c4d2e-ec44-4a31-920f-7d569095432f 200 {"type":"server-response","rpcId":"835b8cfa-3caf-4c9d-bf27-7271c230e1ac","result":{"ok":true,"value":{"sessionId":"session-fb3c4d2e-ec44-4a31-920f-7d569095432f","agentPreset":"standard"}}}
+after items 1511 item {"sessionId":"session-fb3c4d2e-ec44-4a31-920f-7d569095432f","blank":true,"cwd":"/Users/rawhad/1_Projects/dsh_plugins","title":null,"stats":{"turns":0,"steps":0,"llmMs":0,"toolMs":0,"ttftMs":0,"ttftSteps":0,"decodeMs":0,"decodeTokens":0},"running":false}
+archive 200 {"ok":true,"value":{"archivedSessionIds":["48174b40-bdf0-4dc1-9c66-2f4ec9438513","session-238d84c2-f34c-4c41-b36d-4c56d5d3c81d","session-f5310e02-05b8-4187-b6c7-83380e00bead","session-4836fffa-ddd0-4ba4-ad8f-13938b079d46","session-45d6f521-b3bc-42e1-bc28-08bb00459f96","session-c2e6cac2-799c-4334-8b13-4f1763c479a4","session-c36d7a13-3c60-4974-91da-799c543840ee","session-7fc1d0a5-738d-48a5-8eb2-0ec4

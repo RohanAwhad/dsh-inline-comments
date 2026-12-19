@@ -1,0 +1,4 @@
+
+> @local/dsh-inline-comments@0.1.0 build
+> node build.mjs
+

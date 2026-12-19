@@ -1,0 +1,19 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"159.0.8154.108","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","sealedClientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"origin":"https://int005-file-math.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT005_CLIENT_SHA256","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/","browserPid":63995,"profileCaptured":true}
+# I006_SEALS {"pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"clientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","expectedClientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","stateSha":"3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103","specSha":"29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed","postReactFixture":"logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json","rawFixture":"logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json","fixtureShapes":"assistant inline-code/cU chips with leading linkIcon svg, recursive labels, inline KaTeX label; pinned KaTeX 0.18.7 post-React inline/display output; renderer-shaped Markdown scaffolding; sidebar markdown owner; real editor/draft overlay"}
+# Subtest: I-006 environment: pins verified and sealed client.js digest recorded
+ok 1 - I-006 environment: pins verified and sealed client.js digest recorded
+  ---
+  duration_ms: 781.621333
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":63995,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":0,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1715.421875

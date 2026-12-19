@@ -1,0 +1,9 @@
+create {"type":"server-response","rpcId":"1392fd45-ae03-4f07-b048-5a435df9eb1f","result":{"ok":true,"value":{"sessionId":"session-c026f852-374e-4619-9e4f-5286f3b819e3","agentPreset":"standard"}}} session-c026f852-374e-4619-9e4f-5286f3b819e3
+workspace before dsh_plugins
+workspace after dsh_plugins
+selected initial {"id":"session-c026f852-374e-4619-9e4f-5286f3b819e3","text":"New Session"}
+row count 1
+selected after click {"id":"session-c026f852-374e-4619-9e4f-5286f3b819e3","text":"New Session"}
+rows top [{"id":"session-c026f852-374e-4619-9e4f-5286f3b819e3","text":"New Session"},{"id":"session-766a1f34-7972-46ab-9776-5bafe428d564","text":"1 subagent running\nInline Comments plugin\n2h"},{"id":"session-887a4e6b-c121-447c-98c7-994348780f98","text":"Waiting for answer\nImplementing the Chat Autocomplete Toolba"},{"id":"session-c526d50e-7d37-44f2-b835-a0de0e9a105d","text":"Mark-as-Unread Plugin\n1d"},{"id":"session-81c5c81b-054c-49aa-afe0-f6d8ec5a4b43","text":"Implementing the macOS Notification Plugin\n1d"}]
+projections {"turns":0,"steps":0,"llmMs":0,"toolMs":0,"ttftMs":0,"ttftSteps":0,"decodeMs":0,"decodeTokens":0} title null
+archive 200 includes true

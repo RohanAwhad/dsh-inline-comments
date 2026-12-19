@@ -1,0 +1,106 @@
+{
+  "assistant refchip span skill": {
+    "quote": "Lead skillName tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant refchip span file no icon": {
+    "quote": "Lead src/app.ts tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant refchip span mixed with valid chip": {
+    "quote": "label skillName tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant form text mixed with valid chip": {
+    "quote": "label\n\nformtext\ntail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant form text mixed with math": {
+    "quote": "x2 \n\nformtext tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant refchip span mixed with math": {
+    "quote": "x2 skillName tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "assistant whitespace-only chip label": {
+    "quote": "Lead  tail",
+    "source": {
+      "messageId": "m1",
+      "seq": 1
+    }
+  },
+  "markdown refchip span skill": {
+    "quote": "Lead skillName tail",
+    "source": {
+      "origin": "sidebar",
+      "location": {
+        "renderer": "markdown",
+        "file": {
+          "kind": "filename",
+          "value": "probe.md"
+        }
+      }
+    }
+  },
+  "markdown refchip span file no icon": {
+    "quote": "Lead src/app.ts tail",
+    "source": {
+      "origin": "sidebar",
+      "location": {
+        "renderer": "markdown",
+        "file": {
+          "kind": "filename",
+          "value": "probe.md"
+        }
+      }
+    }
+  },
+  "markdown refchip span mixed with valid chip": null,
+  "markdown form text mixed with valid chip": null,
+  "markdown form text mixed with math": {
+    "quote": "x2 \n\nformtext tail",
+    "source": {
+      "origin": "sidebar",
+      "location": {
+        "renderer": "markdown",
+        "file": {
+          "kind": "filename",
+          "value": "probe.md"
+        }
+      }
+    }
+  },
+  "markdown refchip span mixed with math": {
+    "quote": "x2 skillName tail",
+    "source": {
+      "origin": "sidebar",
+      "location": {
+        "renderer": "markdown",
+        "file": {
+          "kind": "filename",
+          "value": "probe.md"
+        }
+      }
+    }
+  },
+  "markdown whitespace-only chip label": null
+}

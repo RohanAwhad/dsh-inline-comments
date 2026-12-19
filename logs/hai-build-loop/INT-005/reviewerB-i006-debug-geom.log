@@ -1,0 +1,32 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"159.0.8154.108","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f","sealedClientSha":"53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f","pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"origin":"https://int005-file-math.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT005_CLIENT_SHA256","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/","browserPid":66879,"profileCaptured":true}
+# GEOM_DBG {"textAnchor":{"left":20,"top":147,"right":133.25,"bottom":164},"visible":{"left":20,"top":146,"right":163.65625,"bottom":240},"range":{"left":20,"top":146,"right":163.65625,"bottom":240,"width":143.65625,"height":94},"expectedText":{"left":12,"top":101.5},"expectedVisible":{"left":26.0859375,"top":100.5},"style":[12,101.5],"popupRect":{"left":12,"top":101.5,"right":143.484375,"bottom":139,"width":131.484375,"height":37.5}}
+# I006_PAGE {"label":"sd019-geometry","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: SD-019 geometry: chip and math selections anchor on clipped visible-text slices, excluding icon and math glyph rects
+not ok 1 - SD-019 geometry: chip and math selections anchor on clipped visible-text slices, excluding icon and math glyph rects
+  ---
+  duration_ms: 1020.79325
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:2176:1'
+  failureType: 'testCodeFailure'
+  error: 'math Add is not positioned from the glyph-inclusive range rect'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:2202:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":66879,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1955.789417

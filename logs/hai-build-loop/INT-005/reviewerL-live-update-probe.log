@@ -1,0 +1,6 @@
+create session-b98177e9-d01a-491b-bd9d-7f6ce1331e49 200 {"type":"server-response","rpcId":"5d59a256-db4d-4a29-a0c7-5f28aa6f264d","result":{"ok":true,"value":{"sessionId":"session-b98177e9-d01a-491b-bd9d-7f6ce1331e49","agentPreset":"standard"}}}
+found without reload false
+newButton count 1
+selected after New session "session:session-b98177e9-d01a-491b-bd9d-7f6ce1331e49"
+found after click 1
+archive 200 includes true

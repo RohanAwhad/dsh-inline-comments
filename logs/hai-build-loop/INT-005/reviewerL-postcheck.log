@@ -1,0 +1,86 @@
+DATE 2026-12-19T07:33:13Z
+PWD /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments
+HEAD 136399cde721d3168780a160c98f5a37d1d453e6
+BRANCH hai/INT-005-file-math-comments
+STATUS
+## hai/INT-005-file-math-comments
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+DIFFSTAT
+ client.js              | 398 +++++++++++++++++++--
+ src/selection.ts       | 435 +++++++++++++++++++++--
+ test/selection.test.ts | 911 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1684 insertions(+), 60 deletions(-)
+STATE_SHA 3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103
+SPEC_SHA 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+CLIENT_SHA 53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f
+RUNNER_SHA 29d7f5a95dfa15b191f5f613a8e4d5bc9b66e014275744d4fcfa3bb13416fb38
+CHIP_PROMPT_RUNNER_SHA 8f9377a8fe1f3594d899a4f255e3ab4825fa3d479966320de3c547265530667f
+FINAL_LIVE_LOG_SHA 0f71934970123412f208f0f3b82ae26931f6f2b7fbe6a72c6dc9c37a669c24c7
+FINAL_LIVE_JSON_SHA 2fffa743fc7daa94bb54d8b48364ee5e1e38588a6680f13e3cffce23117cbad5
+FINAL_LIVE_LOG_LINES      352
+FINAL_LIVE_JSON_BYTES   203840
+CHIP_PROMPT_LOG_SHA 38239f6d38a7030f1e8e07b261340d54069306e7e6c58d0d892c7ab8a0d5a869
+CHIP_PROMPT_JSON_SHA 1eb9d83b18d68cbfbef3d1010590b588b8260cd47f8c9925e86adb85034be8cf
+FIXTURE_ABSENT true
+STRAY_FIXTURE_DIRS
+WORKTREE_VERIFY
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments",
+  "branch": "hai/INT-005-file-math-comments",
+  "base_commit": "8efc4311f70bbc7761b0cd353c932db288181eb8",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}
+PINS
+logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK
+logs/hai-spec-loop/INT-005/katex-probe.log: OK
+logs/hai-spec-loop/INT-005/katex-probe.mjs: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK
+SERVED_CHECK
+SERVED_ROOT_SHA 9480ee4ba11d85d2e237c481405b085e1752dff41b7bb7eb832b07316dca2952
+SERVED_COMBO_SHA bb1aa6988d9d675239c100ed9e849899bd08d7c877628aa5787f719ea6d87a45
+rev=3b772ac32eea
+SERVED_OLD_CLIENT_PRESENT true
+PROCESSES
+NODE_PLAYWRIGHT_PROCS
+TMP_REVIEW_FILES
+/tmp/opencode/int005-combo-post.js
+/tmp/opencode/int005-combo.js
+/tmp/opencode/int005-main-combo.js
+/tmp/opencode/int005-root-post.html
+/tmp/opencode/int005-root.html
+/tmp/opencode/int005-shell.js
+/tmp/opencode/int005-unarchive.json
+POSTCHECK_CORRECTION 2026-12-19T07:33:20Z old-byte-in-combo measured with Python bytes containment (the earlier grep -F multi-line pattern was not a valid containment check):
+SERVED_OLD_CLIENT_BYTES_PRESENT False
+SERVED_WORKTREE_CLIENT_BYTES_PRESENT True
+SERVED_COMBO_SHA256 bb1aa6988d9d675239c100ed9e849899bd08d7c877628aa5787f719ea6d87a45
+SERVED_OLD_CLIENT_SHA256 9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27
+SERVED_WORKTREE_CLIENT_SHA256 53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f

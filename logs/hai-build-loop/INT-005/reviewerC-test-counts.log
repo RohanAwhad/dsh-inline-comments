@@ -1,0 +1,6 @@
+9 test/bundle.test.ts
+21 test/comments.test.ts
+17 test/draft.test.ts
+8 test/format.test.ts
+8 test/locations.test.ts
+44 test/selection.test.ts

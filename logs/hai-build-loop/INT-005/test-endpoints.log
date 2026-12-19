@@ -1,0 +1,45 @@
+✖ Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges (643.376542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.060333
+
+✖ failing tests:
+
+test at test/selection.test.ts:1272:1
+✖ Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges (643.376542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      'display end one includes display': 'a\n\nx2',
+      'display end zero excludes display': 'a',
+      'display start offsets exclude display': 'b',
+      'display start zero includes display': 'x2\nb',
+  ...
+      'katex hidden only': null,
+  +   'katex offset one end excludes math': null,
+  -   'katex offset one end excludes math': 'Before',
+      'katex offset one start includes math': 'x2after',
+      'katex offset zero start includes math': 'x2after',
+      'katex trailing edge start excludes own math': 'after',
+      'katex visible end excludes math': 'Before',
+      'katex visible start': 'x2',
+  
+      at TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/test/selection.test.ts:1366:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'katex whole': 'x2', 'katex visible start': 'x2', 'katex hidden only': null, 'mathml hidden only': null, 'math hidden only': null, 'math text hidden only': null, 'html root contents': 'x2', 'html text partial x': 'x', 'html text partial 2': '2', 'katex visible end excludes math': 'Before', 'katex offset one end excludes math': null, 'katex offset zero start includes math': 'x2after', 'katex offset one start includes math': 'x2after', 'katex trailing edge start excludes own math': 'after', 'trailing edge start into visible math': 'x2', 'trailing edge start into partial math': 'x', 'hidden endpoint with visible math': 'x', 'display whole': 'x2', 'display start offsets exclude display': 'b', 'display end zero excludes display': 'a', 'display end one includes display': 'a\n\nx2', 'display start zero includes display': 'x2\nb' },
+    expected: { 'katex whole': 'x2', 'katex visible start': 'x2', 'katex hidden only': null, 'mathml hidden only': null, 'math hidden only': null, 'math text hidden only': null, 'html root contents': 'x2', 'html text partial x': 'x', 'html text partial 2': '2', 'katex visible end excludes math': 'Before', 'katex offset one end excludes math': 'Before', 'katex offset zero start includes math': 'x2after', 'katex offset one start includes math': 'x2after', 'katex trailing edge start excludes own math': 'after', 'trailing edge start into visible math': 'x2', 'trailing edge start into partial math': 'x', 'hidden endpoint with visible math': 'x', 'display whole': 'x2', 'display start offsets exclude display': 'b', 'display end zero excludes display': 'a', 'display end one includes display': 'a\n\nx2', 'display start zero includes display': 'x2\nb' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

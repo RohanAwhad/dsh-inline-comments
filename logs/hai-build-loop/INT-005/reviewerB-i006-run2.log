@@ -1,0 +1,41 @@
+TAP version 13
+# node:internal/modules/run_main:107
+#     triggerUncaughtException(
+#     ^
+# AssertionError [ERR_ASSERTION]: loaded client.js must be the sealed T-009 artifact
+# + actual - expected
+# + '53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f'
+# - '0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5'
+#     at file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:93:8
+#     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+#     at async node:internal/modules/esm/loader:647:26
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+#   generatedMessage: false,
+#   code: 'ERR_ASSERTION',
+#   actual: '53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f',
+#   expected: '0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5',
+#   operator: 'strictEqual',
+#   diff: 'simple'
+# }
+# Node.js v24.21.0
+# Subtest: logs/hai-build-loop/INT-005-file-math.test.mjs
+not ok 1 - logs/hai-build-loop/INT-005-file-math.test.mjs
+  ---
+  duration_ms: 200.702416
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.173917

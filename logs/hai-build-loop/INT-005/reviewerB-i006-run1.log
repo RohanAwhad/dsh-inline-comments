@@ -1,0 +1,246 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"159.0.8154.108","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","sealedClientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"origin":"https://int005-file-math.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT005_CLIENT_SHA256","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/","browserPid":64044,"profileCaptured":true}
+# I006_SEALS {"pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"clientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","expectedClientSha":"0156c9f2ec667d0beb5890179920d632ec2b97d09f7bea53ef6510f2e65d67d5","stateSha":"3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103","specSha":"29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed","postReactFixture":"logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json","rawFixture":"logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json","fixtureShapes":"assistant inline-code/cU chips with leading linkIcon svg, recursive labels, inline KaTeX label; pinned KaTeX 0.18.7 post-React inline/display output; renderer-shaped Markdown scaffolding; sidebar markdown owner; real editor/draft overlay"}
+# Subtest: I-006 environment: pins verified and sealed client.js digest recorded
+ok 1 - I-006 environment: pins verified and sealed client.js digest recorded
+  ---
+  duration_ms: 344.138667
+  type: 'test'
+  ...
+# I006_CASE {"case":"UC-025-assistant-file-chips","expected":"one Add near visible text; quote is selected label text (icon contributes none); assistant message/sequence attribution; editor; zero writes/sends before Save","actual":{"cases":[{"name":"inline-code whole","quote":"Lead src/app.ts tail","native":"Lead src/app.ts tail","anchor":"text"},{"name":"inline-code reverse","quote":"Lead src/app.ts tail","native":"Lead src/app.ts tail","anchor":"text"},{"name":"cU whole","quote":"Lead Guide tail","native":"Lead Guide tail","anchor":"text"},{"name":"cU reverse","quote":"Lead Guide tail","native":"Lead Guide tail","anchor":"text"},{"name":"recursive label grammar","quote":"Before Bold inner old snippet after","native":"Before Bold inner old snippet after","anchor":"text"},{"name":"inline KaTeX label","quote":"Root Root x end","native":"Root Root \\n𝑥\\nx​ end","anchor":"text"},{"name":"br label","quote":"Before one\\ntwo after","native":"Before one\\ntwo after","anchor":"text"},{"name":"comment before icon","quote":"Lead src/app.ts tail","native":"Lead src/app.ts tail","anchor":"text"},{"name":"list chip","quote":"Item List end","native":"Item List end","anchor":"text"},{"name":"table chip","quote":"Cell Table end","native":"Cell Table end","anchor":"text"},{"name":"blockquote chip","quote":"Quote Quote end","native":"Quote Quote end","anchor":"text"},{"name":"heading chip","quote":"Head Heading end","native":"Head Heading end","anchor":"text"}],"writes":0,"sends":0}}
+# I006_PAGE {"label":"assistant-file-chips","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-025 assistant file chips: real drags across inline-code and cU chips, recursive labels, contexts and exact quotes
+ok 2 - UC-025 assistant file chips: real drags across inline-code and cU chips, recursive labels, contexts and exact quotes
+  ---
+  duration_ms: 3903.954
+  type: 'test'
+  ...
+# I006_PAGE {"label":"assistant-chip-endpoints","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-025 assistant file chips: element/label endpoints, Save, chip reopen/edit and zero writes before Save
+not ok 3 - UC-025 assistant file chips: element/label endpoints, Save, chip reopen/edit and zero writes before Save
+  ---
+  duration_ms: 1296.230791
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1200:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    from label text to trailing prose: exact quote
+    + actual - expected
+    
+    + 'uide tail'
+    - 'uid tail'
+          ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'uid tail'
+  actual: 'uide tail'
+  operator: 'strictEqual'
+  stack: |-
+    run (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1213:12)
+    async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1243:16)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_PAGE {"label":"markdown-math-goldens","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-026/028 Markdown preview math: real drags across pinned KaTeX, SD-016 goldens, dock/float, filename-only source, Save/reopen/edit
+not ok 4 - UC-026/028 Markdown preview math: real drags across pinned KaTeX, SD-016 goldens, dock/float, filename-only source, Save/reopen/edit
+  ---
+  duration_ms: 758.910417
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1312:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    markdown display-between-paragraphs: quote
+    + actual - expected
+    
+    + 'Before para.\n\nx2\nAfter'
+    - 'Before para.\n\nx2\nAfter para.'
+                                ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    Before para.
+    
+    x2
+    After para.
+  actual: |-
+    Before para.
+    
+    x2
+    After
+  operator: 'strictEqual'
+  stack: |-
+    runGoldenCases (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1118:12)
+    async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1317:19)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_CASE {"case":"UC-026-markdown-invalidation","expected":"preview renders no file chip; plain path text quotes natively; content/mode/file/tab/session/visibility dismiss pending Add; fresh drag works; Save adds one chip","actual":{"plain":{"native":"Edit src/app.ts now","quote":"Edit src/app.ts now","source":"Source: live.md","chipsRendered":0},"dismissed":["content","mode","file","tab","session","visibility"],"fresh":{"native":"Intro \\n𝑥\\n2\\nx2 tail","quote":"Intro x2 tail","source":"Source: live.md","writes":1,"chips":1,"sends":0}}}
+# I006_PAGE {"label":"markdown-invalidation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-026 Markdown preview: plain path text has no chip; invalidation dismisses pending Add; fresh selection works; Save adds one chip
+ok 5 - UC-026 Markdown preview: plain path text has no chip; invalidation dismisses pending Add; fresh selection works; Save adds one chip
+  ---
+  duration_ms: 1922.425667
+  type: 'test'
+  ...
+# I006_PAGE {"label":"assistant-math-goldens","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-027 assistant math: real drags across pinned KaTeX constructs quote simplified SD-016 visible text; Save/reopen
+not ok 6 - UC-027 assistant math: real drags across pinned KaTeX constructs quote simplified SD-016 visible text; Save/reopen
+  ---
+  duration_ms: 761.6645
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1462:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    assistant display-between-paragraphs: quote
+    + actual - expected
+    
+    + 'Before para.\n\nx2\nAfter'
+    - 'Before para.\n\nx2\nAfter para.'
+                                ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    Before para.
+    
+    x2
+    After para.
+  actual: |-
+    Before para.
+    
+    x2
+    After
+  operator: 'strictEqual'
+  stack: |-
+    runGoldenCases (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1118:12)
+    async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1466:19)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_CASE {"case":"UC-028-endpoints","expected":".katex 0/1/2 and .katex-display 0/1 endpoint semantics; hidden-only rejected; trailing-edge A to visible B accepted; hidden endpoint plus visible elsewhere accepted; native path kept when no visible .katex-html text is selected","actual":{"cases":[{"surface":"assistant","name":"katex-whole","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"assistant","name":"katex-visible-start","quote":"x2","native":"x2","expected":"x2"},{"surface":"assistant","name":"katex-hidden-only","add":false},{"surface":"assistant","name":"mathml-contents","add":false},{"surface":"assistant","name":"math-contents","add":false},{"surface":"assistant","name":"mathml-text","add":false},{"surface":"assistant","name":"html-root-contents","quote":"x2","native":"x2","expected":"x2"},{"surface":"assistant","name":"html-text-x","quote":"x","native":"x","expected":"x"},{"surface":"assistant","name":"html-text-2","quote":"2","native":"2","expected":"2"},{"surface":"assistant","name":"katex-end-zero","quote":"Before","native":"Before","expected":"Before"},{"surface":"assistant","name":"katex-end-one-hidden","add":false},{"surface":"assistant","name":"katex-start-zero","quote":"x2after","native":"𝑥\\n2\\nx2after","expected":"x2after"},{"surface":"assistant","name":"katex-start-one","quote":"x2after","native":"x2after","expected":"x2after"},{"surface":"assistant","name":"katex-trailing-start","quote":"after","native":"after","expected":"after"},{"surface":"assistant","name":"trailing-edge-into-visible","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"assistant","name":"trailing-edge-partial","quote":"x","native":"𝑥\\n2\\nx","expected":"x"},{"surface":"assistant","name":"hidden-endpoint-visible-elsewhere","quote":"x","native":"𝑥\\n2\\nx","expected":"x"},{"surface":"assistant","name":"display-whole","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"assistant","name":"display-end-zero","quote":"a","native":"a\\n\\n","expected":"a"},{"surface":"assistant","name":"display-end-one","quote":"a\\n\\nx2","native":"a\\n\\n𝑥\\n2\\nx2","expected":"a\\n\\nx2"},{"surface":"assistant","name":"display-start-zero","quote":"x2\\nb","native":"𝑥\\n2\\nx2\\nb","expected":"x2\\nb"},{"surface":"assistant","name":"display-start-one","quote":"b","native":"\\nb","expected":"b"},{"surface":"markdown","name":"katex-whole","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"markdown","name":"katex-visible-start","quote":"x2","native":"x2","expected":"x2"},{"surface":"markdown","name":"katex-hidden-only","add":false},{"surface":"markdown","name":"mathml-contents","add":false},{"surface":"markdown","name":"math-contents","add":false},{"surface":"markdown","name":"mathml-text","add":false},{"surface":"markdown","name":"html-root-contents","quote":"x2","native":"x2","expected":"x2"},{"surface":"markdown","name":"html-text-x","quote":"x","native":"x","expected":"x"},{"surface":"markdown","name":"html-text-2","quote":"2","native":"2","expected":"2"},{"surface":"markdown","name":"katex-end-zero","quote":"Before","native":"Before","expected":"Before"},{"surface":"markdown","name":"katex-end-one-hidden","add":false},{"surface":"markdown","name":"katex-start-zero","quote":"x2after","native":"𝑥\\n2\\nx2after","expected":"x2after"},{"surface":"markdown","name":"katex-start-one","quote":"x2after","native":"x2after","expected":"x2after"},{"surface":"markdown","name":"katex-trailing-start","quote":"after","native":"after","expected":"after"},{"surface":"markdown","name":"trailing-edge-into-visible","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"markdown","name":"trailing-edge-partial","quote":"x","native":"𝑥\\n2\\nx","expected":"x"},{"surface":"markdown","name":"hidden-endpoint-visible-elsewhere","quote":"x","native":"𝑥\\n2\\nx","expected":"x"},{"surface":"markdown","name":"display-whole","quote":"x2","native":"𝑥\\n2\\nx2","expected":"x2"},{"surface":"markdown","name":"display-end-zero","quote":"a\\n\\n","native":"a\\n\\n","expected":"a\\n\\n"},{"surface":"markdown","name":"display-end-one","quote":"a\\n\\nx2","native":"a\\n\\n𝑥\\n2\\nx2","expected":"a\\n\\nx2"},{"surface":"markdown","name":"display-start-zero","quote":"x2\\nb","native":"𝑥\\n2\\nx2\\nb","expected":"x2\\nb"},{"surface":"markdown","name":"display-start-one","quote":"\\nb","native":"\\nb","expected":"\\nb"}],"writes":0,"sends":0}}
+# I006_PAGE {"label":"endpoint-semantics","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-028 endpoints: .katex/.katex-display/.katex-html/hidden-only and trailing-edge A→B in both surfaces
+ok 7 - UC-028 endpoints: .katex/.katex-display/.katex-html/hidden-only and trailing-edge A→B in both surfaces
+  ---
+  duration_ms: 8805.038958
+  type: 'test'
+  ...
+# I006_PAGE {"label":"chip-negatives","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-029 file chip negatives: controls, images, forms, references, preview chips, malformed predicates, icon/label allowlist and excluded mixing
+not ok 8 - UC-029 file chip negatives: controls, images, forms, references, preview chips, malformed predicates, icon/label allowlist and excluded mixing
+  ---
+  duration_ms: 14196.036125
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1666:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    chip-code label blank: no Add popup
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    expectNoAdd (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1070:10)
+    async runCase (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1678:19)
+    async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1682:46)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_PAGE {"label":"math-negatives","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-029 math negatives: katex-error, wrapper structure, MathML/HTML allowlists, styles, children, foreign namespaces and hidden-only
+not ok 9 - UC-029 math negatives: katex-error, wrapper structure, MathML/HTML allowlists, styles, children, foreign namespaces and hidden-only
+  ---
+  duration_ms: 13115.036291
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1755:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    math-katex-html unlisted element div: no Add popup
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    expectNoAdd (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1070:10)
+    async TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1766:19)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_PAGE {"label":"surface-and-owner-scope","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-029 surfaces and owners: chip+math tolerance never reaches PDF/Office/plain/code/rendered HTML/plugin UI/tool/reasoning/user/unowned; mixed panes/concealed/hidden/running/stale owners reject
+not ok 10 - UC-029 surfaces and owners: chip+math tolerance never reaches PDF/Office/plain/code/rendered HTML/plugin UI/tool/reasoning/user/unowned; mixed panes/concealed/hidden/running/stale owners reject
+  ---
+  duration_ms: 196.116833
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1837:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.evaluate: ReferenceError: linkChip is not defined
+        at eval (eval at evaluate (:311:30), <anonymous>:2:72)
+        at UtilityScript.evaluate (<anonymous>:313:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    eval (eval at evaluate (:311:30), <anonymous>:2:72)
+    UtilityScript.evaluate (<anonymous>:313:16)
+    UtilityScript.<anonymous> (<anonymous>:1:44)
+    check (/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1847:28)
+    async TestContext.<anonymous> (/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:1854:3)
+  ...
+# I006_CASE {"case":"UC-030-preserve-plain","expected":"plain assistant and non-math Markdown selections keep native quote, visibleAnchor geometry, attribution and zero writes","actual":{"assistant":{"native":"assistant passage","quote":"assistant passage","source":null,"anchor":"visible"},"markdown":{"native":"second phrase","quote":"second phrase","source":"Source: preserve.md","anchor":"visible"},"writes":0}}
+# I006_PAGE {"label":"preserve-native","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_CASE {"case":"UC-030-preserve-link-glyph","expected":"INT-004 link glyph tolerance preserved in assistant and Markdown: exact native quote, text anchor, assistant response ref, filename-only Markdown source","actual":{"assistant":{"native":"Lead GitHub link tail","quote":"Lead GitHub link tail","ref":"<dsh-response-comment version=\\"1\\" id=\\"9d905980-7c04-4b69-94d1-299481c082e6\\" session-id=\\"A\\" message-id=\\"A-message\\" seq=\\"12.125\\"><quote>Lead GitHub link tail</quote><comment>Link note.</comment></dsh-response-comment>","anchor":"text","writes":1},"markdown":{"native":"Intro Preview link tail","quote":"Intro Preview link tail","source":"Source: links.md","anchor":"text"}}}
+# I006_PAGE {"label":"preserve-link-glyph","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_PAGE {"label":"preserve-code","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_PAGE {"label":"preserve-plain-preview","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_CASE {"case":"UC-030-preserve-pdf","expected":"pdf selection keeps filename-only source, Add/editor and zero writes","actual":{"native":"Page one alpha.","quote":"Page one alpha.","source":"Source: report.pdf","writes":0}}
+# I006_PAGE {"label":"preserve-pdf","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_CASE {"case":"UC-030-preserve-office","expected":"office selection keeps filename-only source, Add/editor and zero writes","actual":{"native":"Office line beta.","quote":"Office line beta.","source":"Source: report.docx","writes":0}}
+# I006_PAGE {"label":"preserve-office","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# I006_CASE {"case":"UC-030-preserve-code-plain","expected":"Code/Plain selections keep workspace-relative sources with lines, visibleAnchor, Save chip and zero writes before Save","actual":{"code":{"native":"alpha","quote":"alpha","source":"Source: src/demo.ts:1","writes":1,"chips":1,"ref":"<dsh-sidebar-comment version=\\"2\\" id=\\"7cc7342f-a168-4fe6-a770-45e2296059c5\\" session-id=\\"A\\"><source renderer=\\"code\\" file-kind=\\"workspace-relative\\" first-line=\\"1\\" last-line=\\"1\\">src/demo.ts</source><quote>alpha</quote><comment>Code note.</comment></dsh-sidebar-comment>"},"plain":{"native":"second","quote":"second","source":"Source: data/notes.txt:2","writes":0}}}
+# Subtest: UC-030 preservation: plain assistant/Markdown native quotes and visibleAnchor, INT-004 link glyphs, Code/Plain/PDF/Office sources, Save
+ok 11 - UC-030 preservation: plain assistant/Markdown native quotes and visibleAnchor, INT-004 link glyphs, Code/Plain/PDF/Office sources, Save
+  ---
+  duration_ms: 3070.974334
+  type: 'test'
+  ...
+# I006_PAGE {"label":"sd019-geometry","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@local/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: SD-019 geometry: chip and math selections anchor on clipped visible-text slices, excluding icon and math glyph rects
+not ok 12 - SD-019 geometry: chip and math selections anchor on clipped visible-text slices, excluding icon and math glyph rects
+  ---
+  duration_ms: 557.416
+  type: 'test'
+  location: '/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:2140:1'
+  failureType: 'testCodeFailure'
+  error: 'math svg height inflates the range rect but not the text anchor'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments/logs/hai-build-loop/INT-005-file-math.test.mjs:2164:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":64044,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":16,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..12
+# tests 12
+# suites 0
+# pass 5
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49677.639917

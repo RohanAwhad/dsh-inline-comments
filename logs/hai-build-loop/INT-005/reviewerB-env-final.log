@@ -1,0 +1,74 @@
+# INT-005 I-006 reviewerB final environment snapshot
+date: 2026-12-19T07:00:29Z
+cwd: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments
+node: v24.21.0
+CHROME_BIN: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+INT005_CLIENT_SHA256: 53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f
+--- git status --short --branch
+## hai/INT-005-file-math-comments
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+--- HEAD
+136399cde721d3168780a160c98f5a37d1d453e6
+--- git diff --stat
+ client.js              | 398 +++++++++++++++++++--
+ src/selection.ts       | 435 +++++++++++++++++++++--
+ test/selection.test.ts | 911 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1684 insertions(+), 60 deletions(-)
+--- hashes
+3790ee31be272d67220aea287d982d467f131b798909e2bd4a2e98a2b22cd103  .hai/state.yaml
+29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed  spec.md
+53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f  client.js
+8d308aa2f1ffb001c58b2c762f1b3f0ba1cb93b57f123e8cf4173c7097d89a3b  src/selection.ts
+2828c4d8754557809a4aa36459902aa2fec62ef438af78abd173347cc04f574c  test/selection.test.ts
+d0bfe949cb35bc539300a605ab47e20c1686aeaa74d771d53910ba6ef0a65e9a  logs/hai-spec-loop/INT-005/pins.sha256
+8277fd347929947ca774c8f705e45cf0d972a2cba0852061f084e4488ca612ac  logs/hai-build-loop/INT-005-file-math.test.mjs
+--- runner mode
+600 162783 logs/hai-build-loop/INT-005-file-math.test.mjs
+--- worktree verify
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments",
+  "branch": "hai/INT-005-file-math-comments",
+  "base_commit": "8efc4311f70bbc7761b0cd353c932db288181eb8",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "source_changes": []
+}
+worktree_verify_exit=0
+--- pins
+logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK
+logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK
+logs/hai-spec-loop/INT-005/katex-probe.log: OK
+logs/hai-spec-loop/INT-005/katex-probe.mjs: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK
+logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK
+logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK
+pin_check_exit=0
+--- env names
+CHROME_BIN
+INT005_CLIENT_SHA256
+npm_config_audit
+npm_config_fund
+npm_config_offline

@@ -1,0 +1,16 @@
+✔ Math: pinned KaTeX output quotes the simplified visible text in assistant and Markdown surfaces (1008.253541ms)
+✔ Math: SD-016 renderer scaffolding, structural edges and display transitions quote the simplified visible text (137.259708ms)
+✔ Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges (124.726042ms)
+✔ Math allowlist fails closed for katex-error, wrapper structure, MathML and katex-html attributes, styles and children (161.644834ms)
+✔ Assistant file chips: both shipped shapes, recursive labels, icon variants, contexts and endpoints quote the visible label (119.644ms)
+✔ Assistant file chips fail closed for ordinary controls, images, forms, previews and every malformed chip shape (137.706459ms)
+✔ Math and chip tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI, user rows or unowned surfaces (117.576541ms)
+✔ SD-019 geometry: chip and math selections use the clipped text-slice anchor, non-affected selections keep visibleAnchor (115.610583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2381.272958

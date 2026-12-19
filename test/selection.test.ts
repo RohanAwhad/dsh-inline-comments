@@ -1120,3 +1120,914 @@ test('PDF and Office reject extra, wrong-slot, imitation, control and missing-co
     'officeMissingContainerOuter', 'officeMissingContainerInner', 'officeNonDivInner'];
   assert.deepEqual(result, Object.fromEntries(names.map(name => [name, null])));
 });
+
+// Pinned KaTeX 0.18.7 post-React DOM (CSSOM-serialized styles) from logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json.
+const katexPost = {
+  "x^2 | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">x^2</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.8141em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8141em;\"><span style=\"top: -3.063em; margin-right: 0.05em;\"><span class=\"pstrut\" style=\"height: 2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span>",
+  "x^2 | display=true": "<span class=\"katex-display\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">x^2</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.8641em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8641em;\"><span style=\"top: -3.113em; margin-right: 0.05em;\"><span class=\"pstrut\" style=\"height: 2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span></span>",
+  "\\frac{1}{2} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{1}{2}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.1901em; vertical-align: -0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8451em;\"><span style=\"top: -2.655em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span></span></span></span><span style=\"top: -3.23em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width: 0.04em;\"></span></span><span style=\"top: -3.394em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">1</span></span></span></span></span><span class=\"vlist-s\">\u200b</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span>",
+  "a\\\\b | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mspace linebreak=\"newline\"></mspace><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">a\\\\b</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.4306em;\"></span><span class=\"mord mathnormal\">a</span></span><span class=\"mspace katex-newline\"></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.6944em;\"></span><span class=\"mord mathnormal\">b</span></span></span></span>",
+  "a\\\\b | display=true": "<span class=\"katex-display\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>a</mi><mspace linebreak=\"newline\"></mspace><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">a\\\\b</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.4306em;\"></span><span class=\"mord mathnormal\">a</span></span><span class=\"mspace katex-newline\"></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.6944em;\"></span><span class=\"mord mathnormal\">b</span></span></span></span></span>",
+  "a\\newline b | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mspace linebreak=\"newline\"></mspace><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">a\\newline b</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.4306em;\"></span><span class=\"mord mathnormal\">a</span></span><span class=\"mspace katex-newline\"></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.6944em;\"></span><span class=\"mord mathnormal\">b</span></span></span></span>",
+  "\\smallint | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo largeop=\"false\">\u222b</mo></mrow><annotation encoding=\"application/x-tex\">\\smallint</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.1111em; vertical-align: -0.3061em;\"></span><span class=\"mop op-symbol small-op\" style=\"margin-right: 0.1945em; position: relative; top: -0.0006em;\">\u222b</span></span></span></span>",
+  "\\pmb{x} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle style=\"text-shadow: 0.02em 0.01em 0.04px;\"><mi>x</mi></mstyle></mrow><annotation encoding=\"application/x-tex\">\\pmb{x}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.4306em;\"></span><span class=\"mord\" style=\"text-shadow: 0.02em 0.01em 0.04px;\"><span class=\"mord mathnormal\">x</span></span></span></span></span>",
+  "\\fcolorbox{red}{blue}{x} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mpadded width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\" mathbackground=\"blue\" style=\"border: 0.04em solid red;\"><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mtext>x</mtext></mstyle></mpadded></mrow><annotation encoding=\"application/x-tex\">\\fcolorbox{red}{blue}{x}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.1106em; vertical-align: -0.34em;\"></span><span class=\"mord\" style=\"\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.7706em;\"><span style=\"top: -2.7706em;\"><span class=\"pstrut\" style=\"height: 3.1106em;\"></span><span class=\"katex-stretchy fcolorbox\" style=\"height: 1.1106em; border-style: solid; border-width: 0.04em; background-color: blue; border-color: red;\"></span></span><span style=\"top: -3.1106em;\"><span class=\"pstrut\" style=\"height: 3.1106em;\"></span><span class=\"boxpad\"><span class=\"mord\"><span class=\"mord\">x</span></span></span></span></span><span class=\"vlist-s\">\u200b</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.34em;\"><span></span></span></span></span></span></span></span></span>",
+  "\\sqrt{x} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding=\"application/x-tex\">\\sqrt{x}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1.04em; vertical-align: -0.2397em;\"></span><span class=\"mord sqrt\" style=\"\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.8003em;\"><span style=\"top: -3em;\" class=\"svg-align\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"mord\" style=\"padding-left: 0.833em;\"><span class=\"mord mathnormal\">x</span></span></span><span style=\"top: -2.7603em;\"><span class=\"pstrut\" style=\"height: 3em;\"></span><span class=\"hide-tail\" style=\"min-width: 0.853em; height: 1.08em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"1.08em\" viewBox=\"0 0 400000 1080\" preserveAspectRatio=\"xMinYMin slice\"><path d=\"M95,702\nc-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14\nc0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54\nc44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10\ns173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429\nc69,-144,104.5,-217.7,106.5,-221\nl0 -0\nc5.3,-9.3,12,-14,20,-14\nH400000v40H845.2724\ns-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7\nc-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z\nM834 80h400000v40h-400000z\"></path></svg></span></span></span><span class=\"vlist-s\">\u200b</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height: 0.2397em;\"><span></span></span></span></span></span></span></span></span>",
+  "\\phantom{x} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mphantom><mi>x</mi></mphantom></mrow><annotation encoding=\"application/x-tex\">\\phantom{x}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 0.4306em;\"></span><span class=\"mord mathnormal\" style=\"color: transparent;\">x</span></span></span></span>",
+  "\\href{https://x}{y} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle mathcolor=\"#cc0000\"><mtext>\\href</mtext></mstyle></mrow><annotation encoding=\"application/x-tex\">\\href{https://x}{y}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1em; vertical-align: -0.25em;\"></span><span class=\"mord text\" style=\"color: rgb(204, 0, 0);\"><span class=\"mord\" style=\"color: rgb(204, 0, 0);\">\\href</span></span></span></span></span>",
+  "\\includegraphics{x} | display=false": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle mathcolor=\"#cc0000\"><mtext>\\includegraphics</mtext></mstyle></mrow><annotation encoding=\"application/x-tex\">\\includegraphics{x}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height: 1em; vertical-align: -0.25em;\"></span><span class=\"mord text\" style=\"color: rgb(204, 0, 0);\"><span class=\"mord\" style=\"color: rgb(204, 0, 0);\">\\includegraphics</span></span></span></span></span>",
+} as const;
+
+test('Math: pinned KaTeX output quotes the simplified visible text in assistant and Markdown surfaces', async t => {
+  const result = await inDOMArg(t, katexPost, k => {
+    const { $, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/review.md');
+    const fixture = (part: string) => Object.entries(k).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), display = fixture('x^2 | display=true'), frac = fixture('\\frac'), phantom = fixture('\\phantom');
+    const cases: [string, string, string][] = [
+      ['inline prose', `See ${x2} here`, 'See x2 here'],
+      ['inline only', x2, 'x2'],
+      ['display only', display, 'x2'],
+      ['display between paragraphs', `<p>Before para.</p>${display}<p>After para.</p>`, 'Before para.\n\nx2\nAfter para.'],
+      ['fraction', `<p>Before ${frac} after</p>`, 'Before 21 after'],
+      ['phantom', `<p>Before ${phantom} after</p>`, 'Before x after'],
+      ['sqrt', `<p>Before ${fixture('\\sqrt')} after</p>`, 'Before x after'],
+      ['top-level newline', fixture('newline'), 'ab'],
+      ['top-level backslash', fixture('a\\\\b | display=false'), 'ab'],
+      ['display backslash', fixture('a\\\\b | display=true'), 'ab'],
+      ['smallint', fixture('smallint'), '∫'],
+      ['pmb', fixture('pmb'), 'x'],
+      ['fcolorbox', fixture('fcolorbox'), 'x'],
+      ['default-trust href', fixture('href'), '\\href'],
+      ['default-trust includegraphics', fixture('includegraphics'), '\\includegraphics'],
+      ['strong', `<p><strong>See ${x2}</strong></p>`, 'See x2'],
+      ['em and del', `<p><em>a ${x2}</em> <del>b</del></p>`, 'a x2 b'],
+      ['link', `<p><a href="https://example.invalid/page">${x2}</a> tail</p>`, 'x2 tail'],
+      ['tight list', `<ul><li>a ${x2}</li><li>b</li></ul>`, 'a x2\nb'],
+      ['table', `<table><tbody><tr><td>a</td><td>${x2}</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>`, 'a\tx2\nc\td'],
+      ['heading and paragraph', `<h2>a</h2><p>${x2} b</p>`, 'a\nx2 b'],
+      ['blockquote', `<blockquote><p>a ${x2}</p></blockquote>`, 'a x2'],
+      ['display in blockquote', `<blockquote><p>a</p>${display}<p>b</p></blockquote>`, 'a\n\nx2\nb'],
+      ['math fence shape', `<p>Before</p>${display}<p>After</p>`, 'Before\n\nx2\nAfter'],
+      ['surrounding whitespace', `<p> ${x2} </p>`, ' x2 '],
+    ];
+    return cases.map(([name, html, markdownExpected]) => {
+      row.innerHTML = html; all(row);
+      const assistant = read();
+      md.innerHTML = html; all(md);
+      const markdown = read();
+      return { name, markdownExpected,
+        assistant: assistant ? { quote: assistant.quote, source: assistant.source } : null,
+        markdown: markdown ? { quote: markdown.quote, location: 'origin' in markdown.source ? markdown.source.location ?? null : null } : null,
+      };
+    });
+  });
+  for (const { name, assistant, markdown, markdownExpected } of result) {
+    assert.deepEqual(assistant, { quote: markdownExpected.trim(), source: { messageId: 'm1', seq: 2.125 } }, name);
+    assert.deepEqual(markdown, { quote: markdownExpected, location: { renderer: 'markdown', file: { kind: 'filename', value: 'review.md' } } }, name);
+  }
+});
+
+test('Math: SD-016 renderer scaffolding, structural edges and display transitions quote the simplified visible text', async t => {
+  const result = await inDOMArg(t, katexPost, k => {
+    const { $, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/scaffold.md');
+    const fixture = (part: string) => Object.entries(k).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), display = fixture('x^2 | display=true');
+    const scaffold = (inner: string) => `<div class="_markdown_1ypvv_5">${inner}</div>`;
+    const cases: [string, string, string][] = [
+      ['top inline math', scaffold(`<p>a ${x2} end</p>\n<p>b</p>`), 'a x2 end\n\nb'],
+      ['streaming frozen tail', scaffold(`<p>frozen1</p>\n<p>frozen2</p>\n<p>tail ${x2}</p>`), 'frozen1\n\nfrozen2\n\ntail x2'],
+      ['blockquote newline', scaffold(`<blockquote>\n<p>a ${x2}</p>\n<p>b</p>\n</blockquote>`), 'a x2\n\nb'],
+      ['br', scaffold(`<p>a<br>\n${x2} b</p>`), 'a\nx2 b'],
+      ['br run', scaffold(`<p>a<br>\n<br>\n${x2}</p>`), 'a\n\nx2'],
+      ['loose list', scaffold(`<ul><li>\n<p>a ${x2}</p>\n</li><li>\n<p>b</p>\n</li></ul>`), 'a x2\n\nb'],
+      ['tight list', scaffold(`<ul><li>a ${x2}</li><li>b</li></ul>`), 'a x2\nb'],
+      ['heading and paragraph', scaffold(`<h2>a</h2>\n<p>${x2} b</p>`), 'a\nx2 b'],
+      ['table empty middle cell', scaffold(`<table><tbody><tr><td>a</td><td></td><td>${x2}</td></tr></tbody></table>`), 'a\tx2'],
+      ['table trailing empty row', scaffold(`<table><tbody><tr><td>${x2}</td></tr><tr><td></td><td></td></tr></tbody></table>`), 'x2'],
+      ['table leading empty cell', scaffold(`<table><tbody><tr><td></td><td>${x2}</td></tr></tbody></table>`), 'x2'],
+      ['trailing br run', scaffold(`<p>a ${x2}<br>\n<br>\n</p>`), 'a x2'],
+      ['empty list edges', scaffold(`<ul><li></li><li>a ${x2}</li><li></li></ul>`), 'a x2'],
+      ['trailing hr', scaffold(`<p>a ${x2}</p><hr>`), 'a x2'],
+      ['leading br', scaffold(`<p><br>\n${x2} b</p>`), 'x2 b'],
+      ['nested blockquote list', scaffold(`<blockquote>\n<ul><li>\n<p>a ${x2}</p>\n</li><li>\n<p>b</p>\n</li></ul>\n</blockquote>`), 'a x2\n\nb'],
+      ['display to paragraph', scaffold(`${display}<p>b</p>`), 'x2\nb'],
+      ['paragraph to display', scaffold(`<p>a</p>${display}`), 'a\n\nx2'],
+      ['display to heading', scaffold(`${display}<h2>b</h2>`), 'x2\nb'],
+      ['display to list', scaffold(`${display}<ul><li>b</li><li>c</li></ul>`), 'x2\nb\nc'],
+      ['display to blockquote', scaffold(`${display}<blockquote><p>b</p></blockquote>`), 'x2\nb'],
+      ['display to table', scaffold(`${display}<table><tbody><tr><td>b</td></tr></tbody></table>`), 'x2\nb'],
+      ['display to pre', scaffold(`${display}<pre><code>b</code></pre>`), 'x2\nb'],
+      ['heading to display', scaffold(`<h2>a</h2>${display}<p>b</p>`), 'a\nx2\nb'],
+      ['list to display', scaffold(`<ul><li>a</li></ul>${display}<p>b</p>`), 'a\nx2\nb'],
+      ['table to display', scaffold(`<table><tbody><tr><td>a</td></tr></tbody></table>${display}<p>b</p>`), 'a\nx2\nb'],
+      ['blockquote to display', scaffold(`<blockquote><p>a</p></blockquote>${display}<p>b</p>`), 'a\n\nx2\nb'],
+      ['paragraph display paragraph', scaffold(`<p>a</p>${display}<p>b</p>`), 'a\n\nx2\nb'],
+      ['paragraph display list', scaffold(`<p>a</p>${display}<ul><li>b</li></ul>`), 'a\n\nx2\nb'],
+      ['blockquote display paragraph', scaffold(`<blockquote><p>a</p>${display}<p>b</p></blockquote>`), 'a\n\nx2\nb'],
+      ['tight list to display', scaffold(`<ul><li>a ${x2}</li></ul>${display}<p>b</p>`), 'a x2\nx2\nb'],
+    ];
+    const math = cases.map(([name, html, expected]) => {
+      row.innerHTML = html; all(row);
+      const assistant = read();
+      md.innerHTML = html; all(md);
+      const markdown = read();
+      return { name, expected,
+        assistant: assistant ? { quote: assistant.quote, source: assistant.source } : null,
+        markdown: markdown ? { quote: markdown.quote, location: 'origin' in markdown.source ? markdown.source.location ?? null : null } : null,
+      };
+    });
+    const nonMath = [
+      scaffold(`<p>a</p>\n<p>b</p>`),
+      scaffold(`<p>a<br>\nb</p>`),
+      scaffold(`<ul><li>a</li><li>b</li></ul>`),
+      scaffold(`<table><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>`),
+      scaffold(`<blockquote>\n<p>a</p>\n<p>b</p>\n</blockquote>`),
+      scaffold(`<h2>a</h2>\n<p>b</p>`),
+    ].map(html => {
+      row.innerHTML = html; all(row);
+      const assistant = read(), assistantNative = getSelection()!.toString();
+      md.innerHTML = html; all(md);
+      const markdown = read(), markdownNative = getSelection()!.toString();
+      return { assistant: assistant?.quote ?? null, assistantNative: assistantNative.trim(), markdown: markdown?.quote ?? null, markdownNative };
+    });
+    return { math, nonMath };
+  });
+  for (const { name, expected, assistant, markdown } of result.math) {
+    assert.deepEqual(assistant, { quote: expected, source: { messageId: 'm1', seq: 2.125 } }, name);
+    assert.deepEqual(markdown, { quote: expected, location: { renderer: 'markdown', file: { kind: 'filename', value: 'scaffold.md' } } }, name);
+  }
+  for (const pair of result.nonMath) {
+    assert.equal(pair.assistant, pair.assistantNative);
+    assert.equal(pair.markdown, pair.markdownNative);
+    assert.ok(pair.markdown);
+  }
+});
+
+test('Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges', async t => {
+  const result = await inDOMArg(t, katexPost, k => {
+    const { $, select, read, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/endpoints.md');
+    const fixture = (part: string) => Object.entries(k).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), display = fixture('x^2 | display=true');
+    const textNode = (el: Element, test: (value: string) => boolean) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) if (test((node as Text).data)) return node as Text;
+      throw new Error('text node not found');
+    };
+    const run = (root: HTMLElement) => {
+      const results: [string, string | null][] = [];
+      const check = (name: string, html: string, pick: (root: HTMLElement) => void) => {
+        root.innerHTML = html; pick(root); results.push([name, read()?.quote ?? null]);
+      };
+      check('katex whole', `<p>${x2}</p>`, root => { const el = root.querySelector('.katex')!; select(el, 0, el, 2); });
+      check('katex visible start', `<p>${x2}</p>`, root => { const el = root.querySelector('.katex')!; select(el, 1, el, 2); });
+      check('katex hidden only', `<p>${x2}</p>`, root => { const el = root.querySelector('.katex')!; select(el, 0, el, 1); });
+      check('mathml hidden only', `<p>${x2}</p>`, root => { const el = root.querySelector('.katex-mathml')!; select(el, 0, el, 1); });
+      check('math hidden only', `<p>${x2}</p>`, root => { const el = root.querySelector('.katex-mathml math')!; select(el, 0, el, el.childNodes.length); });
+      check('math text hidden only', `<p>${x2}</p>`, root => {
+        const text = textNode(root.querySelector('.katex-mathml')!, value => value.includes('x')); select(text, 0, text, 1);
+      });
+      check('html root contents', `<p>${x2}</p>`, root => {
+        const el = root.querySelector('.katex-html')!; select(el, 0, el, el.childNodes.length);
+      });
+      check('html text partial x', `<p>${x2}</p>`, root => {
+        const text = textNode(root.querySelector('.katex-html')!, value => value.includes('x')); select(text, 0, text, 1);
+      });
+      check('html text partial 2', `<p>${x2}</p>`, root => {
+        const text = textNode(root.querySelector('.katex-html')!, value => value === '2'); select(text, 0, text, 1);
+      });
+      check('katex visible end excludes math', `<p>Before${x2}</p>`, root => {
+        const el = root.querySelector('.katex')!, before = root.querySelector('p')!.firstChild!; select(before, 0, el, 0);
+      });
+      check('katex offset one end excludes math', `<p>Before${x2}</p>`, root => {
+        const el = root.querySelector('.katex')!, before = root.querySelector('p')!.firstChild!; select(before, 0, el, 1);
+      });
+      check('katex offset zero start includes math', `<p>${x2}after</p>`, root => {
+        const el = root.querySelector('.katex')!, after = root.querySelector('p')!.lastChild!; select(el, 0, after, after.textContent!.length);
+      });
+      check('katex offset one start includes math', `<p>${x2}after</p>`, root => {
+        const el = root.querySelector('.katex')!, after = root.querySelector('p')!.lastChild!; select(el, 1, after, after.textContent!.length);
+      });
+      check('katex trailing edge start excludes own math', `<p>${x2}after</p>`, root => {
+        const el = root.querySelector('.katex')!, after = root.querySelector('p')!.lastChild!; select(el, 2, after, after.textContent!.length);
+      });
+      check('trailing edge start into visible math', `<p>${x2} ${x2}</p>`, root => {
+        const math = root.querySelectorAll('.katex'); select(math[0], 2, math[1], 2);
+      });
+      check('trailing edge start into partial math', `<p>${x2} ${x2}</p>`, root => {
+        const math = root.querySelectorAll('.katex'), text = textNode(math[1].querySelector('.katex-html')!, value => value.includes('x'));
+        select(math[0], 2, text, 1);
+      });
+      check('hidden endpoint with visible math', `<p>${x2}</p>`, root => {
+        const katex = root.querySelector('.katex')!;
+        const hidden = textNode(katex.querySelector('.katex-mathml')!, value => value.includes('x'));
+        const visible = textNode(katex.querySelector('.katex-html')!, value => value.includes('x'));
+        select(hidden, 0, visible, 1);
+      });
+      check('display whole', `<p>a</p>${display}<p>b</p>`, root => {
+        const el = root.querySelector('.katex-display')!; select(el, 0, el, 1);
+      });
+      check('display start offsets exclude display', `<p>a</p>${display}<p>b</p>`, root => {
+        const el = root.querySelector('.katex-display')!, p = root.querySelectorAll('p')[1].firstChild!; select(el, 1, p, 1);
+      });
+      check('display end zero excludes display', `<p>a</p>${display}<p>b</p>`, root => {
+        const el = root.querySelector('.katex-display')!, p = root.querySelector('p')!.firstChild!; select(p, 0, el, 0);
+      });
+      check('display end one includes display', `<p>a</p>${display}<p>b</p>`, root => {
+        const el = root.querySelector('.katex-display')!, p = root.querySelector('p')!.firstChild!; select(p, 0, el, 1);
+      });
+      check('display start zero includes display', `<p>a</p>${display}<p>b</p>`, root => {
+        const el = root.querySelector('.katex-display')!, p = root.querySelectorAll('p')[1].firstChild!; select(el, 0, p, 1);
+      });
+      return results;
+    };
+    const assistant = run(row);
+    const markdown = run(md);
+    return { assistant, markdown };
+  });
+  const expected: Record<string, string | null> = {
+    'katex whole': 'x2', 'katex visible start': 'x2', 'katex hidden only': null, 'mathml hidden only': null,
+    'math hidden only': null, 'math text hidden only': null, 'html root contents': 'x2', 'html text partial x': 'x',
+    'html text partial 2': '2', 'katex visible end excludes math': 'Before', 'katex offset one end excludes math': null,
+    'katex offset zero start includes math': 'x2after', 'katex offset one start includes math': 'x2after',
+    'katex trailing edge start excludes own math': 'after', 'trailing edge start into visible math': 'x2',
+    'trailing edge start into partial math': ' x', 'hidden endpoint with visible math': 'x', 'display whole': 'x2',
+    'display start offsets exclude display': '\nb', 'display end zero excludes display': 'a\n\n',
+    'display end one includes display': 'a\n\nx2', 'display start zero includes display': 'x2\nb',
+  };
+  expected['trailing edge start into visible math'] = ' x2';
+  const assistantExpected = Object.fromEntries(Object.entries(expected).map(([name, quote]) => [name, quote === null ? null : quote.trim()]));
+  assert.deepEqual(Object.fromEntries(result.assistant), assistantExpected);
+  assert.deepEqual(Object.fromEntries(result.markdown), expected);
+});
+
+test('Math allowlist fails closed for katex-error, wrapper structure, MathML and katex-html attributes, styles and children', async t => {
+  const result = await inDOMArg(t, katexPost, k => {
+    const { $, select, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/negative.md');
+    const fixture = (part: string) => Object.entries(k).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), display = fixture('x^2 | display=true'), frac = fixture('\\frac');
+    const pmb = fixture('pmb'), fcolorbox = fixture('fcolorbox'), sqrt = fixture('\\sqrt'), aBackslash = fixture('a\\\\b | display=false');
+    const smallint = fixture('smallint');
+    const MML = 'http://www.w3.org/1998/Math/MathML', SVG = 'http://www.w3.org/2000/svg';
+    const wrap = (inner: string) => `<p>Before ${inner} after</p>`;
+    const withDOM = (base: string, mutate: (host: HTMLElement) => void) => {
+      const host = document.createElement('div'); host.innerHTML = base; mutate(host); return host.innerHTML;
+    };
+    const mutated = (base: string, mutate: (host: HTMLElement) => void) => wrap(withDOM(base, mutate));
+    const cases: [string, string][] = [];
+    const add = (name: string, html: string) => cases.push([name, html]);
+    const addMutated = (name: string, base: string, mutate: (host: HTMLElement) => void) => add(name, mutated(base, mutate));
+    add('katex-error', wrap('<span class="katex-error" style="color:#cc0000" title="bad">x</span>'));
+    add('katex-error inside html', mutated(x2, host => { host.querySelector('.katex-html .mord')!.setAttribute('class', 'katex-error'); }));
+    add('math form ancestor', `<form><p>Before ${x2} after</p></form>`);
+    add('math hidden wrapper', wrap(`<span hidden>${x2}</span>`));
+    addMutated('display extra text', display, host => host.querySelector('.katex-display')!.appendChild(document.createTextNode(' ')));
+    addMutated('display two katex', display, host => host.querySelector('.katex-display')!.appendChild(host.querySelector('.katex')!.cloneNode(true)));
+    addMutated('display extra class', display, host => host.querySelector('.katex-display')!.classList.add('extra'));
+    addMutated('display extra attr', display, host => host.querySelector('.katex-display')!.setAttribute('id', 'x'));
+    addMutated('katex extra class', x2, host => host.querySelector('.katex')!.classList.add('extra'));
+    addMutated('katex extra attr', x2, host => host.querySelector('.katex')!.setAttribute('id', 'x'));
+    addMutated('katex missing mathml', x2, host => host.querySelector('.katex')!.removeChild(host.querySelector('.katex-mathml')!));
+    addMutated('katex misordered wrappers', x2, host => { const root = host.querySelector('.katex')!; root.appendChild(root.querySelector('.katex-mathml')!); });
+    addMutated('katex whitespace between wrappers', x2, host => {
+      const root = host.querySelector('.katex')!; root.insertBefore(document.createTextNode(' '), root.querySelector('.katex-html'));
+    });
+    addMutated('katex extra child', x2, host => host.querySelector('.katex')!.appendChild(document.createElement('span')));
+    addMutated('mathml extra text', x2, host => host.querySelector('.katex-mathml')!.appendChild(document.createTextNode(' ')));
+    addMutated('mathml extra element', x2, host => host.querySelector('.katex-mathml')!.appendChild(document.createElement('span')));
+    addMutated('mathml missing math', x2, host => host.querySelector('.katex-mathml')!.removeChild(host.querySelector('.katex-mathml math')!));
+    addMutated('mathml extra attr', x2, host => host.querySelector('.katex-mathml')!.setAttribute('data-x', '1'));
+    addMutated('mathml extra class', x2, host => host.querySelector('.katex-mathml')!.classList.add('extra'));
+    addMutated('mathml wrong class', x2, host => host.querySelector('.katex-mathml')!.setAttribute('class', 'katex-mathm'));
+    addMutated('html missing aria-hidden', x2, host => host.querySelector('.katex-html')!.removeAttribute('aria-hidden'));
+    addMutated('html aria-hidden false', x2, host => host.querySelector('.katex-html')!.setAttribute('aria-hidden', 'false'));
+    addMutated('html extra attr', x2, host => host.querySelector('.katex-html')!.setAttribute('id', 'x'));
+    addMutated('html extra class', x2, host => host.querySelector('.katex-html')!.classList.add('extra'));
+    addMutated('html wrong class', x2, host => host.querySelector('.katex-html')!.setAttribute('class', 'katex-htm'));
+    addMutated('html root invalid style', x2, host => host.querySelector('.katex-html')!.setAttribute('style', 'display: none;'));
+    addMutated('annotation wrong encoding', x2, host => host.querySelector('annotation')!.setAttribute('encoding', 'text/plain'));
+    addMutated('annotation extra attr', x2, host => host.querySelector('annotation')!.setAttribute('id', 'x'));
+    addMutated('annotation missing encoding', x2, host => host.querySelector('annotation')!.removeAttribute('encoding'));
+    addMutated('annotation element child', x2, host => host.querySelector('annotation')!.appendChild(document.createElementNS(MML, 'mi')));
+    addMutated('annotation comment', x2, host => host.querySelector('annotation')!.appendChild(document.createComment('x')));
+    addMutated('mathml class attr', x2, host => host.querySelector('mi')!.setAttribute('class', 'x'));
+    addMutated('mathml id attr', x2, host => host.querySelector('mrow')!.setAttribute('id', 'x'));
+    addMutated('mathml href attr', x2, host => host.querySelector('mi')!.setAttribute('href', 'https://example.invalid'));
+    addMutated('mathml role attr', x2, host => host.querySelector('mi')!.setAttribute('role', 'img'));
+    addMutated('mathml tabindex attr', x2, host => host.querySelector('mi')!.setAttribute('tabindex', '0'));
+    addMutated('mathml event attr', x2, host => host.querySelector('mi')!.setAttribute('onclick', 'void 0'));
+    addMutated('mathml unlisted attr', x2, host => host.querySelector('mi')!.setAttribute('focusable', 'false'));
+    addMutated('linebreak on mi', x2, host => host.querySelector('mi')!.setAttribute('linebreak', 'newline'));
+    addMutated('linebreak wrong value', aBackslash, host => host.querySelector('mspace')!.setAttribute('linebreak', 'other'));
+    addMutated('largeop on mi', x2, host => host.querySelector('mi')!.setAttribute('largeop', 'false'));
+    addMutated('largeop wrong value', smallint, host => host.querySelector('mo')!.setAttribute('largeop', 'true'));
+    addMutated('display inline', x2, host => host.querySelector('math')!.setAttribute('display', 'inline'));
+    addMutated('display on mrow', x2, host => host.querySelector('mrow')!.setAttribute('display', 'block'));
+    addMutated('xmlns wrong', x2, host => host.querySelector('math')!.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml'));
+    addMutated('xmlns on mrow', x2, host => host.querySelector('mrow')!.setAttribute('xmlns', MML));
+    addMutated('missing xmlns', x2, host => host.querySelector('math')!.removeAttribute('xmlns'));
+    addMutated('nested math', x2, host => host.querySelector('mi')!.replaceWith(document.createElementNS(MML, 'math')));
+    addMutated('encoding on mi', x2, host => host.querySelector('mi')!.setAttribute('encoding', 'application/x-tex'));
+    addMutated('mstyle second declaration', pmb, host => host.querySelector('mstyle')!.setAttribute('style', 'text-shadow: 0.02em 0.01em 0.04px; color: red;'));
+    addMutated('mstyle url declaration', pmb, host => host.querySelector('mstyle')!.setAttribute('style', 'background: url(x);'));
+    addMutated('mstyle unlisted property', pmb, host => host.querySelector('mstyle')!.setAttribute('style', 'color: red;'));
+    addMutated('mstyle style wrong element', pmb, host => { const style = host.querySelector('mstyle')!.getAttribute('style')!; host.querySelector('mstyle')!.removeAttribute('style'); host.querySelector('mrow')!.setAttribute('style', style); });
+    addMutated('mpadded invalid length', fcolorbox, host => host.querySelector('mpadded')!.setAttribute('style', 'border: 1px solid red;'));
+    addMutated('mpadded invalid color', fcolorbox, host => host.querySelector('mpadded')!.setAttribute('style', 'border: 0.04em solid rgb(1,2,3);'));
+    addMutated('mpadded second declaration', fcolorbox, host => host.querySelector('mpadded')!.setAttribute('style', 'border: 0.04em solid red; color: red;'));
+    addMutated('style on mi', x2, host => host.querySelector('mi')!.setAttribute('style', 'color: red;'));
+    addMutated('style on math', x2, host => host.querySelector('math')!.setAttribute('style', 'color: red;'));
+    addMutated('mathml foreign child', x2, host => { const div = document.createElement('div'); div.textContent = 'x'; host.querySelector('mi')!.replaceWith(div); });
+    addMutated('mathml mglyph', x2, host => { const glyph = document.createElementNS(MML, 'mglyph'); glyph.setAttribute('src', 'x'); host.querySelector('mi')!.replaceWith(glyph); });
+    addMutated('mathml comment', x2, host => host.querySelector('mrow')!.appendChild(document.createComment('x')));
+    const htmlSpan = (host: HTMLElement) => host.querySelector('.katex-html .katex-base')!;
+    for (const [name, attr, value] of [
+      ['span role', 'role', 'img'], ['span tabindex', 'tabindex', '0'], ['span href', 'href', 'x'], ['span xlink href', 'xlink:href', 'x'],
+      ['span event', 'onclick', 'void 0'], ['span aria-hidden', 'aria-hidden', 'true'], ['span id', 'id', 'x'],
+    ] as [string, string, string][]) {
+      addMutated(`html ${name}`, x2, host => htmlSpan(host).setAttribute(attr, value));
+    }
+    addMutated('html reserved class katex', x2, host => htmlSpan(host).setAttribute('class', 'katex'));
+    addMutated('html reserved class katex-error', x2, host => htmlSpan(host).setAttribute('class', 'katex-error'));
+    addMutated('html reserved class katex-display', x2, host => htmlSpan(host).setAttribute('class', 'katex-display'));
+    for (const [name, style] of [
+      ['html style unlisted', 'height: 1em; display: none;'], ['html style url', 'height: 1em; background-color: url(x);'],
+      ['html style five tokens', 'height: 1em 2em 3em 4em 5em;'], ['html style bad unit', 'height: 1rem;'],
+      ['html style absolute', 'position: absolute;'], ['html style dashed', 'border-style: dashed;'],
+      ['html style two colors', 'color: red blue;'], ['html style empty declaration', 'height: 1em;;'],
+      ['html style leading semicolon', ';height: 1em;'], ['html style opacity', 'opacity: 0;'],
+      ['html style border shorthand', 'border: 0.04em solid red;'], ['html style text-shadow tokens', 'text-shadow: 0.02em 0.01em;'],
+    ] as [string, string][]) {
+      addMutated(name, x2, host => host.querySelector('.katex-html .katex-strut')!.setAttribute('style', style));
+    }
+    for (const tag of ['img', 'a', 'button', 'input', 'select', 'textarea', 'iframe', 'object', 'embed', 'canvas', 'video', 'audio', 'foreignObject', 'script', 'style', 'use', 'title']) {
+      addMutated(`html child ${tag}`, x2, host => {
+        const child = document.createElement(tag);
+        if (tag === 'a') child.setAttribute('href', 'https://example.invalid');
+        htmlSpan(host).appendChild(child);
+      });
+    }
+    addMutated('html comment child', x2, host => htmlSpan(host).appendChild(document.createComment('x')));
+    addMutated('html nonempty text in svg', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createTextNode('x')));
+    addMutated('svg nested svg', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createElementNS(SVG, 'svg')));
+    addMutated('svg use child', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createElementNS(SVG, 'use')));
+    addMutated('svg circle child', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createElementNS(SVG, 'circle')));
+    addMutated('svg foreignObject child', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createElementNS(SVG, 'foreignObject')));
+    addMutated('svg comment child', sqrt, host => host.querySelector('.katex-html svg')!.appendChild(document.createComment('x')));
+    addMutated('svg path child', sqrt, host => host.querySelector('.katex-html svg path')!.appendChild(document.createElementNS(SVG, 'line')));
+    addMutated('svg aria-hidden', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('aria-hidden', 'true'));
+    addMutated('svg role', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('role', 'img'));
+    addMutated('svg tabindex', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('tabindex', '0'));
+    addMutated('svg href', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('href', 'x'));
+    addMutated('svg event', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('onclick', 'void 0'));
+    addMutated('svg unlisted attr', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('focusable', 'false'));
+    addMutated('svg invalid style', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('style', 'opacity: 0;'));
+    addMutated('svg invalid style url', sqrt, host => host.querySelector('.katex-html svg')!.setAttribute('style', 'height: 1em; background-color: url(x);'));
+    addMutated('svg shape invalid style', sqrt, host => host.querySelector('.katex-html svg path')!.setAttribute('style', 'position: absolute;'));
+    addMutated('svg shape unlisted attr', sqrt, host => host.querySelector('.katex-html svg path')!.setAttribute('focusable', 'false'));
+    addMutated('svg shape aria-hidden', sqrt, host => host.querySelector('.katex-html svg path')!.setAttribute('aria-hidden', 'true'));
+    const results: Record<string, string | null> = {};
+    for (const [name, html] of cases) {
+      row.innerHTML = html; all(row); const assistant = read()?.quote ?? null;
+      md.innerHTML = html; all(md); const markdown = read()?.quote ?? null;
+      results[name] = assistant ?? markdown;
+      if (assistant !== null || markdown !== null) results[name] = `assistant=${assistant} markdown=${markdown}`;
+    }
+    for (const [name, root] of [['assistant', row], ['markdown', md]] as [string, HTMLElement][]) {
+      root.innerHTML = wrap(x2);
+      root.querySelector('.katex-html .katex-base')!.appendChild(document.createElement('form'));
+      all(root); results[`html child form ${name}`] = read()?.quote ?? null;
+      root.innerHTML = wrap(frac);
+      const zero = root.querySelector('.katex-html .vlist-s')!.firstChild!;
+      select(zero, 0, zero, zero.textContent!.length);
+      results[`u+200b only ${name}`] = read()?.quote ?? null;
+    }
+    return results;
+  });
+  const names = Object.keys(result);
+  assert.ok(names.length > 100);
+  assert.deepEqual(names.map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('Assistant file chips: both shipped shapes, recursive labels, icon variants, contexts and endpoints quote the visible label', async t => {
+  const result = await inDOMArg(t, { katex: katexPost, x3: iconX3, ga: iconGA }, ({ katex, x3, ga }) => {
+    const { $, select, read } = probe;
+    const style = document.createElement('style');
+    style.textContent = '.katex svg{width:14px;height:14px}';
+    document.head.append(style);
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const sqrt = fixture('\\sqrt');
+    const svgG = '<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="currentColor"><path d="M1 1H4"></path><circle cx="8" cy="8" r="2"></circle><rect x="1" y="2" width="3" height="4"></rect></g></svg>';
+    const codeButton = (label: string, inner = label, attrs = '', before = '') =>
+      `<code><button type="button" class="_fileMention_1ypvv_85" title="src/app.ts" aria-label="src/app.ts"${attrs}>${before}${x3}${inner}</button></code>`;
+    const linkButton = (label: string, inner = label, attrs = '', before = '', cls = '_fileMention_1ypvv_85 _fileLink_1ypvv_59') =>
+      `<button type="button" class="${cls}" title="docs/guide.md"${attrs}>${before}${x3}${inner}</button>`;
+    const results: Record<string, { quote: string; source: unknown } | null> = {};
+    const check = (name: string, html: string, pick: (root: HTMLElement) => void) => {
+      row.innerHTML = html; pick(row);
+      const candidate = read();
+      results[name] = candidate ? { quote: candidate.quote, source: candidate.source } : null;
+    };
+    check('code before after', `<p>Lead ${codeButton('src/app.ts')} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    check('code whole code element', `<p>${codeButton('src/app.ts')}</p>`, root => {
+      const code = root.querySelector('code')!; select(code, 0, code, 1);
+    });
+    check('code label only', `<p>${codeButton('src/app.ts')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 1, button, 2);
+    });
+    check('code partial label', `<p>${codeButton('src/app.ts')}</p>`, root => {
+      const text = root.querySelector('button')!.lastChild!; select(text, 0, text, 3);
+    });
+    check('code reverse', `<p>Lead ${codeButton('src/app.ts')} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.lastChild!, p.lastChild!.textContent!.length, p.firstChild!, 0);
+    });
+    check('code title not label', `<p><code><button type="button" class="_fileMention_1ypvv_85" title="title text" aria-label="aria text"><!--note-->${x3}label text</button></code></p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('link before after', `<p>Lead ${linkButton('Guide')} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    check('link whole', `<p>${linkButton('Guide')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('link partial', `<p>${linkButton('Guide')}</p>`, root => {
+      const text = root.querySelector('button')!.lastChild!; select(text, 1, text, 4);
+    });
+    check('link reverse', `<p>Lead ${linkButton('Guide')} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.lastChild!, p.lastChild!.textContent!.length, p.firstChild!, 0);
+    });
+    check('link class order', `<p>${linkButton('Guide', 'Guide', '', '', '_fileLink_1ypvv_59 _fileMention_1ypvv_85')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('link nested grammar', `<p>${linkButton('Bold inner old snippet', '<strong>Bold <em>inner</em></strong> <del>old</del> <code>snippet</code>')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('link br label', `<p>${linkButton('one', 'one<br>two')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+      results['link br label native'] = { quote: getSelection()!.toString(), source: {} };
+    });
+    check('link inline math label', `<p>${linkButton('Root x', `Root ${sqrt}`)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('code shape icon g and comment', `<p><code><button type="button" class="_fileMention_1ypvv_85" title="src/app.ts" aria-label="src/app.ts"><!--note-->${svgG}label</button></code></p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    check('code shape GA icon', `<p><code><button type="button" class="_fileMention_1ypvv_85" title="src/app.ts" aria-label="src/app.ts">${ga}label</button></code></p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+    });
+    row.innerHTML = `<ul><li>${linkButton('List')}</li></ul><table><tbody><tr><td>${linkButton('Table')}</td></tr></tbody></table><blockquote><p>${linkButton('Quote')}</p></blockquote><h4>${linkButton('Heading')}</h4>`;
+    const contextButtons = [...row.querySelectorAll('ul button, table button, blockquote button, h4 button')];
+    results['contexts'] = contextButtons.length === 4
+      ? { quote: contextButtons.map(button => { select(button, 0, button, button.childNodes.length); return read()?.quote ?? 'null'; }).join('|'), source: {} }
+      : null;
+    return results;
+  });
+  const source = { messageId: 'm1', seq: 2.125 };
+  const at = (quote: string) => ({ quote, source });
+  assert.deepEqual(result, {
+    'code before after': at('Lead src/app.ts tail'), 'code whole code element': at('src/app.ts'),
+    'code label only': at('src/app.ts'), 'code partial label': at('src'), 'code reverse': at('Lead src/app.ts tail'),
+    'code title not label': at('label text'), 'link before after': at('Lead Guide tail'), 'link whole': at('Guide'),
+    'link partial': at('uid'), 'link reverse': at('Lead Guide tail'), 'link class order': at('Guide'),
+    'link nested grammar': at('Bold inner old snippet'), 'link br label': at('one\ntwo'),
+    'link br label native': { quote: 'one\ntwo', source: {} },
+    'link inline math label': at('Root x'), 'code shape icon g and comment': at('label'), 'code shape GA icon': at('label'),
+    contexts: { quote: 'List|Table|Quote|Heading', source: {} },
+  });
+});
+
+test('Assistant file chips fail closed for ordinary controls, images, forms, previews and every malformed chip shape', async t => {
+  const result = await inDOMArg(t, { katex: katexPost, x3: iconX3 }, ({ katex, x3 }) => {
+    const { $, select, read, all, address } = probe;
+    const style = document.createElement('style');
+    style.textContent = '.katex svg{width:14px;height:14px}';
+    document.head.append(style);
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/negative.md');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const display = fixture('x^2 | display=true'), sqrt = fixture('\\sqrt');
+    const MML = 'http://www.w3.org/1998/Math/MathML';
+    const wrap = (inner: string) => `<p>Before ${inner} after</p>`;
+    const validA = `<code><button type="button" class="_fileMention_1ypvv_85" title="t" aria-label="l">${x3}label</button></code>`;
+    const validB = `<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${x3}label</button>`;
+    const mutate = (base: string, fn: (host: HTMLElement) => void) => {
+      const host = document.createElement('div'); host.innerHTML = base; fn(host); return host.innerHTML;
+    };
+    const cases: [string, string][] = [];
+    const add = (name: string, html: string) => cases.push([name, html]);
+    const addMutated = (name: string, base: string, fn: (host: HTMLElement) => void) => add(name, wrap(mutate(base, fn)));
+    add('ordinary button', wrap('<button type="button">Plain</button>'));
+    add('toolbar copy', wrap('<div data-code-block-banner><button type="button">Copy</button></div><pre><code>code</code></pre>'));
+    add('code toolbar copy', wrap('<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t" data-code-block-banner>Copy</button>'));
+    add('image button', wrap('<button type="button"><img alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></button>'));
+    add('image chip', wrap(`<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t"><img alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">label</button>`));
+    add('image only link', wrap('<a href="https://example.invalid/img"><img alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></a>'));
+    add('reference chip', wrap('<button type="button" data-ref-chip="file">src/app.ts</button>'));
+    add('form controls', wrap('<form><input value="x"><select><option>x</option></select><textarea>x</textarea><button type="button">Submit</button></form>'));
+    add('concealed node', wrap('<span aria-hidden="true">hidden</span>'));
+    add('other svg', wrap('<svg width="14" height="14" viewBox="0 0 16 16"><path d="M0 0H4"></path></svg>'));
+    add('valid chip mixed with button', wrap(`${validB} <button type="button">Copy</button>`));
+    add('valid chip mixed with aria hidden', wrap(`${validB} <span aria-hidden="true">hidden</span>`));
+    add('valid chip mixed with img', wrap(`${validB} <img alt="x" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">`));
+    add('hidden wrapper', wrap(`<span hidden>${validB}</span>`));
+    add('form ancestor', wrap(`<form>${validB}</form>`));
+    add('anchor ancestor', wrap(`<a href="https://example.invalid">${validB}</a>`));
+    addMutated('code wrapper attrs', validA, host => host.querySelector('code')!.setAttribute('data-x', '1'));
+    addMutated('code wrapper extra text', validA, host => host.querySelector('code')!.appendChild(document.createTextNode(' ')));
+    addMutated('code wrapper extra element', validA, host => host.querySelector('code')!.appendChild(document.createElement('span')));
+    addMutated('code wrapper extra comment', validA, host => host.querySelector('code')!.appendChild(document.createComment('x')));
+    addMutated('code button missing aria-label', validA, host => host.querySelector('button')!.removeAttribute('aria-label'));
+    addMutated('code button empty aria-label', validA, host => host.querySelector('button')!.setAttribute('aria-label', ''));
+    addMutated('code button missing title', validA, host => host.querySelector('button')!.removeAttribute('title'));
+    addMutated('code button empty title', validA, host => host.querySelector('button')!.setAttribute('title', ''));
+    addMutated('code button wrong type', validA, host => host.querySelector('button')!.setAttribute('type', 'submit'));
+    addMutated('code button missing type', validA, host => host.querySelector('button')!.removeAttribute('type'));
+    addMutated('code button extra attr', validA, host => host.querySelector('button')!.setAttribute('style', 'color:red'));
+    addMutated('code button extra role', validA, host => host.querySelector('button')!.setAttribute('role', 'button'));
+    addMutated('code button extra onclick', validA, host => host.querySelector('button')!.setAttribute('onclick', 'void 0'));
+    addMutated('code button data-ref-chip', validA, host => host.querySelector('button')!.setAttribute('data-ref-chip', 'file'));
+    addMutated('code class wrong token', validA, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_84'));
+    addMutated('code class extra token', validA, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_85 extra'));
+    addMutated('code class missing', validA, host => host.querySelector('button')!.removeAttribute('class'));
+    addMutated('code icon missing', validA, host => host.querySelector('button')!.removeChild(host.querySelector('button svg')!));
+    addMutated('code icon wrapped', validA, host => { const button = host.querySelector('button')!, span = document.createElement('span'); span.appendChild(host.querySelector('button svg')!); button.insertBefore(span, button.firstChild); });
+    addMutated('code icon wrong class', validA, host => host.querySelector('button svg')!.setAttribute('class', '_linkIcon_1ypvv_95'));
+    addMutated('code icon missing aria-hidden', validA, host => host.querySelector('button svg')!.removeAttribute('aria-hidden'));
+    addMutated('code icon aria-hidden false', validA, host => host.querySelector('button svg')!.setAttribute('aria-hidden', 'false'));
+    addMutated('code icon extra role', validA, host => host.querySelector('button svg')!.setAttribute('role', 'img'));
+    addMutated('code icon extra tabindex', validA, host => host.querySelector('button svg')!.setAttribute('tabindex', '0'));
+    addMutated('code icon extra style', validA, host => host.querySelector('button svg')!.setAttribute('style', 'color:red'));
+    addMutated('code icon extra event', validA, host => host.querySelector('button svg')!.setAttribute('onclick', 'void 0'));
+    addMutated('code icon extra attr', validA, host => host.querySelector('button svg')!.setAttribute('focusable', 'false'));
+    addMutated('code icon use child', validA, host => host.querySelector('button svg')!.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'use')));
+    addMutated('code icon title child', validA, host => host.querySelector('button svg')!.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'title')));
+    addMutated('code icon style child', validA, host => host.querySelector('button svg')!.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'style')));
+    addMutated('code icon text child', validA, host => host.querySelector('button svg')!.appendChild(document.createTextNode('x')));
+    addMutated('code icon nested svg', validA, host => host.querySelector('button svg')!.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg')));
+    addMutated('code icon non-leading text', validA, host => host.querySelector('button')!.insertBefore(document.createTextNode('x'), host.querySelector('button svg')!));
+    addMutated('code label element', validA, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const strong = document.createElement('strong'); strong.textContent = 'label'; button.appendChild(strong); });
+    addMutated('code icon only', validA, host => host.querySelector('button')!.removeChild(host.querySelector('button')!.lastChild!));
+    addMutated('link missing class token', validB, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_85'));
+    addMutated('link wrong class token', validB, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_85 _fileLink_1ypvv_60'));
+    addMutated('link extra class token', validB, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_85 _fileLink_1ypvv_59 extra'));
+    addMutated('link duplicate class token', validB, host => host.querySelector('button')!.setAttribute('class', '_fileMention_1ypvv_85 _fileMention_1ypvv_85'));
+    addMutated('link class prefix', validB, host => host.querySelector('button')!.setAttribute('class', 'x_fileMention_1ypvv_85 _fileLink_1ypvv_59'));
+    addMutated('link missing title', validB, host => host.querySelector('button')!.removeAttribute('title'));
+    addMutated('link empty title', validB, host => host.querySelector('button')!.setAttribute('title', ''));
+    addMutated('link extra aria-label', validB, host => host.querySelector('button')!.setAttribute('aria-label', 'label'));
+    addMutated('link extra button attr', validB, host => host.querySelector('button')!.setAttribute('id', 'x'));
+    addMutated('link data-ref-chip', validB, host => host.querySelector('button')!.setAttribute('data-ref-chip', 'file'));
+    addMutated('link inside code', validB, host => { const button = host.querySelector('button')!; const code = document.createElement('code'); button.replaceWith(code); code.appendChild(button); });
+    addMutated('link label span child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const span = document.createElement('span'); span.textContent = 'label'; button.appendChild(span); });
+    addMutated('link label u child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const u = document.createElement('u'); u.textContent = 'label'; button.appendChild(u); });
+    addMutated('link label img child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const img = document.createElement('img'); img.alt = 'x'; button.appendChild(img); });
+    addMutated('link label a child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const a = document.createElement('a'); a.href = 'https://example.invalid'; a.textContent = 'label'; button.appendChild(a); });
+    addMutated('link label nested button', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const inner = document.createElement('button'); inner.type = 'button'; inner.textContent = 'label'; button.appendChild(inner); });
+    addMutated('link label form control', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const input = document.createElement('input'); button.appendChild(input); });
+    addMutated('link label svg child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); button.appendChild(svg); });
+    addMutated('link label strong attr', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const strong = document.createElement('strong'); strong.className = 'x'; strong.textContent = 'label'; button.appendChild(strong); });
+    addMutated('link label strong nested a', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const strong = document.createElement('strong'), a = document.createElement('a'); a.href = 'https://example.invalid'; a.textContent = 'label'; strong.appendChild(a); button.appendChild(strong); });
+    addMutated('link label code attr', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const code = document.createElement('code'); code.className = 'x'; code.textContent = 'label'; button.appendChild(code); });
+    addMutated('link label code element child', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const code = document.createElement('code'), strong = document.createElement('strong'); strong.textContent = 'label'; code.appendChild(strong); button.appendChild(code); });
+    addMutated('link label br attr', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const br = document.createElement('br'); br.className = 'x'; button.append('label', br); });
+    addMutated('link label del attr', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); const del = document.createElement('del'); del.className = 'x'; del.textContent = 'label'; button.appendChild(del); });
+    addMutated('link label comment', validB, host => host.querySelector('button')!.appendChild(document.createComment('x')));
+    addMutated('link label katex display', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); button.insertAdjacentHTML('beforeend', `label${display}`); });
+    addMutated('link label malformed katex', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); button.insertAdjacentHTML('beforeend', `label${sqrt.replace('</span><span class="katex-html"', ' <!--x--><span class="katex-html"')}`); });
+    addMutated('link label strong malformed katex', validB, host => { const button = host.querySelector('button')!; button.removeChild(button.lastChild!); button.insertAdjacentHTML('beforeend', `label<strong>${sqrt.replace('class="katex"', 'class="katex extra"')}</strong>`); });
+    addMutated('link icon only', validB, host => host.querySelector('button')!.removeChild(host.querySelector('button')!.lastChild!));
+    const results: Record<string, string | null> = {};
+    const test = (name: string, root: HTMLElement, html: string) => {
+      root.innerHTML = html; all(root); results[name] = read()?.quote ?? null;
+    };
+    for (const [name, html] of cases) {
+      test(`assistant ${name}`, row, html);
+      test(`markdown ${name}`, md, html);
+    }
+    for (const [name, html] of [
+      ['preview synthetic code chip', `<p>${validA}</p>`], ['preview synthetic link chip', `<p>${validB}</p>`],
+    ]) test(name, md, html);
+    row.dataset.chatFlowKind = 'tool-call';
+    test('tool-call surface chip', row, wrap(validB));
+    row.dataset.chatFlowKind = 'assistant-step';
+    const userRow = document.createElement('div');
+    userRow.setAttribute('data-chat-flow-kind', 'user-step'); userRow.setAttribute('data-chat-node-key', 'done');
+    userRow.innerHTML = wrap(validB);
+    $('[data-conversation-session=A]').appendChild(userRow);
+    test('user-row surface chip', userRow, wrap(validB));
+    userRow.remove();
+    const main = $('main');
+    main.insertAdjacentHTML('beforeend', `<div id="unowned-chip">${wrap(validB)}</div>`);
+    test('unowned surface chip', $('#unowned-chip'), wrap(validB));
+    $('#unowned-chip').remove();
+    // Live-DOM-only shapes that the HTML parser would restructure.
+    row.innerHTML = wrap(validB);
+    row.querySelector('button')!.appendChild(document.createElement('button'));
+    all(row); results['assistant live nested button'] = read()?.quote ?? null;
+    row.innerHTML = wrap(validA);
+    row.querySelector('button')!.appendChild(document.createTextNode('x'));
+    all(row); results['assistant live code label extra text node'] = read()?.quote ?? null;
+    row.innerHTML = wrap(validB);
+    {
+      const chip = row.querySelector('button')!;
+      chip.removeChild(chip.lastChild!);
+      const br = document.createElement('br'); br.appendChild(document.createTextNode('x'));
+      chip.append('label', br);
+      all(row); results['assistant live link br child'] = read()?.quote ?? null;
+    }
+    row.innerHTML = wrap(validB);
+    row.querySelector('.katex')?.remove();
+    const button = row.querySelector('button')!;
+    const innerButton = document.createElement('button'); innerButton.type = 'button'; button.appendChild(innerButton);
+    const innerForm = document.createElement('form'); button.appendChild(innerForm);
+    const innerAnchor = document.createElement('a'); innerAnchor.href = 'https://example.invalid'; button.appendChild(innerAnchor);
+    all(row); results['assistant live nested controls'] = read()?.quote ?? null;
+    md.innerHTML = wrap(validB);
+    md.querySelector('button')!.appendChild(document.createElement('button'));
+    all(md); results['markdown live nested button'] = read()?.quote ?? null;
+    row.innerHTML = wrap(validA);
+    const iconOnly = row.querySelector('button')!;
+    select(iconOnly, 0, iconOnly, 1); results['assistant icon-only selection'] = read()?.quote ?? null;
+    row.innerHTML = wrap(validA);
+    const labelText = row.querySelector('button')!.lastChild!;
+    const collapsed = getSelection()!; collapsed.setBaseAndExtent(labelText, 0, labelText, 0);
+    results['assistant collapsed selection'] = read()?.quote ?? null;
+    results['assistant empty selection'] = (() => { getSelection()!.removeAllRanges(); return read()?.quote ?? null; })();
+    return results;
+  });
+  const names = Object.keys(result);
+  assert.ok(names.length > 150);
+  assert.deepEqual(names.map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('Math and chip tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI, user rows or unowned surfaces', async t => {
+  const result = await inDOMArg(t, { katex: katexPost, x3: iconX3 }, ({ katex, x3 }) => {
+    const { $, select, read, all, rendered, address } = probe;
+    const renderer = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+    const quote = () => read()?.quote ?? null;
+    const record = () => {
+      const candidate = read();
+      return candidate ? { quote: candidate.quote, location: 'origin' in candidate.source ? candidate.source.location ?? null : null } : null;
+    };
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false');
+    const chip = `<code><button type="button" class="_fileMention_1ypvv_85" title="src/app.ts" aria-label="src/app.ts">${x3}src/app.ts</button></code>`;
+    const md = $('#A-md [data-document-markdown]'), owner = $('#A-md [data-document-preview]');
+    const float = $('#A-float [data-document-markdown]');
+    address('A-md', 'docs/scope.md'); address('A-float', 'docs/float.md');
+    md.innerHTML = `<p>See ${x2}</p>`; all(md); const markdown = record();
+    float.innerHTML = `<p>See ${x2}</p>`; all(float); const floating = record();
+    md.innerHTML = `<div data-inline-comments-ui><p>See ${x2}</p></div>`; all(md.querySelector('p')!); const pluginUiMath = quote();
+    md.innerHTML = `<div data-inline-comments-ui><p>${chip}</p></div>`; all(md.querySelector('p')!); const pluginUiChip = quote();
+    owner.dataset.documentPreview = renderer + 'html';
+    md.innerHTML = `<p>See ${x2}</p>`; all(md); const renderedHtmlMath = quote();
+    md.innerHTML = `<p>${chip}</p>`; all(md); const renderedHtmlChip = quote();
+    owner.dataset.documentPreview = renderer + 'markdown';
+    const plain = $('#plain [data-textpreview-plain]');
+    plain.innerHTML = `<pre data-textpreview-page="1"><div data-textpreview-line="1">See ${x2}\n</div></pre>`;
+    address('plain', 'data/scope.txt');
+    const plainLine = plain.querySelector('[data-textpreview-line]')!;
+    select(plainLine, 0, plainLine, plainLine.childNodes.length); const plainMath = quote();
+    plain.innerHTML = `<pre data-textpreview-page="1"><div data-textpreview-line="1">${chip}\n</div></pre>`;
+    const plainChipLine = plain.querySelector('[data-textpreview-line]')!;
+    all(plainChipLine); const plainChip = quote();
+    const code = $('#code code');
+    code.innerHTML = `<span class="line">See ${x2}</span>\n`;
+    address('code', 'src/scope.ts');
+    const codeLine = code.querySelector('.line')!;
+    select(codeLine, 0, codeLine, codeLine.childNodes.length); const codeMath = quote();
+    code.innerHTML = `<span class="line">${chip}</span>\n`;
+    all(code.querySelector('.line')!); const codeChip = quote();
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    row.innerHTML = `<p>See ${x2}</p>`;
+    row.dataset.chatFlowKind = 'tool-call'; all(row); const toolCallMath = quote();
+    row.innerHTML = `<p>${chip}</p>`; all(row); const toolCallChip = quote();
+    row.dataset.chatFlowKind = 'assistant-step';
+    const userRow = document.createElement('div');
+    userRow.setAttribute('data-chat-flow-kind', 'user-step'); userRow.setAttribute('data-chat-node-key', 'done');
+    userRow.innerHTML = `<p>See ${x2}</p>`;
+    $('[data-conversation-session=A]').appendChild(userRow);
+    all(userRow); const userMessageMath = quote();
+    userRow.innerHTML = `<p>${chip}</p>`;
+    all(userRow); const userMessageChip = quote();
+    userRow.remove();
+    const main = $('main');
+    main.insertAdjacentHTML('beforeend', `<div id="scope-unowned"><p>See ${x2}</p><p>${chip}</p></div>`);
+    const unowned = $('#scope-unowned');
+    all(unowned.firstElementChild!); const unownedMath = quote();
+    all(unowned.lastElementChild!); const unownedChip = quote();
+    unowned.remove();
+    const page = `<span role="presentation">See ${x2}</span>`;
+    const pdf = rendered('pdf', [page]);
+    const pdfMath = pdf.root.querySelector('.katex')!;
+    select(pdfMath, 0, pdfMath, 2); const pdfSurface = quote();
+    const pdfChipPage = rendered('pdf', [`<span role="presentation">${chip}</span>`]);
+    const pdfChip = pdfChipPage.root.querySelector('button')!;
+    select(pdfChip, 0, pdfChip, pdfChip.childNodes.length); const pdfChipSurface = quote();
+    const office = rendered('office', [page], 'A-float');
+    const officeMath = office.root.querySelector('.katex')!;
+    select(officeMath, 0, officeMath, 2); const officeSurface = quote();
+    const officeChipPage = rendered('office', [`<span role="presentation">${chip}</span>`], 'A-float');
+    const officeChip = officeChipPage.root.querySelector('button')!;
+    select(officeChip, 0, officeChip, officeChip.childNodes.length); const officeChipSurface = quote();
+    return { markdown, floating, pluginUiMath, pluginUiChip, renderedHtmlMath, renderedHtmlChip, plainMath, plainChip,
+      codeMath, codeChip, toolCallMath, toolCallChip, userMessageMath, userMessageChip, unownedMath, unownedChip,
+      pdfSurface, pdfChipSurface, officeSurface, officeChipSurface };
+  });
+  assert.deepEqual(result, {
+    markdown: { quote: 'See x2', location: { renderer: 'markdown', file: { kind: 'filename', value: 'scope.md' } } },
+    floating: { quote: 'See x2', location: { renderer: 'markdown', file: { kind: 'filename', value: 'float.md' } } },
+    pluginUiMath: null, pluginUiChip: null, renderedHtmlMath: null, renderedHtmlChip: null, plainMath: null, plainChip: null,
+    codeMath: null, codeChip: null, toolCallMath: null, toolCallChip: null, userMessageMath: null, userMessageChip: null,
+    unownedMath: null, unownedChip: null, pdfSurface: null, pdfChipSurface: null, officeSurface: null, officeChipSurface: null,
+  });
+});
+
+test('SD-019 geometry: chip and math selections use the clipped text-slice anchor, non-affected selections keep visibleAnchor', async t => {
+  const result = await inDOMArg(t, { katex: katexPost, x3: iconX3 }, ({ katex, x3 }) => {
+    const { $, select, read, all, address } = probe;
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), frac = fixture('\\frac');
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/geometry.md');
+    const doc = document;
+    const unionOf = (range: Range, root: Element, math: boolean) => {
+      const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+      });
+      let union: { left: number; top: number; right: number; bottom: number } | undefined, brSince = 0;
+      const add = (text: Text, from: number, to: number) => {
+        const slice = doc.createRange(); slice.setStart(text, from); slice.setEnd(text, to);
+        for (const rect of slice.getClientRects()) {
+          union = union
+            ? { left: Math.min(union.left, rect.left), top: Math.min(union.top, rect.top), right: Math.max(union.right, rect.right), bottom: Math.max(union.bottom, rect.bottom) }
+            : { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+        }
+      };
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const el = node as Element;
+          if (math && el.namespaceURI === 'http://www.w3.org/1999/xhtml' && el.localName === 'br' && range.intersectsNode(el)) brSince++;
+          continue;
+        }
+        const text = node as Text;
+        if (text.parentElement?.closest('svg')) continue;
+        let from = text === range.startContainer ? range.startOffset : 0;
+        const to = text === range.endContainer ? range.endOffset : text.length;
+        if (from >= to) continue;
+        if (math) {
+          if (text.parentElement?.closest('.katex-mathml')) continue;
+          const parent = text.parentElement;
+          if (text.data === '\n' && parent && (parent.localName === 'blockquote' || parent.localName === 'li' || parent.matches('div._markdown_1ypvv_5'))) continue;
+          if (brSince > 0 && text.data.startsWith('\n', from)) from++;
+          if (from >= to) continue;
+          if (text.parentElement?.closest('.katex-html')) {
+            let run = from, kept = false;
+            for (let i = from; i < to; i++) {
+              if (text.data.charCodeAt(i) !== 0x200b) continue;
+              if (i > run) { add(text, run, i); kept = true; }
+              run = i + 1;
+            }
+            if (to > run) { add(text, run, to); kept = true; }
+            if (kept) brSince = 0;
+          } else { add(text, from, to); brSince = 0; }
+        } else add(text, from, to);
+      }
+      return union;
+    };
+    const record = () => {
+      return read();
+    };
+    const plainNonAffected = (() => {
+      row.innerHTML = `<p id="plain">Plain words</p><p><button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${x3}Chip</button></p><p>${x2}</p>`;
+      const text = $('#plain').firstChild!;
+      select(text, 0, text, 11);
+      const candidate = record(), range = getSelection()!.getRangeAt(0).getBoundingClientRect();
+      return candidate ? { quote: candidate.quote, anchor: candidate.anchor, range: { left: range.left, top: range.top, right: range.right, bottom: range.bottom } } : null;
+    })();
+    const markdownNonAffected = (() => {
+      md.innerHTML = `<p id="plain-md">Plain words</p><p>${x2}</p>`;
+      const text = $('#plain-md').firstChild!;
+      select(text, 0, text, 11);
+      const candidate = record(), range = getSelection()!.getRangeAt(0).getBoundingClientRect();
+      return candidate ? { quote: candidate.quote, anchor: candidate.anchor, range: { left: range.left, top: range.top, right: range.right, bottom: range.bottom } } : null;
+    })();
+    const bigIcon = x3.replace('width="14" height="14"', 'width="80" height="80"');
+    row.innerHTML = `<p id="chip-row"><span id="chip-lead">Lead </span><button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${bigIcon}Chip</button><span id="chip-tail"> tail</span></p>`;
+    select($('#chip-lead').firstChild!, 0, $('#chip-tail').firstChild!, 5);
+    const chipCandidate = record(), chipRange = getSelection()!.getRangeAt(0);
+    const chipExpected = unionOf(chipRange, row, false);
+    const chipRangeHeight = chipRange.getBoundingClientRect().height;
+    const chipAnchorHeight = chipCandidate ? chipCandidate.anchor.bottom - chipCandidate.anchor.top : 0;
+    md.innerHTML = `<div class="_markdown_1ypvv_5"><p>Lead <br>\n${frac} tail</p>\n<p>Next</p></div>`;
+    all(md);
+    const mathCandidate = record(), mathRange = getSelection()!.getRangeAt(0);
+    const mathExpected = unionOf(mathRange, md, true);
+    row.innerHTML = `<p id="math-row">See ${x2} here</p>`;
+    all(row);
+    const assistantMathCandidate = record(), assistantMathRange = getSelection()!.getRangeAt(0);
+    const assistantMathExpected = unionOf(assistantMathRange, row, true);
+    const offscreenStyle = doc.createElement('style');
+    offscreenStyle.textContent = '#offscreen-chip strong{position:absolute;left:-9999px}';
+    doc.head.append(offscreenStyle);
+    row.innerHTML = `<p><button id="offscreen-chip" type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${x3}<strong>Far</strong></button></p>`;
+    all($('#offscreen-chip'));
+    const offscreenRange = getSelection()!.getRangeAt(0).getBoundingClientRect();
+    const offscreen = record() ?? null;
+    return {
+      plainNonAffected, markdownNonAffected,
+      chip: chipCandidate ? { quote: chipCandidate.quote, anchor: chipCandidate.anchor } : null,
+      chipExpected, chipRangeHeight, chipAnchorHeight,
+      math: mathCandidate ? { quote: mathCandidate.quote, anchor: mathCandidate.anchor } : null, mathExpected,
+      assistantMath: assistantMathCandidate ? { quote: assistantMathCandidate.quote, anchor: assistantMathCandidate.anchor } : null,
+      assistantMathExpected, offscreen, offscreenRangePositive: offscreenRange.width > 0 && offscreenRange.height > 0,
+    };
+  });
+  assert.ok(result);
+  assert.deepEqual(result.plainNonAffected?.anchor, result.plainNonAffected?.range);
+  assert.deepEqual(result.markdownNonAffected?.anchor, result.markdownNonAffected?.range);
+  assert.equal(result.plainNonAffected?.quote, 'Plain words');
+  assert.equal(result.markdownNonAffected?.quote, 'Plain words');
+  assert.equal(result.chip?.quote, 'Lead Chip tail');
+  assert.deepEqual(result.chip?.anchor, result.chipExpected);
+  assert.ok(result.chipRangeHeight > result.chipAnchorHeight, 'the 80px icon must not contribute to the text anchor');
+  assert.equal(result.math?.quote, 'Lead \n21 tail\n\nNext');
+  assert.deepEqual(result.math?.anchor, result.mathExpected);
+  assert.equal(result.assistantMath?.quote, 'See x2 here');
+  assert.deepEqual(result.assistantMath?.anchor, result.assistantMathExpected);
+  assert.equal(result.offscreen, null);
+  assert.equal(result.offscreenRangePositive, true);
+});
+
+test('Reference chips, form elements and whitespace-only chip labels fail closed in assistant and Markdown surfaces', async t => {
+  const result = await inDOMArg(t, { katex: katexPost, x3: iconX3 }, ({ katex, x3 }) => {
+    const { $, select, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/rejected.md');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false');
+    const validChip = `<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${x3}label</button>`;
+    const wrap = (inner: string) => `<p>Lead ${inner} tail</p>`;
+    const results: Record<string, string | null> = {};
+    const record = (name: string, assistant: string | null, markdown: string | null) => {
+      results[name] = assistant ?? markdown;
+      if (assistant !== null || markdown !== null) results[name] = `assistant=${assistant} markdown=${markdown}`;
+    };
+    const check = (name: string, html: string) => {
+      row.innerHTML = html; all(row); const assistant = read()?.quote ?? null;
+      md.innerHTML = html; all(md); const markdown = read()?.quote ?? null;
+      record(name, assistant, markdown);
+    };
+    check('standalone span reference chip', wrap('<span data-ref-chip="file">skillName</span>'));
+    check('standalone skill reference chip', wrap('<span data-ref-chip="skill">skillName</span>'));
+    check('nested strong inside reference chip', wrap('<span data-ref-chip="file"><strong>nested ref</strong></span>'));
+    check('nested em data-ref-chip', wrap('<em data-ref-chip="file">emref</em>'));
+    check('strong wrapping reference chip', wrap('<strong><span data-ref-chip="file">nested</span></strong>'));
+    check('reference chip mixed with valid chip', wrap(`${validChip} <span data-ref-chip="file">skillName</span>`));
+    check('reference chip mixed with math', wrap(`${x2} <span data-ref-chip="file">skillName</span>`));
+    check('standalone form text', '<form>plain form text</form>');
+    check('form with span text', '<form><span>formtext</span></form>');
+    check('valid chip mixed with form', wrap(`${validChip}<form><span>formtext</span></form>`));
+    check('math mixed with form', wrap(`${x2}<form><span>formtext</span></form>`));
+    check('valid chip inside form', `<form>${wrap(validChip)}</form>`);
+    check('math inside form', `<form>${wrap(x2)}</form>`);
+    check('whitespace code chip label', wrap(`<code><button type="button" class="_fileMention_1ypvv_85" title="t" aria-label="l">${x3} </button></code>`));
+    check('whitespace link chip label', wrap(`<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${x3} <strong> </strong></button>`));
+    const targeted: [string, string, (root: HTMLElement) => void][] = [
+      ['selection inside nested strong reference chip', wrap('<span data-ref-chip="file"><strong>nested</strong></span>'), root => {
+        const text = root.querySelector('strong')!.firstChild!; select(text, 0, text, text.textContent!.length);
+      }],
+      ['selection inside reference chip em', wrap('<em data-ref-chip="file">emref</em>'), root => {
+        const text = root.querySelector('em')!.firstChild!; select(text, 0, text, text.textContent!.length);
+      }],
+      ['selection inside form text', '<form><span>formtext</span></form>', root => {
+        const text = root.querySelector('span')!.firstChild!; select(text, 0, text, text.textContent!.length);
+      }],
+    ];
+    for (const [name, html, pick] of targeted) {
+      row.innerHTML = html; pick(row); const assistant = read()?.quote ?? null;
+      md.innerHTML = html; pick(md); const markdown = read()?.quote ?? null;
+      record(name, assistant, markdown);
+    }
+    return results;
+  });
+  assert.ok(Object.keys(result).length >= 18);
+  assert.deepEqual(Object.keys(result).map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});

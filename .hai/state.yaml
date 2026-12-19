@@ -165,6 +165,19 @@ evidence:
     type: proposal
     source_ref: 196ae562-bd58-4e55-b853-0614adc620e4
     summary: "Opened issue #10 for the confirmed scope (both file-path chips and $...$ math in assistant responses and rendered Markdown previews): exact quote and existing attribution, existing exclusions unchanged, same flow to be run."
+  A9:
+    actor: agent
+    type: proposal
+    source_ref: 34b1693f-ec98-4318-9174-f26a40976d88
+    summary: "Asked which quote semantics to use for selections containing rendered math: simplified visible-text quote (recommended; whitespace may differ from native selection copy in rare structural cases), byte-exact native parity, or single-block math only."
+  H21:
+    actor: human
+    type: explicit_selection
+    source_ref: math-quote-parity
+    selections:
+      math-quote-parity: "Simplified visible-text quote (Recommended)"
+    proposal_ref: A9
+
 
 
 human_approved:
@@ -268,6 +281,9 @@ human_approved:
         - id: DEC-013
           statement: "Treat rendered file-path chips (their label and leading icon) and rendered math as part of the commentable passage, using a fail-closed allowlist; keep existing exclusions (images and media, form fields, code-block toolbars, other interactive controls, other surfaces) and preserve all prior behavior without regressions."
           evidence: [A7, H20, A8]
+        - id: DEC-014
+          statement: "For selections that include rendered math, the comment quote is the selected visible text (hidden KaTeX MathML and U+200B omitted) with a small documented separator rule; in rare structural edge cases (empty table rows, consecutive line breaks, empty list edges) the quote whitespace may differ from native selection copy. Selections without rendered math keep the exact native quote and existing behavior."
+          evidence: [H19, H20, H21]
       instructions:
         - id: INS-010
           statement: "Run the same INT-004 flow for this intent: independent spec review, independent build review, live verification authorized in the real DSH app, looping unit, integration, behavioral and live tests until green with no regressions."
@@ -301,9 +317,9 @@ agent_context:
   assumptions:
     - id: ASM-001
       intent_ids: [INT-005]
-      statement: "For selections containing rendered math, the comment quote will be derived from the selected visible text; how to handle KaTeX hidden MathML duplicate text in the native selection is not yet decided."
-      status: unverified
-      consequence: "If the native selection duplicates math text, the spec must define the quote rule or the human must decide it before implementation."
+      statement: "Math-selection quotes derived from visible text may differ from native selection copy in whitespace in rare structural edge cases."
+      status: agent_derived
+      consequence: "Cosmetic whitespace differences only in edge cases; accepted by DEC-014."
   observations:
     - id: OBS-001
       intent_ids: [INT-002]

@@ -1,0 +1,12 @@
+v24.21.0
+
+added 129 packages in 965ms
+
+added 30 packages in 221ms
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 5 intents, 13 decisions, 11 instructions, 4 research, 1 assumptions, 6 observations, 0 unapproved actions, 28 evidence, 0 open questions
+3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f  .hai/state.yaml
+deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177  spec.md

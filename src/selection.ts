@@ -24,6 +24,23 @@ const HTML_NS = 'http://www.w3.org/1999/xhtml';
 const GLYPH_SHAPES = new Set(['path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect']);
 const GLYPH_SVG_ATTRS = new Set(['width', 'height', 'viewBox', 'fill', 'xmlns', 'class', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'aria-hidden']);
 const GLYPH_SHAPE_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points', 'width', 'height', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'transform']);
+const FILE_MENTION = '_fileMention_1ypvv_85', FILE_LINK = '_fileLink_1ypvv_59', LINK_ICON = '_linkIcon_1ypvv_94';
+const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
+const BLOCKS = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,pre,.katex-display';
+const MATH_WRAPPERS = '.katex,.katex-display,.katex-mathml,.katex-html,.katex-error,math';
+const RESERVED_MATH = new Set(['katex', 'katex-display', 'katex-mathml', 'katex-html', 'katex-error']);
+const MATHML_ELEMENTS = new Set(['math', 'semantics', 'annotation', 'mrow', 'mi', 'mn', 'mo', 'mtext', 'mspace', 'mfrac', 'msqrt', 'mroot', 'mstyle', 'merror', 'mpadded', 'mphantom', 'mtable', 'mtr', 'mtd', 'munder', 'mover', 'munderover', 'msub', 'msup', 'msubsup', 'mmultiscripts', 'mprescripts', 'none', 'menclose', 'mstack', 'mlongdiv', 'msgroup', 'msrow', 'mscarries', 'mscarry', 'msline']);
+const MATHML_ATTRS = new Set(['mathvariant', 'mathsize', 'mathcolor', 'mathbackground', 'stretchy', 'symmetric', 'lspace', 'rspace', 'minsize', 'maxsize', 'width', 'height', 'depth', 'voffset', 'linethickness', 'scriptlevel', 'displaystyle', 'movablelimits', 'accent', 'accentunder', 'notation', 'columnspacing', 'rowspacing', 'columnlines', 'rowlines', 'frame', 'framespacing', 'columnalign', 'rowalign', 'columnspan', 'rowspan', 'align', 'separator', 'form', 'fence']);
+const MATH_SPAN_ATTRS = new Set(['class', 'style']);
+const MATH_HTML_ATTRS = new Set(['class', 'style', 'aria-hidden']);
+const MATH_SVG_ATTRS = new Set([...[...GLYPH_SVG_ATTRS].filter(name => name !== 'aria-hidden'), 'preserveAspectRatio', 'style']);
+const MATH_SHAPE_ATTRS = new Set([...GLYPH_SHAPE_ATTRS, 'preserveAspectRatio', 'style']);
+const STYLE_LENGTH_PROPS = new Set(['border-bottom-width', 'border-right-width', 'border-top-width', 'border-width', 'bottom', 'height', 'left', 'margin', 'margin-left', 'margin-right', 'margin-top', 'min-width', 'padding-left', 'top', 'vertical-align', 'width']);
+const STYLE_COLOR_PROPS = new Set(['background-color', 'border-color', 'color']);
+const STYLE_LENGTH = /^[-+]?(?:0|[0-9]+(?:\.[0-9]+)?)(?:em|pt|px|ex|%)?$/;
+const STYLE_COLOR = /^(?:#[0-9A-Fa-f]{3,8}|[A-Za-z]+|(?:rgb|rgba|hsl|hsla)\([0-9.,%\s]+\))$/;
+const MSTYLE_STYLE = /^text-shadow: 0\.02em 0\.01em 0\.04px;?$/;
+const MPADDED_STYLE = /^border: (?:0|[0-9]+(?:\.[0-9]+)?)em solid (?:#[0-9A-Fa-f]{3,8}|[A-Za-z]+);?$/;
 
 type Source = { origin: 'sidebar'; location?: SidebarLocation } | { messageId: string; seq: number };
 type Bounds = Pick<Range, 'startContainer' | 'startOffset' | 'endContainer' | 'endOffset'>;
@@ -49,9 +66,9 @@ function concealed(el: Element, collapsedPanel?: Element, glyphRoot = false): bo
   return style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.contentVisibility === 'hidden' || style.opacity === '0';
 }
 
-function visible(el: Element, collapsedPanel?: Element): boolean {
+function visible(el: Element, collapsedPanel?: Element, exempt?: (el: Element) => boolean): boolean {
   if (!el.isConnected) return false;
-  for (let p: Element | null = el; p; p = p.parentElement) if (concealed(p, collapsedPanel)) return false;
+  for (let p: Element | null = el; p; p = p.parentElement) if (concealed(p, collapsedPanel, !!exempt?.(p))) return false;
   return true;
 }
 
@@ -93,22 +110,18 @@ function visibleAnchor(range: Range, start: Element): Rect | undefined {
   return { left: Math.max(left, r.left), top: Math.max(top, r.top), right: Math.min(right, r.right), bottom: Math.min(bottom, r.bottom) };
 }
 
-/** SD-015: the Add anchor of a glyph-intersecting selection is the clipped bounding box of its text slices. */
+/** SD-015/SD-019: the Add anchor of a chip/math/glyph-intersecting selection is the clipped bounding box of its text slices. */
 function textAnchor(range: Range, start: Element): Rect | undefined {
   const bounds = clipBounds(start);
   if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
   const root = elementOf(range.commonAncestorContainer) ?? start;
-  const slice = root.ownerDocument.createRange();
-  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+  const doc = root.ownerDocument;
+  const slice = doc.createRange();
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
   });
-  let union: Rect | undefined, hit = false;
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const text = node as Text, svg = text.parentElement?.closest('svg');
-    if (svg && toleratedGlyph(svg)) continue;
-    const from = text === range.startContainer ? range.startOffset : 0;
-    const to = text === range.endContainer ? range.endOffset : text.length;
-    if (from >= to) continue;
+  let union: Rect | undefined, hit = false, brSince = 0;
+  const add = (text: Text, from: number, to: number) => {
     slice.setStart(text, from); slice.setEnd(text, to);
     for (const r of slice.getClientRects()) {
       union = union
@@ -116,6 +129,35 @@ function textAnchor(range: Range, start: Element): Rect | undefined {
         : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
       if (hasArea(r) && r.right > bounds.left && r.bottom > bounds.top && r.left < bounds.right && r.top < bounds.bottom) hit = true;
     }
+  };
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node as Element;
+      if (el.namespaceURI === HTML_NS && el.localName === 'br' && range.intersectsNode(el)) brSince++;
+      continue;
+    }
+    const text = node as Text, svg = text.parentElement?.closest('svg');
+    if (svg && toleratedGlyph(svg)) continue;
+    let from = text === range.startContainer ? range.startOffset : 0;
+    const to = text === range.endContainer ? range.endOffset : text.length;
+    if (from >= to) continue;
+    if (text.parentElement?.closest('.katex-mathml') || isScaffoldNewline(text)) continue;
+    if (brSince > 0 && text.data.startsWith('\n', from)) from++;
+    if (from >= to) continue;
+    let kept = false;
+    if (text.parentElement?.closest('.katex-html')) {
+      let run = from;
+      for (let i = from; i < to; i++) {
+        if (text.data.charCodeAt(i) !== 0x200b) continue;
+        if (i > run) { add(text, run, i); kept = true; }
+        run = i + 1;
+      }
+      if (to > run) { add(text, run, to); kept = true; }
+    } else {
+      add(text, from, to);
+      kept = true;
+    }
+    if (kept) brSince = 0;
   }
   if (!union || !hit) return;
   const clipped = { left: Math.max(bounds.left, union.left), top: Math.max(bounds.top, union.top),
@@ -123,24 +165,69 @@ function textAnchor(range: Range, start: Element): Rect | undefined {
   return hasArea(clipped) ? clipped : undefined;
 }
 
-function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPanel?: Element, allowGlyph = false): boolean {
+type RangeFeatures = { glyph: boolean; chip: boolean; math: boolean };
+
+function cleanRange(range: Range, surface: Element, plain: boolean, collapsedPanel?: Element,
+  allowGlyph = false, allowChip = false, allowMath = false): RangeFeatures | undefined {
   const common = elementOf(range.commonAncestorContainer);
   const root = common && surface.contains(common) ? common : surface;
-  if (root.closest(CONTROL) || !visible(root, collapsedPanel)) return false;
+  if (root.closest('[data-ref-chip]') || ((allowChip || allowMath) && root.closest('form'))) return;
+  const mathCache = new Map<Element, MathCheck | null>();
+  const chipCache = new Map<Element, ChipCheck | null>();
+  const mathOf = (el: Element): MathCheck | undefined => {
+    const mroot = outerMathRoot(el, surface);
+    if (!mroot || mroot.closest('form')) return;
+    if (!mathCache.has(mroot)) mathCache.set(mroot, validMathRoot(mroot) ?? null);
+    return mathCache.get(mroot) ?? undefined;
+  };
+  const chipOf = (el: Element): { button: Element; check: ChipCheck } | undefined => {
+    if (!allowChip) return;
+    const button = el.closest('button');
+    if (!button || !surface.contains(button)) return;
+    if (!chipCache.has(button)) chipCache.set(button, validChip(button) ?? null);
+    const check = chipCache.get(button);
+    return check && chipPlacement(button, surface) ? { button, check } : undefined;
+  };
+  const features: RangeFeatures = { glyph: allowGlyph && selectedGlyph(range, surface), chip: false, math: false };
+  for (const el of surface.querySelectorAll(MATH_WRAPPERS)) {
+    if (!range.intersectsNode(el)) continue;
+    if (!allowMath || el.matches('.katex-error') || !mathOf(el)) return;
+    features.math = true;
+  }
+  const rootMath = mathOf(root);
+  if (!visible(root, collapsedPanel, el => el === rootMath?.html)) return;
+  const closest = root.closest(CONTROL);
+  if (closest && !(allowChip && chipOf(closest)?.button === closest)) return;
   const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | (plain ? NodeFilter.SHOW_TEXT : 0), {
     acceptNode: n => range.intersectsNode(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
   });
   for (let n: Node | null = root; n; n = walker.nextNode()) {
     if (n.nodeType === Node.TEXT_NODE) {
-      if (!n.parentElement?.closest('pre[data-textpreview-page] [data-textpreview-line]')) return false;
-    } else {
-      const el = n as Element, svg = allowGlyph ? el.closest('svg') : null, glyph = svg && toleratedGlyph(svg) ? svg : null;
-      if (el.matches(CONTROL) && !glyph) return false;
-      if ((el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`))
-        || concealed(el, collapsedPanel, el === glyph) || getComputedStyle(el).userSelect === 'none') return false;
+      if (!n.parentElement?.closest('pre[data-textpreview-page] [data-textpreview-line]')) return;
+      continue;
+    }
+    const el = n as Element;
+    if (el.matches('[data-ref-chip]') || ((allowChip || allowMath) && el.matches('form'))) return;
+    const chip = chipOf(el);
+    const math = allowMath ? mathOf(el) : undefined;
+    const svg = allowGlyph ? el.closest('svg') : null;
+    const glyph = svg && toleratedGlyph(svg) ? svg : null;
+    const allowed = !!glyph || !!chip || !!math;
+    if ((el.namespaceURI === MATHML_NS || el.namespaceURI === SVG_NS) && !allowed) return;
+    if (el.matches(CONTROL) && !allowed) return;
+    const hiddenMathml = !!math && !!el.closest('.katex-mathml');
+    if ((el !== surface && el.matches(`${OWNER},[data-chat-flow-kind],[data-chat-group-part="reasoning"]`))
+      || (!hiddenMathml && concealed(el, collapsedPanel, el === glyph || el === chip?.check.icon || el === math?.html || (!!math && el.localName === 'svg')))
+      || getComputedStyle(el).userSelect === 'none') return;
+  }
+  if (allowChip) {
+    for (const button of surface.querySelectorAll('button')) {
+      if (!range.intersectsNode(button)) continue;
+      if (!chipOf(button)) return;
+      features.chip = true;
     }
   }
-  return true;
+  return features;
 }
 
 /** Only pinned host boundaries count. In particular the selected title and its body share a tab AND occurrence. */
@@ -198,19 +285,294 @@ function glyphGroup(el: Element): boolean {
   return [...el.childNodes].every(node => emptyNode(node) || node instanceof Element && glyphShape(node));
 }
 
-/** R-013: only the rendered anchor's leading direct aria-hidden glyph with an allowlisted shape-only subtree. */
-function toleratedGlyph(svg: Element): boolean {
+function glyphTree(svg: Element): boolean {
   if (svg.namespaceURI !== SVG_NS || svg.localName !== 'svg' || svg.getAttribute('aria-hidden') !== 'true'
     || !allowlisted(svg, GLYPH_SVG_ATTRS)) return false;
-  const anchor = svg.parentElement;
-  if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== 'a' || !anchor.hasAttribute('href')) return false;
-  for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
   return [...svg.childNodes].every(node => emptyNode(node)
     || node instanceof Element && (node.localName === 'g' ? glyphGroup(node) : glyphShape(node)));
 }
 
+/** R-013: only the rendered anchor's leading direct aria-hidden glyph with an allowlisted shape-only subtree. */
+function toleratedGlyph(svg: Element): boolean {
+  if (!glyphTree(svg)) return false;
+  const anchor = svg.parentElement;
+  if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== 'a' || !anchor.hasAttribute('href')) return false;
+  for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
+  return true;
+}
+
 function selectedGlyph(range: Range, surface: Element): boolean {
   return [...surface.querySelectorAll('svg')].some(svg => range.intersectsNode(svg) && toleratedGlyph(svg));
+}
+
+type ChipCheck = { icon: Element };
+type MathCheck = { html: Element };
+
+const classTokens = (el: Element): string[] => (el.getAttribute('class') ?? '').trim().split(/\s+/).filter(Boolean);
+const exactAttributes = (el: Element, names: readonly string[]): boolean => {
+  const actual = el.getAttributeNames();
+  return actual.length === names.length && names.every(name => actual.includes(name));
+};
+const htmlElement = (el: Element, name: string): boolean => el.namespaceURI === HTML_NS && el.localName === name;
+
+function chipIcon(svg: Element): boolean {
+  return glyphTree(svg) && svg.getAttribute('class') === LINK_ICON;
+}
+
+function validHtmlStyle(style: string): boolean {
+  if (style === '') return true;
+  const parts = style.split(';');
+  if (parts[parts.length - 1] === '') parts.pop();
+  if (!parts.length) return false;
+  for (const raw of parts) {
+    const colon = raw.indexOf(':');
+    if (colon <= 0) return false;
+    const property = raw.slice(0, colon).trim();
+    const value = raw.slice(colon + 1).trim();
+    if (!property || !value) return false;
+    if (STYLE_LENGTH_PROPS.has(property)) {
+      const tokens = value.split(/\s+/);
+      if (tokens.length > 4 || !tokens.every(token => STYLE_LENGTH.test(token))) return false;
+    } else if (STYLE_COLOR_PROPS.has(property)) {
+      if (!STYLE_COLOR.test(value)) return false;
+    } else if (property === 'border-right-style' || property === 'border-style') {
+      if (value !== 'solid') return false;
+    } else if (property === 'position') {
+      if (value !== 'relative') return false;
+    } else if (property === 'text-shadow') {
+      const tokens = value.split(/\s+/);
+      if (tokens.length !== 3 || !tokens.every(token => STYLE_LENGTH.test(token))) return false;
+    } else return false;
+  }
+  return true;
+}
+
+function validMathStyle(el: Element): boolean {
+  const style = el.getAttribute('style');
+  if (style === null) return true;
+  if (el.localName === 'mstyle') return MSTYLE_STYLE.test(style);
+  if (el.localName === 'mpadded') return MPADDED_STYLE.test(style);
+  return false;
+}
+
+function mathmlTree(el: Element): boolean {
+  if (el.namespaceURI !== MATHML_NS || !MATHML_ELEMENTS.has(el.localName)) return false;
+  if (el.localName === 'annotation') {
+    return exactAttributes(el, ['encoding']) && el.getAttribute('encoding') === 'application/x-tex'
+      && [...el.childNodes].every(node => node.nodeType === Node.TEXT_NODE);
+  }
+  for (const attr of el.attributes) {
+    const name = attr.name;
+    if (name === 'style') {
+      if (!validMathStyle(el)) return false;
+      continue;
+    }
+    if (name === 'linebreak') {
+      if (el.localName !== 'mspace' || attr.value !== 'newline') return false;
+      continue;
+    }
+    if (name === 'largeop') {
+      if (el.localName !== 'mo' || attr.value !== 'false') return false;
+      continue;
+    }
+    if (name === 'xmlns') {
+      if (el.localName !== 'math' || attr.value !== MATHML_NS) return false;
+      continue;
+    }
+    if (name === 'display') {
+      if (el.localName !== 'math' || attr.value !== 'block') return false;
+      continue;
+    }
+    if (name === 'encoding' || !MATHML_ATTRS.has(name)) return false;
+  }
+  for (const node of el.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) continue;
+    if (node.nodeType !== Node.ELEMENT_NODE) return false;
+    const child = node as Element;
+    if (child.localName === 'math' || !mathmlTree(child)) return false;
+  }
+  return true;
+}
+
+function katexShape(el: Element): boolean {
+  if (el.namespaceURI !== SVG_NS || (el.localName !== 'path' && el.localName !== 'line')) return false;
+  if (!allowlisted(el, MATH_SHAPE_ATTRS)) return false;
+  if (el.hasAttribute('style') && !validHtmlStyle(el.getAttribute('style')!)) return false;
+  return el.childNodes.length === 0;
+}
+
+function katexHtmlNode(node: Node): boolean {
+  if (node.nodeType === Node.TEXT_NODE) return true;
+  if (node.nodeType !== Node.ELEMENT_NODE) return false;
+  const el = node as Element;
+  if (el.namespaceURI === HTML_NS && el.localName === 'span') {
+    if (!allowlisted(el, MATH_SPAN_ATTRS)) return false;
+    if (el.hasAttribute('style') && !validHtmlStyle(el.getAttribute('style')!)) return false;
+    if (classTokens(el).some(token => RESERVED_MATH.has(token))) return false;
+    return [...el.childNodes].every(katexHtmlNode);
+  }
+  if (el.namespaceURI === SVG_NS && el.localName === 'svg') {
+    if (!allowlisted(el, MATH_SVG_ATTRS)) return false;
+    if (el.hasAttribute('style') && !validHtmlStyle(el.getAttribute('style')!)) return false;
+    if (classTokens(el).some(token => RESERVED_MATH.has(token))) return false;
+    return [...el.childNodes].every(child => child.nodeType === Node.ELEMENT_NODE
+      && ((child as Element).localName === 'path' || (child as Element).localName === 'line') && katexShape(child as Element));
+  }
+  return false;
+}
+
+function validKatexHtmlRoot(root: Element): boolean {
+  if (!htmlElement(root, 'span') || root.getAttribute('class') !== 'katex-html' || root.getAttribute('aria-hidden') !== 'true'
+    || !allowlisted(root, MATH_HTML_ATTRS)) return false;
+  if (root.hasAttribute('style') && !validHtmlStyle(root.getAttribute('style')!)) return false;
+  return [...root.childNodes].every(katexHtmlNode);
+}
+
+function validKatexRoot(root: Element): MathCheck | undefined {
+  if (!htmlElement(root, 'span') || root.getAttribute('class') !== 'katex' || root.getAttributeNames().length !== 1) return;
+  if (root.childNodes.length !== 2) return;
+  const mathml = root.childNodes[0], html = root.childNodes[1];
+  if (!(mathml instanceof Element) || !htmlElement(mathml, 'span') || mathml.getAttribute('class') !== 'katex-mathml'
+    || mathml.getAttributeNames().length !== 1) return;
+  if (!(html instanceof Element) || !validKatexHtmlRoot(html)) return;
+  if (mathml.childNodes.length !== 1) return;
+  const math = mathml.firstChild;
+  if (!(math instanceof Element) || math.namespaceURI !== MATHML_NS || math.localName !== 'math'
+    || math.getAttribute('xmlns') !== MATHML_NS || !mathmlTree(math)) return;
+  return { html };
+}
+
+function validMathRoot(root: Element): MathCheck | undefined {
+  if (htmlElement(root, 'span') && root.getAttribute('class') === 'katex-display') {
+    if (root.getAttributeNames().length !== 1 || root.childNodes.length !== 1) return;
+    const child = root.firstChild;
+    if (!(child instanceof Element) || !htmlElement(child, 'span') || child.getAttribute('class') !== 'katex') return;
+    return validKatexRoot(child);
+  }
+  return validKatexRoot(root);
+}
+
+function outerMathRoot(el: Element, surface: Element): Element | undefined {
+  let root: Element | undefined;
+  for (let p: Element | null = el; p && surface.contains(p); p = p.parentElement) {
+    if (p.matches('.katex,.katex-display')) root = p;
+    if (p === surface) break;
+  }
+  return root;
+}
+
+function allowedInlineNode(node: Node): boolean {
+  if (node.nodeType === Node.TEXT_NODE) return true;
+  if (node.nodeType !== Node.ELEMENT_NODE) return false;
+  const el = node as Element;
+  if (el.namespaceURI !== HTML_NS) return false;
+  if (el.localName === 'strong' || el.localName === 'em' || el.localName === 'del') {
+    return el.attributes.length === 0 && [...el.childNodes].every(allowedInlineNode);
+  }
+  if (el.localName === 'code') return el.attributes.length === 0 && [...el.childNodes].every(child => child.nodeType === Node.TEXT_NODE);
+  if (el.localName === 'br') return el.attributes.length === 0 && el.childNodes.length === 0;
+  if (el.localName === 'span') {
+    if (el.getAttribute('class') !== 'katex' || el.getAttributeNames().length !== 1 || el.parentElement?.closest('.katex-display')) return false;
+    return !!validKatexRoot(el);
+  }
+  return false;
+}
+
+function chipLabelText(button: Element, icon: Element): boolean {
+  const walker = button.ownerDocument.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node as Text;
+    if (icon.contains(text) || text.parentElement?.closest('.katex-mathml')) continue;
+    if (text.data.replaceAll('\u200b', '').trim().length > 0) return true;
+  }
+  return false;
+}
+
+function validChip(button: Element): ChipCheck | undefined {
+  if (!htmlElement(button, 'button') || button.getAttribute('type') !== 'button') return;
+  const parent = button.parentElement;
+  const children = [...button.childNodes];
+  let index = 0;
+  while (index < children.length && emptyNode(children[index])) index++;
+  if (index >= children.length) return;
+  const icon = children[index];
+  if (!(icon instanceof Element) || !chipIcon(icon)) return;
+  if (parent && htmlElement(parent, 'code')) {
+    if (parent.attributes.length !== 0 || parent.childNodes.length !== 1 || parent.firstChild !== button
+      || !exactAttributes(button, ['type', 'class', 'title', 'aria-label'])
+      || button.getAttribute('class') !== FILE_MENTION
+      || !button.getAttribute('title') || !button.getAttribute('aria-label')) return;
+    const rest = children.slice(index + 1);
+    if (rest.length !== 1 || rest[0].nodeType !== Node.TEXT_NODE || !rest[0].nodeValue!.replaceAll('\u200b', '').trim()) return;
+    return { icon };
+  }
+  if (button.closest('code') || !exactAttributes(button, ['type', 'class', 'title']) || !button.getAttribute('title')) return;
+  const tokens = classTokens(button);
+  if (tokens.length !== 2 || tokens[0] === tokens[1]
+    || !tokens.includes(FILE_MENTION) || !tokens.includes(FILE_LINK)) return;
+  if (!children.slice(index + 1).every(allowedInlineNode) || !chipLabelText(button, icon)) return;
+  return { icon };
+}
+
+function chipPlacement(button: Element, surface: Element): boolean {
+  if (!surface.contains(button) || button.closest('form')) return false;
+  for (let p = button.parentElement; p && p !== surface; p = p.parentElement) {
+    if (p.matches(`a,form,[data-ref-chip],${CONTROL}`)) return false;
+  }
+  return true;
+}
+
+const isScaffoldNewline = (text: Text): boolean => {
+  if (text.data !== '\n' || !text.parentElement || text.parentElement.namespaceURI !== HTML_NS) return false;
+  const parent = text.parentElement;
+  return parent.localName === 'blockquote' || parent.localName === 'li' || parent.matches('div._markdown_1ypvv_5');
+};
+
+const sameRowCells = (a: Element | null, b: Element | null): boolean => {
+  if (!a || !b || a === b || (a.localName !== 'td' && a.localName !== 'th') || (b.localName !== 'td' && b.localName !== 'th')) return false;
+  const row = a.closest('tr');
+  return !!row && row === b.closest('tr');
+};
+
+const blockOf = (text: Text): Element | null => text.parentElement?.closest(BLOCKS) ?? null;
+
+type Projected = { text: string; visible: boolean; hidden: boolean };
+
+function projectSelection(range: Range, root: Element): Projected {
+  const doc = root.ownerDocument;
+  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  });
+  let text = '', brSince = 0, visible = false, hidden = false, previous: Element | null = null, hasPrevious = false;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node as Element;
+      if (el.namespaceURI === HTML_NS && el.localName === 'br' && range.intersectsNode(el)) brSince++;
+      continue;
+    }
+    const slice = node as Text;
+    const from = slice === range.startContainer ? range.startOffset : 0;
+    const to = slice === range.endContainer ? range.endOffset : slice.length;
+    if (from >= to) continue;
+    if (slice.parentElement?.closest('.katex-mathml')) { hidden = true; continue; }
+    const inHtml = !!slice.parentElement?.closest('.katex-html');
+    if (inHtml) visible = true;
+    if (isScaffoldNewline(slice)) continue;
+    let value = slice.data.slice(from, to);
+    if (brSince > 0 && value.startsWith('\n')) value = value.slice(1);
+    if (inHtml) value = value.replaceAll('\u200b', '');
+    if (!value) continue;
+    const block = blockOf(slice);
+    if (hasPrevious) {
+      if (block !== previous) text += sameRowCells(previous, block) ? '\t' : previous?.matches('p,blockquote') ? '\n\n' : '\n';
+      else if (brSince > 0) text += '\n'.repeat(brSince);
+    }
+    text += value;
+    previous = block;
+    hasPrevious = true;
+    brSince = 0;
+  }
+  return { text, visible, hidden };
 }
 const onlyRangeChildren = (range: Range, parent: Element, ...allowed: Element[]): boolean => [...parent.childNodes]
   .every(node => emptyNode(node) || (node instanceof Element && allowed.includes(node)) || !range.intersectsNode(node));
@@ -493,23 +855,30 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
   if (row) {
     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
     if (row.closest(CONVERSATION) !== room || end.closest('[data-chat-flow-kind]') !== row || row.dataset.chatFlowKind !== 'assistant-step'
-      || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== 'assistant-step' || node.data.status === 'running' || !node.data.finalNode
-      || !cleanRange(range, row, false, undefined, true)) return;
-    const anchor = selectedGlyph(range, row) ? textAnchor(range, boundsStart) : visibleRect;
+      || start.closest('[data-chat-group-part="reasoning"]') || !node || node.kind !== 'assistant-step' || node.data.status === 'running' || !node.data.finalNode) return;
+    const features = cleanRange(range, row, false, undefined, true, true, true);
+    if (!features) return;
+    const projected = features.math ? projectSelection(range, boundsStart) : undefined;
+    if (projected?.hidden && !projected.visible) return;
+    const anchor = features.glyph || features.chip || features.math ? textAnchor(range, boundsStart) : visibleRect;
     if (!anchor) return;
     const { seq, messageId = key! } = node.data.finalNode;
-    const quote = selection.toString().trim();
+    const quote = projected?.visible ? projected.text.trim() : selection.toString().trim();
     if (quote) return { source: { messageId, seq }, quote, anchor, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
     return;
   }
   const passage = sidebar(start, end, room);
-  if (!passage || passage.renderer === 'pdf' || passage.renderer === 'office'
-    || !cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel, passage.renderer === 'markdown')) return;
-  const anchor = passage.renderer === 'markdown' && selectedGlyph(range, passage.surface) ? textAnchor(range, boundsStart) : visibleRect;
+  if (!passage || passage.renderer === 'pdf' || passage.renderer === 'office') return;
+  const markdown = passage.renderer === 'markdown';
+  const features = cleanRange(range, passage.surface, passage.renderer === 'text', passage.collapsedPanel, markdown, false, markdown);
+  if (!features) return;
+  const projected = features.math ? projectSelection(range, boundsStart) : undefined;
+  if (projected?.hidden && !projected.visible) return;
+  const anchor = markdown && (features.glyph || features.math) ? textAnchor(range, boundsStart) : visibleRect;
   if (!anchor) return;
   // DOM Range reads only the selected source characters in numbered code / plain lines.
   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
-  const quote = passage.renderer === 'markdown' ? selection.toString() : range.toString();
+  const quote = markdown ? (projected?.visible ? projected.text : selection.toString()) : range.toString();
   if (!quote.trim()) return;
   const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession!, cwdOfResourceSession);
   const source: Source = location ? { origin: 'sidebar', location } : { origin: 'sidebar' };

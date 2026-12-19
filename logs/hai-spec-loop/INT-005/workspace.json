@@ -1,0 +1,28 @@
+{
+  "source_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments",
+  "branch": "hai/INT-005-file-math-comments",
+  "base_commit": "8efc4311f70bbc7761b0cd353c932db288181eb8",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "3b7463509c21713534bfb49fd6bbce55d33fe75e091a4aaba5d5545e7e5e623f",
+      "mode": 420
+    },
+    "spec.md": {
+      "sha256": "deb70a1e7702f189a610091f770242be35680e97ca394c7a9bc6845584ac5177",
+      "mode": 420
+    }
+  },
+  "source_changes": [],
+  "session_id": "session-766a1f34-7972-46ab-9776-5bafe428d564"
+}

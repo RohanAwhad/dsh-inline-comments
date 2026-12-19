@@ -1,0 +1,24 @@
+link icon wrapper (Va/A_): line 134 needle=function A_(
+favicon svg (GA): line 134 needle=function GA(
+markdown anchor (lU): line 172 needle=function lU(
+file chip (cU): line 172 needle=function cU(
+markdown file dispatch (ow): line 165 needle=function ow(
+markdown link dispatch (mw): line 172 needle=function mw(
+inlineCode/fileMention/math: line 168 needle=case"inlineCode"
+katex render (a2): line 165 needle=function a2(
+reference chip (nR): line 134 needle=function nR(
+web source link (ww): line 176 needle=function ww(
+code block renderer (iU): line 168 needle=function iU(
+documentpreview MarkdownText: 1616
+katex vendor asset (0.18.7): app.asar dsh/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-DcuzkuQH.js sha256=c14ba1089d78f48b8959a7bc42c9013b4a57aa4122e053d54f74c0a4d1d156a7
+katex variant styles (0.18.7 CSS): app.asar dsh/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets/vendor-DV2921Zo.css sha256=4cea59483551208ce61ff27251da83d5f7a0893ef34cfe4b808d61be6e13ebc7
+class tokens: line 120 fileMention=_fileMention_1ypvv_85 fileLink=_fileLink_1ypvv_59 linkIcon=_linkIcon_1ypvv_94
+katex rendered fixture: pins/katex-0.18.7-renders.json
+katex selection probe: katex-probe.log / katex-probe.mjs
+fixture-deps prior tree: tree_sha256=3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28 (fixture-deps.sha256)
+post-React KaTeX DOM fixture: pins/katex-0.18.7-post-react.json (style serialized with trailing semicolon)
+Markdown scaffolding selection probe: scaffolding-probe.log / scaffolding-probe.mjs
+renderer scaffolding sources: blockquote h4 line 165, break line 167, list fw line 170, a2/sw/YF line 165
+root newline scaffolding: gU calls h4(...,!1) at line 172; streaming vU pushes at lines 173-175; MarkdownText root div class _markdown_1ypvv_5 at line 176
+tables aU/J8 line 172 (one th/td per Markdown cell incl empty cells)
+quote projection probe v12 (104 cases: display transitions, empty table cells/rows, tableScroll, br runs, empty li, selection edges, streaming frozen/tail): scaffolding-probe.log / scaffolding-probe.mjs

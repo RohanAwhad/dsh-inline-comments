@@ -1,0 +1,164 @@
+{
+  "title": "INT-005 rendered math + file-path chip comments — synthetic visual evidence",
+  "intent": "INT-005",
+  "sessionId": "session-766a1f34-7972-46ab-9776-5bafe428d564",
+  "synthetic": true,
+  "generatedAt": "2026-12-19T07:42:34.521Z",
+  "offline": true,
+  "network": "No live server/network; pages loaded from route-fulfilled https://int005-visual.invalid; context offline + serviceWorkers blocked",
+  "worktree": "/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-005-file-math-comments",
+  "sealedClientSha256": "53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f",
+  "plugin": {
+    "file": "client.js",
+    "sha256": "53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f",
+    "sealedSha256": "53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f",
+    "branch": "hai/INT-005-file-math-comments",
+    "head": "5c8ea7491e565979a2310e9341807c3c12e06c9c"
+  },
+  "harness": {
+    "file": "logs/hai-build-loop/INT-005-file-math.test.mjs",
+    "sha256": "8277fd347929947ca774c8f705e45cf0d972a2cba0852061f084e4488ca612ac",
+    "mode": "read-only reuse for fixture host, selection helpers, pinned math DOM and file-chip shapes"
+  },
+  "pins": {
+    "file": "logs/hai-spec-loop/INT-005/pins.sha256",
+    "verified": 9,
+    "mathDom": {
+      "inline": "x^2 | display=false",
+      "display": "x^2 | display=true",
+      "fraction": "\\frac{1}{2} | display=false"
+    }
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "chrome": "159.0.8154.108",
+    "playwright": "1.62.1",
+    "react": "19.2.8",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "deviceScaleFactor": 1,
+    "chromeArgs": "headless, background networking/sync/component update disabled, host resolver MAP * ~NOTFOUND; network-outbound denied by sandbox-exec"
+  },
+  "fixture": {
+    "origin": "https://int005-visual.invalid",
+    "harness": "logs/hai-build-loop/INT-005-file-math.test.mjs (read-only): assistant-step row, sidebar Markdown owner chain, real plugin overlay/dock, selection points drag helper, pinned KaTeX post-React shapes, inline-code file-chip DOM",
+    "content": "Synthetic prose only: assistant \"Math check x^2 in notes.md for details.\" and preview \"Inline math x^2 here.\" with display x^2 and inline \\frac{1}{2}; no private or live data",
+    "composerChip": "Host fixture renders the native reference chip inserted by the plugin and readable draft text; it is a fixture stand-in, not the full DSH app",
+    "katex": "Pinned KaTeX 0.18.7 post-React DOM; layout/typography CSS from local KaTeX stylesheet rules; KaTeX font binaries are not bundled, so math glyphs fall back to local serif",
+    "video": "Assistant math flow only; recorded with Playwright context recordVideo"
+  },
+  "checks": {
+    "mathSelection": "Math check \n𝑥\n2\nx \n2\n  in",
+    "mathAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "mathEditor": {
+      "quote": "Math check x2 in",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "mathSaved": {
+      "chip": "Comment: Clarify the squared term.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    },
+    "mathReopened": {
+      "title": "Edit comment",
+      "quote": "Math check x2 in",
+      "note": "Clarify the squared term."
+    },
+    "chipSelection": "in notes.md for details.",
+    "chipAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "chipEditor": {
+      "quote": "in notes.md for details.",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "previewSelection": "Inline math \n𝑥\n2\nx \n2\n  here.",
+    "previewAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "previewEditor": {
+      "quote": "Inline math x2 here.",
+      "source": "Source: notes.md",
+      "title": "Comment on selection"
+    },
+    "addTooltip": {
+      "assistantMath": "Add comment",
+      "assistantChip": "Add comment",
+      "previewMath": "Add comment"
+    },
+    "pluginState": "real built plugin (client.js) mounted via window.__ModuleLoader__; plugin UI rendered by its own overlay/dock slots",
+    "save": "assistant math flow Save wrote one native reference chip; reopening the chip showed \"Edit comment\"; preview flow covers Add + editor only",
+    "sends": 0,
+    "unexpectedRequests": 0,
+    "failedRequests": 0,
+    "websockets": 0,
+    "pageErrors": 0,
+    "consoleWarningsErrors": 0
+  },
+  "video": {
+    "file": "walkthrough.mp4",
+    "encoding": "h264/mp4 (converted from Playwright webm with ffmpeg)"
+  },
+  "artifacts": [
+    {
+      "name": "math-add.png",
+      "bytes": 61948,
+      "sha256": "62ddd68e61d3c94977665352353cfd5260c55f8f03a26e37a63a9e2df7de6c98"
+    },
+    {
+      "name": "math-editor.png",
+      "bytes": 79835,
+      "sha256": "db92438d662bcde893faae17de8f5619ec30ef77ed146a5d2e5faca54375e076"
+    },
+    {
+      "name": "math-saved.png",
+      "bytes": 62877,
+      "sha256": "bd2f7811b5f03b619fddd85f363b4aa66b240a7634b0ae9d6e3c270c97e9e82b"
+    },
+    {
+      "name": "math-reopened.png",
+      "bytes": 81671,
+      "sha256": "15ad1dd4e8aee3c92a06ef32ccbd58728316cd8e6dd6eda99ab3f56d07585900"
+    },
+    {
+      "name": "chip-add.png",
+      "bytes": 63169,
+      "sha256": "e6b8b880a177b64d1f3b01a6bd50a4083da4113504163d981db8e75a875aa358"
+    },
+    {
+      "name": "chip-editor.png",
+      "bytes": 80935,
+      "sha256": "43fc5bd842facf70a9fe3dc09faa8c74d807315d7cd05f56465762fc81d3a29b"
+    },
+    {
+      "name": "preview-math-add.png",
+      "bytes": 60370,
+      "sha256": "a9b547f41782c598d1ff15fe3bfcb182d2297ff038398862fcedca6e6b4d78e0"
+    },
+    {
+      "name": "preview-math-editor.png",
+      "bytes": 79468,
+      "sha256": "6858ce5659e533e47342fa6b11e66dcbb0b50a44891f90ce9f626bb71238b66a"
+    },
+    {
+      "name": "walkthrough.mp4",
+      "bytes": 145012,
+      "sha256": "0e9303d0540699fc3a764d22cc80643434349d1a793c1a6ad591870422b9e34d"
+    },
+    {
+      "name": "visual.mjs",
+      "bytes": 71468,
+      "sha256": "63e42e37f957219f58591eef4816f33d46b6a059fdbb9cde9622c1e4d7dfbddf"
+    }
+  ]
+}

@@ -18,21 +18,13 @@ Selecting a passage does not change the draft. Saving adds a chip to the foregro
 
 ## Install
 
-Targets **DSH 0.2.0-rc.2**, Web UI. The exact peer requirement intentionally prevents silently loading version-specific input contracts on untested releases.
+Targets **DSH `^0.3.0-rc.5`**, Web UI. The engine requirement intentionally prevents silently loading version-specific input contracts on untested releases.
 
 ```sh
-git clone https://github.com/RohanAwhad/dsh-inline-comments.git
+dsh plugin --profile <profile> add @rohanawhad/dsh-inline-comments
 ```
 
-Ask your DSH agent to install the cloned directory using its Plugin Manager:
-
-```json
-{
-  "action": "install_bundle",
-  "target": "/absolute/path/to/dsh-inline-comments",
-  "enabled": true
-}
-```
+You can also install it from the **Plugins** page or from a profile whose plugin market index lists it.
 
 The built browser artifact is committed, so installation does not require a build or install scripts. Refresh the existing DSH page if necessary. The bundle affects sessions in the installed profile and survives restart.
 
@@ -78,3 +70,7 @@ After editing, rebuild the browser artifact, reload the linked plugin through DS
 - Light/dark styling checked with native theme controls; original theme restored. No captured console errors during final acceptance.
 
 See the [development log](devlogs.md) for compatibility details and verification scope.
+
+## License
+
+MIT © Rohan Awhad

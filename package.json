@@ -1,9 +1,18 @@
 {
-  "name": "@local/dsh-inline-comments",
+  "name": "@rohanawhad/dsh-inline-comments",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Comment on selected assistant replies and right-hand document passages through the normal DSH composer.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RohanAwhad/dsh-inline-comments.git"
+  },
+  "homepage": "https://github.com/RohanAwhad/dsh-inline-comments#readme",
+  "bugs": {
+    "url": "https://github.com/RohanAwhad/dsh-inline-comments/issues"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "comments", "annotations", "composer"],
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
@@ -11,14 +20,20 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
   "scripts": {
     "build": "node build.mjs",
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts"
   },
-  "peerDependencies": {
-    "@deepseek-ai/dsh": "0.2.0-rc.2"
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
@@ -26,7 +41,9 @@
     "typescript": "^5.9.3"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,

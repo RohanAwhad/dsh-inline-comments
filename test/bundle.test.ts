@@ -8,7 +8,7 @@ const artifact = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 function mount(occurrences: { source: string; ref: string; occurrenceId: number }[] = []) {
   let registration;
   runInNewContext(artifact, { window: { __ModuleLoader__: { load(value) { registration = value; } } } });
-  assert.equal(registration.id, '@local/dsh-inline-comments');
+  assert.equal(registration.id, '@rohanawhad/dsh-inline-comments');
   const plugin = registration.factory(name => {
     assert.equal(name, 'react');
     return {

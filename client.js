@@ -1,4 +1,4 @@
-window.__ModuleLoader__.load({ id: '@local/dsh-inline-comments', factory(require) { const module = { exports: {} };
+window.__ModuleLoader__.load({ id: '@rohanawhad/dsh-inline-comments', factory(require) { const module = { exports: {} };
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;

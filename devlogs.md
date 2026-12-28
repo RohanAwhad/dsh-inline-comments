@@ -88,3 +88,7 @@
 ## 2026-12-26 — Public package prep
 
 - Renamed the npm package to `@rohanawhad/dsh-inline-comments`, switched compatibility to `engines.dsh: "^0.3.0-rc.5"`, added the MIT license and package repository metadata, and updated the README install path.
+
+## 2026-12-28 — Scroll and rendered-chip bug intents
+
+- Checkpointed the DSH 0.3 recording as two active intents: `INT-006` keeps **Add comment** available for a valid selection while the chat or preview scrolls (the native **Quote text** pill stays), and `INT-007` restores **Add comment** for assistant selections spanning rendered links and file-path chips (recorded examples: `WLP-8086`, `INT-027`, `state.yaml`, `gateway.py`, `review.py`). Each intent has its own implementation subagent and headless live-test/PR/code-review/babysit instructions; no plugin code changed yet.

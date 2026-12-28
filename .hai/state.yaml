@@ -2,11 +2,11 @@ schema_version: "0.1"
 
 project:
   id: dsh-inline-comments
-  root: /Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments
+  root: /home/rohan/1_Projects/dsh_plugins/dsh-inline-comments
 
 snapshot:
-  source_session: session-766a1f34-7972-46ab-9776-5bafe428d564
-  captured_through: 61a48c57-61b3-491a-9587-8208d488803c
+  source_session: session-d1e4ef6b-ade7-4cdb-994f-85a0cdca9afa
+  captured_through: 2d4fbb6d-d9fd-4879-898c-bfd3fdbf7425
   semantics: current_state_at_capture
   superseded_entries: omitted
   historical_source: git
@@ -178,6 +178,17 @@ evidence:
       math-quote-parity: "Simplified visible-text quote (Recommended)"
     proposal_ref: A9
 
+  H22:
+    actor: human
+    type: direct_instruction
+    source_ref: 2d4fbb6d-d9fd-4879-898c-bfd3fdbf7425
+    quote: "So, this is the DSH inline comment plugin. Uh, I recorded a few things that I think we need to fix, and these are bug fixes. So, fix them, bump the, fix them, and figure out if the, the fix is correct or not. Test it. Once you have tested it, uh, push it to main, or like, yeah. Uh, like, even before fixing it, let's try to figure out what is the issue. So, I want you to do the recon. Actually, don't need to do the recon. Do one thing. Take the whole thing, and put this as a singular bug fix intent. I think I have specified two different intents. So, use the high checkpoint, checkpoint intent skill to figure out what are the, uh, to create checkpoint intents for each of these bugs. Uh, and then use high implement intent skill to implement those intents. Uh, split it across multiple sub-agents. So, each intent will go to one implement intent sub-agent skill, uh, sub-agent, and then that will implement the, uh, recursive sub-agents to, I mean, that will use the child sub-agents to implement it in different work trees in parallel. And once they have implemented it, uh, I already authorize you to run all the tests, live tests, anything that you want to run. You can use Playwright in headless mode, and then also once you're done with all the tests and once you have looped through all the tests and they are green, you can draft an MR and ask that sub-agent to now spin up two more child sub-agents, one to code review, one to baby sit. Does that make sense? Execute."
+  H23:
+    actor: human
+    type: direct_instruction
+    source_ref: 2d4fbb6d-d9fd-4879-898c-bfd3fdbf7425
+    quote: "So what's happening right now is, uh, I have selected this, uh, sentence. So let's see if I select this, I get 'Add comment', okay? But if I scroll up and down, I lose it. But this quote text from DeepSeek Harness itself stays. And this is from the new version, version 0.3, which is very good. Uh, the second thing is, I don't know why, but this, I think, opens, yeah, this is the, uh, that... But if I select, I don't get the 'Add comment' over here. I think we need to fix this. I can do this, I can't get it. Uh, if I just do this, I get it. So it works on text, it doesn't work over here. Uh, let's see if it works over here. Ye- yeah, it works, it works. I can add comment on this, yes."
+
 
 
 human_approved:
@@ -291,6 +302,39 @@ human_approved:
         - id: INS-011
           statement: Once all tests are green, open a draft PR with the draft-pr-workflow skill and babysit it with babysit-pr until merged or closed.
           evidence: [H20]
+
+    - id: INT-006
+      scope: project
+      lifecycle: active
+      statement: Keep the inline-comments Add comment action available for an active text selection while the chat or document preview scrolls, on DSH 0.3 and later.
+      evidence: [H22, H23]
+      decisions:
+        - id: DEC-015
+          statement: "When a valid selection remains after scrolling, the Add comment action must stay available and anchored to the selected passage instead of disappearing, while DSH's native Quote text behavior stays unchanged. Dismiss only when the selection becomes invalid or the owning surface changes."
+          evidence: [H22, H23]
+      instructions:
+        - id: INS-012
+          statement: "Implement this bug through the full hai-implement-intent flow with independent spec and build review, unit/browser/live verification on the installed DSH host, and headless Playwright live tests. Loop all unit, integration, behavioral and live tests until green with no regressions; live testing is authorized for this run."
+          evidence: [H22]
+        - id: INS-013
+          statement: "Once all tests are green, open a draft PR with the draft-pr-workflow skill, then spawn code-review and babysit sub-agents and drive the fix to main. The lead bumps the package version after both bug-fix PRs merge."
+          evidence: [H22]
+    - id: INT-007
+      scope: project
+      lifecycle: active
+      statement: In DSH 0.3 assistant responses, offer inline comments for selections that include rendered links and file-path chips, such as the DEC-132 paragraph with gateway.py and review.py and the opening paragraph with the WLP-8086 link, INT-027 and state.yaml.
+      evidence: [H22, H23]
+      decisions:
+        - id: DEC-016
+          statement: "A selection spanning rendered links and/or rendered file-path chips in an assistant response must offer Add comment with the exact native quote and existing source attribution, preserving all existing exclusions and behavior."
+          evidence: [H22, H23]
+      instructions:
+        - id: INS-014
+          statement: "Implement this bug through the full hai-implement-intent flow with independent spec and build review, unit/browser/live verification on the installed DSH host, and headless Playwright live tests. Loop all unit, integration, behavioral and live tests until green with no regressions; live testing is authorized for this run."
+          evidence: [H22]
+        - id: INS-015
+          statement: "Once all tests are green, open a draft PR with the draft-pr-workflow skill, then spawn code-review and babysit sub-agents and drive the fix to main. The lead bumps the package version after both bug-fix PRs merge."
+          evidence: [H22]
 
 agent_context:
   research:

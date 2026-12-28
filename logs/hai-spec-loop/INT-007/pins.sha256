@@ -8,6 +8,8 @@ d2be3f340b4316e3966a334c040fe968d4861eeed5aa3b3501abd7b384588c06  logs/hai-spec-
 654d96ee877d29685971c136e7f012868d2cd584c6354dca247e1feb54815df9  logs/hai-spec-loop/INT-007/pins/context-menu-trigger.ts
 922e0abe594ac74bad592bb6d0562168ac7d3d33115413fee428aab0eb6109de  logs/hai-spec-loop/INT-007/pins/deliverables-producedFileMentions.ts.x
 57d2ff5b36baebf213f538c12a35ff4117261220000733002d371c51662f55b7  logs/hai-spec-loop/INT-007/pins/message-quotes-QuoteSelection.tsx
+a65af009792c7774a92c0239d2ef511a47ad9a145e56563dbd9a1957cfa07d8d  logs/hai-spec-loop/INT-007/pins/previewframe-lib-content-wrapper.txt
+77a589d6a9847944d18021d4623ca41366f99ae4ffc51f6c5e367b6aa7e92982  logs/hai-spec-loop/INT-007/pins/previewframe-PreviewFrame.tsx
 32997e281782ad614698bf45b080b6fc020b1ebcfeb7fc40cba7156fc3c97c30  logs/hai-spec-loop/INT-007/pins/primitives-lib-anchor.txt
 651edd9a9280123690ed3fa9b77db2b41a2f706dd8277207caa1bed43bcc9a51  logs/hai-spec-loop/INT-007/pins/primitives-lib-class-map.txt
 3dd7ed83454bfff8db73698fb971f5c24e407cce7cda146ddd5c076151d3f05d  logs/hai-spec-loop/INT-007/pins/primitives-lib-file-link.txt
@@ -27,6 +29,7 @@ bbe2d64cca3686be298efed580729887ff38b8a7ab3304dff814e8cc19dc283f  logs/hai-spec-
 a06b26937a2f15805bddc251affc8126f017b0e7a1cfc1ed1fbd84863af303f3  logs/hai-spec-loop/INT-007/pins/primitives-render.tsx
 69bcd3f9ff01213fc161e7971ef72b93ff9d02d429cca1d13254c5ecf177adc3  logs/hai-spec-loop/INT-007/pins/primitives-shared-artwork.tsx
 cd5a4fc8644be21fbeca2e9c1359592a412c3920d926a4fa1f0740c68a317158  logs/hai-spec-loop/INT-007/pins/primitives-SiteGlyph.tsx
+d367bb03d389d1709b3c8035443b7406f659613d7e109b33185fdcada2bb20dc  logs/hai-spec-loop/INT-007/pins/reviewer-i011-wrapper-evidence.txt
 337c2acb270ea842b1d659d7475b7c16f23dae5d7340a3b2ae2bd46cf86190b1  logs/hai-spec-loop/INT-007/pins/sidebar-lib-markdown-body.txt
 fbd9dfc1cd0f765ccefbda097ab68854a7f31a731b2c9aaf3fb36b7a4d771be5  logs/hai-spec-loop/INT-007/pins/sidebar-lib-summary-markdowntext.txt
 ce069631662f59bd88db2e6f2d7c8830ffd87caf0c0936bb04f552163e2ad85d  logs/hai-spec-loop/INT-007/pins/sidebar-MarkdownBody.tsx

@@ -80,3 +80,10 @@ probe (current src/selection.ts, not acceptance):
 
 class-token absence check:
   pins/primitives-old-token-absence.txt <- generated grep over installed primitives lib: old _fileMention_1ypvv_85/_fileLink_1ypvv_59/_linkIcon_1ypvv_94/_markdown_1ypvv_5 each 0 occurrences; new G5Nw3G_* tokens present
+
+sidebar PreviewFrame (DSH 0.3 preview content wrapper):
+  pins/previewframe-PreviewFrame.tsx      <- dsh-client-ui-sidebar-documentpreview/src/client/PreviewFrame.tsx sha256=77a589d6a9847944d18021d4623ca41366f99ae4ffc51f6c5e367b6aa7e92982
+    lines 64-82: root div className css.preview {...data}; header; line 76 renders <div className={css.content} data-textpreview-content>{children}<NavigatorSeat/></div>; TextPreview passes the [data-textpreview-body] body as children (TextPreview.tsx PreviewFrame call at line 321, body div at line 431, close at line 507)
+  pins/previewframe-lib-content-wrapper.txt <- dsh-client-ui-sidebar-documentpreview/lib/client.js line 2 offsets 8050-8952 (compiled PreviewFrame wrapper: data-textpreview-content with children + navigator)
+  pins/reviewer-i011-wrapper-evidence.txt <- build-reviewer log logs/hai-build-loop/INT-007/reviewer-i011-run7.log lines 90-98,110 (copied verbatim): real isolated DSH 0.3.0-rc.5 PDF/Office previews reach ready text layers; bodyParentTag=DIV, bodyParentAttrs class=dhJKeW_content + data-textpreview-content=true, bodyParentIsOwner=false, directBodyChildren=0, contentWrapperPresent=true; preview-pdf-select and preview-office-select FAIL because the plugin requires body.parentElement === owner
+  sidebar lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868 (unchanged)

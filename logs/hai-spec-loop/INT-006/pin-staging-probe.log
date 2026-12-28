@@ -1,0 +1,11 @@
+Legacy prior pin availability (verified in this worktree, 2026-12-28):
+- logs/hai-spec-loop/INT-003/pins/rc2-documentpreview.js, rc2-pdf.js, rc5-documentpreview.js, rc5-pdf.js: ABSENT.
+- logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js, rc5-documentpreview.js, rc5-web-shell.js: ABSENT.
+- logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js, rc5-documentpreview.js, rc5-web-shell.js: ABSENT (only katex JSON pins present).
+- logs/hai-spec-loop/INT-005/pins.sha256 still declares the three rc entries; INT-003/INT-004 pins.sha256 declare their entries.
+Public npm package probe (@deepseek-ai/dsh-client-ui-sidebar-documentpreview and dsh-web-frontend):
+- 0.2.0-rc.2: documentpreview/lib/client.js d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5; client.pdf.js ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c; web frontend index-5SrrfWpU.js af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb.
+- 0.2.1-rc.5: documentpreview/lib/client.js 3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595; client.pdf.js ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c; web frontend index-BXV-oxvX.js 0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0.
+- 0.2.1-rc.2: documentpreview/lib/client.js 3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595; client.pdf.js ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c.
+- Declared prior rc5 pin hashes 99f72f2b3f1155fa66d42ad0cd08c0439b0d92e98616af6c9bb1fa6451119035 (documentpreview) and 4999b2541e43e0d71c6affd28bb60969f7a06dc2e45f78ed9d2010ae86f3ccec (PDF) do not match any public npm version scanned (0.2.0-rc.1..0.3.0-rc.5): those exact Desktop-built files are not recoverable from public packages.
+- 0.2.0-rc.2 peers needed by INT-001/002 fixtures reconstruct exactly: sidebar-files/lib/client.js d5974bf247e187eecf820f8ee8d5a7c9373fd66d111c6815b087ed8fe3ccc808; sidebar-right/lib/client.js 7e3c8ead7f24a5b711e6554c9b3f3c0274ee5f95a50f3adc8269028ee0d978a2; sidebar-documentpreview/lib/client.js d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5; client-store/lib/index.js 7272e501f184fdee890b7a04646a6d8b38a09e3d5c6599687c79eb9d87063e3f; web frontend index-5SrrfWpU.js af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb.

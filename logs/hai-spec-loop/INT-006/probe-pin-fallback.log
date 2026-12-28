@@ -1,0 +1,12 @@
+# Probe: public-npm DSH pin reconstruction for prior suites
+# Date: 2026-12-28T23:03:56Z
+# Public package hashes:
+0.2.0-rc.2 documentpreview client.js d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5
+0.2.0-rc.2 client.pdf.js ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c
+0.2.1-rc.5 documentpreview client.js 3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595
+0.2.1-rc.5 client.pdf.js ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c
+0.2.1-rc.5 web-frontend index-BXV-oxvX.js 0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0
+0.2.0-rc.2 web-frontend index-5SrrfWpU.js af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb
+0.2.0-rc.2 sidebar-right client.js 7e3c8ead7f24a5b711e6554c9b3f3c0274ee5f95a50f3adc8269028ee0d978a2
+# INT-003 pinnedBrowserSource rc2/rc5 generated and esbuild-compiled with public 0.2.1-rc.5 preview/pdf and old line offsets: OK (7,091,729 bytes each; no syntax/slice error).
+# INT-004/INT-005 required pin shape strings present in public rc5 shell/preview (checked); npm --offline React 19.2.8 install into temp dir reproduces fixture-deps tree digest 3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28.

@@ -1,0 +1,9 @@
+# Probe: old UC-002 fixture against current @rohanawhad client (no adaptation)
+# Date: 2026-12-28T23:03:56Z
+# Command: staged old INT-001 M2 fixture under Node v24.21.0, CHROME_BIN=/usr/bin/google-chrome, current worktree client.js
+# Result: old fixture page error; client id is the only difference.
+# page-error Error: fixture: wrong client id @rohanawhad/dsh-inline-comments
+# cleanup {"pid":1142273,"alive":false,"profileExists":false,"requests":["/","/host.js","/client.js"],"unexpected":[],"failed":[],"sockets":[],"errors":["fixture: wrong client id @rohanawhad/dsh-inline-comments"],"console":[],"matchedPeerAX":[]}
+# tests 1
+# pass 0
+# fail 1

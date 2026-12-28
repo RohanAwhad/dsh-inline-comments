@@ -92,3 +92,8 @@
 ## 2026-12-28 — Scroll and rendered-chip bug intents
 
 - Checkpointed the DSH 0.3 recording as two active intents: `INT-006` keeps **Add comment** available for a valid selection while the chat or preview scrolls (the native **Quote text** pill stays), and `INT-007` restores **Add comment** for assistant selections spanning rendered links and file-path chips (recorded examples: `WLP-8086`, `INT-027`, `state.yaml`, `gateway.py`, `review.py`). Each intent has its own implementation subagent and headless live-test/PR/code-review/babysit instructions; no plugin code changed yet.
+
+## 2026-12-28 — Scroll-stable comment action spec
+
+- [INT-006 spec v2 passed independent review](logs/hai-spec-loop/INT-006/SPEC_APPROVED.md): a still-valid selection keeps its one **Add comment** action while the chat or supported document preview scrolls, tracks the visible passage, hides without dismissing when wholly clipped, and dismisses only on invalidation/owner change; DSH's native **Quote text** behavior is unchanged. The delta preserves prior spec bytes and is scoped to plugin-side selection/pending placement behavior with no version bump.
+- Gates cover 107 baseline tests plus new scroll/observer/pending geometry cases, reviewer-owned offline integrated browser checks (I-012), the 88-case prior-behavior replay on the sealed final client with recorded Linux/client-id/seal/UC-002 adaptations (I-013), and an env-gated isolated DSH 0.3.0-rc.5 real-host headless live acceptance (I-014). Remaining WARN/NIT items are recorded in the approved evidence.

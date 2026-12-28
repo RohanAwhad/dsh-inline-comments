@@ -1,0 +1,50 @@
+2026-12-28T22:51:13Z
+pwd /home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup
+uname Linux 7.0.0-38-generic x86_64
+node v24.24.0 /home/rohan/.local/share/mise/installs/node/24.24.0/bin/node
+node_24_21 v24.21.0 /home/rohan/.local/share/mise/installs/node/24.21.0/bin/node
+npm 11.21.3
+chrome Google Chrome 144.0.7559.96  /usr/bin/google-chrome
+dsh 0.3.0-rc.5
+git_branch hai/INT-006-scroll-popup
+head eb097dc95e569b7c1e062c511d6358cb03c0ac31
+state_sha256 c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+spec_prefix_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+spec_prefix_lines 484
+state_captured_through captured_through:2d4fbb6d-d9fd-4879-898c-bfd3fdbf7425
+fixture_deps_tree 3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28
+fixture_deps_manifest_check node_modules/scheduler/unstable_post_task.js: OK
+tests_baseline ℹ tests 107;ℹ pass 107;ℹ fail 0;
+test_counts_per_file test/bundle.test.ts=9 test/comments.test.ts=21 test/draft.test.ts=17 test/format.test.ts=8 test/locations.test.ts=8 test/selection.test.ts=44 
+--- pins
+b172c06fbfa23dd6880eac1ed90dc3d3b4425271a8eb193ec2c60a34d96c83ee  logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js
+e44443c5e12b17c76c4899031fae4d79c21f8212e312dfa95a3a59425f96ccab  logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js
+--- workspace
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup",
+  "branch": "hai/INT-006-scroll-popup",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": [],
+  "session_id": "session-d1e4ef6b-ade7-4cdb-994f-85a0cdca9afa"
+}

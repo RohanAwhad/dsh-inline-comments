@@ -1,0 +1,11 @@
+$ grep -rnE "MarkdownDelegate|fileMentions|textInteractionSource|getTriggerProps" <installed sidebar-documentpreview>/src
+/home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/image/ImageBody.tsx:66:  const { getTriggerProps } = props.useContextMenu()
+/home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/image/ImageBody.tsx:109:    contextMenuProps={getTriggerProps({ kind: 'image', value: { sessionId: props.sessionId, path, url: source.url, mediaType } })}
+/home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/TextPreview.tsx:85:  const { getTriggerProps } = useContextMenu()
+/home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/TextPreview.tsx:268:    pathTrigger: getTriggerProps({ kind: 'file', value: { sessionId, path: displayPath, paneId: panel.id, ...(line === undefined ? {} : { line }) } }),
+$ grep -nE "MarkdownDelegate|fileMentions|textInteractionSource|getTriggerProps" <installed sidebar-documentpreview>/src/client/markdown/MarkdownBody.tsx
+(no matches)
+$ grep -oE "fileMentions|textInteractionSource|MarkdownDelegate" <installed sidebar-documentpreview>/lib/client.js | sort | uniq -c
+$ grep -oE "fileMentions|textInteractionSource|MarkdownDelegate" <installed sidebar-documentpreview>/lib/client.js | wc -l
+0
+(no matches above means no provider/mentions/interaction-source wiring in the sidebar package)

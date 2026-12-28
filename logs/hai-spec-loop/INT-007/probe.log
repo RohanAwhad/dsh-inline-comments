@@ -1,0 +1,39 @@
+{
+  "dsh": "0.3.0-rc.5",
+  "node": "v24.24.0",
+  "browser": "144.0.7559.96",
+  "result": {
+    "oldShapes": {
+      "quote": "Old lead Old link and src/app.ts Guide tail",
+      "source": {
+        "messageId": "m1",
+        "seq": 2.125
+      }
+    },
+    "newAllShapes": null,
+    "newGlobeGlyphLink": null,
+    "newInlineChip": null,
+    "newFileLinkChip": null,
+    "newSiteGlyphLink": {
+      "quote": "GitHub",
+      "source": {
+        "messageId": "m1",
+        "seq": 2.125
+      }
+    },
+    "newRootClassMath": {
+      "quote": "Before x2\n\n\n\nAfter",
+      "source": {
+        "messageId": "m1",
+        "seq": 2.125
+      }
+    },
+    "oldRootClassMath": {
+      "quote": "Before x2\n\nAfter",
+      "source": {
+        "messageId": "m1",
+        "seq": 2.125
+      }
+    }
+  }
+}

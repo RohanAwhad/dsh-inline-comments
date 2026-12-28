@@ -1,0 +1,64 @@
+INT-007 spec preflight 2026-12-28T22:41:24Z
+worktree: /home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection
+## hai/INT-007-rendered-selection
+eb097dc95e569b7c1e062c511d6358cb03c0ac31
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection",
+  "branch": "hai/INT-007-rendered-selection",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": []
+}
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 7 intents, 16 decisions, 15 instructions, 4 research, 1 assumptions, 6 observations, 0 unapproved actions, 32 evidence, 0 open questions
+c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4  .hai/state.yaml
+29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed  spec.md
+631991c28ea571000a1331d94e5609851bd1d3224994d8af2d3f1f7a68505f6a  client.js
+node v24.24.0
+dsh package: /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh
+0.3.0-rc.5
+a06b26937a2f15805bddc251affc8126f017b0e7a1cfc1ed1fbd84863af303f3  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/markdown/render.tsx
+3ccc7c40185c816794c78cd228fbb09331e80ca56e9c439913c9b3eb6053353f  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/markdown/MarkdownText.tsx
+fc103908514e3403055dc676bedead917cf87881aad4e0617223199d757e32cb  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/LinkIcon.tsx
+69bcd3f9ff01213fc161e7971ef72b93ff9d02d429cca1d13254c5ecf177adc3  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/icons/shared-artwork.tsx
+cd5a4fc8644be21fbeca2e9c1359592a412c3920d926a4fa1f0740c68a317158  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/src/client/SiteGlyph.tsx
+e2db453535c8ea26f610370441edd2b59036b811a970a1785ecba7f0b04398b3  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/AssistantNodeView.tsx
+ad9b5dae651f46313a9e82199ee5abba8b5f6113f0114ce7a6abe81f844a6114  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/AssistantMarkdown.tsx
+68836057a33b333e3dfd1ce49a00768eededd1ba0dae8db26b672373e21a2c64  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/ChatNodeSeat.tsx
+654d96ee877d29685971c136e7f012868d2cd584c6354dca247e1feb54815df9  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-context-menu/src/client/trigger.ts
+a92775d50cb09f645662f6b9b03377eea5e0b8db6c7fe909e0dcd94a9025e7a4  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-deliverables/src/client/turn-deliverables.ts
+57d2ff5b36baebf213f538c12a35ff4117261220000733002d371c51662f55b7  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-message-quotes/src/client/QuoteSelection.tsx
+61ee51dd5af12681961a3c2f7ad7d98596b721c663afb6682c0c3cb281213d2b  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/client.js
+e5d7810390247698b94119560f46708b095d2c3901925c7118b583634f322e7a  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js
+ce069631662f59bd88db2e6f2d7c8830ffd87caf0c0936bb04f552163e2ad85d  /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/src/client/markdown/MarkdownBody.tsx
+--- old pins in plugin selection.ts
+27:const FILE_MENTION = '_fileMention_1ypvv_85', FILE_LINK = '_fileLink_1ypvv_59', LINK_ICON = '_linkIcon_1ypvv_94';
+503:      || button.getAttribute('class') !== FILE_MENTION
+512:    || !tokens.includes(FILE_MENTION) || !tokens.includes(FILE_LINK)) return;
+528:  return parent.localName === 'blockquote' || parent.localName === 'li' || parent.matches('div._markdown_1ypvv_5');
+--- new class tokens in installed primitives lib
+G5Nw3G_fileLink
+G5Nw3G_fileMention
+G5Nw3G_linkIcon
+G5Nw3G_markdown

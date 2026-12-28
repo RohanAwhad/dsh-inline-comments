@@ -1,0 +1,1 @@
+function LinkIconMedium(props){return(0,react_jsx_runtime.jsx)(LinkIconArtwork,{...props,strokeWidth:ICON_MEDIUM_STROKE})}var user_text_module_css_default={"plainRun":`iQTvMG_plainRun`,"refChip":`iQTvMG_refChip`,"refIcon":`iQTvMG_refIcon`,"slashChip":`iQTvMG_slashChip`};var MarkdownText_module_css_default={"compact":`G5Nw3G_compact`,"fenceSe

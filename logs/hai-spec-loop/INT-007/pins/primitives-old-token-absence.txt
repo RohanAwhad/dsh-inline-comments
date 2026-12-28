@@ -1,0 +1,12 @@
+installed primitives lib: /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/client.js
+sha256: 61ee51dd5af12681961a3c2f7ad7d98596b721c663afb6682c0c3cb281213d2b
+_fileMention_1ypvv_85 occurrences=0
+_fileLink_1ypvv_59 occurrences=0
+_linkIcon_1ypvv_94 occurrences=0
+_markdown_1ypvv_5 occurrences=0
+G5Nw3G_fileMention occurrences=8
+G5Nw3G_fileLink occurrences=3
+G5Nw3G_linkIcon occurrences=3
+G5Nw3G_markdown occurrences=69
+new token definitions:
+var MarkdownText_module_css_default={"compact":`G5Nw3G_compact`,"fenceSeat":`G5Nw3G_fenceSeat`,"fileLink":`G5Nw3G_fileLink`,"fileMention":`G5Nw3G_fileMention`,"image":`G5Nw3G_image`,"imageAlt":`G5Nw3G_imageAlt`,"imageButton":`G5Nw3G_imageButton`,"linkIcon":`G5Nw3G_linkIcon`,"markdown":`G5Nw3G_markdown`,"previewName":`G5Nw3G_previewName`,"tableFill":`G5Nw3G_tableFill`,"tableScroll":`G5Nw3G_tableScroll`}

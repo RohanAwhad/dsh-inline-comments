@@ -92,3 +92,8 @@
 ## 2026-12-28 — Scroll and rendered-chip bug intents
 
 - Checkpointed the DSH 0.3 recording as two active intents: `INT-006` keeps **Add comment** available for a valid selection while the chat or preview scrolls (the native **Quote text** pill stays), and `INT-007` restores **Add comment** for assistant selections spanning rendered links and file-path chips (recorded examples: `WLP-8086`, `INT-027`, `state.yaml`, `gateway.py`, `review.py`). Each intent has its own implementation subagent and headless live-test/PR/code-review/babysit instructions; no plugin code changed yet.
+
+## 2026-12-28 — Rendered link and chip selection spec
+
+- [Spec v1 for INT-007 passed independent review](logs/hai-spec-loop/INT-007/SPEC_APPROVED.md): DSH 0.3 assistant selections spanning rendered external links and file-path chips become commentable again, with exact native quote and existing attribution. The fix is a fail-closed allowlist extension for the 0.3 CSS-module tokens, context-menu `tabindex="0"`, `vector-effect` LinkIcon paths and Markdown root class; 0.2.1 shapes stay accepted, math links/icons do not inherit the new SVG allowance, and sidebar chips remain absent.
+- The first draft was blocked for missing the 0.3 chip-icon `vector-effect` allowance and for an I-010 replay that would have tested base source; both were fixed and re-reviewed. Deferred warnings concern optional-tabindex breadth, probe assertions in the gate block, live credential/chip-production staging and avoiding a duplicate plugin row in the isolated profile.

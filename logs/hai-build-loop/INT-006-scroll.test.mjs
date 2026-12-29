@@ -917,6 +917,46 @@ test('UC-037 same-task scroll + non-plugin mutation keeps the pending Add and re
   console.log('I012_SCROLL_MUTATION', JSON.stringify({ selected, startTop, taskTop: task.top, writes: hiddenState.count, sends: hiddenState.sends }));
 });
 
+test('UC-037 non-scroll clip mutation reconciles Add placement instead of leaving a stale Add', async (t) => {
+  const h = await openFixture(t, {
+    label: 'clip-mutation',
+    assistant: longPassage('chat-passage', 60),
+    sidebarHtml: sidebar([markdownPane({ id: 'A-md', body: longPassage('md-passage', 60) })]),
+  });
+  const { page } = h;
+  const selected = await dragText(page, { selector: '#md-passage', text: 'passage words passage words passage words passage words' });
+  assert.equal(await waitAdd(page, 1), 1, 'one Add before clip mutation');
+  const before = await assertPopupAtExpected(page, 'clip-mutation before');
+  // Style-only clip change, no scroll event: the selected passage is clipped out of the preview body.
+  await page.evaluate(() => {
+    const body = document.querySelector('#A-md [data-textpreview-body]');
+    window.__savedClipHeight = body.style.height;
+    body.style.height = '20px';
+  });
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await waitNoPopup(page, 1000), 0, 'Add hides after non-scroll clip mutation');
+  assert.equal(await page.locator('.dic-selection').count(), 0, 'no stale Add painted after clip mutation');
+  const hiddenState = await fixtureState(page);
+  assert.equal(hiddenState.count, 0, 'clip mutation writes nothing');
+  assert.equal(hiddenState.sends, 0, 'clip mutation sends nothing');
+  assert.equal(await page.evaluate(() => getSelection().toString()), selected, 'pending selection retained while hidden');
+  await page.evaluate(() => {
+    const body = document.querySelector('#A-md [data-textpreview-body]');
+    body.style.height = window.__savedClipHeight;
+    delete window.__savedClipHeight;
+  });
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await waitAdd(page, 1), 1, 'Add restores when the non-scroll clip is reverted');
+  const restored = await assertPopupAtExpected(page, 'clip-mutation restored');
+  assert.ok(near(restored.popup.rect.left, before.popup.rect.left, 2) && near(restored.popup.rect.top, before.popup.rect.top, 2), 'Add restored at original anchor');
+  const restoredState = await fixtureState(page);
+  assert.equal(restoredState.count, 0, 'restore writes nothing');
+  assert.equal(restoredState.sends, 0, 'restore sends nothing');
+  console.log('I012_CLIP_MUTATION', JSON.stringify({ selected, writes: hiddenState.count, sends: hiddenState.sends }));
+});
+
 test('UC-038 preview body scroll: Markdown code and plain keep one Add, with dock/float owners', async (t) => {
   const markdown = longPassage('md-passage', 60);
   const h = await openFixture(t, {

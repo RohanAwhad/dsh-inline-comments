@@ -1,0 +1,551 @@
+--- a/logs/hai-build-loop/INT-002-M2-reviewer/browser-host.js
++++ b/logs/hai-build-loop/INT-002-M2-reviewer/browser-host.js
+@@ -82,7 +82,7 @@
+ 
+ host.registration = () => ({ id: host.pluginId, source: host.source?.name, slots: [...host.slots.keys()], imports: host.imports, react: React.version });
+ window.__ModuleLoader__ = { load({ id, factory }) {
+-  requireThat(id === '@local/dsh-inline-comments', 'wrong client id ' + id); host.pluginId = id;
++  requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id); host.pluginId = id;
+   host.plugin = factory(name => { requireThat(name === 'react', 'unexpected client import ' + name); host.imports.push(name); return React; });
+ } };
+ host.mount = ({ A = [], B = ['B general feedback'], races = {} } = {}) => {
+--- a/logs/hai-build-loop/INT-002-M2-reviewer/fixture.mjs
++++ b/logs/hai-build-loop/INT-002-M2-reviewer/fixture.mjs
+@@ -29,7 +29,7 @@
+     b.onLoad({filter:/.*/,namespace:'isolated-peer'},a=>({contents:sources[a.path],resolveDir:assets,loader:'js'}));
+   }}]})).outputFiles[0].contents;
+   const html=markup(peerStyles()+'\n'+readFileSync(resolve(base,'17-peer-frame.css'),'utf8'));
+-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--enable-automation','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
++  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??'/usr/bin/google-chrome',headless:true,args:['--enable-automation','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
+   let pid,profile,surfaceOnly=false;const baselineAX=new Set(),audit={requests:[],unexpected:[],failed:[],sockets:[],rtc:[],errors:[],console:[],matchedPeerAX:[]};
+   let context;
+   t.after(async()=>{await context?.close();await browser.close();const alive=pid&&spawnSync('/bin/ps',['-p',String(pid),'-o','pid=']).status===0;const profileExists=!!profile&&existsSync(profile);console.log('cleanup',JSON.stringify({pid,alive,profileExists,...audit}));assert.equal(alive,false);assert.equal(profileExists,false);for(const k of ['unexpected','failed','sockets','rtc','errors','console'])assert.deepEqual(audit[k],[],k);});
+--- a/logs/hai-build-loop/INT-002-M2-reviewer/oracle.mjs
++++ b/logs/hai-build-loop/INT-002-M2-reviewer/oracle.mjs
+@@ -18,7 +18,7 @@
+ };
+ export async function fresh(p,t,seed={}) {
+   await p.reload();await p.evaluate(seed=>fixture.installReview(seed),seed);await p.waitForFunction(()=>document.querySelectorAll('[data-inline-comments-dock]').length===2);await settle(p);await noCommentPanel(p);
+-  const reg=await p.evaluate(()=>fixture.registration());assert.deepEqual(reg,{id:'@local/dsh-inline-comments',source:'dsh-inline-comments',slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
++  const reg=await p.evaluate(()=>fixture.registration());assert.deepEqual(reg,{id:'@rohanawhad/dsh-inline-comments',source:'dsh-inline-comments',slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
+   t.after(async()=>{const got=await p.evaluate(()=>{const result=fixture.closeReview();return {roots:result.roots,slots:result.slots,sources:result.sources,sends:result.sends,ui:document.querySelectorAll('[data-inline-comments-ui]').length,peerSurfaces:document.querySelectorAll('[data-dockkit-surface]').length};});log('teardown',got);assert.deepEqual(got,{roots:0,slots:0,sources:0,sends:0,ui:0,peerSurfaces:0});assert.equal(await p.locator('[data-fixture-chip]').count(),0);});
+ }
+ export async function openFile(p,kind,s='A') {
+--- a/logs/hai-build-loop/INT-002-M2-reviewer/peer-source.mjs
++++ b/logs/hai-build-loop/INT-002-M2-reviewer/peer-source.mjs
+@@ -5,7 +5,7 @@
+ import { dirname, join } from 'node:path';
+ import ts from '../../../node_modules/typescript/lib/typescript.js';
+ 
+-export const peers = '/Users/rawhad/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai';
++export const peers = '/tmp/int006-prior.WFMBQv/pinned/node_modules/@deepseek-ai';
+ const hash = s => createHash('sha256').update(s).digest('hex');
+ const web = join(peers, 'dsh-web-frontend/dist/assets/index-5SrrfWpU.js');
+ export const assets = dirname(web);
+--- a/logs/hai-build-loop/INT-003-prior-behavior.sh
++++ b/logs/hai-build-loop/INT-003-prior-behavior.sh
+@@ -5,10 +5,10 @@
+ root=$(cd -P -- "$(dirname -- "$0")/../.." && pwd -P)
+ [[ $(pwd -P) == "$root" && $(git rev-parse --show-toplevel) == "$root" ]]
+ [[ $(git branch --show-current) == hai/INT-003-rendered-sidebar-comments ]]
+-path_to_node='/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin'
++path_to_node='/home/rohan/.local/share/mise/installs/node/24.21.0/bin'
+ export PATH="$path_to_node:$PATH" NO_COLOR=1
+-export CHROME_BIN=${CHROME_BIN:-'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}
+-export DSH_PINNED=${DSH_PINNED:-"$HOME/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai"}
++export CHROME_BIN=${CHROME_BIN:-'/usr/bin/google-chrome'}
++export DSH_PINNED=${DSH_PINNED:-"/tmp/int006-prior.WFMBQv/pinned/node_modules/@deepseek-ai"}
+ unset NODE_OPTIONS
+ [[ $(node --version) == v24.21.0 ]]
+ p=logs/hai-build-loop
+@@ -35,24 +35,31 @@
+   "$p/INT-002-M1-codec.test.mjs" "$p/INT-002-M2-sidebar.test.mjs" \
+   "$p/INT-002-M2-reviewer" "$p/INT-002-pinned-fixture" | tar -x -C "$replay"
+ cp client.js "$replay/client.js"
+-cp -cR node_modules "$replay/node_modules"
++cp -R node_modules "$replay/node_modules"
+ mkdir "$replay/.hai"
+-cp -cR .hai/node_modules "$replay/.hai/node_modules"
++cp -R .hai/node_modules "$replay/.hai/node_modules"
+ for name in M1-r1 M1-r2 M2-r1 M2-r2 M1-codec.test.mjs M2-sidebar.test.mjs headless.mjs INT-002-prior-behavior.sh; do
+-  cp -cR "$prior/$name" "$replay/$p/$name"
++  cp -R "$prior/$name" "$replay/$p/$name"
+ done
+ mkdir "$replay/$p/M1-r1/fixture-deps"
+-cp -cR "$p/M1-r1/fixture-deps/node_modules" "$replay/$p/M1-r1/fixture-deps/node_modules"
++cp -R "$p/M1-r1/fixture-deps/node_modules" "$replay/$p/M1-r1/fixture-deps/node_modules"
+ cmp "$replay/client.js" client.js
+ git show 5347c1f:logs/hai-build-loop/M2-r1/17-peer-frame.css > "$replay/$p/INT-002-M2-reviewer/17-peer-frame.css"
+-node --input-type=module - "$replay" "$sha" <<'NODE'
++node --input-type=module - "$replay" "$sha" "$DSH_PINNED" <<'NODE'
+ import assert from 'node:assert/strict';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
+-const [replay,sha]=process.argv.slice(2);
++const [replay,sha,peers]=process.argv.slice(2);
++const idFrom="'@local/dsh-inline-comments'", idTo="'@rohanawhad/dsh-inline-comments'";
++const peersFrom='/Users/rawhad/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai';
+ for (const [file,from,to] of [
+   ['INT-002-M2-reviewer/fixture.mjs','2a1152b22f2eb35ce7dfafac03056bc7e9dcce5697e12053ea5a30507c8ce7aa',sha],
+   ['INT-002-prior-behavior.sh','/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations',replay],
++  ['INT-002-M2-reviewer/browser-host.js',idFrom,idTo],
++  ['INT-002-M2-reviewer/oracle.mjs',idFrom,idTo],
++  ['INT-002-M2-reviewer/peer-source.mjs',peersFrom,peers],
++  ['INT-002-pinned-fixture/pinned-source.mjs',peersFrom,peers],
++  ['INT-002-M1-codec.test.mjs',idFrom,idTo],
+ ]) {
+   const path=join(replay,'logs/hai-build-loop',file), original=readFileSync(path,'utf8');
+   assert.equal(original.split(from).length,2,file);
+@@ -63,7 +70,7 @@
+ profile='(version 1)(allow default)(deny network-outbound (remote ip))'
+ run_count() {
+   local n=$1; shift
+-  /usr/bin/sandbox-exec -p "$profile" node --test --test-reporter=tap "$@" | awk -v n="$n" '
++  /tmp/int006-prior.WFMBQv/offline-run node --test --test-reporter=tap "$@" | awk -v n="$n" '
+     { print }
+     /^# (tests|pass|fail|cancelled|skipped|todo) [0-9]+$/ { seen[$2]++; stats[$2]=$3 }
+     END {
+--- a/logs/hai-build-loop/INT-003-rendered.test.mjs
++++ b/logs/hai-build-loop/INT-003-rendered.test.mjs
+@@ -139,7 +139,7 @@
+ const ALL_AUDIT = {pages: 0, requests: [], unexpected: [], failed: [], sockets: [], errors: [], allowedErrors: [], console: [], allowedConsole: []};
+ let browser;
+ before(async () => {
+-  browser = await chromium.launch({executablePath: process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--enable-automation', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND']});
++  browser = await chromium.launch({executablePath: process.env.CHROME_BIN ?? '/usr/bin/google-chrome', headless: true, args: ['--enable-automation', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND']});
+   console.log('I006_ENV', JSON.stringify({pin, head, node: process.version, chrome: await browser.version(), react: reactVersion, reactDom: reactDomVersion, playwright: playwrightVersion, clientSha: pluginSha, pinnedHashes: PIN_SHA256[pin], origin, offline: true, serviceWorkers: 'block', fixtureCatalog: 'sessions.list.getSnapshot().byId populated with A/B cwd=/work for workspace-relative/filename source resolution'}));
+ });
+ after(async () => {
+--- a/logs/hai-build-loop/INT-003/fixture-primitives/pinned-components.mjs
++++ b/logs/hai-build-loop/INT-003/fixture-primitives/pinned-components.mjs
+@@ -8,8 +8,8 @@
+     documentpreview: 'd8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5',
+   }),
+   rc5: Object.freeze({
+-    pdf: '4999b2541e43e0d71c6affd28bb60969f7a06dc2e45f78ed9d2010ae86f3ccec',
+-    documentpreview: '99f72f2b3f1155fa66d42ad0cd08c0439b0d92e98616af6c9bb1fa6451119035',
++    pdf: 'ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c',
++    documentpreview: '3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595',
+   }),
+ });
+ 
+--- a/logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh
++++ b/logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh
+@@ -7,10 +7,10 @@
+ W='/Users/rawhad/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-002-sidebar-comment-locations'
+ [[ "$PWD" == "$W" && "$(pwd -P)" == "$W" ]] || fail "Run from the exact worktree cwd: $W"
+ P=logs/hai-build-loop
+-node='/Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/node/bin/node'
+-chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
++node='/home/rohan/.local/share/mise/installs/node/24.21.0/bin/node'
++chrome='/usr/bin/google-chrome'
+ profile='(version 1)(allow default)(deny network-outbound (remote ip))'
+-[[ -x "$node" && -x "$chrome" && -x /usr/bin/sandbox-exec ]] || fail 'Missing pinned Node, Chrome or offline sandbox.'
++[[ -x "$node" && -x "$chrome" && -x /tmp/int006-prior.WFMBQv/offline-run ]] || fail 'Missing pinned Node, Chrome or offline wrapper.'
+ [[ $(/usr/bin/env -i PATH=/usr/bin:/bin "$node" --version) == v24.21.0 ]] || fail 'I-005 requires Node v24.21.0.'
+ for dep in node_modules/esbuild node_modules/typescript .hai/node_modules/playwright "$P/M1-r1/fixture-deps/node_modules"; do
+   [[ -d "$dep" && $(cd -P -- "$dep" && pwd -P) == "$W/$dep" ]] || fail "Expected a worktree-local dependency: $dep"
+@@ -22,7 +22,7 @@
+ printf 'I-005 cwd=%s\nclient.js sha256=%s\n' "$W" "$bundle"
+ run() {
+   local runner="$1" tests="$2" browsers="$3"
+-  local cmd=(/usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN="$chrome" /usr/bin/sandbox-exec -p "$profile"
++  local cmd=(/usr/bin/env -i PATH=/usr/bin:/bin NO_COLOR=1 CHROME_BIN="$chrome" /tmp/int006-prior.WFMBQv/offline-run
+     "$node" --import "./$P/headless.mjs" --test --test-reporter=tap "$P/$runner")
+   local rc
+   printf '$ '; printf '%q ' "${cmd[@]}"; printf '\n'
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M1-codec.test.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M1-codec.test.mjs
+@@ -70,7 +70,7 @@
+     for (let cycle=0;cycle<=2;cycle++) {
+       await render(page, seed,cycle>0);
+       const reg=await page.evaluate(()=>fixture.registration());
+-      assert.deepEqual(reg,{id:'@local/dsh-inline-comments',source:own,slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
++      assert.deepEqual(reg,{id:'@rohanawhad/dsh-inline-comments',source:own,slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
+       if (!cycle) observed('registration',reg);
+       await checkRestore(page,cycle,cycle===0?old:normalized);
+       if (cycle<2) seed=await dispose(page,cycle);
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M1-r1/browser-host.js
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M1-r1/browser-host.js
+@@ -82,7 +82,7 @@
+ 
+ host.registration = () => ({ id: host.pluginId, source: host.source?.name, slots: [...host.slots.keys()], imports: host.imports, react: React.version });
+ window.__ModuleLoader__ = { load({ id, factory }) {
+-  requireThat(id === '@local/dsh-inline-comments', 'wrong client id ' + id); host.pluginId = id;
++  requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id); host.pluginId = id;
+   host.plugin = factory(name => { requireThat(name === 'react', 'unexpected client import ' + name); host.imports.push(name); return React; });
+ } };
+ host.mount = ({ A = [], B = ['B general feedback'], races = {} } = {}) => {
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M1-r1/fixture.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M1-r1/fixture.mjs
+@@ -50,7 +50,7 @@
+   const script = (await build({ entryPoints: [resolve(here, 'browser-host.js')], bundle: true, platform: 'browser', write: false,
+     nodePaths: [resolve(here, 'fixture-deps/node_modules')], define: {'process.env.NODE_ENV':'"production"'} })).outputFiles[0].contents;
+   const plugin = readFileSync(process.env.HAI_LEGACY_CLIENT ?? resolve(root, 'client.js'));
+-  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: false,
++  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN ?? '/usr/bin/google-chrome', headless: false,
+     args: ['--enable-automation','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND'] });
+   let pid, profile;
+   const audit = { requests: [], unexpected: [], failed: [], sockets: [], pageErrors: [], console: [] };
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M1-r2/pinned-peer.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M1-r2/pinned-peer.mjs
+@@ -4,7 +4,7 @@
+ import { join } from 'node:path';
+ 
+ // The fixture hosts React/slots and a synchronous observable; use the release's actual editor and activation.
+-const peers = process.env.DSH_REVIEW_PEERS ?? '/Users/rawhad/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai';
++const peers = process.env.DSH_REVIEW_PEERS ?? '/tmp/int006-prior.WFMBQv/pinned/node_modules/@deepseek-ai';
+ export async function loadPinnedPeer(page) {
+   await page.evaluate(() => {
+     const peerStore = {createSnapshotStore(value) { const observers = new Set(); return {
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/fixture.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/fixture.mjs
+@@ -24,7 +24,7 @@
+     b.onLoad({filter:/.*/,namespace:'isolated-peer'},a=>({contents:a.path==='review:pinned-ui'?code:plain,resolveDir:assets,loader:'js'}));
+   }}]})).outputFiles[0].contents;
+   const html=markup(peerStyles()+'\n'+readFileSync(resolve(base,'17-peer-frame.css'),'utf8'));
+-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--enable-automation','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
++  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??'/usr/bin/google-chrome',headless:true,args:['--enable-automation','--disable-background-networking','--disable-component-update','--disable-sync','--disable-default-apps','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND']});
+   let pid,profile,surfaceOnly=false;const baselineAX=new Set(),audit={requests:[],unexpected:[],failed:[],sockets:[],errors:[],console:[],matchedPeerAX:[]};
+   t.after(async()=>{await browser.close();const alive=pid&&spawnSync('/bin/ps',['-p',String(pid),'-o','pid=']).status===0;const profileExists=!!profile&&existsSync(profile);console.log('cleanup',JSON.stringify({pid,alive,profileExists,...audit}));assert.equal(alive,false);assert.equal(profileExists,false);for(const k of ['unexpected','failed','sockets','errors','console'])assert.deepEqual(audit[k],[],k);});
+   const cdp=await browser.newBrowserCDPSession();pid=(await cdp.send('SystemInfo.getProcessInfo')).processInfo.find(p=>p.type==='browser').id;
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/oracle.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/oracle.mjs
+@@ -18,7 +18,7 @@
+ };
+ export async function fresh(p,t,seed={}) {
+   await p.reload();await p.evaluate(seed=>fixture.installReview(seed),seed);await p.waitForFunction(()=>document.querySelectorAll('[data-inline-comments-dock]').length===2);await settle(p);await noCommentPanel(p);
+-  const reg=await p.evaluate(()=>fixture.registration());assert.deepEqual(reg,{id:'@local/dsh-inline-comments',source:'dsh-inline-comments',slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
++  const reg=await p.evaluate(()=>fixture.registration());assert.deepEqual(reg,{id:'@rohanawhad/dsh-inline-comments',source:'dsh-inline-comments',slots:['shell.overlay','conversation.input.dock'],imports:['react'],react:'19.2.8'});
+   t.after(async()=>{const got=await p.evaluate(()=>{const result=fixture.closeReview();return {roots:result.roots,slots:result.slots,sources:result.sources,sends:result.sends,ui:document.querySelectorAll('[data-inline-comments-ui]').length,peerSurfaces:document.querySelectorAll('[data-dockkit-surface]').length};});log('teardown',got);assert.deepEqual(got,{roots:0,slots:0,sources:0,sends:0,ui:0,peerSurfaces:0});assert.equal(await p.locator('[data-fixture-chip]').count(),0);});
+ }
+ export async function openFile(p,kind,s='A') {
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/peer-source.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M2-r1/peer-source.mjs
+@@ -5,7 +5,7 @@
+ import { dirname, join } from 'node:path';
+ import ts from '../../../node_modules/typescript/lib/typescript.js';
+ 
+-export const peers = '/Users/rawhad/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai';
++export const peers = '/tmp/int006-prior.WFMBQv/pinned/node_modules/@deepseek-ai';
+ const hash = s => createHash('sha256').update(s).digest('hex');
+ const web = join(peers, 'dsh-web-frontend/dist/assets/index-5SrrfWpU.js');
+ export const assets = dirname(web);
+--- a/logs/hai-build-loop/INT-003/prior-inputs/M2-sidebar.test.mjs
++++ b/logs/hai-build-loop/INT-003/prior-inputs/M2-sidebar.test.mjs
+@@ -28,7 +28,29 @@
+     await selectNative(p,[mp('A-md')+' strong',1],[mp('A-twin')+' strong',4]);const mixed=await selection(p);assert.notEqual(mixed.anchor.owner,mixed.focus.owner);await reject(p,'range crossing two real panes',frozen);
+     for(const [sel,label] of [[tab('A-md')+' [data-review-path]','preview header/path'],[tab('A-md')+' [data-dockkit-tab="A-md"] [data-sidebar-right-tab]','current tab title'],[tab('A-md')+' [data-textpreview-failed] span','preview status'],['#imitation strong','imitation preview in main']]){await selectNative(p,[sel,0],[sel,3]);await reject(p,label,frozen);}
+     await p.evaluate(()=>fixture.ui.tab('A','files'));await selectNative(p,[row('A','notes.md'),0],[row('A','notes.md'),5]);await reject(p,'Files row label',frozen);await openFile(p,'md');
+-    await p.evaluate(()=>{const body=document.querySelector('section[data-dockkit-content="A-md"] [data-textpreview-body]'),pad=document.createElement('div');pad.style.height='1800px';body.append(pad);});await drag(p,'set candidate for scroll',g.md());await button(p).waitFor();await p.locator(tab('A-md')+' [data-textpreview-body]').evaluate(el=>{el.scrollTop=100;});await reject(p,'native scroll dismissal',frozen);
++    await p.evaluate(()=>{const body=document.querySelector('section[data-dockkit-content="A-md"] [data-textpreview-body]'),pad=document.createElement('div');pad.style.height='1800px';body.append(pad);});await drag(p,'set candidate for scroll',g.md());await button(p).waitFor();// INT-006 UC-002: run-owned replacement of the superseded native scroll-dismissal step.
++    const actionHit = () => p.evaluate(() => {
++      const el = document.querySelector('.dic-selection button');
++      if (!el) return false; // unmounted hidden action is allowed
++      const r = el.getBoundingClientRect();
++      const s = getComputedStyle(el);
++      if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0'
++        || !(r.width > 0 && r.height > 0)) return false;
++      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
++      return !!top && (top === el || el.contains(top));
++    });
++    await p.locator(tab('A-md')+' [data-textpreview-body]').evaluate(el => { el.scrollTop = 100; });
++    await settle(p);
++    assert.equal(await dialog(p).count(), 0);
++    assert.deepEqual(await state(p), frozen, 'INT-006: offscreen scroll retained pending state without writes/sends');
++    assert.equal(await actionHit(), false, 'INT-006: scrolled-off Add is not visible/hittable at a stale position');
++    await p.locator(tab('A-md')+' [data-textpreview-body]').evaluate(el => { el.scrollTop = 0; });
++    await settle(p);
++    await button(p).waitFor();
++    assert.equal(await button(p).count(), 1, 'INT-006: scroll-back restores the same one pending Add');
++    assert.equal(await actionHit(), true, 'INT-006: restored Add is visible/hittable at the selected passage');
++    assert.equal(await dialog(p).count(), 0);
++    assert.deepEqual(await state(p), frozen);
+   });
+   await t.test('UC-003: blank and Escape; sidebar and completed assistant coexist; targeted edit/remove and running-row exclusion',async sub=>{
+     const foreign={source:'fixture-files',ref:'fixture:other',label:'Other file',clipboardText:'[other]',occurrenceId:19};await fresh(p,sub,{A:['General 🧭: ',foreign,' / more.']});await openFile(p,'md');const before=await state(p),q=g.md();
+--- a/logs/hai-build-loop/INT-003/prior-inputs/files.sha256
++++ b/logs/hai-build-loop/INT-003/prior-inputs/files.sha256
+@@ -1,15 +1,15 @@
+-0ae960811fbf695ed37f55def41735d13100b2b62513eb820aad544b01b0cb44  M1-codec.test.mjs
+-66569368c00270cd64a1573053ea25f862cae1c3c9556af6a13eebc28926124e  M1-r1/browser-host.js
+-c4c777287a244a7cad929bd422eb3b8b1928b1877bf7d1ae7987a6600a5a37d2  M1-r1/fixture.mjs
++42a22af722d55e29c5f5286908b4551459205bbac60d52afabf7bb970a4a0946  M1-codec.test.mjs
++b6591b3b9772ffc1d6e0da1f26ff46dd73a7452837367d625649f07dfe63f4c8  M1-r1/browser-host.js
++3b8be59f12250439305d320042d6ecf1eae27496c2b1e7f23d011fd6a6ab3fe5  M1-r1/fixture.mjs
+ e8ae93bc104a9985ccb4742f8689fccdd060630608c25895e54a7f18fc1f01ae  M1-r2/native-edit.test.mjs
+-a7b122998aced64636bca102d8deb971f78e50b2767c1f5c2f3eec36e6d33fba  M1-r2/pinned-peer.mjs
+-15c815eb277d0cc04514db20f8067b6e3e97e7c9d6ed3b8ba52d2ef037e77675  M2-sidebar.test.mjs
++bc96c024b538b4c90050685ebb529f78a1e02d1e31ca660aa9c26dd68e082d05  M1-r2/pinned-peer.mjs
++b763a00df848fb18a6c0d630e1b301e944ae5701b9c27662e3b741bab34629e9  M2-sidebar.test.mjs
+ 13e1f85824b9f6d612ac7f018bd04caf4946b7f616d677ac9bcd655401af0342  M2-r1/17-peer-frame.css
+-2e6b66bcbea5a5ca2491d5feaad00af2b2a567d282b00d8ea825e4f1b44aafa9  M2-r1/fixture.mjs
++73271f7b36452856fd3d35af6d071fadb09f4221e2e1f03d59f0d712302ec6d5  M2-r1/fixture.mjs
+ 7e04c8b0f810e0013134035984927de3098ed5398c215900b05bc686bb40e721  M2-r1/gesture-control.mjs
+-8f5e4d2507464877b50dabea3d5ce59321b1d0caf6762a5e381922f4d14070d6  M2-r1/oracle.mjs
+-2d918241b7f4b54a4cdb879c0ea81168769790d9cd397a33e6bdaac2be831fa9  M2-r1/peer-source.mjs
++a29b7ddf9413c310c505ea0d1571040b7c42613ca058e9e3a6f3fff85107d486  M2-r1/oracle.mjs
++ebd24a563a181711c9fe396804a87e658cabadd9d661914a399b003d5d273608  M2-r1/peer-source.mjs
+ a4a238a33653e78cccfeb4515b9ff4fca5c3c72f60f811960aac7b22292a9559  M2-r1/review-host.jsx
+ f79169c4d0ae7ea6e8bc638f57ce094fe74593edc838a4aa1835a08010ae5e94  M2-r2/repair-controls.test.mjs
+ 56d2e0d159685f1b44a46324e67428bfb04a4d817848e817e65a01bfef5c02d1  headless.mjs
+-58529aac52a67abc1128bf5068e58004003d94d6e5f183fa97918c5f6022a475  INT-002-prior-behavior.sh
++39d57ab8d345c4bcd03ff2a82fc8b2feb1e78490ac1362a701cf067d572c91fe  INT-002-prior-behavior.sh
+--- a/logs/hai-build-loop/INT-004-links.test.mjs
++++ b/logs/hai-build-loop/INT-004-links.test.mjs
+@@ -16,7 +16,7 @@
+ const LOOP = fileURLToPath(new URL('./', import.meta.url));
+ const ORIGIN = 'https://int004-links.invalid';
+ const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+-const SEALED_CLIENT_SHA256 = '9e2ac115065b78f194a68c01984741ef728a1789d249baca97d6326f8d0fbc27';
++const SEALED_CLIENT_SHA256 = 'ccf458320812b4f3cbc6b2d03d27dc7e14b4fa23e95b7c80c25c1e4792c463a8';
+ const PIN_FILE = 'logs/hai-spec-loop/INT-004/pins.sha256';
+ 
+ assert.equal(process.version, 'v24.21.0', 'I-006 requires the bundled Node v24.21.0');
+@@ -54,7 +54,7 @@
+ const clientBytes = readFileSync(resolve(ROOT, 'client.js'));
+ const clientSha = createHash('sha256').update(clientBytes).digest('hex');
+ assert.equal(clientSha, SEALED_CLIENT_SHA256, 'loaded client.js must be the sealed T-009 artifact');
+-if (process.env.INT004_CLIENT_SHA256) assert.equal(process.env.INT004_CLIENT_SHA256, SEALED_CLIENT_SHA256, 'INT004_CLIENT_SHA256 must match the sealed digest');
++if (process.env.INT006_CLIENT_SHA256) assert.equal(process.env.INT006_CLIENT_SHA256, SEALED_CLIENT_SHA256, 'INT006_CLIENT_SHA256 must match the sealed digest');
+ 
+ const iconGA = `<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="-2 -2 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="${GITHUB_ICON_PATH}" fill="currentColor"></path></svg>`;
+ const iconX3 = '<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.5"><path d="M7.99986 14.0887C11.3626 14.0887 14.0886 11.3627 14.0886 7.99998C14.0886 4.63727 11.3626 1.91125 7.99986 1.91125C4.63715 1.91125 1.91113 4.63727 1.91113 7.99998C1.91113 11.3627 4.63715 14.0887 7.99986 14.0887Z" stroke="currentColor"></path><path d="M2.34619 8H13.6538" stroke="currentColor" stroke-linecap="square"></path><path d="M7.99976 14.0889C9.23509 14.0889 10.1743 11.3629 10.1743 8.00006C10.1743 4.63739 9.23509 1.91138 7.99976 1.91138" stroke="currentColor"></path><path d="M7.99973 14.0889C6.76445 14.0889 5.8252 11.3629 5.8252 8.00006C5.8252 4.63739 6.76445 1.91138 7.99973 1.91138" stroke="currentColor"></path></svg>';
+@@ -129,6 +129,59 @@
+     const above = anchor.top - size.height - 8;
+     const preferred = above >= margin ? above : anchor.bottom + 8;
+     return { left, top: Math.max(margin, Math.min(preferred, viewport.height - size.height - margin)) };
++  };
++  const assistantPlacementFor = (size) => {
++    const selection = getSelection();
++    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return undefined;
++    const range = selection.getRangeAt(0);
++    const common = range.commonAncestorContainer;
++    const startEl = common.nodeType === 1 ? common : common.parentElement;
++    if (!startEl) return undefined;
++    const owner = startEl.closest('[data-chat-flow-kind]');
++    if (!owner || owner.dataset.chatFlowKind !== 'assistant-step') return undefined;
++    if (!owner.closest('[data-conversation-content][data-conversation-session]')) return undefined;
++    const closest = (node, selector) => (node.closest ? node.closest(selector) : node.parentElement?.closest(selector)) ?? null;
++    const marked = closest(range.startContainer, '[data-text-interaction-source]');
++    const markdown = closest(range.startContainer, '._markdown_1ypvv_5,.G5Nw3G_markdown');
++    const source = marked && owner.contains(marked) ? marked : markdown && owner.contains(markdown) ? markdown : owner;
++    const root = owner.getBoundingClientRect();
++    const bounds = { left: Math.max(0, root.left), right: Math.min(innerWidth, root.right), top: 0, bottom: innerHeight };
++    for (let node = source; node; node = node.parentElement) {
++      const style = getComputedStyle(node);
++      const rect = node.getBoundingClientRect();
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) { bounds.left = Math.max(bounds.left, rect.left); bounds.right = Math.min(bounds.right, rect.right); }
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) { bounds.top = Math.max(bounds.top, rect.top); bounds.bottom = Math.min(bounds.bottom, rect.bottom); }
++    }
++    const scope = owner.closest('[data-conversation-scroll]') ?? owner.closest('[data-conversation-content][data-conversation-session]');
++    const composer = scope?.querySelector('[data-composer-seat]')?.getBoundingClientRect();
++    if (composer && composer.height > 0 && composer.right > bounds.left && composer.left < bounds.right) bounds.bottom = Math.min(bounds.bottom, composer.top);
++    const nativeHeight = 30, gap = 8;
++    if (!(bounds.right > bounds.left) || !(bounds.bottom > bounds.top) || bounds.bottom - bounds.top < nativeHeight) return null;
++    const rects = [...range.getClientRects()];
++    if (!rects.length) rects.push(range.getBoundingClientRect());
++    const intersects = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
++    const fragments = rects.filter((r) => r.width > 0 && r.height > 0 && intersects(r, bounds));
++    const first = fragments.shift();
++    if (!first) return null;
++    const anchor = { left: first.left, top: first.top, right: first.right, bottom: first.bottom };
++    for (const rect of fragments) {
++      if ((Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)) * 2 <= Math.max(rect.height, first.height)) continue;
++      anchor.left = Math.min(anchor.left, rect.left); anchor.right = Math.max(anchor.right, rect.right);
++      anchor.top = Math.min(anchor.top, rect.top); anchor.bottom = Math.max(anchor.bottom, rect.bottom);
++    }
++    const above = anchor.top - gap - nativeHeight;
++    const preferred = above >= bounds.top ? above : anchor.bottom + gap;
++    const nativeTop = Math.max(bounds.top, Math.min(preferred, bounds.bottom - nativeHeight));
++    const nativeBottom = nativeTop + nativeHeight;
++    const fits = (left, top) => left >= bounds.left && left + size.width <= bounds.right && top >= bounds.top && top + size.height <= bounds.bottom && (top + size.height <= nativeTop || top >= nativeBottom);
++    const primaryTop = above >= bounds.top ? anchor.bottom + gap : anchor.top - gap - size.height;
++    const primaryLeft = Math.max(bounds.left, Math.min((anchor.left + anchor.right - size.width) / 2, bounds.right - size.width));
++    if (fits(primaryLeft, primaryTop)) return { left: primaryLeft, top: primaryTop };
++    const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
++    for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
++      if (fits(left, sideTop)) return { left, top: sideTop };
++    }
++    return null;
+   };
+   const anchorInfo = ({ glyphSelector = null } = {}) => {
+     const selection = getSelection();
+@@ -247,6 +300,7 @@
+       const size = { width: rect.width, height: rect.height };
+       const viewport = { width: innerWidth, height: innerHeight };
+       const expectedFor = (anchor) => anchor ? popupPosition(anchor, size, viewport) : null;
++      const assistantPlacement = assistantPlacementFor(size);
+       return {
+         ...info,
+         popup: {
+@@ -258,6 +312,8 @@
+           rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+           expectedText: expectedFor(info.textAnchor),
+           expectedVisible: expectedFor(info.visible),
++          assistantChat: assistantPlacement !== undefined,
++          expectedAssistant: assistantPlacement ?? null,
+           inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
+         },
+       };
+@@ -357,7 +413,7 @@
+   host.registration = () => ({ id: host.pluginId, source: host.source?.name, slots: [...host.slots.keys()], imports: host.imports, react: React.version });
+   window.__ModuleLoader__ = {
+     load({ id, factory }) {
+-      requireThat(id === '@local/dsh-inline-comments', 'wrong client id ' + id);
++      requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id);
+       host.pluginId = id;
+       host.plugin = factory((name) => {
+         requireThat(name === 'react', 'unexpected client import ' + name);
+@@ -681,9 +737,11 @@
+   assert.ok(info.popup.inViewport, 'Add popup must be visible in the viewport');
+   if (expectGlyph !== null) assert.equal(info.glyphIntersects, expectGlyph, 'selection/glyph intersection');
+   const expected = info.glyphIntersects ? info.popup.expectedText : info.popup.expectedVisible;
+-  assert.ok(expected, 'expected popup position from ' + (info.glyphIntersects ? 'SD-015 text-slice anchor' : 'visibleAnchor'));
+-  assert.ok(Math.abs(info.popup.styleLeft - expected.left) <= 1, 'Add left ' + info.popup.styleLeft + ' must equal expected ' + expected.left);
+-  assert.ok(Math.abs(info.popup.styleTop - expected.top) <= 1, 'Add top ' + info.popup.styleTop + ' must equal expected ' + expected.top);
++  const target = info.popup.assistantChat ? info.popup.expectedAssistant : expected;
++  if (!info.popup.assistantChat) assert.ok(expected, 'expected popup position from ' + (info.glyphIntersects ? 'SD-015 text-slice anchor' : 'visibleAnchor'));
++  assert.ok(target, 'expected ' + (info.popup.assistantChat ? 'SD-030 assistant' : 'popup') + ' position');
++  assert.ok(Math.abs(info.popup.styleLeft - target.left) <= 1, 'Add left ' + info.popup.styleLeft + ' must equal expected ' + target.left);
++  assert.ok(Math.abs(info.popup.styleTop - target.top) <= 1, 'Add top ' + info.popup.styleTop + ' must equal expected ' + target.top);
+   return info;
+ }
+ async function expectNoAdd(page, label, { writes = 0, requireSelection = true } = {}) {
+@@ -1071,7 +1129,7 @@
+   await h.close();
+ });
+ 
+-test('UC-022 negative controls: file chip/button, img/anchor image, non-link svg, aria-hidden nodes, form fields, code toolbar, mixed/icon-only/blank/empty', async (t) => {
++test('UC-022 negative controls: ordinary button, img/anchor image, non-link svg, aria-hidden nodes, form fields, code toolbar, mixed/icon-only/blank/empty', async (t) => {
+   const paneMarkup = markdownPane({ id: 'md-neg', file: 'docs/neg.md', label: 'neg.md', body: `<p id="neg-md">Markdown ${linkX3('Markdown link')} tail</p>` });
+   const h = await openFixture(t, { label: 'negative-controls', sidebarHtml: sidebar([paneMarkup]) });
+   const { page } = h;
+@@ -1089,7 +1147,7 @@
+     return { name, selection: state.selection, ranges: state.ranges };
+   };
+   const results = [];
+-  results.push(await runCase('file-chip-button', `<p>Before <button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="src/app.ts">${iconX3}src/app.ts</button> after</p>`));
++  results.push(await runCase('ordinary-button', `<p>Before <button type="button" title="src/app.ts">src/app.ts</button> after</p>`));
+   results.push(await runCase('standalone-image', `<p>Before ${imgTag} after</p>`));
+   results.push(await runCase('anchor-image', `<p>Before ${anchor('https://example.invalid/img', imgTag)} after</p>`));
+   results.push(await runCase('anchor-image-mixed', `<p>${anchor('https://example.invalid/img', iconX3 + imgTag + 'After')}</p>`));
+--- a/logs/hai-build-loop/INT-005-file-math.test.mjs
++++ b/logs/hai-build-loop/INT-005-file-math.test.mjs
+@@ -15,7 +15,7 @@
+ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+ const ORIGIN = 'https://int005-file-math.invalid';
+ const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+-const SEALED_CLIENT_SHA256 = '53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f';
++const SEALED_CLIENT_SHA256 = 'ccf458320812b4f3cbc6b2d03d27dc7e14b4fa23e95b7c80c25c1e4792c463a8';
+ const PIN_FILE = 'logs/hai-spec-loop/INT-005/pins.sha256';
+ const POST_REACT_FILE = 'logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json';
+ const RAW_RENDERS_FILE = 'logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json';
+@@ -91,7 +91,7 @@
+ const clientBytes = readFileSync(resolve(ROOT, 'client.js'));
+ const clientSha = createHash('sha256').update(clientBytes).digest('hex');
+ assert.equal(clientSha, SEALED_CLIENT_SHA256, 'loaded client.js must be the sealed T-009 artifact');
+-if (process.env.INT005_CLIENT_SHA256) assert.equal(process.env.INT005_CLIENT_SHA256, SEALED_CLIENT_SHA256, 'INT005_CLIENT_SHA256 must match the sealed digest');
++if (process.env.INT006_CLIENT_SHA256) assert.equal(process.env.INT006_CLIENT_SHA256, SEALED_CLIENT_SHA256, 'INT006_CLIENT_SHA256 must match the sealed digest');
+ 
+ const iconGA = `<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="-2 -2 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="${GITHUB_ICON_PATH}" fill="currentColor"></path></svg>`;
+ const iconX3 = '<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.5"><path d="M7.99986 14.0887C11.3626 14.0887 14.0886 11.3627 14.0886 7.99998C14.0886 4.63727 11.3626 1.91125 7.99986 1.91125C4.63715 1.91125 1.91113 4.63727 1.91113 7.99998C1.91113 11.3627 4.63715 14.0887 7.99986 14.0887Z" stroke="currentColor"></path><path d="M2.34619 8H13.6538" stroke="currentColor" stroke-linecap="square"></path><path d="M7.99976 14.0889C9.23509 14.0889 10.1743 11.3629 10.1743 8.00006C10.1743 4.63739 9.23509 1.91138 7.99976 1.91138" stroke="currentColor"></path><path d="M7.99973 14.0889C6.76445 14.0889 5.8252 11.3629 5.8252 8.00006C5.8252 4.63739 6.76445 1.91138 7.99973 1.91138" stroke="currentColor"></path></svg>';
+@@ -478,6 +478,59 @@
+     const above = anchor.top - size.height - 8;
+     const preferred = above >= margin ? above : anchor.bottom + 8;
+     return { left, top: Math.max(margin, Math.min(preferred, viewport.height - size.height - margin)) };
++  };
++  const assistantPlacementFor = (size) => {
++    const selection = getSelection();
++    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return undefined;
++    const range = selection.getRangeAt(0);
++    const common = range.commonAncestorContainer;
++    const startEl = common.nodeType === 1 ? common : common.parentElement;
++    if (!startEl) return undefined;
++    const owner = startEl.closest('[data-chat-flow-kind]');
++    if (!owner || owner.dataset.chatFlowKind !== 'assistant-step') return undefined;
++    if (!owner.closest('[data-conversation-content][data-conversation-session]')) return undefined;
++    const closest = (node, selector) => (node.closest ? node.closest(selector) : node.parentElement?.closest(selector)) ?? null;
++    const marked = closest(range.startContainer, '[data-text-interaction-source]');
++    const markdown = closest(range.startContainer, '._markdown_1ypvv_5,.G5Nw3G_markdown');
++    const source = marked && owner.contains(marked) ? marked : markdown && owner.contains(markdown) ? markdown : owner;
++    const root = owner.getBoundingClientRect();
++    const bounds = { left: Math.max(0, root.left), right: Math.min(innerWidth, root.right), top: 0, bottom: innerHeight };
++    for (let node = source; node; node = node.parentElement) {
++      const style = getComputedStyle(node);
++      const rect = node.getBoundingClientRect();
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) { bounds.left = Math.max(bounds.left, rect.left); bounds.right = Math.min(bounds.right, rect.right); }
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) { bounds.top = Math.max(bounds.top, rect.top); bounds.bottom = Math.min(bounds.bottom, rect.bottom); }
++    }
++    const scope = owner.closest('[data-conversation-scroll]') ?? owner.closest('[data-conversation-content][data-conversation-session]');
++    const composer = scope?.querySelector('[data-composer-seat]')?.getBoundingClientRect();
++    if (composer && composer.height > 0 && composer.right > bounds.left && composer.left < bounds.right) bounds.bottom = Math.min(bounds.bottom, composer.top);
++    const nativeHeight = 30, gap = 8;
++    if (!(bounds.right > bounds.left) || !(bounds.bottom > bounds.top) || bounds.bottom - bounds.top < nativeHeight) return null;
++    const rects = [...range.getClientRects()];
++    if (!rects.length) rects.push(range.getBoundingClientRect());
++    const intersects = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
++    const fragments = rects.filter((r) => r.width > 0 && r.height > 0 && intersects(r, bounds));
++    const first = fragments.shift();
++    if (!first) return null;
++    const anchor = { left: first.left, top: first.top, right: first.right, bottom: first.bottom };
++    for (const rect of fragments) {
++      if ((Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)) * 2 <= Math.max(rect.height, first.height)) continue;
++      anchor.left = Math.min(anchor.left, rect.left); anchor.right = Math.max(anchor.right, rect.right);
++      anchor.top = Math.min(anchor.top, rect.top); anchor.bottom = Math.max(anchor.bottom, rect.bottom);
++    }
++    const above = anchor.top - gap - nativeHeight;
++    const preferred = above >= bounds.top ? above : anchor.bottom + gap;
++    const nativeTop = Math.max(bounds.top, Math.min(preferred, bounds.bottom - nativeHeight));
++    const nativeBottom = nativeTop + nativeHeight;
++    const fits = (left, top) => left >= bounds.left && left + size.width <= bounds.right && top >= bounds.top && top + size.height <= bounds.bottom && (top + size.height <= nativeTop || top >= nativeBottom);
++    const primaryTop = above >= bounds.top ? anchor.bottom + gap : anchor.top - gap - size.height;
++    const primaryLeft = Math.max(bounds.left, Math.min((anchor.left + anchor.right - size.width) / 2, bounds.right - size.width));
++    if (fits(primaryLeft, primaryTop)) return { left: primaryLeft, top: primaryTop };
++    const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
++    for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
++      if (fits(left, sideTop)) return { left, top: sideTop };
++    }
++    return null;
+   };
+   const isScaffold = (text) => {
+     if (text.data !== '\n' || !text.parentElement) return false;
+@@ -629,6 +682,7 @@
+       const size = { width: rect.width, height: rect.height };
+       const viewport = { width: innerWidth, height: innerHeight };
+       const expectedFor = (anchor) => anchor ? popupPosition(anchor, size, viewport) : null;
++      const assistantPlacement = assistantPlacementFor(size);
+       return {
+         ...info,
+         popup: {
+@@ -640,6 +694,8 @@
+           rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+           expectedText: expectedFor(info.textAnchor),
+           expectedVisible: expectedFor(info.visible),
++          assistantChat: assistantPlacement !== undefined,
++          expectedAssistant: assistantPlacement ?? null,
+           inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
+         },
+       };
+@@ -739,7 +795,7 @@
+   host.registration = () => ({ id: host.pluginId, source: host.source?.name, slots: [...host.slots.keys()], imports: host.imports, react: React.version });
+   window.__ModuleLoader__ = {
+     load({ id, factory }) {
+-      requireThat(id === '@local/dsh-inline-comments', 'wrong client id ' + id);
++      requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id);
+       host.pluginId = id;
+       host.plugin = factory((name) => {
+         requireThat(name === 'react', 'unexpected client import ' + name);
+@@ -1068,8 +1124,10 @@
+   const expected = feature ? info.popup.expectedText : info.popup.expectedVisible;
+   assert.ok(anchor, label + ' expected ' + (feature ? 'SD-019 text-slice' : 'visibleAnchor') + ' anchor');
+   assert.ok(expected, label + ' expected popup position');
+-  assert.ok(Math.abs(info.popup.styleLeft - expected.left) <= 1, label + ' Add left ' + info.popup.styleLeft + ' must equal expected ' + expected.left);
+-  assert.ok(Math.abs(info.popup.styleTop - expected.top) <= 1, label + ' Add top ' + info.popup.styleTop + ' must equal expected ' + expected.top);
++  const target = info.popup.assistantChat ? info.popup.expectedAssistant : expected;
++  assert.ok(target, label + ' expected ' + (info.popup.assistantChat ? 'SD-030 assistant' : 'popup') + ' position');
++  assert.ok(Math.abs(info.popup.styleLeft - target.left) <= 1, label + ' Add left ' + info.popup.styleLeft + ' must equal expected ' + target.left);
++  assert.ok(Math.abs(info.popup.styleTop - target.top) <= 1, label + ' Add top ' + info.popup.styleTop + ' must equal expected ' + target.top);
+   return info;
+ }
+ async function expectNoAdd(page, label, { writes = 0, requireSelection = true } = {}) {

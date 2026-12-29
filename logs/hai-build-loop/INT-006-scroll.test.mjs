@@ -214,6 +214,10 @@ function installHelpers() {
     for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
       if (fits(left, sideTop)) return { ...details, placement: { left, top: sideTop, kind: 'side' } };
     }
+    for (const [top, kind] of [[nativeBottom + gap, 'below-gap'], [nativeTop - gap - size.height, 'above-gap'],
+      [nativeBottom, 'touch-below'], [nativeTop - size.height, 'touch-above']]) {
+      if (fits(primaryLeft, top)) return { ...details, placement: { left: primaryLeft, top, kind } };
+    }
     return { ...details, placement: null };
   };
   const nativeModel = () => {
@@ -1494,7 +1498,7 @@ test('UC-041 SD-030: plugin Add and fixture native Quote coexist at top/middle/b
   }));
 });
 
-test('UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain pending and restore', async (t) => {
+test('UC-041 SD-030: first-visible-line anchor uses full-rect band fallback and restores pending Add', async (t) => {
   const h = await openFixture(t, {
     label: 'sd030-firstline',
     assistant: '<div style="height:120px"></div><p id="narrow" style="width:120px;margin:0;font:16px/20px sans-serif;word-break:break-word">alpha beta gamma delta epsilon zeta eta theta iota kappa</p><div style="height:1400px"></div>',
@@ -1532,10 +1536,11 @@ test('UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain 
   assert.ok(clipped.model.anchor, 'clipped first visible line anchor');
   assert.ok(clipped.model.whole.top < clipped.model.anchor.top - 1, 'whole-selection bbox differs from first-visible-line anchor');
   assert.ok(clipped.model.anchor.top <= clipped.model.bounds.top + 1, 'first visible line sits at clipped top');
-  assert.equal(clipped.model.placement, null, 'no safe placement near clipped top');
-  assert.equal(clipped.popup.popup, null, 'plugin Add hidden without dismissal');
-  assert.equal(clipped.counts.adds, 0, 'clipped: Add not painted');
-  assert.equal(clipped.counts.buttons, 0, 'clipped: Add not clickable');
+  assert.equal(clipped.model.placement.kind, 'below-gap', 'full-rect below-band fallback near clipped top');
+  assert.ok(clipped.popup.popup && clipped.popup.popup.count === 1, 'plugin Add shown via band fallback');
+  assert.equal(clipped.popup.popup.hittable, true, 'clipped: Add hittable');
+  assert.equal(clipped.counts.adds, 1, 'clipped: Add painted');
+  assert.equal(clipped.counts.buttons, 1, 'clipped: Add clickable');
   assert.equal(clipped.counts.dialogs, 0, 'clipped: no editor');
   assert.equal(clipped.counts.writes, 0, 'clipped: no write');
   assert.equal(clipped.counts.sends, 0, 'clipped: no Send');
@@ -1544,6 +1549,10 @@ test('UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain 
   assert.ok(near(clipped.native.bar.height, 30, 1), 'clipped: native bar height');
   assert.ok(clipped.native.bar.top >= clipped.model.bounds.top - 0.5 && clipped.native.bar.bottom <= clipped.model.bounds.bottom + 0.5,
     'clipped: native bar inside visible bounds');
+  assert.ok(insideBounds(clipped.popup.popup.rect, clipped.model.bounds), 'clipped: Add inside B');
+  assert.equal(overlaps(clipped.popup.popup.rect, clipped.native.bar), false, 'clipped: Add disjoint from native Quote');
+  assert.ok(near(clipped.popup.popup.styleLeft, clipped.popup.popup.expected.left, 1.5)
+    && near(clipped.popup.popup.styleTop, clipped.popup.popup.expected.top, 1.5), 'clipped: Add matches SD-030');
   await page.evaluate(() => { document.querySelector('#chat-scroll').scrollTop = 0; });
   await settle(page);
   await page.waitForTimeout(80);
@@ -1560,7 +1569,53 @@ test('UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain 
   assert.equal(overlaps(restored.popup.popup.rect, restored.native.bar), false, 'restored: Add disjoint from native Quote');
   console.log('I012_SD030_FIRSTLINE', JSON.stringify({
     selection: selected, initialWhole: initial.whole, initialLines: initial.lines.length,
-    clippedAnchor: clipped.model.anchor, clippedWhole: clipped.model.whole,
+    clippedAnchor: clipped.model.anchor, clippedWhole: clipped.model.whole, clippedPlacement: clipped.model.placement,
+  }));
+});
+
+test('UC-041 SD-030 v9: reproduced 800x200 multi-line selection uses below-band full-rect fallback', async (t) => {
+  const h = await openFixture(t, {
+    label: 'sd030-fullrect',
+    assistant: '<p id="fallback-target" style="width:32px;margin:0;font:16px/20px sans-serif;word-break:break-word">alpha beta gamma delta epsilon</p>',
+  });
+  const { page } = h;
+  await page.evaluate(() => {
+    const scroll = document.querySelector('#chat-scroll');
+    scroll.style.cssText = 'position:fixed;left:0;top:0;width:800px;height:200px;overflow:hidden;display:block;margin:0;padding:0;border:0';
+    document.querySelector('#chat-flow').style.cssText = 'margin:0;padding:0;border:0;width:auto';
+    document.querySelector('[data-chat-flow-kind="assistant-step"]').style.cssText = 'margin:0;padding:10px 0 0 0;border:0;width:auto';
+  });
+  await settle(page);
+  const selected = await dragText(page, { selector: '#fallback-target', text: 'alpha beta gamma delta epsilon' });
+  assert.equal(selected, 'alpha beta gamma delta epsilon', 'fullrect: real drag quote');
+  assert.equal(await waitAdd(page, 1), 1, 'fullrect: one Add via band fallback');
+  await page.evaluate(() => window.__i006.placeNativeBar());
+  await settle(page);
+  const info = await page.evaluate(() => ({
+    popup: window.__i006.popupInfo(), model: window.__i006.sd030Model(), native: window.__i006.nativeInfo(),
+    counts: window.__i006.counts(), text: getSelection().toString(),
+  }));
+  assert.ok(info.model && info.model.placement, 'fullrect: placement exists');
+  assert.deepEqual(info.model.anchor, { left: 0, top: 11, right: 30.25, bottom: 28 }, 'fullrect: anchor [0,11,30.25,28]');
+  assert.deepEqual(info.model.bounds, { left: 0, right: 800, top: 0, bottom: 200 }, 'fullrect: B {0,0,800,200}');
+  assert.ok(near(info.model.nativeTop, 36, 1) && near(info.model.nativeBottom, 66, 1), 'fullrect: native band [36,66]');
+  assert.equal(info.model.placement.kind, 'below-gap', 'fullrect: below-band gap fallback');
+  assert.ok(near(info.model.placement.left, 0, 1) && near(info.model.placement.top, 74, 1), 'fullrect: fallback left 0 top 74');
+  assert.equal(info.popup.popup.count, 1, 'fullrect: one Add popup');
+  assert.equal(info.popup.popup.hittable, true, 'fullrect: Add hittable');
+  assert.ok(near(info.popup.popup.styleLeft, info.popup.popup.expected.left, 1.5)
+    && near(info.popup.popup.styleTop, info.popup.popup.expected.top, 1.5), 'fullrect: Add matches SD-030');
+  assert.ok(insideBounds(info.popup.popup.rect, info.model.bounds), 'fullrect: full Add rect inside B');
+  assert.equal(overlaps(info.popup.popup.rect, info.native.bar), false, 'fullrect: Add disjoint from native Quote');
+  assert.ok(info.native.present && !info.native.hidden && info.native.hittable, 'fullrect: native Quote hittable');
+  assert.equal(info.counts.dialogs, 0, 'fullrect: no editor');
+  assert.equal(info.counts.writes, 0, 'fullrect: no write');
+  assert.equal(info.counts.sends, 0, 'fullrect: no Send');
+  assert.equal(info.text, selected, 'fullrect: selection retained');
+  console.log('I012_SD030_FULLRECT', JSON.stringify({
+    selected, anchor: info.model.anchor, bounds: info.model.bounds,
+    nativeTop: info.model.nativeTop, nativeBottom: info.model.nativeBottom, placement: info.model.placement,
+    plugin: info.popup.popup.rect, native: info.native.bar,
   }));
 });
 
@@ -1688,14 +1743,18 @@ test('UC-041 SD-030: composer seat clips visible bounds and composer resize refl
     native: window.__i006.nativeInfo(), text: getSelection().toString(),
   }));
   assert.ok(grown.model, 'grown composer: model');
-  assert.equal(grown.model.placement, null, 'grown composer: no safe placement');
-  assert.equal(grown.popup.popup, null, 'grown composer: Add hidden');
-  assert.equal(grown.counts.adds, 0, 'grown composer: Add not painted');
+  assert.ok(grown.model.placement, 'grown composer: complete band fallback finds placement');
+  assert.equal(grown.model.placement.kind, 'above-gap', 'grown composer: above-band fallback');
+  assert.ok(grown.popup.popup && grown.popup.popup.count === 1, 'grown composer: Add shown');
+  assert.equal(grown.popup.popup.hittable, true, 'grown composer: Add hittable');
+  assert.equal(grown.counts.adds, 1, 'grown composer: Add painted');
   assert.equal(grown.counts.dialogs, 0, 'grown composer: no editor');
   assert.equal(grown.counts.writes, 0, 'grown composer: no write');
   assert.equal(grown.counts.sends, 0, 'grown composer: no Send');
   assert.equal(grown.text, selected, 'grown composer: pending selection retained');
   assert.ok(grown.native.present && !grown.native.hidden && grown.native.hittable, 'grown composer: native Quote hittable');
+  assert.ok(insideBounds(grown.popup.popup.rect, grown.model.bounds), 'grown composer: Add inside B');
+  assert.equal(overlaps(grown.popup.popup.rect, grown.native.bar), false, 'grown composer: Add disjoint from native Quote');
   await page.evaluate(() => {
     const seat = document.querySelector('[data-composer-seat]'), rect = document.querySelector('#chat-scroll').getBoundingClientRect();
     seat.style.top = `${rect.bottom - 40}px`;

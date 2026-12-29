@@ -394,7 +394,7 @@ for file, old_sealed, env_name in [
          "requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id);", 1,
          'client-id registration assertion')
 
-# --- SD-027 assistant-chat expected popup-geometry helper/assertions (SD-030 v8 model) ---
+# --- SD-027 assistant-chat expected popup-geometry helper/assertions (SD-030 v9 model) ---
 # Applies only to run-owned copies of the staged INT-004/INT-005 runners. Assistant-chat
 # expected positions use the plugin-owned assistant Markdown source root, full-B fit with no
 # 12px inset, the native first-visible-line/clamped band and side fallback; sidebar/preview
@@ -449,6 +449,9 @@ ASSISTANT_HELPER = """  const assistantPlacementFor = (size) => {
     const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
     for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
       if (fits(left, sideTop)) return { left, top: sideTop };
+    }
+    for (const top of [nativeBottom + gap, nativeTop - gap - size.height, nativeBottom, nativeTop - size.height]) {
+      if (fits(primaryLeft, top)) return { left: primaryLeft, top };
     }
     return null;
   };

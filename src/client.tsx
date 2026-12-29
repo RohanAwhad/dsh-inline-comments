@@ -4,7 +4,7 @@ import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
-import { assistantAddPlacement, foregroundConversation, invalidatedPdf, observeSelection, refreshSelection, resolveSelection, sameGeometry, sameSelection, scrollTouchesOwner, selectionSurvives } from './selection.ts';
+import { assistantAddPlacement, clickableSelection, foregroundConversation, invalidatedPdf, observeSelection, refreshSelection, resolveSelection, sameSelection, scrolledPlacement, scrollTouchesOwner, verifiedPlacement } from './selection.ts';
 import type { Candidate } from './selection.ts';
 import { formatLocation } from './locations.ts';
 import CSS from './styles.css';
@@ -253,20 +253,15 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       current: (records = [], resized = false) => {
         if (invalidatedPdf(candidate, records)) return false;
         const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-        if (!next || !selectionSurvives(candidate, next, resized)) return false;
-        if (!resized) {
-          const popup = store.getSnapshot();
-          if (next.placement === 'hidden') {
-            if (popup?.visible) store.set({ ...popup, visible: false });
-          } else if (popup && (!popup.visible || !sameSelection(candidate, next.candidate)
-            || !sameGeometry(candidate.geometry, next.candidate.geometry))) {
-            store.set({ ...popup, visible: true, anchor: next.candidate.anchor, selection: stateFor(next.candidate) });
-          }
-        }
+        const popup = store.getSnapshot();
+        const update = next ? verifiedPlacement(candidate, popup?.visible ?? true, next, resized) : { kind: 'invalid' as const };
+        if (update.kind === 'invalid') return false;
+        if (popup && update.kind === 'hidden') store.set({ ...popup, visible: false });
+        else if (popup && update.kind === 'visible') store.set({ ...popup, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
         return true;
       },
-      clickable: (records = []) => !invalidatedPdf(candidate, records)
-        && refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)?.placement === 'visible',
+      clickable: (records = []) => clickableSelection(candidate, records,
+        refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)),
     });
     return observeSelection(selection => {
       const current = store.getSnapshot();
@@ -289,13 +284,10 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       const candidate = current.selection.candidate;
       if (![...targets].some(target => scrollTouchesOwner(target, candidate.owner))) return;
       const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-      if (!next) { store.set(undefined); return; }
-      if (next.placement === 'hidden') {
-        if (current.visible) store.set({ ...current, visible: false });
-        return;
-      }
-      if (current.visible && sameSelection(candidate, next.candidate)) return;
-      store.set({ ...current, visible: true, anchor: next.candidate.anchor, selection: stateFor(next.candidate) });
+      const update = scrolledPlacement(candidate, current.visible, next);
+      if (update.kind === 'invalid') { store.set(undefined); return; }
+      if (update.kind === 'hidden') { store.set({ ...current, visible: false }); return; }
+      if (update.kind === 'visible') store.set({ ...current, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
     });
   }, [ctx, sessionId, room, bridge, destination, store]);
 

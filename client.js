@@ -1219,6 +1219,24 @@ function selectionSurvives(pending, next, resized = false) {
   if (sameSelection(pending, next.candidate)) return true;
   return !!(pending.geometry && next.candidate.geometry && sameGeometry(pending.geometry, next.candidate.geometry));
 }
+function verifiedPlacement(pending, visible2, next, resized = false) {
+  if (!selectionSurvives(pending, next, resized)) return { kind: "invalid" };
+  if (resized) return { kind: "unchanged" };
+  if (next.placement === "hidden") return visible2 ? { kind: "hidden" } : { kind: "unchanged" };
+  if (!visible2 || !sameSelection(pending, next.candidate) || !sameGeometry(pending.geometry, next.candidate.geometry)) {
+    return { kind: "visible", anchor: next.candidate.anchor, candidate: next.candidate };
+  }
+  return { kind: "unchanged" };
+}
+function scrolledPlacement(pending, visible2, next) {
+  if (!next) return { kind: "invalid" };
+  if (next.placement === "hidden") return visible2 ? { kind: "hidden" } : { kind: "unchanged" };
+  if (visible2 && sameSelection(pending, next.candidate)) return { kind: "unchanged" };
+  return { kind: "visible", anchor: next.candidate.anchor, candidate: next.candidate };
+}
+function clickableSelection(pending, records, next) {
+  return !invalidatedPdf(pending, records) && !!next && next.placement === "visible";
+}
 function refreshSelection(pending, selection, room, nodes, cwdOfResourceSession = () => void 0) {
   const resolved = resolve(selection, room, nodes, cwdOfResourceSession, false);
   if (!resolved || !sameSelectionIdentity(pending, resolved)) return;
@@ -1667,18 +1685,18 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       current: (records = [], resized = false) => {
         if (invalidatedPdf(candidate, records)) return false;
         const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-        if (!next || !selectionSurvives(candidate, next, resized)) return false;
-        if (!resized) {
-          const popup = store.getSnapshot();
-          if (next.placement === "hidden") {
-            if (popup?.visible) store.set({ ...popup, visible: false });
-          } else if (popup && (!popup.visible || !sameSelection(candidate, next.candidate) || !sameGeometry(candidate.geometry, next.candidate.geometry))) {
-            store.set({ ...popup, visible: true, anchor: next.candidate.anchor, selection: stateFor(next.candidate) });
-          }
-        }
+        const popup = store.getSnapshot();
+        const update = next ? verifiedPlacement(candidate, popup?.visible ?? true, next, resized) : { kind: "invalid" };
+        if (update.kind === "invalid") return false;
+        if (popup && update.kind === "hidden") store.set({ ...popup, visible: false });
+        else if (popup && update.kind === "visible") store.set({ ...popup, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
         return true;
       },
-      clickable: (records = []) => !invalidatedPdf(candidate, records) && refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)?.placement === "visible"
+      clickable: (records = []) => clickableSelection(
+        candidate,
+        records,
+        refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)
+      )
     });
     return observeSelection((selection) => {
       const current = store.getSnapshot();
@@ -1708,16 +1726,16 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       const candidate = current.selection.candidate;
       if (![...targets].some((target) => scrollTouchesOwner(target, candidate.owner))) return;
       const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-      if (!next) {
+      const update = scrolledPlacement(candidate, current.visible, next);
+      if (update.kind === "invalid") {
         store.set(void 0);
         return;
       }
-      if (next.placement === "hidden") {
-        if (current.visible) store.set({ ...current, visible: false });
+      if (update.kind === "hidden") {
+        store.set({ ...current, visible: false });
         return;
       }
-      if (current.visible && sameSelection(candidate, next.candidate)) return;
-      store.set({ ...current, visible: true, anchor: next.candidate.anchor, selection: stateFor(next.candidate) });
+      if (update.kind === "visible") store.set({ ...current, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
     });
   }, [ctx, sessionId, room, bridge, destination, store]);
   return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });

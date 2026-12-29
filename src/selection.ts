@@ -1009,6 +1009,36 @@ export function selectionSurvives(pending: Candidate, next: SelectionRefresh, re
     && sameGeometry(pending.geometry, next.candidate.geometry));
 }
 
+export type PendingPlacement =
+  | { kind: 'invalid' }
+  | { kind: 'unchanged' }
+  | { kind: 'hidden' }
+  | { kind: 'visible'; anchor: Rect; candidate: Candidate };
+
+/** Overlay verification placement transition: non-resize scroll drift survives; clip changes reconcile visibility. */
+export function verifiedPlacement(pending: Candidate, visible: boolean, next: SelectionRefresh, resized = false): PendingPlacement {
+  if (!selectionSurvives(pending, next, resized)) return { kind: 'invalid' };
+  if (resized) return { kind: 'unchanged' };
+  if (next.placement === 'hidden') return visible ? { kind: 'hidden' } : { kind: 'unchanged' };
+  if (!visible || !sameSelection(pending, next.candidate) || !sameGeometry(pending.geometry, next.candidate.geometry)) {
+    return { kind: 'visible', anchor: next.candidate.anchor, candidate: next.candidate };
+  }
+  return { kind: 'unchanged' };
+}
+
+/** Scroll placement transition: a valid pending selection may move or hide, never dismiss on scroll alone. */
+export function scrolledPlacement(pending: Candidate, visible: boolean, next: SelectionRefresh | undefined): PendingPlacement {
+  if (!next) return { kind: 'invalid' };
+  if (next.placement === 'hidden') return visible ? { kind: 'hidden' } : { kind: 'unchanged' };
+  if (visible && sameSelection(pending, next.candidate)) return { kind: 'unchanged' };
+  return { kind: 'visible', anchor: next.candidate.anchor, candidate: next.candidate };
+}
+
+/** Pending Add click validity; hidden or invalidated pending selections never open the editor. */
+export function clickableSelection(pending: Candidate, records: readonly MutationRecord[], next: SelectionRefresh | undefined): boolean {
+  return !invalidatedPdf(pending, records) && !!next && next.placement === 'visible';
+}
+
 /** Re-read a pure scroll: only viewport placement may change; identity/owner/content/zoom/mode stays authoritative. */
 export function refreshSelection(pending: Candidate, selection: Selection | null, room: HTMLElement | undefined,
   nodes: { get(key: string): ChatNode | undefined }, cwdOfResourceSession: CwdOfResourceSession = () => undefined): SelectionRefresh | undefined {

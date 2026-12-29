@@ -163,6 +163,7 @@ test('Scroll on owning chat and preview containers neither dismisses nor changes
   const page = await fixturePage(t);
   const result = await page.evaluate(async () => {
     const { $, select } = probe;
+    const frames = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const room = $('[data-conversation-session=A]'), body = $('#A-md [data-textpreview-body]');
     const row = $('[data-chat-flow-kind]');
     row.innerHTML = '<p id="chatPassage" style="width:180px;margin:0;line-height:20px;word-break:break-word">' + 'chat passage words '.repeat(30) + '</p><div style="height:400px"></div>';
@@ -172,7 +173,7 @@ test('Scroll on owning chat and preview containers neither dismisses nor changes
     const chat = document.getElementById('chatPassage')!.firstChild as Text;
     const markdown = document.getElementById('mdPassage')!.firstChild as Text;
     select(chat, 0, chat, 40);
-    await new Promise(resolve => setTimeout(resolve, 30));
+    await frames();
     let changed = 0, dismissed = 0;
     const finalizers: { chat: boolean; body: boolean }[] = [];
     const off = capture.observeSelection(() => { changed++; }, () => { dismissed++; }, targets => {
@@ -181,18 +182,18 @@ test('Scroll on owning chat and preview containers neither dismisses nor changes
     const chatRange = getSelection()!.getRangeAt(0).cloneRange();
     const chatText = getSelection()!.toString();
     room.scrollTop = 40;
-    await new Promise(resolve => setTimeout(resolve, 90));
+    await frames();
     const chatScroll = { changed, dismissed, selection: getSelection()!.toString() === chatText,
       bounds: (() => { const r = getSelection()!.getRangeAt(0); return r.startContainer === chatRange.startContainer && r.startOffset === chatRange.startOffset
         && r.endContainer === chatRange.endContainer && r.endOffset === chatRange.endOffset; })(),
       touched: finalizers.some(item => item.chat) };
     select(markdown, 0, markdown, 40);
-    await new Promise(resolve => setTimeout(resolve, 30));
+    await frames();
     changed = 0;
     const markdownRange = getSelection()!.getRangeAt(0).cloneRange();
     const markdownText = getSelection()!.toString();
     body.scrollTop = 40;
-    await new Promise(resolve => setTimeout(resolve, 90));
+    await frames();
     const previewScroll = { changed, dismissed, selection: getSelection()!.toString() === markdownText,
       bounds: (() => { const r = getSelection()!.getRangeAt(0); return r.startContainer === markdownRange.startContainer && r.startOffset === markdownRange.startOffset
         && r.endContainer === markdownRange.endContainer && r.endOffset === markdownRange.endOffset; })(),
@@ -200,7 +201,7 @@ test('Scroll on owning chat and preview containers neither dismisses nor changes
     const beforeCleanup = finalizers.length;
     off();
     room.scrollTop = 70; body.scrollTop = 70;
-    await new Promise(resolve => setTimeout(resolve, 90));
+    await frames();
     const afterCleanup = { changed, dismissed, finalizers: finalizers.length === beforeCleanup };
     // The legacy two-argument observer must also ignore scroll.
     let legacyChanged = 0, legacyDismissed = 0;
@@ -208,7 +209,7 @@ test('Scroll on owning chat and preview containers neither dismisses nor changes
     const legacyRange = getSelection()!.getRangeAt(0).cloneRange();
     room.scrollTop = 10;
     room.dispatchEvent(new Event('scroll'));
-    await new Promise(resolve => setTimeout(resolve, 90));
+    await frames();
     legacy();
     const legacyChecks = { legacyChanged, legacyDismissed, same: (() => { const r = getSelection()!.getRangeAt(0);
       return r.startContainer === legacyRange.startContainer && r.startOffset === legacyRange.startOffset
@@ -734,6 +735,75 @@ test('Non-resize verification tolerates scroll anchor drift but not layout chang
   assert.equal(result.hiddenMismatch, false);
   assert.equal(result.shiftedPlacement, 'visible');
   assert.equal(result.shiftedSurvives, false);
+});
+
+test('Pending overlay transitions cover scroll drift, clip hide/restore and click validity', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, select, read, refresh } = probe;
+    const room = $('[data-conversation-session=A]'), row = $('[data-chat-flow-kind]');
+    room.style.height = '200px';
+    row.innerHTML = '<div style="height:100px"></div><p id="statePassage" style="width:200px;margin:0;line-height:20px;word-break:break-word">'
+      + 'state passage words '.repeat(20) + '</p><div style="height:400px"></div>';
+    const text = document.getElementById('statePassage')!.firstChild as Text;
+    select(text, 0, text, 60);
+    const candidate = read();
+    if (!candidate) return { missing: true };
+    const initial = refresh(candidate);
+    const initialDecision = initial ? capture.verifiedPlacement(candidate, true, initial) : null;
+    room.scrollTop = 30;
+    const scrolled = refresh(candidate);
+    const scrollDecision = scrolled ? capture.scrolledPlacement(candidate, true, scrolled) : null;
+    const scrollResize = scrolled ? capture.verifiedPlacement(candidate, true, scrolled, true) : null;
+    room.scrollTop = 10000;
+    const hidden = refresh(candidate);
+    const hiddenDecision = hidden ? capture.verifiedPlacement(candidate, true, hidden) : null;
+    const hiddenAgain = hidden ? capture.verifiedPlacement(candidate, false, hidden) : null;
+    room.scrollTop = 0;
+    const restored = refresh(candidate);
+    const scrollRestore = restored ? capture.scrolledPlacement(candidate, false, restored) : null;
+    room.style.height = '20px';
+    const clipped = refresh(candidate);
+    const clipHide = clipped ? capture.verifiedPlacement(candidate, true, clipped) : null;
+    room.style.height = '200px';
+    const restoredAgain = refresh(candidate);
+    const clipRestore = restoredAgain ? capture.verifiedPlacement(candidate, false, restoredAgain) : null;
+    const unchanged = restored ? capture.verifiedPlacement(candidate, true, restored) : null;
+    const clickVisible = restored ? capture.clickableSelection(candidate, [], restored) : null;
+    const clickHidden = hidden ? capture.clickableSelection(candidate, [], hidden) : null;
+    const clickMissing = capture.clickableSelection(candidate, [], undefined);
+    return { missing: false,
+      initial: initialDecision?.kind ?? null,
+      scroll: scrollDecision?.kind ?? null,
+      scrollAnchor: scrollDecision?.kind === 'visible' ? scrollDecision.anchor : null,
+      scrolledAnchor: scrolled?.placement === 'visible' ? scrolled.candidate.anchor : null,
+      scrollResize: scrollResize?.kind ?? null,
+      hidden: hiddenDecision?.kind ?? null,
+      hiddenAgain: hiddenAgain?.kind ?? null,
+      scrollRestore: scrollRestore?.kind ?? null,
+      clipHide: clipHide?.kind ?? null,
+      clipRestore: clipRestore?.kind ?? null,
+      unchanged: unchanged?.kind ?? null,
+      clickVisible, clickHidden, clickMissing,
+      clippedPlacement: clipped?.placement ?? null,
+      restoredPlacement: restoredAgain?.placement ?? null };
+  });
+  assert.equal(result.missing, false);
+  assert.equal(result.initial, 'unchanged');
+  assert.equal(result.scroll, 'visible');
+  assert.deepEqual(result.scrollAnchor, result.scrolledAnchor);
+  assert.equal(result.scrollResize, 'invalid');
+  assert.equal(result.hidden, 'hidden');
+  assert.equal(result.hiddenAgain, 'unchanged');
+  assert.equal(result.scrollRestore, 'visible');
+  assert.equal(result.clipHide, 'hidden');
+  assert.equal(result.clipRestore, 'visible');
+  assert.equal(result.unchanged, 'unchanged');
+  assert.equal(result.clickVisible, true);
+  assert.equal(result.clickHidden, false);
+  assert.equal(result.clickMissing, false);
+  assert.equal(result.clippedPlacement, 'hidden');
+  assert.equal(result.restoredPlacement, 'visible');
 });
 
 test('SD-030 assistant-chat placement mirrors the native first-line band at top/middle/bottom and after scroll', async t => {

@@ -87,3 +87,16 @@ sidebar PreviewFrame (DSH 0.3 preview content wrapper):
   pins/previewframe-lib-content-wrapper.txt <- dsh-client-ui-sidebar-documentpreview/lib/client.js line 2 offsets 8050-8952 (compiled PreviewFrame wrapper: data-textpreview-content with children + navigator)
   pins/reviewer-i011-wrapper-evidence.txt <- build-reviewer log logs/hai-build-loop/INT-007/reviewer-i011-run7.log lines 90-98,110 (copied verbatim): real isolated DSH 0.3.0-rc.5 PDF/Office previews reach ready text layers; bodyParentTag=DIV, bodyParentAttrs class=dhJKeW_content + data-textpreview-content=true, bodyParentIsOwner=false, directBodyChildren=0, contentWrapperPresent=true; preview-pdf-select and preview-office-select FAIL because the plugin requires body.parentElement === owner
   sidebar lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868 (unchanged)
+
+Office native slot chain (DSH 0.3 Office preview):
+  pins/office-OfficeBody.tsx              <- dsh-client-ui-sidebar-documentpreview/src/client/office/OfficeBody.tsx sha256=22e42e3ca0cee365cb20f379984245ae24a3f80c0b837b626d92f77cb32338c0
+    lines 112-118: fallback body div css.body containing renderSlot('sidebar.right.tab.document.office.pdf'|'.spreadsheet'); lines 125-139: OfficeBody returns props.renderSlot('sidebar.right.tab.document.office.native', {...}, {fallback}); line 137 is the native slot call, so the slot wrapper sits between document slot and OfficeBody fallback container
+  pins/office-mount.ts                    <- dsh-client-ui-office-frame-forwarding/src/client/mount.ts sha256=9b664ff5442ff3a4c21fcd9256cddec143efeda26e6a749922d6e907be654033
+    lines 49-52: register Preview under sidebar.right.tab.document.office.native; lines 53-56 native action slot
+  pins/office-Preview.tsx                 <- dsh-client-ui-office-frame-forwarding/src/client/Preview.tsx sha256=e672f1237803aeed4d6cdad786ab79bac23689fa5c9eebaee80f832c4948d6ff
+    lines 46-54: Preview renders the retained native body mount div registered in the office.native slot
+  pins/office-lib-OfficeBody-native-slot.txt <- sidebar lib/client.js line 29 offsets 162973-165922 (compiled OfficeBody; native slot renderSlot with fallback; fallback div Ku8BfW_body + office.pdf slot)
+  pins/office-lib-native-slot-registration.txt <- office-frame-forwarding lib/client.js line 4 offsets 210230-211830 (compiled native slot registration)
+  pins/reviewer-i011-office-native-slot-evidence.txt <- build-reviewer run9 log lines 91-93,95-99,110-111 plus run8 line 111 (copied verbatim): PDF passes; Office ready layer/sentinel/wrapper pass, selection "second", no Add; frame chain includes div[data-slot=sidebar.right.tab.document.office.native] and div.Ku8BfW_body; both runs 38 PASS / 1 FAIL preview-office-select
+  office-frame-forwarding lib/client.js sha256=a1b4b2f8b234bc623d1cf3e3b98ced8b90359f1ef82bf23940a1c6db602f3268
+  sidebar lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868 (unchanged)

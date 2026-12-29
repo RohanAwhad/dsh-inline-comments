@@ -18,13 +18,17 @@ const PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[da
 const PDF_SENTINEL = 'div.endOfContent:empty';
 const PDF_WRAPPER = 'span.markedContent';
 const DOCUMENT_SLOT = 'sidebar.right.tab.document';
+const OFFICE_NATIVE_SLOT = 'sidebar.right.tab.document.office.native';
 const OFFICE_PDF_SLOT = 'sidebar.right.tab.document.office.pdf';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const HTML_NS = 'http://www.w3.org/1999/xhtml';
 const GLYPH_SHAPES = new Set(['path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect']);
 const GLYPH_SVG_ATTRS = new Set(['width', 'height', 'viewBox', 'fill', 'xmlns', 'class', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'aria-hidden']);
 const GLYPH_SHAPE_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points', 'width', 'height', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'fill-rule', 'clip-rule', 'transform']);
+const LINK_SHAPE_ATTRS = new Set([...GLYPH_SHAPE_ATTRS, 'vector-effect']);
 const FILE_MENTION = '_fileMention_1ypvv_85', FILE_LINK = '_fileLink_1ypvv_59', LINK_ICON = '_linkIcon_1ypvv_94';
+const FILE_MENTION_V3 = 'G5Nw3G_fileMention', FILE_LINK_V3 = 'G5Nw3G_fileLink', LINK_ICON_V3 = 'G5Nw3G_linkIcon';
+const MARKDOWN_ROOT_V3 = 'G5Nw3G_markdown';
 const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
 const BLOCKS = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,pre,.katex-display';
 const MATH_WRAPPERS = '.katex,.katex-display,.katex-mathml,.katex-html,.katex-error,math';
@@ -275,26 +279,29 @@ const emptyNode = (node: Node): boolean => node.nodeType === Node.COMMENT_NODE |
 
 const allowlisted = (el: Element, names: ReadonlySet<string>): boolean => [...el.attributes].every(attr => names.has(attr.name));
 
-function glyphShape(el: Element): boolean {
-  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName) || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
+function glyphShape(el: Element, link = false): boolean {
+  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName)) return false;
+  const vector = link && el.localName === 'path' && el.hasAttribute('vector-effect');
+  if (!allowlisted(el, vector ? LINK_SHAPE_ATTRS : GLYPH_SHAPE_ATTRS)) return false;
+  if (vector && el.getAttribute('vector-effect') !== 'non-scaling-stroke') return false;
   return [...el.childNodes].every(emptyNode);
 }
 
-function glyphGroup(el: Element): boolean {
+function glyphGroup(el: Element, link = false): boolean {
   if (el.namespaceURI !== SVG_NS || el.localName !== 'g' || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
-  return [...el.childNodes].every(node => emptyNode(node) || node instanceof Element && glyphShape(node));
+  return [...el.childNodes].every(node => emptyNode(node) || node instanceof Element && glyphShape(node, link));
 }
 
-function glyphTree(svg: Element): boolean {
+function glyphTree(svg: Element, link = false): boolean {
   if (svg.namespaceURI !== SVG_NS || svg.localName !== 'svg' || svg.getAttribute('aria-hidden') !== 'true'
     || !allowlisted(svg, GLYPH_SVG_ATTRS)) return false;
   return [...svg.childNodes].every(node => emptyNode(node)
-    || node instanceof Element && (node.localName === 'g' ? glyphGroup(node) : glyphShape(node)));
+    || node instanceof Element && (node.localName === 'g' ? glyphGroup(node, link) : glyphShape(node, link)));
 }
 
 /** R-013: only the rendered anchor's leading direct aria-hidden glyph with an allowlisted shape-only subtree. */
 function toleratedGlyph(svg: Element): boolean {
-  if (!glyphTree(svg)) return false;
+  if (!glyphTree(svg, true)) return false;
   const anchor = svg.parentElement;
   if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== 'a' || !anchor.hasAttribute('href')) return false;
   for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
@@ -315,8 +322,8 @@ const exactAttributes = (el: Element, names: readonly string[]): boolean => {
 };
 const htmlElement = (el: Element, name: string): boolean => el.namespaceURI === HTML_NS && el.localName === name;
 
-function chipIcon(svg: Element): boolean {
-  return glyphTree(svg) && svg.getAttribute('class') === LINK_ICON;
+function chipIcon(svg: Element, v3: boolean): boolean {
+  return svg.getAttribute('class') === (v3 ? LINK_ICON_V3 : LINK_ICON) && glyphTree(svg, v3);
 }
 
 function validHtmlStyle(style: string): boolean {
@@ -496,20 +503,28 @@ function validChip(button: Element): ChipCheck | undefined {
   while (index < children.length && emptyNode(children[index])) index++;
   if (index >= children.length) return;
   const icon = children[index];
-  if (!(icon instanceof Element) || !chipIcon(icon)) return;
+  if (!(icon instanceof Element)) return;
+  const chipAttributes = (required: readonly string[]): boolean => {
+    const names = button.getAttributeNames(), tabindex = names.includes('tabindex');
+    if (tabindex && button.getAttribute('tabindex') !== '0') return false;
+    const allowed = tabindex ? [...required, 'tabindex'] : required;
+    return names.length === allowed.length && allowed.every(name => names.includes(name));
+  };
   if (parent && htmlElement(parent, 'code')) {
     if (parent.attributes.length !== 0 || parent.childNodes.length !== 1 || parent.firstChild !== button
-      || !exactAttributes(button, ['type', 'class', 'title', 'aria-label'])
-      || button.getAttribute('class') !== FILE_MENTION
+      || !chipAttributes(['type', 'class', 'title', 'aria-label'])
       || !button.getAttribute('title') || !button.getAttribute('aria-label')) return;
+    const v3 = button.getAttribute('class') === FILE_MENTION_V3;
+    if ((!v3 && button.getAttribute('class') !== FILE_MENTION) || !chipIcon(icon, v3)) return;
     const rest = children.slice(index + 1);
     if (rest.length !== 1 || rest[0].nodeType !== Node.TEXT_NODE || !rest[0].nodeValue!.replaceAll('\u200b', '').trim()) return;
     return { icon };
   }
-  if (button.closest('code') || !exactAttributes(button, ['type', 'class', 'title']) || !button.getAttribute('title')) return;
+  if (button.closest('code') || !chipAttributes(['type', 'class', 'title']) || !button.getAttribute('title')) return;
   const tokens = classTokens(button);
-  if (tokens.length !== 2 || tokens[0] === tokens[1]
-    || !tokens.includes(FILE_MENTION) || !tokens.includes(FILE_LINK)) return;
+  if (tokens.length !== 2 || tokens[0] === tokens[1]) return;
+  const v3 = tokens.includes(FILE_MENTION_V3) && tokens.includes(FILE_LINK_V3);
+  if ((!v3 && !(tokens.includes(FILE_MENTION) && tokens.includes(FILE_LINK))) || !chipIcon(icon, v3)) return;
   if (!children.slice(index + 1).every(allowedInlineNode) || !chipLabelText(button, icon)) return;
   return { icon };
 }
@@ -525,7 +540,8 @@ function chipPlacement(button: Element, surface: Element): boolean {
 const isScaffoldNewline = (text: Text): boolean => {
   if (text.data !== '\n' || !text.parentElement || text.parentElement.namespaceURI !== HTML_NS) return false;
   const parent = text.parentElement;
-  return parent.localName === 'blockquote' || parent.localName === 'li' || parent.matches('div._markdown_1ypvv_5');
+  return parent.localName === 'blockquote' || parent.localName === 'li'
+    || parent.matches(`div._markdown_1ypvv_5,div.${MARKDOWN_ROOT_V3}`);
 };
 
 const sameRowCells = (a: Element | null, b: Element | null): boolean => {
@@ -638,23 +654,50 @@ function hostSlot(el: Element | null, name: string): boolean {
     && !el.matches(`${OWNER},${CONTROL}`);
 }
 
+function officeBodyContainer(el: Element | null, body: Element): el is HTMLElement {
+  return !!el && el !== body && el.localName === 'div' && el.namespaceURI === HTML_NS
+    && !el.hasAttribute('data-slot') && !el.matches(`${OWNER},${CONTROL}`);
+}
+
+/** DSH 0.3 Office fallback: body > document slot > native slot > OfficeBody container > office.pdf slot > frame. */
+function officeNativeChain(frame: Element, body: Element): boolean {
+  const pdf = frame.parentElement, container = pdf?.parentElement ?? null;
+  const native = container?.parentElement ?? null, documentSlot = native?.parentElement ?? null;
+  if (!hostSlot(pdf, OFFICE_PDF_SLOT) || !officeBodyContainer(container, body)
+    || !hostSlot(native, OFFICE_NATIVE_SLOT) || !documentSlot || !hostSlot(documentSlot, DOCUMENT_SLOT)
+    || documentSlot.parentElement !== body) return false;
+  const slots = [...body.querySelectorAll('[data-slot]')];
+  return slots.length === 3 && slots[0] === documentSlot && slots[1] === native && slots[2] === pdf;
+}
+
 /** The zoom frame sits under the shipped host slot/OfficeBody wrappers or the simplified fixture forms. */
 function frameInBody(frame: Element, body: Element, renderer: OwnedPassage['renderer']): boolean {
   const parent = frame.parentElement;
   if (!parent) return false;
   if (renderer === 'pdf') return parent === body || hostSlot(parent, DOCUMENT_SLOT) && parent.parentElement === body;
   const container = hostSlot(parent, OFFICE_PDF_SLOT) ? parent.parentElement : parent;
-  if (!container || container === body || container.localName !== 'div' || container.namespaceURI !== HTML_NS
-    || container.hasAttribute('data-slot') || container.matches(`${OWNER},${CONTROL}`)) return false;
+  if (!officeBodyContainer(container, body)) return false;
   const above = container.parentElement;
-  return above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body;
+  if (above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body) return true;
+  return renderer === 'office' && officeNativeChain(frame, body);
+}
+
+/** R-024/SD-022: only the old direct body or one DSH 0.3 PreviewFrame content div under the owner. */
+function previewFrameBody(body: Element, owner: Element): boolean {
+  const bodies = owner.querySelectorAll('[data-textpreview-body]');
+  if (bodies.length !== 1 || bodies[0] !== body) return false;
+  const wrappers = owner.querySelectorAll('[data-textpreview-content]');
+  if (body.parentElement === owner) return wrappers.length === 0;
+  const wrapper = body.parentElement;
+  return wrapper !== null && wrapper.parentElement === owner && htmlElement(wrapper, 'div')
+    && wrapper.hasAttribute('data-textpreview-content') && wrappers.length === 1 && wrappers[0] === wrapper;
 }
 
 function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): { anchor: Rect; pdf: PdfSnapshot } | undefined {
   const { root, body, owner, pane, title, collapsedPanel } = passage;
   const port = root.parentElement, frame = port?.parentElement;
   if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL)
-    || body.parentElement !== owner || owner.querySelectorAll(':scope > [data-textpreview-body]').length !== 1
+    || !previewFrameBody(body, owner)
     || !frameInBody(frame, body, passage.renderer)
     || [PDF, ZOOM_FRAME, ZOOM_PORT].some(marker => body.querySelectorAll(marker).length !== 1)
     || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel)

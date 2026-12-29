@@ -1,6 +1,6 @@
 {
   "name": "@rohanawhad/dsh-inline-comments",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "description": "Comment on selected assistant replies and right-hand document passages through the normal DSH composer.",

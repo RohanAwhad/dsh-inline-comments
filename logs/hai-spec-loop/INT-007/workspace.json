@@ -1,0 +1,28 @@
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection",
+  "branch": "hai/INT-007-rendered-selection",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": [],
+  "session_id": "session-d1e4ef6b-ade7-4cdb-994f-85a0cdca9afa"
+}

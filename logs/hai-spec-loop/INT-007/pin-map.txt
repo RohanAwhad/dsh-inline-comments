@@ -1,0 +1,102 @@
+INT-007 installed renderer pins — DSH 0.3.0-rc.5 (Linux install)
+install root: /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh
+installed package.json sha256=fe1647c581a684e0ed0ae5b7ac223965cf57720957a98107286a88c3d83a6399 (version 0.3.0-rc.5)
+all paths below are relative to the worktree root.
+
+primitives src (verbatim full files):
+  pins/primitives-MarkdownText.tsx        <- dsh-client-ui-primitives/src/client/markdown/MarkdownText.tsx sha256=3ccc7c40185c816794c78cd228fbb09331e80ca56e9c439913c9b3eb6053353f
+    root line 214: <div className={clsx(css.markdown, variant === 'compact' && css.compact)}
+    root line 215: data-text-interaction-source={textInteractionSource ? '' : undefined}
+    newline scaffolding lines 60, 128, 146, 150
+  pins/primitives-MarkdownText.module.css <- .../markdown/MarkdownText.module.css sha256=a5c6adb3e538908aa3dd6bc080db62ad029326fb33150f8df3d007e2577cefd2
+    local class names: .markdown line 5, .fileMention line 325, .fileLink line 337, .linkIcon line 104 (compiled tokens pinned in lib class map below)
+  pins/primitives-render.tsx              <- .../markdown/render.tsx sha256=a06b26937a2f15805bddc251affc8126f017b0e7a1cfc1ed1fbd84863af303f3
+    inline-code file mention button lines 352-372 (class css.fileMention; LinkIconMedium css.linkIcon)
+    external MarkdownAnchor lines 599-621 (getTriggerProps line 610; LinkIconMedium line 618)
+    MarkdownFileLink (relative file chip) lines 634-658 (fileMention+fileLink lines 649; getTriggerProps line 651; LinkIconMedium line 654)
+    newline scaffolding lines 277, 280, 336, 515, 521
+  pins/primitives-LinkIcon.tsx            <- .../client/LinkIcon.tsx sha256=fc103908514e3403055dc676bedead917cf87881aad4e0617223199d757e32cb
+    vectorEffect="non-scaling-stroke" on artwork paths lines 56-58, 64-67, 73-74; LinkIconMedium line 116
+  pins/primitives-shared-artwork.tsx      <- .../client/icons/shared-artwork.tsx sha256=69bcd3f9ff01213fc161e7971ef72b93ff9d02d429cca1d13254c5ecf177adc3
+    vectorEffect on globe/folder/code paths lines 15-17, 28-31, 42-44, 55-56, 68-69
+  pins/primitives-SiteGlyph.tsx           <- .../client/SiteGlyph.tsx sha256=cd5a4fc8644be21fbeca2e9c1359592a412c3920d926a4fa1f0740c68a317158
+    known-host site mark: svg + <path d fill="currentColor"> (no vector-effect)
+  pins/primitives-MarkdownDelegate.tsx    <- .../markdown/MarkdownDelegate.tsx sha256=b3788453c56630817e29ac316194d5a3ce893d175f5aaa3794e206fe32267dce
+    empty context default { getTriggerProps/openFile ... undefined } line 94
+
+primitives lib (verbatim substrings, exact source offsets in probe output):
+  pins/primitives-lib-class-map.txt       <- dsh-client-ui-primitives/lib/client.js line 15 offset 590489
+    MarkdownText_module_css_default maps markdown=G5Nw3G_markdown fileMention=G5Nw3G_fileMention fileLink=G5Nw3G_fileLink linkIcon=G5Nw3G_linkIcon
+    old tokens _fileMention_1ypvv_85/_fileLink_1ypvv_59/_linkIcon_1ypvv_94/_markdown_1ypvv_5 occur 0 times in primitives lib
+  pins/primitives-lib-markdown-text-root-link.txt <- line 15 offset 590628 (same class map)
+  pins/primitives-lib-anchor.txt          <- line 471 offset 1486313 (MarkdownAnchor; getTriggerProps spread; LinkIconMedium linkIcon)
+  pins/primitives-lib-file-link.txt       <- line 471 offset 1487317 (MarkdownFileLink; clsx(fileMention,fileLink); getTriggerProps)
+  pins/primitives-lib-inline-mention.txt  <- line 469 offset 1480521 (inline-code mention button; fileMention; contextMenuProps spread)
+  pins/primitives-lib-markdown-root.txt   <- line 475 offset 1497220 (root div class G5Nw3G_markdown + data-text-interaction-source)
+  pins/primitives-lib-link-icon-artwork.txt <- line 15 offset 589420 (LinkIconArtwork url -> siteGlyph ?? GlobeOutlineArtwork)
+  pins/primitives-lib-link-icon-medium.txt  <- line 15 offset 590218 (strokeWidth 1.3)
+  pins/primitives-lib-photo-glyph.txt     <- line 15 offset 586295 (vectorEffect non-scaling-stroke)
+  pins/primitives-lib-globe-outline.txt   <- line 10 offset 461721 (vectorEffect non-scaling-stroke)
+  pins/primitives-lib-site-glyph.txt      <- line 15 offset 585502 (siteGlyph path d/fill currentColor, no vector-effect)
+  lib/client.js sha256=61ee51dd5af12681961a3c2f7ad7d98596b721c663afb6682c0c3cb281213d2b
+
+context-menu:
+  pins/context-menu-trigger.ts            <- dsh-client-ui-context-menu/src/client/trigger.ts sha256=654d96ee877d29685971c136e7f012868d2cd584c6354dca247e1feb54815df9
+    line 32: tabIndex: handlers.tabIndex ?? 0
+  pins/context-menu-lib-trigger.txt       <- dsh-client-ui-context-menu/lib/client.js line 2 offset 9979
+  lib/client.js sha256=0ff8b192317911c460207fd1f17bd040849ae29c0fbdf348472eee239fc8a91c
+
+chat:
+  pins/chat-ChatView.tsx                  <- dsh-client-ui-chat/src/client/chat/ChatView.tsx sha256=6229da85035a59539077e9d232265d29847fcb19d8ce5bf3576f09c9c65ed3c5
+    getMarkdownTriggerProps line 72; MarkdownDelegateProvider + getTriggerProps line 290-291; provider closes line 301
+  pins/chat-AssistantNodeView.tsx         <- .../chat/AssistantNodeView.tsx sha256=e2db453535c8ea26f610370441edd2b59036b811a970a1785ecba7f0b04398b3
+    getFileTriggerProps lines 22-25; fileMentions(owner, getFileTriggerProps) line 37
+  pins/chat-AssistantMarkdown.tsx         <- .../chat/AssistantMarkdown.tsx sha256=ad9b5dae651f46313a9e82199ee5abba8b5f6113f0114ce7a6abe81f844a6114
+    MarkdownText fileMentions line 92; textInteractionSource line 94
+  pins/chat-lib-markdown-provider.txt     <- dsh-client-ui-chat/lib/client.js line 11 offset 90157
+  pins/chat-lib-file-trigger-props.txt    <- chat lib line 19 offset 280608
+  pins/chat-lib-delegate-provider.txt     <- chat lib line 11 offset 98647
+  lib/client.js sha256=e5d7810390247698b94119560f46708b095d2c3901925c7118b583634f322e7a
+
+deliverables:
+  pins/deliverables-producedFileMentions.ts.x <- dsh-client-ui-deliverables/src/client/turn-deliverables.ts lines 270-300 sha256=a92775d50cb09f645662f6b9b03377eea5e0b8db6c7fe909e0dcd94a9025e7a4
+    contextMenuProps from getFileTriggerProps lines 296-298
+
+sidebar documentpreview:
+  pins/sidebar-MarkdownBody.tsx           <- dsh-client-ui-sidebar-documentpreview/src/client/markdown/MarkdownBody.tsx sha256=ce069631662f59bd88db2e6f2d7c8830ffd87caf0c0936bb04f552163e2ad85d
+    MarkdownText call line 54 passes only text, streaming, labels, pathImages (no fileMentions, no textInteractionSource); no MarkdownDelegateProvider
+  pins/sidebar-lib-markdown-body.txt      <- sidebar lib/client.js line 5 offset 47138 (same call)
+  pins/sidebar-lib-summary-markdowntext.txt <- sidebar lib line 2 offset 1990 (context summary MarkdownText call; no fileMentions)
+  pins/sidebar-provider-absence.txt       <- generated grep: 0 occurrences of fileMentions/textInteractionSource/MarkdownDelegate in sidebar lib; MarkdownBody has no getTriggerProps; sidebar ImageBody/TextPreview getTriggerProps are for image/path header only, not Markdown
+  lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868
+
+message-quotes (native Quote pill reference):
+  pins/message-quotes-QuoteSelection.tsx  <- dsh-message-quotes/src/client/QuoteSelection.tsx sha256=57d2ff5b36baebf213f538c12a35ff4117261220000733002d371c51662f55b7
+    native Quote action bar button; no plugin change authorized
+
+probe (current src/selection.ts, not acceptance):
+  probe.mjs <- builds current src/selection.ts; loads DSH 0.3 shapes in headless Chrome 144
+  probe.log <- old shapes accepted; 0.3 fallback-glyph link and both 0.3 chips reject; 0.3 site-mark link accepted; 0.3 root class math quote gains literal newlines
+
+class-token absence check:
+  pins/primitives-old-token-absence.txt <- generated grep over installed primitives lib: old _fileMention_1ypvv_85/_fileLink_1ypvv_59/_linkIcon_1ypvv_94/_markdown_1ypvv_5 each 0 occurrences; new G5Nw3G_* tokens present
+
+sidebar PreviewFrame (DSH 0.3 preview content wrapper):
+  pins/previewframe-PreviewFrame.tsx      <- dsh-client-ui-sidebar-documentpreview/src/client/PreviewFrame.tsx sha256=77a589d6a9847944d18021d4623ca41366f99ae4ffc51f6c5e367b6aa7e92982
+    lines 64-82: root div className css.preview {...data}; header; line 76 renders <div className={css.content} data-textpreview-content>{children}<NavigatorSeat/></div>; TextPreview passes the [data-textpreview-body] body as children (TextPreview.tsx PreviewFrame call at line 321, body div at line 431, close at line 507)
+  pins/previewframe-lib-content-wrapper.txt <- dsh-client-ui-sidebar-documentpreview/lib/client.js line 2 offsets 8050-8952 (compiled PreviewFrame wrapper: data-textpreview-content with children + navigator)
+  pins/reviewer-i011-wrapper-evidence.txt <- build-reviewer log logs/hai-build-loop/INT-007/reviewer-i011-run7.log lines 90-98,110 (copied verbatim): real isolated DSH 0.3.0-rc.5 PDF/Office previews reach ready text layers; bodyParentTag=DIV, bodyParentAttrs class=dhJKeW_content + data-textpreview-content=true, bodyParentIsOwner=false, directBodyChildren=0, contentWrapperPresent=true; preview-pdf-select and preview-office-select FAIL because the plugin requires body.parentElement === owner
+  sidebar lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868 (unchanged)
+
+Office native slot chain (DSH 0.3 Office preview):
+  pins/office-OfficeBody.tsx              <- dsh-client-ui-sidebar-documentpreview/src/client/office/OfficeBody.tsx sha256=22e42e3ca0cee365cb20f379984245ae24a3f80c0b837b626d92f77cb32338c0
+    lines 112-118: fallback body div css.body containing renderSlot('sidebar.right.tab.document.office.pdf'|'.spreadsheet'); lines 125-139: OfficeBody returns props.renderSlot('sidebar.right.tab.document.office.native', {...}, {fallback}); line 137 is the native slot call, so the slot wrapper sits between document slot and OfficeBody fallback container
+  pins/office-mount.ts                    <- dsh-client-ui-office-frame-forwarding/src/client/mount.ts sha256=9b664ff5442ff3a4c21fcd9256cddec143efeda26e6a749922d6e907be654033
+    lines 49-52: register Preview under sidebar.right.tab.document.office.native; lines 53-56 native action slot
+  pins/office-Preview.tsx                 <- dsh-client-ui-office-frame-forwarding/src/client/Preview.tsx sha256=e672f1237803aeed4d6cdad786ab79bac23689fa5c9eebaee80f832c4948d6ff
+    lines 46-54: Preview renders the retained native body mount div registered in the office.native slot
+  pins/office-lib-OfficeBody-native-slot.txt <- sidebar lib/client.js line 29 offsets 162973-165922 (compiled OfficeBody; native slot renderSlot with fallback; fallback div Ku8BfW_body + office.pdf slot)
+  pins/office-lib-native-slot-registration.txt <- office-frame-forwarding lib/client.js line 4 offsets 210230-211830 (compiled native slot registration)
+  pins/reviewer-i011-office-native-slot-evidence.txt <- build-reviewer run9 log lines 91-93,95-99,110-111 plus run8 line 111 (copied verbatim): PDF passes; Office ready layer/sentinel/wrapper pass, selection "second", no Add; frame chain includes div[data-slot=sidebar.right.tab.document.office.native] and div.Ku8BfW_body; both runs 38 PASS / 1 FAIL preview-office-select
+  office-frame-forwarding lib/client.js sha256=a1b4b2f8b234bc623d1cf3e3b98ced8b90359f1ef82bf23940a1c6db602f3268
+  sidebar lib/client.js sha256=9ff4c98aa0aa44308374e8ea2e8b300122871f105dd07c19b050b1d853673868 (unchanged)

@@ -95,6 +95,16 @@ async function inDOMArg<T, A>(t: TestContext, arg: A, run: (arg: A) => T): Promi
 const iconGA = '<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="-2 -2 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" fill="currentColor"></path></svg>';
 const iconX3 = '<svg width="14" height="14" class="_linkIcon_1ypvv_94" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.5"><path d="M7.99986 14.0887C11.3626 14.0887 14.0886 11.3627 14.0886 7.99998C14.0886 4.63727 11.3626 1.91125 7.99986 1.91125C4.63715 1.91125 1.91113 4.63727 1.91113 7.99998C1.91113 11.3627 4.63715 14.0887 7.99986 14.0887Z" stroke="currentColor"></path><path d="M2.34619 8H13.6538" stroke="currentColor" stroke-linecap="square"></path><path d="M7.99976 14.0889C9.23509 14.0889 10.1743 11.3629 10.1743 8.00006C10.1743 4.63739 9.23509 1.91138 7.99976 1.91138" stroke="currentColor"></path><path d="M7.99973 14.0889C6.76445 14.0889 5.8252 11.3629 5.8252 8.00006C5.8252 4.63739 6.76445 1.91138 7.99973 1.91138" stroke="currentColor"></path></svg>';
 
+// Exact DSH 0.3.0-rc.5 LinkIcon shapes: fallback globe, known-host site mark and non-URL category artworks.
+const iconV3Fallback = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M7.99986 14.0887C11.3626 14.0887 14.0886 11.3627 14.0886 7.99998C14.0886 4.63727 11.3626 1.91125 7.99986 1.91125C4.63715 1.91125 1.91113 4.63727 1.91113 7.99998C1.91113 11.3627 4.63715 14.0887 7.99986 14.0887Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M2.34619 8H13.6538" stroke="currentColor" stroke-linecap="square"></path><path vector-effect="non-scaling-stroke" d="M7.99976 14.0889C9.23509 14.0889 10.1743 11.3629 10.1743 8.00006C10.1743 4.63739 9.23509 1.91138 7.99976 1.91138" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M7.99973 14.0889C6.76445 14.0889 5.8252 11.3629 5.8252 8.00006C5.8252 4.63739 6.76445 1.91138 7.99973 1.91138" stroke="currentColor"></path></svg>';
+const iconV3Site = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="-2 -2 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" fill="currentColor"></path></svg>';
+const iconV3Code = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M4.67398 4.25061L1.36094 7.86484C1.29085 7.9413 1.29085 8.05866 1.36094 8.13513L4.67398 11.7494" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M11.3262 4.25061L14.6392 7.86484C14.7093 7.9413 14.7093 8.05866 14.6392 8.13513L11.3262 11.7494" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M9.56222 3.62573L6.43774 12.3743" stroke="currentColor"></path></svg>';
+const iconV3Folder = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M1.50439 3.11059C1.50439 2.55831 1.95211 2.1106 2.50439 2.1106H5.43389C5.67773 2.1106 5.91318 2.19969 6.09593 2.36113L7.71649 3.79265C7.89924 3.95409 8.1347 4.04319 8.3785 4.04319H13.4958C14.0481 4.04319 14.4958 4.4909 14.4958 5.04319V12.8894C14.4958 13.4417 14.0481 13.8894 13.4958 13.8894H2.50439C1.95211 13.8894 1.50439 13.4417 1.50439 12.8894V4.04319V3.11059Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M3.63501 7.66614H12.3647" stroke="currentColor"></path></svg>';
+const iconV3Photo = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M12.4326 2.38086H3.56763C2.46306 2.38086 1.56763 3.27629 1.56763 4.38086V11.6192C1.56763 12.7237 2.46306 13.6192 3.56763 13.6192H12.4326C13.5372 13.6192 14.4326 12.7237 14.4326 11.6192V4.38086C14.4326 3.27629 13.5372 2.38086 12.4326 2.38086Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M10.536 7.03286C11.1948 7.03286 11.7288 6.49884 11.7288 5.8401C11.7288 5.18136 11.1948 4.64734 10.536 4.64734C9.87728 4.64734 9.34326 5.18136 9.34326 5.8401C9.34326 6.49884 9.87728 7.03286 10.536 7.03286Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M1.5979 9.28409L4.17738 7.37514C4.57462 7.08117 5.12701 7.12145 5.47741 7.46992L8.3322 10.309C8.6572 10.6323 9.1605 10.6931 9.5532 10.4566L10.8859 9.65399C11.2531 9.43289 11.7205 9.47039 12.0477 9.74729L14.2823 11.6379" stroke="currentColor"></path></svg>';
+const iconV3Document = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M3.51919 14.5069H12.4807C13.0679 14.5069 13.5438 14.031 13.5438 13.4438V5.97499C13.5438 5.68818 13.428 5.41352 13.2226 5.21341L9.71251 1.79459C9.51402 1.60124 9.24781 1.49304 8.97075 1.49304H3.51919C2.93204 1.49304 2.45605 1.96902 2.45605 2.55618V13.4438C2.45605 14.031 2.93203 14.5069 3.51919 14.5069Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M8.90454 1.6095V4.87091C8.90454 5.45806 9.38051 5.93405 9.96768 5.93405H13.4953" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M4.31152 8.7561H7.83046" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M4.31152 11.3651H9.36598" stroke="currentColor"></path></svg>';
+const iconV3Paper = '<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"><path vector-effect="non-scaling-stroke" d="M3.75275 14.271H12.2473C12.7749 14.271 13.2027 13.8433 13.2027 13.3156V5.91732C13.2027 5.65958 13.0985 5.41276 12.9139 5.23293L9.59477 2.00011C9.4164 1.82636 9.17717 1.72913 8.9282 1.72913H3.75275C3.22511 1.72913 2.79736 2.15686 2.79736 2.68451V13.3156C2.79736 13.8433 3.22511 14.271 3.75275 14.271Z" stroke="currentColor"></path><path vector-effect="non-scaling-stroke" d="M8.84888 1.83838V4.94133C8.84888 5.46896 9.2766 5.89671 9.80426 5.89671H13.157" stroke="currentColor"></path></svg>';
+const iconsV3 = { fallback: iconV3Fallback, site: iconV3Site, code: iconV3Code, folder: iconV3Folder, photo: iconV3Photo, document: iconV3Document, paper: iconV3Paper };
+
 test('Markdown: exact inline slice, backward paragraph break and element child offsets', async t => {
   const quotes = await inDOM(t, () => {
     const { $, select, quote } = probe, p = $('#A-md p'), strong = $('strong'), next = p.nextElementSibling!;
@@ -2030,4 +2040,1196 @@ test('Reference chips, form elements and whitespace-only chip labels fail closed
   });
   assert.ok(Object.keys(result).length >= 18);
   assert.deepEqual(Object.keys(result).map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('DSH 0.3 assistant rendered links: fallback/site glyphs keep exact quotes and attribution', async t => {
+  const result = await inDOMArg(t, iconsV3, icons => {
+    const { $, select, read } = probe, row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const link = (inner: string, href = 'https://example.invalid/page') =>
+      `<a href="${href}" tabindex="0" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+    row.innerHTML = `<p id="p">Lead ${link(icons.fallback + 'Docs link')} tail</p>
+      <p id="site">See ${link(icons.site + 'GitHub link', 'https://github.com/RohanAwhad/dsh-inline-comments')} tail</p>
+      <p id="auto">${link(icons.fallback + 'https://example.invalid/auto')}</p>
+      <ul><li>${link(icons.fallback + 'List link')}</li></ul><table><tbody><tr><td>${link(icons.fallback + 'Table link')}</td></tr></tbody></table>
+      <blockquote><p>${link(icons.site + 'Quote link', 'https://github.com/x')}</p></blockquote><h4>${link(icons.fallback + 'Heading link')}</h4>
+      <p id="fmt">${link(icons.fallback + '<strong>Bold</strong> and <em>italic</em>')}</p>`;
+    const pick = (c: ReturnType<typeof read>) => c ? { quote: c.quote, source: c.source } : null;
+    const p = document.getElementById('p')!, a = p.querySelector('a')!, lead = p.firstChild!, tail = p.lastChild!, text = a.lastChild!;
+    const pickAt = (from: Node, start: number, to: Node, end: number) => { select(from, start, to, end); return pick(read()); };
+    const beforeAfter = pickAt(lead, 0, tail, 2);
+    const beforeOnly = pickAt(lead, 0, text, 4);
+    const afterOnly = pickAt(text, 5, tail, 2);
+    const partial = pickAt(text, 0, text, 4);
+    const remainder = pickAt(text, 5, text, 9);
+    const full = pickAt(text, 0, text, text.length);
+    const anchorOffsets = pickAt(a, 0, a, 2);
+    const afterIconBoundary = pickAt(a, 1, text, 4);
+    const insideGlyph = pickAt(a.firstElementChild!, 0, text, text.length);
+    const insideShape = pickAt(a.querySelector('path')!, 0, text, text.length);
+    const reverse = pickAt(text, text.length, lead, 0);
+    const siteP = document.getElementById('site')!, siteA = siteP.querySelector('a')!, siteLead = siteP.firstChild!, siteTail = siteP.lastChild!, siteText = siteA.lastChild!;
+    const siteAcross = pickAt(siteLead, 0, siteTail, 2);
+    const siteWhole = pickAt(siteA, 0, siteA, siteA.childNodes.length);
+    const sitePartial = pickAt(siteText, 0, siteText, 6);
+    const auto = document.getElementById('auto')!.querySelector('a')!;
+    const fmt = document.getElementById('fmt')!.querySelector('a')!, strong = fmt.querySelector('strong')!.firstChild!, em = fmt.querySelector('em')!.firstChild!;
+    const formatting = pickAt(fmt, 0, em, 6);
+    const contexts = [...row.querySelectorAll('ul a, table a, blockquote a, h4 a')].map(el => {
+      select(el, 0, el, el.childNodes.length);
+      return { name: el.textContent, candidate: pick(read()) };
+    });
+    select(auto, 0, auto, auto.childNodes.length);
+    const attrs = (el: Element, names: string[]) => Object.fromEntries(names.map(name => [name, el.getAttribute(name)]));
+    const fallback = { svgClass: a.querySelector('svg')!.getAttribute('class'), svgAttrs: [...a.querySelector('svg')!.attributes].map(attr => attr.name).sort(),
+      pathAttrs: [...a.querySelector('path')!.attributes].map(attr => attr.name).sort(), pathVector: a.querySelector('path')!.getAttribute('vector-effect'),
+      anchor: attrs(a, ['href', 'tabindex', 'target', 'rel']) };
+    const site = { svgClass: siteA.querySelector('svg')!.getAttribute('class'), viewBox: siteA.querySelector('svg')!.getAttribute('viewBox'),
+      pathAttrs: [...siteA.querySelector('path')!.attributes].map(attr => attr.name).sort(), anchor: attrs(siteA, ['href', 'tabindex', 'target', 'rel']) };
+    return { beforeAfter, beforeOnly, afterOnly, partial, remainder, full, anchorOffsets, afterIconBoundary, insideGlyph, insideShape,
+      reverse, siteAcross, siteWhole, sitePartial, formatting, auto: pick(read()), contexts, fallback, site };
+  });
+  const source = { messageId: 'm1', seq: 2.125 };
+  const at = (quote: string) => ({ quote, source });
+  assert.deepEqual(result, {
+    beforeAfter: at('Lead Docs link t'), beforeOnly: at('Lead Docs'), afterOnly: at('link t'),
+    partial: at('Docs'), remainder: at('link'), full: at('Docs link'),
+    anchorOffsets: at('Docs link'), afterIconBoundary: at('Docs'), insideGlyph: at('Docs link'), insideShape: at('Docs link'),
+    reverse: at('Lead Docs link'), siteAcross: at('See GitHub link t'), siteWhole: at('GitHub link'), sitePartial: at('GitHub'),
+    formatting: at('Bold and italic'), auto: at('https://example.invalid/auto'),
+    contexts: ['List link', 'Table link', 'Quote link', 'Heading link'].map(name => ({ name, candidate: at(name) })),
+    fallback: { svgClass: 'G5Nw3G_linkIcon', svgAttrs: ['aria-hidden', 'class', 'fill', 'height', 'stroke-width', 'viewBox', 'width', 'xmlns'],
+      pathAttrs: ['d', 'stroke', 'vector-effect'], pathVector: 'non-scaling-stroke',
+      anchor: { href: 'https://example.invalid/page', tabindex: '0', target: '_blank', rel: 'noopener noreferrer' } },
+    site: { svgClass: 'G5Nw3G_linkIcon', viewBox: '-2 -2 28 28', pathAttrs: ['d', 'fill'],
+      anchor: { href: 'https://github.com/RohanAwhad/dsh-inline-comments', tabindex: '0', target: '_blank', rel: 'noopener noreferrer' } },
+  });
+});
+
+test('DSH 0.3 rendered Markdown preview links: 0.3 glyphs, no anchor tabindex and filename-only location', async t => {
+  const result = await inDOMArg(t, iconsV3, icons => {
+    const { $, address, select, record } = probe;
+    const link = (inner: string, href = 'https://example.invalid/page') =>
+      `<a href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+    const dock = $('#A-md [data-document-markdown]'), float = $('#A-float [data-document-markdown]');
+    dock.innerHTML = `<div class="G5Nw3G_markdown"><p>Intro ${link(icons.fallback + 'Preview link')} tail</p><p>Site ${link(icons.site + 'Site link', 'https://github.com/x')} end</p></div>`;
+    float.innerHTML = `<div class="G5Nw3G_markdown"><p>${link(icons.fallback + 'Float link')}</p></div>`;
+    address('A-md', 'docs/review.md'); address('A-float', 'docs/float.md');
+    const p = dock.querySelector('p')!, a = p.querySelector('a')!, lead = p.firstChild!, tail = p.lastChild!;
+    select(lead, 0, tail, 2); const across = record();
+    select(a, 0, a, 2); const whole = record();
+    const siteA = dock.querySelectorAll('p')[1].querySelector('a')!;
+    select(siteA, 0, siteA, siteA.childNodes.length); const siteWhole = record();
+    const fa = float.querySelector('a')!;
+    select(fa, 0, fa, fa.childNodes.length); const floating = record();
+    const anchors = [...dock.querySelectorAll('a'), fa];
+    return { across, whole, siteWhole, floating, anchorTabindex: anchors.map(el => el.hasAttribute('tabindex')),
+      anchorAttrs: anchors.map(el => ['href', 'target', 'rel'].map(name => el.getAttribute(name))) };
+  });
+  const located = (quote: string, file: string) => ({ quote, location: { renderer: 'markdown', file: { kind: 'filename', value: file } } });
+  assert.deepEqual(result, {
+    across: located('Intro Preview link t', 'review.md'), whole: located('Preview link', 'review.md'),
+    siteWhole: located('Site link', 'review.md'), floating: located('Float link', 'float.md'),
+    anchorTabindex: [false, false, false],
+    anchorAttrs: [['https://example.invalid/page', '_blank', 'noopener noreferrer'], ['https://github.com/x', '_blank', 'noopener noreferrer'],
+      ['https://example.invalid/page', '_blank', 'noopener noreferrer']],
+  });
+});
+
+test('DSH 0.3 assistant file chips: both shapes, new tokens, vector-effect category icons and recursive labels', async t => {
+  const result = await inDOMArg(t, { icons: iconsV3, katex: katexPost, oldX3: iconX3 }, ({ icons, katex, oldX3 }) => {
+    const { $, select, read } = probe;
+    const style = document.createElement('style');
+    style.textContent = '.katex svg{width:14px;height:14px}';
+    document.head.append(style);
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const sqrt = fixture('\\sqrt');
+    const codeButton = (label: string, icon: string, inner = label, attrs = ' tabindex="0"') =>
+      `<code><button type="button" class="G5Nw3G_fileMention" title="src/${label}" aria-label="${label}"${attrs}>${icon}${inner}</button></code>`;
+    const linkButton = (label: string, icon: string, inner = label, attrs = ' tabindex="0"', cls = 'G5Nw3G_fileMention G5Nw3G_fileLink') =>
+      `<button type="button" class="${cls}" title="docs/${label}"${attrs}>${icon}${inner}</button>`;
+    const results: Record<string, { quote: string; source: unknown } | null> = {};
+    const check = (name: string, html: string, pick: (root: HTMLElement) => void) => {
+      row.innerHTML = html; pick(row);
+      const candidate = read();
+      results[name] = candidate ? { quote: candidate.quote, source: candidate.source } : null;
+    };
+    const whole = (selector: string) => (root: HTMLElement) => {
+      const button = root.querySelector(selector)!; select(button, 0, button, button.childNodes.length);
+    };
+    check('code before after', `<p>Lead ${codeButton('gateway.py', icons.code)} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    check('code whole code element', `<p>${codeButton('gateway.py', icons.code)}</p>`, root => {
+      const code = root.querySelector('code')!; select(code, 0, code, 1);
+    });
+    check('code label only', `<p>${codeButton('gateway.py', icons.code)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 1, button, 2);
+    });
+    check('code partial label', `<p>${codeButton('gateway.py', icons.code)}</p>`, root => {
+      const text = root.querySelector('button')!.lastChild!; select(text, 0, text, 3);
+    });
+    check('code reverse', `<p>Lead ${codeButton('gateway.py', icons.code)} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.lastChild!, p.lastChild!.textContent!.length, p.firstChild!, 0);
+    });
+    check('code title not label', `<p><code><button type="button" class="G5Nw3G_fileMention" title="title text" aria-label="aria text" tabindex="0">${icons.paper}label text</button></code></p>`, root => whole('button')(root));
+    check('code paper icon', `<p>${codeButton('INT-027', icons.paper)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, 2);
+    });
+    check('code folder icon', `<p>${codeButton('src/', icons.folder)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, 2);
+    });
+    check('code photo icon', `<p>${codeButton('image.png', icons.photo)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, 2);
+    });
+    check('code document icon', `<p>${codeButton('report.pdf', icons.document)}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, 2);
+    });
+    check('link before after', `<p>Lead ${linkButton('INT-027', icons.paper)} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    check('link whole', `<p>${linkButton('INT-027', icons.paper)}</p>`, root => whole('button')(root));
+    check('link partial', `<p>${linkButton('INT-027', icons.paper)}</p>`, root => {
+      const text = root.querySelector('button')!.lastChild!; select(text, 1, text, 4);
+    });
+    check('link reverse', `<p>Lead ${linkButton('INT-027', icons.paper)} tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.lastChild!, p.lastChild!.textContent!.length, p.firstChild!, 0);
+    });
+    check('link class order', `<p>${linkButton('INT-027', icons.paper, 'INT-027', ' tabindex="0"', 'G5Nw3G_fileLink G5Nw3G_fileMention')}</p>`, root => whole('button')(root));
+    check('link no tabindex', `<p>${linkButton('INT-027', icons.paper, 'INT-027', '')}</p>`, root => whole('button')(root));
+    check('link nested grammar', `<p>${linkButton('Bold inner old snippet', icons.code, '<strong>Bold <em>inner</em></strong> <del>old</del> <code>snippet</code>')}</p>`, root => whole('button')(root));
+    check('link br label', `<p>${linkButton('one', icons.paper, 'one<br>two')}</p>`, root => {
+      const button = root.querySelector('button')!; select(button, 0, button, button.childNodes.length);
+      results['link br label native'] = { quote: getSelection()!.toString(), source: {} };
+    });
+    check('link inline math label', `<p>${linkButton('Root x', icons.paper, `Root ${sqrt}`)}</p>`, root => whole('button')(root));
+    row.innerHTML = `<ul><li>${linkButton('List', icons.paper)}</li></ul><table><tbody><tr><td>${linkButton('Table', icons.paper)}</td></tr></tbody></table><blockquote><p>${linkButton('Quote', icons.paper)}</p></blockquote><h4>${linkButton('Heading', icons.paper)}</h4>`;
+    const contextButtons = [...row.querySelectorAll('ul button, table button, blockquote button, h4 button')];
+    results.contexts = contextButtons.length === 4
+      ? { quote: contextButtons.map(button => { select(button, 0, button, button.childNodes.length); return read()?.quote ?? 'null'; }).join('|'), source: {} }
+      : null;
+    check('old code chip', `<p>Lead <code><button type="button" class="_fileMention_1ypvv_85" title="t" aria-label="l">${oldX3}old.py</button></code> tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    check('old link chip with tabindex', `<p>Lead <button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t" tabindex="0">${oldX3}Old guide</button> tail</p>`, root => {
+      const p = root.querySelector('p')!; select(p.firstChild!, 0, p.lastChild!, p.lastChild!.textContent!.length);
+    });
+    row.innerHTML = `<p>${codeButton('gateway.py', icons.code)}</p>`;
+    const codeButtonEl = row.querySelector('button')!, codeSvg = codeButtonEl.querySelector('svg')!;
+    const codeShape = { buttonClass: codeButtonEl.getAttribute('class'), tabindex: codeButtonEl.getAttribute('tabindex'),
+      svgClass: codeSvg.getAttribute('class'), svgAttrs: [...codeSvg.attributes].map(attr => attr.name).sort(),
+      pathAttrs: [...codeSvg.querySelector('path')!.attributes].map(attr => attr.name).sort(), vector: codeSvg.querySelector('path')!.getAttribute('vector-effect') };
+    row.innerHTML = `<p>${linkButton('INT-027', icons.paper)}</p>`;
+    const linkButtonEl = row.querySelector('button')!, linkSvg = linkButtonEl.querySelector('svg')!;
+    const linkShape = { buttonClass: linkButtonEl.getAttribute('class'), tabindex: linkButtonEl.getAttribute('tabindex'),
+      svgClass: linkSvg.getAttribute('class'), svgAttrs: [...linkSvg.attributes].map(attr => attr.name).sort(),
+      pathAttrs: [...linkSvg.querySelector('path')!.attributes].map(attr => attr.name).sort(), vector: linkSvg.querySelector('path')!.getAttribute('vector-effect') };
+    return { results, shapes: { code: codeShape, link: linkShape } };
+  });
+  const source = { messageId: 'm1', seq: 2.125 };
+  const at = (quote: string) => ({ quote, source });
+  assert.deepEqual(result.results, {
+    'code before after': at('Lead gateway.py tail'), 'code whole code element': at('gateway.py'),
+    'code label only': at('gateway.py'), 'code partial label': at('gat'), 'code reverse': at('Lead gateway.py tail'),
+    'code title not label': at('label text'), 'code paper icon': at('INT-027'), 'code folder icon': at('src/'),
+    'code photo icon': at('image.png'), 'code document icon': at('report.pdf'),
+    'link before after': at('Lead INT-027 tail'), 'link whole': at('INT-027'), 'link partial': at('NT-'),
+    'link reverse': at('Lead INT-027 tail'), 'link class order': at('INT-027'), 'link no tabindex': at('INT-027'),
+    'link nested grammar': at('Bold inner old snippet'), 'link br label': at('one\ntwo'),
+    'link br label native': { quote: 'one\ntwo', source: {} }, 'link inline math label': at('Root x'),
+    contexts: { quote: 'List|Table|Quote|Heading', source: {} },
+    'old code chip': at('Lead old.py tail'), 'old link chip with tabindex': at('Lead Old guide tail'),
+  });
+  const svgAttrs = ['aria-hidden', 'class', 'fill', 'height', 'stroke-width', 'viewBox', 'width', 'xmlns'];
+  assert.deepEqual(result.shapes, {
+    code: { buttonClass: 'G5Nw3G_fileMention', tabindex: '0', svgClass: 'G5Nw3G_linkIcon', svgAttrs,
+      pathAttrs: ['d', 'stroke', 'vector-effect'], vector: 'non-scaling-stroke' },
+    link: { buttonClass: 'G5Nw3G_fileMention G5Nw3G_fileLink', tabindex: '0', svgClass: 'G5Nw3G_linkIcon', svgAttrs,
+      pathAttrs: ['d', 'stroke', 'vector-effect'], vector: 'non-scaling-stroke' },
+  });
+});
+
+test('DSH 0.3 math scaffold: G5Nw3G_markdown root keeps prior SD-016 quotes and the old root stays accepted', async t => {
+  const result = await inDOMArg(t, katexPost, k => {
+    const { $, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/math-root.md');
+    const fixture = (part: string) => Object.entries(k).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false'), display = fixture('x^2 | display=true');
+    const root = (cls: string, inner: string) => `<div class="${cls}">${inner}</div>`;
+    const cases: [string, string, string][] = [
+      ['root newline', `<p>Before ${x2}</p>\n<p>After</p>`, 'Before x2\n\nAfter'],
+      ['top inline newline', `<p>a ${x2} end</p>\n<p>b</p>`, 'a x2 end\n\nb'],
+      ['blockquote newline', `<blockquote>\n<p>a ${x2}</p>\n<p>b</p>\n</blockquote>`, 'a x2\n\nb'],
+      ['br', `<p>a<br>\n${x2} b</p>`, 'a\nx2 b'],
+      ['loose list', `<ul><li>\n<p>a ${x2}</p>\n</li><li>\n<p>b</p>\n</li></ul>`, 'a x2\n\nb'],
+      ['display', `<p>a</p>${display}<p>b</p>`, 'a\n\nx2\nb'],
+    ];
+    const math = cases.map(([name, inner, expected]) => {
+      const old = root('_markdown_1ypvv_5', inner), next = root('G5Nw3G_markdown', inner);
+      row.innerHTML = old; all(row); const oldAssistant = read();
+      md.innerHTML = old; all(md); const oldMarkdown = read();
+      row.innerHTML = next; all(row); const newAssistant = read();
+      md.innerHTML = next; all(md); const newMarkdown = read();
+      return { name, expected,
+        oldAssistant: oldAssistant ? { quote: oldAssistant.quote, source: oldAssistant.source } : null,
+        oldMarkdown: oldMarkdown ? { quote: oldMarkdown.quote, location: 'origin' in oldMarkdown.source ? oldMarkdown.source.location ?? null : null } : null,
+        newAssistant: newAssistant ? { quote: newAssistant.quote, source: newAssistant.source } : null,
+        newMarkdown: newMarkdown ? { quote: newMarkdown.quote, location: 'origin' in newMarkdown.source ? newMarkdown.source.location ?? null : null } : null };
+    });
+    const nonMath = [`<p>a</p>\n<p>b</p>`, `<p>a<br>\nb</p>`, `<ul><li>a</li><li>b</li></ul>`,
+      `<table><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>`].map(inner => {
+      const html = root('G5Nw3G_markdown', inner);
+      row.innerHTML = html; all(row); const assistant = read()?.quote ?? null, assistantNative = getSelection()!.toString().trim();
+      md.innerHTML = html; all(md); const markdown = read()?.quote ?? null, markdownNative = getSelection()!.toString();
+      return { assistant, assistantNative, markdown, markdownNative };
+    });
+    return { math, nonMath };
+  });
+  for (const { name, expected, oldAssistant, oldMarkdown, newAssistant, newMarkdown } of result.math) {
+    const assistant = { quote: expected, source: { messageId: 'm1', seq: 2.125 } };
+    const markdown = { quote: expected, location: { renderer: 'markdown', file: { kind: 'filename', value: 'math-root.md' } } };
+    assert.deepEqual(oldAssistant, assistant, `${name} old assistant`);
+    assert.deepEqual(newAssistant, assistant, `${name} new assistant`);
+    assert.deepEqual(oldMarkdown, markdown, `${name} old markdown`);
+    assert.deepEqual(newMarkdown, markdown, `${name} new markdown`);
+  }
+  for (const pair of result.nonMath) {
+    assert.equal(pair.assistant, pair.assistantNative);
+    assert.equal(pair.markdown, pair.markdownNative);
+    assert.ok(pair.markdown);
+  }
+});
+
+test('DSH 0.3 geometry: new glyph/chip selections use the clipped text-slice anchor; unaffected selections keep visibleAnchor', async t => {
+  const result = await inDOMArg(t, iconsV3, icons => {
+    const { $, select, read, address } = probe;
+    const style = document.createElement('style');
+    style.textContent = 'a svg{vertical-align:top}';
+    document.head.append(style);
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/geometry.md');
+    const unionOf = (range: Range, root: Element) => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+      });
+      const slice = document.createRange();
+      let union: { left: number; top: number; right: number; bottom: number } | undefined;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node as Text;
+        if (text.parentElement?.closest('svg')) continue;
+        const from = text === range.startContainer ? range.startOffset : 0;
+        const to = text === range.endContainer ? range.endOffset : text.length;
+        if (from >= to) continue;
+        slice.setStart(text, from); slice.setEnd(text, to);
+        for (const r of slice.getClientRects()) {
+          union = union
+            ? { left: Math.min(union.left, r.left), top: Math.min(union.top, r.top), right: Math.max(union.right, r.right), bottom: Math.max(union.bottom, r.bottom) }
+            : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+        }
+      }
+      return union;
+    };
+    const bigFallback = icons.fallback.replace('width="14" height="14"', 'width="80" height="80"');
+    const bigPaper = icons.paper.replace('width="14" height="14"', 'width="80" height="80"');
+    row.innerHTML = `<p id="arow"><span id="abefore">Lead </span><a href="https://example.invalid/big" tabindex="0" target="_blank" rel="noopener noreferrer">${bigFallback}Link</a><span id="atail"> tail</span></p>`;
+    const abefore = $('#abefore').firstChild!, atail = $('#atail').firstChild!;
+    select(abefore, 0, atail, atail.textContent!.length);
+    const arange = getSelection()!.getRangeAt(0), assistant = read();
+    const assistantExpected = unionOf(arange, row);
+    const assistantGlyphHeight = $('#arow svg')!.getBoundingClientRect().height;
+    const assistantAnchorHeight = assistant ? assistant.anchor.bottom - assistant.anchor.top : 0;
+    md.innerHTML = `<div class="G5Nw3G_markdown"><p id="mrow"><span id="mbefore">See </span><a href="https://example.invalid/big">${bigFallback}Read</a></p></div>`;
+    const mbefore = $('#mbefore').firstChild!, mlink = $('#mrow a')!.lastChild!;
+    select(mbefore, 0, mlink, mlink.textContent!.length);
+    const mrange = getSelection()!.getRangeAt(0), markdown = read();
+    const markdownExpected = unionOf(mrange, md);
+    row.innerHTML = `<p id="chip-row"><span id="chip-lead">Lead </span><button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="INT-027" tabindex="0">${bigPaper}Chip</button><span id="chip-tail"> tail</span></p>`;
+    select($('#chip-lead').firstChild!, 0, $('#chip-tail').firstChild!, 5);
+    const chipRange = getSelection()!.getRangeAt(0), chip = read();
+    const chipExpected = unionOf(chipRange, row);
+    const chipRangeHeight = chipRange.getBoundingClientRect().height, chipAnchorHeight = chip ? chip.anchor.bottom - chip.anchor.top : 0;
+    row.innerHTML = `<p id="plain">Plain words</p>`;
+    const plainText = $('#plain').firstChild!;
+    select(plainText, 0, plainText, 11);
+    const plainCandidate = read(), plainRange = getSelection()!.getRangeAt(0).getBoundingClientRect();
+    md.innerHTML = `<div class="G5Nw3G_markdown"><p id="plain-md">Plain words</p></div>`;
+    const plainMdText = $('#plain-md').firstChild!;
+    select(plainMdText, 0, plainMdText, 11);
+    const plainMdCandidate = read(), plainMdRange = getSelection()!.getRangeAt(0).getBoundingClientRect();
+    return {
+      assistant: assistant ? { quote: assistant.quote, source: assistant.source, anchor: assistant.anchor } : null,
+      assistantExpected, assistantGlyphHeight, assistantAnchorHeight,
+      markdown: markdown ? { quote: markdown.quote, location: 'origin' in markdown.source ? markdown.source.location ?? null : null, anchor: markdown.anchor } : null,
+      markdownExpected,
+      chip: chip ? { quote: chip.quote, source: chip.source, anchor: chip.anchor } : null, chipExpected, chipRangeHeight, chipAnchorHeight,
+      plain: plainCandidate ? { quote: plainCandidate.quote, anchor: plainCandidate.anchor,
+        range: { left: plainRange.left, top: plainRange.top, right: plainRange.right, bottom: plainRange.bottom } } : null,
+      plainMd: plainMdCandidate ? { quote: plainMdCandidate.quote, anchor: plainMdCandidate.anchor,
+        range: { left: plainMdRange.left, top: plainMdRange.top, right: plainMdRange.right, bottom: plainMdRange.bottom } } : null,
+    };
+  });
+  assert.ok(result.assistant && result.markdown && result.chip && result.plain && result.plainMd);
+  assert.equal(result.assistant.quote, 'Lead Link tail');
+  assert.deepEqual(result.assistant.anchor, result.assistantExpected);
+  assert.deepEqual(result.assistant.source, { messageId: 'm1', seq: 2.125 });
+  assert.equal(result.markdown.quote, 'See Read');
+  assert.deepEqual(result.markdown.anchor, result.markdownExpected);
+  assert.deepEqual(result.markdown.location, { renderer: 'markdown', file: { kind: 'filename', value: 'geometry.md' } });
+  assert.equal(result.chip.quote, 'Lead Chip tail');
+  assert.deepEqual(result.chip.anchor, result.chipExpected);
+  assert.deepEqual(result.chip.source, { messageId: 'm1', seq: 2.125 });
+  assert.ok(result.assistantGlyphHeight > result.assistantAnchorHeight,
+    `new glyph height must not contribute to the text anchor: glyph=${result.assistantGlyphHeight} anchor=${result.assistantAnchorHeight}`);
+  assert.ok(result.chipRangeHeight > result.chipAnchorHeight,
+    `new chip icon height must not contribute to the text anchor: range=${result.chipRangeHeight} anchor=${result.chipAnchorHeight}`);
+  assert.equal(result.plain.quote, 'Plain words');
+  assert.deepEqual(result.plain.anchor, result.plain.range);
+  assert.equal(result.plainMd.quote, 'Plain words');
+  assert.deepEqual(result.plainMd.anchor, result.plainMd.range);
+});
+
+test('DSH 0.3 LinkIcon glyph allowlist fails closed for vector-effect variants and malformed glyphs', async t => {
+  const result = await inDOMArg(t, { katex: katexPost }, ({ katex }) => {
+    const { $, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/glyph-negative.md');
+    const results: Record<string, string | null> = {};
+    const check = (name: string, html: string) => {
+      row.innerHTML = html; all(row); const assistant = read()?.quote ?? null;
+      md.innerHTML = html; all(md); const markdown = read()?.quote ?? null;
+      results[`assistant ${name}`] = assistant;
+      results[`markdown ${name}`] = markdown;
+    };
+    const wrap = (inner: string) => `<p>Before ${inner} after</p>`;
+    const anchor = (inner: string, attrs = ' tabindex="0" target="_blank" rel="noopener noreferrer"') =>
+      `<a href="https://example.invalid/x"${attrs}>${inner}</a>`;
+    const svg = (attrs = '', children = '<path vector-effect="non-scaling-stroke" d="M1 1H4" stroke="currentColor"></path>') =>
+      `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="1.3"${attrs ? ` ${attrs}` : ''}>${children}</svg>`;
+    const site = (attrs = '', pathAttrs = '') =>
+      `<svg width="14" height="14" class="G5Nw3G_linkIcon" viewBox="-2 -2 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"${attrs ? ` ${attrs}` : ''}><path d="M8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1Z" fill="currentColor"${pathAttrs ? ` ${pathAttrs}` : ''}></path></svg>`;
+    const img = '<img alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">';
+    check('glyph wrong vector value', wrap(anchor(svg('', '<path vector-effect="stroke" d="M1 1H4" stroke="currentColor"></path>'))));
+    check('glyph empty vector value', wrap(anchor(svg('', '<path vector-effect="" d="M1 1H4" stroke="currentColor"></path>'))));
+    check('glyph vector on svg', wrap(anchor(svg('vector-effect="non-scaling-stroke"'))));
+    check('glyph vector on g', wrap(anchor(svg('', '<g vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M1 1H4" stroke="currentColor"></path></g>'))));
+    for (const [name, shape] of [
+      ['circle', '<circle cx="8" cy="8" r="5" vector-effect="non-scaling-stroke"></circle>'],
+      ['ellipse', '<ellipse cx="8" cy="8" rx="6" ry="3" vector-effect="non-scaling-stroke"></ellipse>'],
+      ['line', '<line x1="1" y1="1" x2="15" y2="15" vector-effect="non-scaling-stroke"></line>'],
+      ['polyline', '<polyline points="1,1 8,8 15,1" vector-effect="non-scaling-stroke"></polyline>'],
+      ['polygon', '<polygon points="8,1 15,15 1,15" vector-effect="non-scaling-stroke"></polygon>'],
+      ['rect', '<rect x="1" y="1" width="14" height="14" vector-effect="non-scaling-stroke"></rect>'],
+    ] as [string, string][]) check(`glyph vector on ${name}`, wrap(anchor(svg('', shape))));
+    for (const [name, attrs] of [
+      ['svg role', 'role="img"'], ['svg tabindex', 'tabindex="0"'], ['svg style', 'style="color:red"'],
+      ['svg focusable', 'focusable="false"'], ['svg event', 'onclick="void 0"'],
+    ]) check(`glyph ${name}`, wrap(anchor(svg(attrs))));
+    for (const [name, pathAttrs] of [
+      ['path role', 'role="img"'], ['path tabindex', 'tabindex="0"'], ['path style', 'style="color:red"'],
+      ['path focusable', 'focusable="false"'], ['path class', 'class="x"'], ['path event', 'onclick="void 0"'],
+    ]) check(`glyph ${name}`, wrap(anchor(svg('', `<path vector-effect="non-scaling-stroke" d="M1 1H4" stroke="currentColor" ${pathAttrs}></path>`))));
+    check('glyph site extra svg attr', wrap(anchor(site('role="img"'))));
+    check('glyph site extra path attr', wrap(anchor(site('', 'opacity="0.5"'))));
+    check('glyph site missing aria-hidden', wrap(anchor(site().replace(' aria-hidden="true"', ''))));
+    check('glyph site aria-hidden false', wrap(anchor(site().replace('aria-hidden="true"', 'aria-hidden="false"'))));
+    check('glyph missing aria-hidden', wrap(anchor(svg().replace(' aria-hidden="true"', ''))));
+    check('glyph aria-hidden false', wrap(anchor(svg().replace('aria-hidden="true"', 'aria-hidden="false"'))));
+    check('glyph not leading text', wrap(anchor('Text' + svg())));
+    check('glyph leading whitespace', wrap(anchor('\n' + svg())));
+    check('glyph not leading element', wrap(anchor('<b>Before</b>' + svg())));
+    check('glyph not direct child', wrap(anchor('<span>' + svg() + '</span>Link')));
+    check('glyph missing href', wrap('<a tabindex="0">' + svg() + 'Link</a>'));
+    check('glyph outside anchor', wrap(svg()));
+    check('glyph inside span', wrap('<span>' + svg() + '</span>'));
+    check('glyph inside button', wrap('<button type="button">' + svg() + 'label</button>'));
+    check('glyph mixed other svg', wrap(anchor(svg()) + '<svg width="14" height="14"><path d="M0 0H4"></path></svg>'));
+    check('glyph mixed aria-hidden', wrap(anchor(svg()) + '<span aria-hidden="true">hidden</span>'));
+    for (const [name, children] of [
+      ['use', '<use href="#x"></use>'], ['title', '<title>icon</title>'], ['image', '<image href="x"></image>'],
+      ['foreignObject', '<foreignObject><div>foreign</div></foreignObject>'], ['text', '<text>icon</text>'],
+      ['script', '<script>void 0</script>'], ['style', '<style>path{fill:red}</style>'], ['defs', '<defs><path d="M0 0"></path></defs>'],
+      ['nested svg', '<svg><path d="M0 0"></path></svg>'], ['nested g', '<g><g><path d="M1 1H4"></path></g></g>'],
+      ['nonempty text', 'icon<path d="M0 0H4"></path>'], ['whitespace text', ' <path d="M0 0H4"></path>'],
+      ['shape text', '<path d="M0 0H4">icon</path>'], ['group text', '<g><text>x</text></g>'],
+    ] as [string, string][]) check(`glyph child ${name}`, wrap(anchor(svg('', children))));
+    check('glyph nested control', wrap(anchor(svg() + '<button type="button">Copy</button>')));
+    check('glyph image-only link', wrap('<a href="https://example.invalid/img">' + img + '</a>'));
+    check('glyph anchor image with glyph', wrap(anchor(svg() + img + 'After')));
+    for (const [name, html] of [
+      ['hidden wrapper', `<span hidden>${anchor(svg())}</span>`],
+      ['aria-hidden wrapper', `<span aria-hidden="true">${anchor(svg())}</span>`],
+      ['opacity wrapper', `<span style="opacity:0">${anchor(svg())}</span>`],
+      ['user-select wrapper', `<span style="user-select:none">${anchor(svg())}</span>`],
+    ]) check(`glyph ${name}`, wrap(html));
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const sqrt = fixture('\\sqrt');
+    const mutated = (base: string, fn: (host: HTMLElement) => void) => {
+      const host = document.createElement('div'); host.innerHTML = base; fn(host); return host.innerHTML;
+    };
+    check('math svg path vector-effect', mutated(wrap(sqrt), h => h.querySelector('.katex-html svg path')!.setAttribute('vector-effect', 'non-scaling-stroke')));
+    check('math svg vector-effect', mutated(wrap(sqrt), h => h.querySelector('.katex-html svg')!.setAttribute('vector-effect', 'non-scaling-stroke')));
+    return results;
+  });
+  assert.ok(Object.keys(result).length > 100);
+  assert.deepEqual(Object.keys(result).map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('DSH 0.3 file-chip allowlist fails closed for mixed tokens, tabindex, icons and malformed shapes', async t => {
+  const result = await inDOMArg(t, { icons: iconsV3, katex: katexPost, oldX3: iconX3 }, ({ icons, katex, oldX3 }) => {
+    const { $, select, read, all, address } = probe;
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/chip-negative.md');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const display = fixture('x^2 | display=true'), sqrt = fixture('\\sqrt');
+    const results: Record<string, string | null> = {};
+    const check = (name: string, html: string) => {
+      row.innerHTML = html; all(row); const assistant = read()?.quote ?? null;
+      md.innerHTML = html; all(md); const markdown = read()?.quote ?? null;
+      results[`assistant ${name}`] = assistant;
+      results[`markdown ${name}`] = markdown;
+    };
+    const wrap = (inner: string) => `<p>Before ${inner} after</p>`;
+    const img = '<img alt="preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">';
+    const newCode = `<code><button type="button" class="G5Nw3G_fileMention" title="t" aria-label="l" tabindex="0">${icons.code}label</button></code>`;
+    const newLink = `<button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${icons.paper}label</button>`;
+    const oldCode = `<code><button type="button" class="_fileMention_1ypvv_85" title="t" aria-label="l">${oldX3}label</button></code>`;
+    const oldLink = `<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="t">${oldX3}label</button>`;
+    const mutate = (base: string, fn: (host: HTMLElement) => void) => {
+      const host = document.createElement('div'); host.innerHTML = base; fn(host); return host.innerHTML;
+    };
+    const addChip = (name: string, base: string, fn: (host: HTMLElement) => void) => check(`chip ${name}`, wrap(mutate(base, fn)));
+    const button = (host: HTMLElement) => host.querySelector('button')!;
+    const icon = (host: HTMLElement) => host.querySelector('button svg')!;
+    addChip('code mixed old class new icon', newCode, h => button(h).setAttribute('class', '_fileMention_1ypvv_85'));
+    addChip('code mixed new class old icon', newCode, h => icon(h).setAttribute('class', '_linkIcon_1ypvv_94'));
+    addChip('link mixed old mention new link', newLink, h => button(h).setAttribute('class', '_fileMention_1ypvv_85 G5Nw3G_fileLink'));
+    addChip('link mixed new mention old link', newLink, h => button(h).setAttribute('class', 'G5Nw3G_fileMention _fileLink_1ypvv_59'));
+    addChip('link old class new icon', oldLink, h => icon(h).setAttribute('class', 'G5Nw3G_linkIcon'));
+    addChip('link new class old icon', newLink, h => icon(h).setAttribute('class', '_linkIcon_1ypvv_94'));
+    addChip('old code vector icon', oldCode, h => [...h.querySelectorAll('button svg path')].forEach(p => p.setAttribute('vector-effect', 'non-scaling-stroke')));
+    addChip('old link vector icon', oldLink, h => [...h.querySelectorAll('button svg path')].forEach(p => p.setAttribute('vector-effect', 'non-scaling-stroke')));
+    for (const [name, cls] of [
+      ['code extra token', 'G5Nw3G_fileMention extra'], ['code duplicate token', 'G5Nw3G_fileMention G5Nw3G_fileMention'],
+      ['code wrong token', 'G5Nw3G_fileMention2'], ['link extra token', 'G5Nw3G_fileMention G5Nw3G_fileLink extra'],
+      ['link duplicate token', 'G5Nw3G_fileMention G5Nw3G_fileLink G5Nw3G_fileMention'], ['link missing mention', 'G5Nw3G_fileLink'],
+      ['link missing link', 'G5Nw3G_fileMention'], ['link wrong token', 'G5Nw3G_fileMention G5Nw3G_fileLink2'],
+      ['link old pair plus new mention', 'G5Nw3G_fileMention _fileMention_1ypvv_85 _fileLink_1ypvv_59'],
+    ] as [string, string][]) addChip(name, name.startsWith('code') ? newCode : newLink, h => button(h).setAttribute('class', cls));
+    addChip('code missing class', newCode, h => button(h).removeAttribute('class'));
+    addChip('link missing class', newLink, h => button(h).removeAttribute('class'));
+    for (const [label, cls] of [['wrong', 'G5Nw3G_linkIcon2'], ['old', '_linkIcon_1ypvv_94']] as [string, string][]) {
+      addChip(`code icon ${label} class`, newCode, h => icon(h).setAttribute('class', cls));
+      addChip(`link icon ${label} class`, newLink, h => icon(h).setAttribute('class', cls));
+    }
+    addChip('code icon missing class', newCode, h => icon(h).removeAttribute('class'));
+    addChip('link icon missing class', newLink, h => icon(h).removeAttribute('class'));
+    addChip('code icon missing', newCode, h => button(h).removeChild(icon(h)));
+    addChip('link icon missing', newLink, h => button(h).removeChild(icon(h)));
+    for (const [name, base] of [['code', newCode], ['link', newLink]] as [string, string][]) {
+      addChip(`${name} icon wrapped`, base, h => {
+        const btn = button(h), svg = icon(h), span = document.createElement('span');
+        span.appendChild(svg); btn.insertBefore(span, btn.firstChild);
+      });
+      addChip(`${name} icon non-leading text`, base, h => button(h).insertBefore(document.createTextNode('x'), icon(h)));
+      addChip(`${name} icon missing aria-hidden`, base, h => icon(h).removeAttribute('aria-hidden'));
+      addChip(`${name} icon aria-hidden false`, base, h => icon(h).setAttribute('aria-hidden', 'false'));
+      addChip(`${name} icon vector on svg`, base, h => icon(h).setAttribute('vector-effect', 'non-scaling-stroke'));
+      addChip(`${name} icon vector on g`, base, h => {
+        const svg = icon(h), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('vector-effect', 'non-scaling-stroke');
+        while (svg.firstChild) g.appendChild(svg.firstChild);
+        svg.appendChild(g);
+      });
+    }
+    for (const [name, attr, value] of [
+      ['role', 'role', 'img'], ['tabindex', 'tabindex', '0'], ['style', 'style', 'color:red'],
+      ['event', 'onclick', 'void 0'], ['extra', 'focusable', 'false'],
+    ] as [string, string, string][]) {
+      addChip(`code icon ${name}`, newCode, h => icon(h).setAttribute(attr, value));
+    }
+    for (const [name, attr, value] of [
+      ['role', 'role', 'img'], ['style', 'style', 'color:red'], ['extra', 'focusable', 'false'],
+    ] as [string, string, string][]) addChip(`link icon ${name}`, newLink, h => icon(h).setAttribute(attr, value));
+    for (const shape of ['circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect']) {
+      for (const [name, base] of [['code', newCode], ['link', newLink]] as [string, string][]) {
+        addChip(`${name} icon vector on ${shape}`, base, h => {
+          const svg = icon(h); svg.replaceChildren();
+          const child = document.createElementNS('http://www.w3.org/2000/svg', shape);
+          child.setAttribute('vector-effect', 'non-scaling-stroke');
+          svg.appendChild(child);
+        });
+      }
+    }
+    for (const [name, value] of [['wrong value', 'stroke'], ['empty value', '']] as [string, string][]) {
+      addChip(`code icon vector ${name}`, newCode, h => h.querySelector('button svg path')!.setAttribute('vector-effect', value));
+    }
+    addChip('link icon vector wrong value', newLink, h => h.querySelector('button svg path')!.setAttribute('vector-effect', 'stroke'));
+    addChip('code icon vector path extra attr', newCode, h => h.querySelector('button svg path')!.setAttribute('focusable', 'false'));
+    for (const tag of ['use', 'title', 'style', 'script', 'foreignObject']) {
+      addChip(`code icon child ${tag}`, newCode, h => {
+        const child = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        if (tag === 'use') child.setAttribute('href', '#x');
+        if (tag === 'foreignObject') child.textContent = 'foreign';
+        icon(h).appendChild(child);
+      });
+    }
+    addChip('code icon text child', newCode, h => icon(h).appendChild(document.createTextNode('x')));
+    addChip('code icon nested svg', newCode, h => icon(h).appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg')));
+    addChip('code icon path text child', newCode, h => h.querySelector('button svg path')!.appendChild(document.createTextNode('x')));
+    for (const [label, value] of [['tabindex 1', '1'], ['tabindex negative', '-1'], ['tabindex empty', ''],
+      ['tabindex zero-padded', '00'], ['tabindex spaced', '0 0']] as [string, string][]) {
+      addChip(`code ${label}`, newCode, h => button(h).setAttribute('tabindex', value));
+      addChip(`link ${label}`, newLink, h => button(h).setAttribute('tabindex', value));
+    }
+    addChip('old code tabindex wrong', oldCode, h => button(h).setAttribute('tabindex', '1'));
+    addChip('old link tabindex wrong', oldLink, h => button(h).setAttribute('tabindex', '1'));
+    for (const [name, attr, value] of [
+      ['code button extra style', 'style', 'color:red'], ['code button extra role', 'role', 'button'],
+      ['code button extra event', 'onclick', 'void 0'], ['code button extra ref', 'data-ref-chip', 'file'],
+      ['code button extra id', 'id', 'x'],
+    ] as [string, string, string][]) addChip(name, newCode, h => button(h).setAttribute(attr, value));
+    for (const [name, attr, value] of [
+      ['link button extra aria-label', 'aria-label', 'label'], ['link button extra id', 'id', 'x'],
+      ['link button extra ref', 'data-ref-chip', 'file'], ['link button extra style', 'style', 'color:red'],
+    ] as [string, string, string][]) addChip(name, newLink, h => button(h).setAttribute(attr, value));
+    for (const [name, base, attr] of [
+      ['code button missing title', newCode, 'title'], ['code button missing aria-label', newCode, 'aria-label'],
+      ['code button missing type', newCode, 'type'], ['link button missing title', newLink, 'title'],
+      ['link button missing type', newLink, 'type'],
+    ] as [string, string, string][]) addChip(name, base, h => button(h).removeAttribute(attr));
+    addChip('code button empty title', newCode, h => button(h).setAttribute('title', ''));
+    addChip('code button empty aria-label', newCode, h => button(h).setAttribute('aria-label', ''));
+    addChip('code button wrong type', newCode, h => button(h).setAttribute('type', 'submit'));
+    addChip('link button empty title', newLink, h => button(h).setAttribute('title', ''));
+    addChip('link button wrong type', newLink, h => button(h).setAttribute('type', 'submit'));
+    addChip('code wrapper attrs', newCode, h => h.querySelector('code')!.setAttribute('data-x', '1'));
+    addChip('code wrapper extra text', newCode, h => h.querySelector('code')!.appendChild(document.createTextNode(' ')));
+    addChip('code wrapper extra element', newCode, h => h.querySelector('code')!.appendChild(document.createElement('span')));
+    addChip('code wrapper extra comment', newCode, h => h.querySelector('code')!.appendChild(document.createComment('x')));
+    addChip('link inside code', newLink, h => {
+      const btn = button(h), code = document.createElement('code');
+      btn.replaceWith(code); code.appendChild(btn);
+    });
+    addChip('code button wrapped in span', newCode, h => {
+      const btn = button(h), span = document.createElement('span');
+      btn.replaceWith(span); span.appendChild(btn);
+    });
+    addChip('code label strong', newCode, h => {
+      const btn = button(h); btn.removeChild(btn.lastChild!);
+      const strong = document.createElement('strong'); strong.textContent = 'label'; btn.appendChild(strong);
+    });
+    addChip('code label img', newCode, h => {
+      const btn = button(h); btn.removeChild(btn.lastChild!);
+      const el = document.createElement('img'); el.alt = 'x'; btn.appendChild(el);
+    });
+    addChip('code label empty', newCode, h => { button(h).lastChild!.textContent = ''; });
+    addChip('code label whitespace', newCode, h => { button(h).lastChild!.textContent = ' '; });
+    addChip('code missing label', newCode, h => button(h).removeChild(button(h).lastChild!));
+    const labelMut = (name: string, fn: (btn: Element) => void) => addChip(`link label ${name}`, newLink, h => fn(button(h)));
+    labelMut('span', btn => { btn.removeChild(btn.lastChild!); const el = document.createElement('span'); el.textContent = 'label'; btn.appendChild(el); });
+    labelMut('u', btn => { btn.removeChild(btn.lastChild!); const el = document.createElement('u'); el.textContent = 'label'; btn.appendChild(el); });
+    labelMut('img', btn => { btn.removeChild(btn.lastChild!); const el = document.createElement('img'); el.alt = 'x'; btn.appendChild(el); });
+    labelMut('a', btn => { btn.removeChild(btn.lastChild!); const el = document.createElement('a'); el.href = 'https://example.invalid'; el.textContent = 'label'; btn.appendChild(el); });
+    labelMut('nested button', btn => { btn.removeChild(btn.lastChild!); const el = document.createElement('button'); el.type = 'button'; el.textContent = 'label'; btn.appendChild(el); });
+    labelMut('input', btn => { btn.removeChild(btn.lastChild!); btn.appendChild(document.createElement('input')); });
+    labelMut('svg', btn => { btn.removeChild(btn.lastChild!); btn.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg')); });
+    labelMut('strong attr', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('strong'); el.className = 'x'; el.textContent = 'label'; btn.appendChild(el);
+    });
+    labelMut('strong nested a', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('strong'), a = document.createElement('a');
+      a.href = 'https://example.invalid'; a.textContent = 'label'; el.appendChild(a); btn.appendChild(el);
+    });
+    labelMut('code attr', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('code'); el.className = 'x'; el.textContent = 'label'; btn.appendChild(el);
+    });
+    labelMut('code element child', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('code'), strong = document.createElement('strong');
+      strong.textContent = 'label'; el.appendChild(strong); btn.appendChild(el);
+    });
+    labelMut('br attr', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('br'); el.className = 'x'; btn.append('label', el);
+    });
+    labelMut('del attr', btn => {
+      btn.removeChild(btn.lastChild!); const el = document.createElement('del'); el.className = 'x'; el.textContent = 'label'; btn.appendChild(el);
+    });
+    labelMut('comment', btn => btn.appendChild(document.createComment('x')));
+    labelMut('katex display', btn => { btn.removeChild(btn.lastChild!); btn.insertAdjacentHTML('beforeend', `label${display}`); });
+    labelMut('malformed katex', btn => {
+      btn.removeChild(btn.lastChild!);
+      btn.insertAdjacentHTML('beforeend', `label${sqrt.replace('</span><span class="katex-html"', ' <!--x--><span class="katex-html"')}`);
+    });
+    labelMut('strong malformed katex', btn => {
+      btn.removeChild(btn.lastChild!);
+      btn.insertAdjacentHTML('beforeend', `label<strong>${sqrt.replace('class="katex"', 'class="katex extra"')}</strong>`);
+    });
+    labelMut('whitespace', btn => { btn.lastChild!.textContent = ' '; });
+    labelMut('empty', btn => { btn.lastChild!.textContent = ''; });
+    labelMut('missing', btn => btn.removeChild(btn.lastChild!));
+    check('chip image chip', wrap(`<button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${icons.paper}${img}</button>`));
+    check('chip button image only', wrap(`<button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${img}</button>`));
+    check('chip ordinary button', wrap('<button type="button">Plain</button>'));
+    check('chip code toolbar copy', `<div data-code-block-banner><button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${icons.paper}Copy</button></div><pre><code>code</code></pre>`);
+    check('chip reference chip', wrap(`<span data-ref-chip="file">${newLink}</span>`));
+    check('chip form ancestor', wrap(`<form>${newLink}</form>`));
+    check('chip mixed other svg', wrap(`${newLink}<svg width="14" height="14"><path d="M0 0H4"></path></svg>`));
+    check('chip mixed aria-hidden', wrap(`${newLink}<span aria-hidden="true">hidden</span>`));
+    for (const [name, html] of [
+      ['hidden wrapper', `<span hidden>${newLink}</span>`],
+      ['aria-hidden wrapper', `<span aria-hidden="true">${newLink}</span>`],
+      ['opacity wrapper', `<span style="opacity:0">${newLink}</span>`],
+    ] as [string, string][]) check(`chip ${name}`, wrap(html));
+    row.innerHTML = wrap(`<code><button type="button" class="G5Nw3G_fileMention" title="t" aria-label="l" tabindex="0">${icons.code}gateway.py</button></code>`);
+    const codeButton = row.querySelector('button')!;
+    select(codeButton, 0, codeButton, 1); results['assistant code icon-only selection'] = read()?.quote ?? null;
+    const codeText = codeButton.lastChild!;
+    const collapsed = getSelection()!; collapsed.setBaseAndExtent(codeText, 0, codeText, 0);
+    results['assistant code collapsed selection'] = read()?.quote ?? null;
+    getSelection()!.removeAllRanges(); results['assistant code empty selection'] = read()?.quote ?? null;
+    row.innerHTML = wrap(`<button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${icons.paper}INT-027</button>`);
+    const linkButton = row.querySelector('button')!;
+    select(linkButton, 0, linkButton, 1); results['assistant link icon-only selection'] = read()?.quote ?? null;
+    const linkIcon = linkButton.querySelector('svg')!;
+    select(linkIcon, 0, linkIcon, 1); results['assistant link icon shape selection'] = read()?.quote ?? null;
+    row.innerHTML = wrap(`<a href="https://example.invalid/blank" tabindex="0">${icons.fallback}   </a>`);
+    const blankA = row.querySelector('a')!; all(blankA);
+    results['assistant blank glyph selection'] = read()?.quote ?? null;
+    row.innerHTML = wrap(`<a href="https://example.invalid/icon" tabindex="0">${icons.fallback}Link</a>`);
+    const iconA = row.querySelector('a')!; select(iconA, 0, iconA, 1);
+    results['assistant glyph icon-only selection'] = read()?.quote ?? null;
+    row.innerHTML = wrap(newCode);
+    row.querySelector('button')!.appendChild(document.createTextNode('x'));
+    all(row); results['assistant live code label extra text node'] = read()?.quote ?? null;
+    return results;
+  });
+  assert.ok(Object.keys(result).length > 250);
+  assert.deepEqual(Object.keys(result).map(name => [name, result[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('DSH 0.3 glyph, chip and math tolerance stays scoped to assistant rows and sidebar Markdown', async t => {
+  const result = await inDOMArg(t, { icons: iconsV3, katex: katexPost }, ({ icons, katex }) => {
+    const { $, select, read, all, rendered, address } = probe;
+    const quote = () => read()?.quote ?? null;
+    const pick = (el: Element) => {
+      select(el, 0, el, el.childNodes.length);
+      return quote();
+    };
+    const row = $('[data-conversation-session=A] [data-chat-flow-kind]');
+    const md = $('#A-md [data-document-markdown]');
+    address('A-md', 'docs/scope.md');
+    const fixture = (part: string) => Object.entries(katex).find(([key]) => key.includes(part))![1];
+    const x2 = fixture('x^2 | display=false');
+    const assistantLink = (text: string) => `<a href="https://example.invalid/scope" tabindex="0" target="_blank" rel="noopener noreferrer">${icons.fallback}${text}</a>`;
+    const previewLink = (text: string) => `<a href="https://example.invalid/scope" target="_blank" rel="noopener noreferrer">${icons.fallback}${text}</a>`;
+    const newCode = `<code><button type="button" class="G5Nw3G_fileMention" title="t" aria-label="l" tabindex="0">${icons.code}label</button></code>`;
+    const newLink = `<button type="button" class="G5Nw3G_fileMention G5Nw3G_fileLink" title="t" tabindex="0">${icons.paper}label</button>`;
+    const results: Record<string, string | null> = {};
+    md.innerHTML = `<p>${newCode}</p>`; all(md); results['sidebar synthetic code chip'] = quote();
+    md.innerHTML = `<p>${newLink}</p>`; all(md); results['sidebar synthetic link chip'] = quote();
+    row.innerHTML = `<p>${assistantLink('Tool link')} ${newLink} ${x2}</p>`;
+    row.dataset.chatFlowKind = 'tool-call'; all(row); results['tool-call surface'] = quote();
+    row.dataset.chatFlowKind = 'assistant-step';
+    const userRow = document.createElement('div');
+    userRow.setAttribute('data-chat-flow-kind', 'user-step'); userRow.setAttribute('data-chat-node-key', 'done');
+    userRow.innerHTML = `<p>${assistantLink('User link')} ${newLink} ${x2}</p>`;
+    $('[data-conversation-session=A]').appendChild(userRow);
+    all(userRow); results['user-row surface'] = quote(); userRow.remove();
+    const main = $('main');
+    main.insertAdjacentHTML('beforeend', `<div id="unowned-03"><p>${assistantLink('Unowned link')} ${newLink} ${x2}</p></div>`);
+    all($('#unowned-03')); results['unowned surface'] = quote(); $('#unowned-03').remove();
+    md.innerHTML = `<div data-inline-comments-ui><p>${previewLink('Plugin link')} ${newCode} ${x2}</p></div>`;
+    all(md); results['plugin UI surface'] = quote();
+    md.innerHTML = `<p>${previewLink('Markdown link')}</p>`;
+    const owner = $('#A-md [data-document-preview]');
+    owner.dataset.documentPreview = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/html';
+    all(md); results['rendered HTML surface'] = quote();
+    owner.dataset.documentPreview = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/markdown';
+    const plain = $('#plain [data-textpreview-plain]');
+    plain.innerHTML = `<pre data-textpreview-page="1"><div data-textpreview-line="1">${previewLink('Plain link')} ${newCode} ${x2}\n</div></pre>`;
+    address('plain', 'data/scope.txt');
+    all(plain); results['plain surface'] = quote();
+    const code = $('#code code');
+    code.innerHTML = `<span class="line">${previewLink('Code link')} ${newCode} ${x2}</span>\n`;
+    address('code', 'src/scope.ts');
+    all(code); results['code surface'] = quote();
+    const pageContent = `<span role="presentation">${previewLink('PDF link')} ${newLink} ${x2}</span>`;
+    const pdf = rendered('pdf', [pageContent]);
+    all(pdf.root); results['pdf surface'] = quote();
+    const office = rendered('office', [pageContent], 'A-float');
+    all(office.root); results['office surface'] = quote();
+    return { results, pdfPages: pdf.pages.length, officePages: office.pages.length };
+  });
+  assert.equal(result.pdfPages, 1);
+  assert.equal(result.officePages, 1);
+  assert.ok(Object.keys(result.results).length >= 9);
+  assert.deepEqual(Object.keys(result.results).map(name => [name, result.results[name]]).filter(([, quote]) => quote !== null), []);
+});
+
+test('DSH 0.3 PDF/Office PreviewFrame content wrapper: old direct-body and wrapped shapes stay positive', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, rendered, select, read } = probe;
+    const content = (text: string) => `<span role="presentation">${text}</span>`;
+    const slot = (name: string) => {
+      const el = document.createElement('div');
+      el.dataset.slot = name;
+      el.style.display = 'contents';
+      return el;
+    };
+    const wrapBody = (id: string) => {
+      const owner = $(`#${id} [data-document-preview]`);
+      const body = owner.querySelector('[data-textpreview-body]')!;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'dhJKeW_content';
+      wrapper.dataset.textpreviewContent = 'true';
+      body.replaceWith(wrapper);
+      wrapper.appendChild(body);
+      return wrapper;
+    };
+    const measure = (p: any) => {
+      const text = p.glyphs[0].firstChild!;
+      select(text, 0, text, text.textContent!.length);
+      const candidate = read();
+      const glyph = document.createRange();
+      glyph.selectNodeContents(text);
+      const rect = glyph.getBoundingClientRect();
+      const surface = p.layers[0].closest('[data-document-zoom-surface]')!.getBoundingClientRect();
+      const port = p.port.getBoundingClientRect();
+      const expected = { left: Math.max(rect.left, surface.left, port.left), top: Math.max(rect.top, surface.top, port.top),
+        right: Math.min(rect.right, surface.right, port.right), bottom: Math.min(rect.bottom, surface.bottom, port.bottom) };
+      return {
+        candidate: candidate ? { quote: candidate.quote, source: candidate.source, anchor: candidate.anchor,
+          pdfPages: candidate.pdf ? candidate.pdf.pages.length : 0 } : null,
+        expected,
+        pages: p.pages.length, layers: p.layers.length,
+        sentinels: p.root.querySelectorAll('.endOfContent').length,
+      };
+    };
+    const oldPdf = measure(rendered('pdf', [content('second phrase')]));
+    const oldOffice = measure(rendered('office', [content('converted passage')]));
+    const wrapper = wrapBody('A-md');
+    const owner = $('#A-md [data-document-preview]');
+    const wrapperFacts = { count: owner.querySelectorAll('[data-textpreview-content]').length,
+      bodyDirect: wrapper.firstElementChild?.hasAttribute('data-textpreview-body') ?? false,
+      htmlDiv: wrapper.namespaceURI === 'http://www.w3.org/1999/xhtml' && wrapper.localName === 'div',
+      marked: wrapper.hasAttribute('data-textpreview-content') };
+    const newPdf = measure(rendered('pdf', [content('second phrase')]));
+    const pdf = rendered('pdf', [content('second phrase')]);
+    const pdfSlot = slot('sidebar.right.tab.document');
+    pdf.body.appendChild(pdfSlot); pdfSlot.appendChild(pdf.frame);
+    const pdfSlotPick = measure(pdf);
+    const newOffice = measure(rendered('office', [content('converted passage')]));
+    const office = rendered('office', [content('converted passage')]);
+    const container = office.frame.parentElement!, outer = slot('sidebar.right.tab.document'), inner = slot('sidebar.right.tab.document.office.pdf');
+    office.body.appendChild(outer); outer.appendChild(container); container.appendChild(inner); inner.appendChild(office.frame);
+    const officeSlotPick = measure(office);
+    const officeFloat = (() => {
+      const floatOwner = $('#A-float [data-document-preview]');
+      const body = floatOwner.querySelector('[data-textpreview-body]')!;
+      const contentWrapper = document.createElement('div');
+      contentWrapper.dataset.textpreviewContent = 'true';
+      body.replaceWith(contentWrapper); contentWrapper.appendChild(body);
+      return measure(rendered('office', [content('converted passage')], 'A-float'));
+    })();
+    return { oldPdf, oldOffice, newPdf, newOffice, pdfSlotPick, officeSlotPick, officeFloat, wrapperFacts };
+  });
+  const pdf = { renderer: 'pdf', file: { kind: 'filename', value: 'report.pdf' } };
+  const office = { renderer: 'office', file: { kind: 'filename', value: 'report.docx' } };
+  assert.deepEqual(result.wrapperFacts, { count: 1, bodyDirect: true, htmlDiv: true, marked: true });
+  for (const [name, measured, quote, location] of [
+    ['old pdf', result.oldPdf, 'second phrase', pdf],
+    ['old office', result.oldOffice, 'converted passage', office],
+    ['new pdf', result.newPdf, 'second phrase', pdf],
+    ['new office', result.newOffice, 'converted passage', office],
+    ['pdf slot', result.pdfSlotPick, 'second phrase', pdf],
+    ['office slot', result.officeSlotPick, 'converted passage', office],
+    ['office float', result.officeFloat, 'converted passage', office],
+  ] as const) {
+    assert.ok(measured.candidate, name);
+    assert.equal(measured.candidate.quote, quote, name);
+    assert.deepEqual(measured.candidate.source, { origin: 'sidebar', location }, name);
+    assert.equal(measured.candidate.pdfPages, 1, `${name} pdf pages`);
+    assert.deepEqual(measured.candidate.anchor, measured.expected, `${name} anchor`);
+    assert.equal(measured.pages, 1, `${name} pages`);
+    assert.equal(measured.layers, 1, `${name} layers`);
+    assert.equal(measured.sentinels, 1, `${name} sentinels`);
+  }
+});
+
+test('DSH 0.3 PDF/Office PreviewFrame content wrapper rejects malformed, multiple, nested and foreign structures', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, rendered, select, read } = probe;
+    const content = (text: string) => `<span role="presentation">${text}</span>`;
+    const baseline = $('#A-md [data-document-preview]').cloneNode(true) as HTMLElement;
+    const reset = () => $('#A-md [data-document-preview]').replaceWith(baseline.cloneNode(true));
+    const wrap = (p: any, attrs = '') => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'dhJKeW_content';
+      wrapper.dataset.textpreviewContent = 'true';
+      if (attrs) wrapper.setAttribute(attrs, '');
+      p.body.replaceWith(wrapper);
+      wrapper.appendChild(p.body);
+      return wrapper;
+    };
+    const pick = (p: any) => {
+      const text = p.glyphs[0].firstChild!;
+      select(text, 0, text, text.textContent!.length);
+      return read()?.quote ?? null;
+    };
+    const run = (kind: 'pdf' | 'office', mutate: (p: any) => void) => {
+      reset();
+      const p = rendered(kind, [content(kind === 'pdf' ? 'second phrase' : 'converted passage')]);
+      mutate(p);
+      return pick(p);
+    };
+    const addBody = (parent: Element) => {
+      const extra = document.createElement('div');
+      extra.setAttribute('data-textpreview-body', '');
+      parent.appendChild(extra);
+    };
+    const addWrapper = (parent: Element) => {
+      const extra = document.createElement('div');
+      extra.setAttribute('data-textpreview-content', '');
+      parent.appendChild(extra);
+    };
+    const cases: [string, (p: any) => void][] = [
+      ['multiple direct bodies', p => addBody(p.owner)],
+      ['multiple wrapped bodies', p => { const w = wrap(p); addBody(w); }],
+      ['multiple sibling wrappers', p => { wrap(p); addWrapper(p.owner); }],
+      ['multiple nested wrappers', p => { const w = wrap(p); const inner = document.createElement('div'); inner.setAttribute('data-textpreview-content', ''); w.appendChild(inner); }],
+      ['missing wrapper unpermitted parent', p => { const parent = document.createElement('div'); p.body.replaceWith(parent); parent.appendChild(p.body); }],
+      ['nested wrappers', p => {
+        const outer = document.createElement('div');
+        outer.setAttribute('data-textpreview-content', '');
+        const inner = document.createElement('div');
+        inner.setAttribute('data-textpreview-content', '');
+        p.body.replaceWith(outer); outer.appendChild(inner); inner.appendChild(p.body);
+      }],
+      ['body nested inside wrapper', p => {
+        const w = wrap(p);
+        const inner = document.createElement('div');
+        w.appendChild(inner); inner.appendChild(p.body);
+      }],
+      ['non-div span wrapper', p => {
+        const w = document.createElement('span');
+        w.setAttribute('data-textpreview-content', '');
+        p.body.replaceWith(w); w.appendChild(p.body);
+      }],
+      ['non-div section wrapper', p => {
+        const w = document.createElement('section');
+        w.setAttribute('data-textpreview-content', '');
+        p.body.replaceWith(w); w.appendChild(p.body);
+      }],
+      ['foreign namespace wrapper', p => {
+        const w = document.createElementNS('http://www.w3.org/2000/svg', 'div');
+        w.setAttribute('data-textpreview-content', '');
+        p.body.replaceWith(w); w.appendChild(p.body);
+      }],
+      ['wrapper not direct child of owner', p => {
+        const outer = document.createElement('div'), w = document.createElement('div');
+        w.setAttribute('data-textpreview-content', '');
+        p.body.replaceWith(outer); outer.appendChild(w); w.appendChild(p.body);
+      }],
+      ['old direct body plus content wrapper', p => addWrapper(p.owner)],
+      ['wrapped body plus direct body', p => { wrap(p); addBody(p.owner); }],
+      ['content wrapper inside direct body', p => addWrapper(p.body)],
+      ['body marked as content wrapper', p => p.body.setAttribute('data-textpreview-content', '')],
+    ];
+    const results: Record<string, { pdf: string | null; office: string | null }> = {};
+    for (const [name, mutate] of cases) results[name] = { pdf: run('pdf', mutate), office: run('office', mutate) };
+    return results;
+  });
+  assert.ok(Object.keys(result).length >= 15);
+  assert.deepEqual(Object.entries(result).flatMap(([name, pair]) => ([[`${name}:pdf`, pair.pdf], [`${name}:office`, pair.office]])
+    .filter(([, quote]) => quote !== null)), []);
+});
+
+test('DSH 0.3 PreviewFrame content wrapper stays limited to PDF/Office surfaces', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, address, select, record, rendered, read } = probe;
+    const wrapBody = (owner: Element) => {
+      const body = owner.querySelector('[data-textpreview-body]')!;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'dhJKeW_content';
+      wrapper.dataset.textpreviewContent = 'true';
+      body.replaceWith(wrapper);
+      wrapper.appendChild(body);
+      return wrapper;
+    };
+    const markdownOwner = $('#A-md [data-document-preview]');
+    wrapBody(markdownOwner);
+    address('A-md', 'docs/wrapped.md');
+    const p = $('#A-md p');
+    select(p.querySelector('strong')!.firstChild!, 0, p.lastChild!, 7);
+    const markdown = record();
+    const codeOwner = $('#code [data-document-preview]');
+    wrapBody(codeOwner);
+    address('code', 'src/wrapped.ts');
+    const codeWord = $('#code code .line i').firstChild!;
+    select(codeWord, 0, codeWord, 5);
+    const code = record();
+    const plainOwner = $('#plain [data-document-preview]');
+    wrapBody(plainOwner);
+    address('plain', 'data/wrapped.txt');
+    const line = $('#plain [data-textpreview-line="2"]').firstChild!;
+    select(line, 2, line, 8);
+    const plain = record();
+    markdownOwner.dataset.documentPreview = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/html';
+    select(p.querySelector('strong')!.firstChild!, 0, p.lastChild!, 7);
+    const html = read()?.quote ?? null;
+    rendered('pdf', ['<span role="presentation">second phrase</span>']);
+    const pdfOwner = $('#A-md [data-document-preview]');
+    pdfOwner.dataset.documentPreview = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/markdown';
+    const pdfText = $('#A-md .textLayer [role="presentation"]').firstChild!;
+    select(pdfText, 0, pdfText, pdfText.textContent!.length);
+    const markdownPdf = read()?.quote ?? null;
+    return { markdown, code, plain, html, markdownPdf };
+  });
+  assert.deepEqual(result, {
+    markdown: { quote: 'second phrase', location: { renderer: 'markdown', file: { kind: 'filename', value: 'wrapped.md' } } },
+    code: { quote: 'alpha', location: { renderer: 'code', file: { kind: 'workspace-relative', value: 'src/wrapped.ts' }, lines: { first: 1, last: 1 } } },
+    plain: { quote: 'second', location: { renderer: 'text', file: { kind: 'workspace-relative', value: 'data/wrapped.txt' }, lines: { first: 2, last: 2 } } },
+    html: null,
+    markdownPdf: null,
+  });
+});
+
+test('DSH 0.3 Office native-slot chain is accepted and old Office chains remain positive', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, rendered, select, read } = probe;
+    const content = (text: string) => `<span role="presentation">${text}</span>`;
+    const slot = (name: string) => {
+      const el = document.createElement('div');
+      el.dataset.slot = name;
+      el.style.display = 'contents';
+      return el;
+    };
+    const measure = (p: any) => {
+      const text = p.glyphs[0].firstChild!;
+      select(text, 0, text, text.textContent!.length);
+      const candidate = read();
+      const glyph = document.createRange();
+      glyph.selectNodeContents(text);
+      const rect = glyph.getBoundingClientRect();
+      const surface = p.layers[0].closest('[data-document-zoom-surface]')!.getBoundingClientRect();
+      const port = p.port.getBoundingClientRect();
+      const expected = { left: Math.max(rect.left, surface.left, port.left), top: Math.max(rect.top, surface.top, port.top),
+        right: Math.min(rect.right, surface.right, port.right), bottom: Math.min(rect.bottom, surface.bottom, port.bottom) };
+      return {
+        candidate: candidate ? { quote: candidate.quote, source: candidate.source, anchor: candidate.anchor,
+          pdfPages: candidate.pdf ? candidate.pdf.pages.length : 0 } : null,
+        expected, pages: p.pages.length, layers: p.layers.length,
+        sentinels: p.root.querySelectorAll('.endOfContent').length,
+      };
+    };
+    const oldSimple = measure(rendered('office', [content('converted passage')]));
+    const outer = rendered('office', [content('converted passage')]);
+    const outerContainer = outer.frame.parentElement!;
+    const outerDoc = slot('sidebar.right.tab.document');
+    outer.body.appendChild(outerDoc);
+    outerDoc.appendChild(outerContainer);
+    const oldOuter = measure(outer);
+    const inner = rendered('office', [content('converted passage')]);
+    const innerPdf = slot('sidebar.right.tab.document.office.pdf');
+    inner.frame.parentElement!.appendChild(innerPdf);
+    innerPdf.appendChild(inner.frame);
+    const oldInner = measure(inner);
+    const liveOld = rendered('office', [content('converted passage')]);
+    const liveContainer = liveOld.frame.parentElement!;
+    const liveDoc = slot('sidebar.right.tab.document'), livePdf = slot('sidebar.right.tab.document.office.pdf');
+    liveOld.body.appendChild(liveDoc);
+    liveDoc.appendChild(liveContainer);
+    liveContainer.appendChild(livePdf);
+    livePdf.appendChild(liveOld.frame);
+    const oldLive = measure(liveOld);
+    const native = rendered('office', [content('converted passage')]);
+    const nativeContainer = native.frame.parentElement!;
+    const nativeDoc = slot('sidebar.right.tab.document'), nativeSlot = slot('sidebar.right.tab.document.office.native'),
+      nativePdf = slot('sidebar.right.tab.document.office.pdf');
+    native.body.appendChild(nativeDoc);
+    nativeDoc.appendChild(nativeSlot);
+    nativeSlot.appendChild(nativeContainer);
+    nativeContainer.appendChild(nativePdf);
+    nativePdf.appendChild(native.frame);
+    const nativeChain = measure(native);
+    const nativeFacts = {
+      slots: [...native.body.querySelectorAll('[data-slot]')].map(el => el.getAttribute('data-slot')),
+      containerTag: nativeContainer.localName,
+      containerSlot: nativeContainer.hasAttribute('data-slot'),
+      containerOwner: nativeContainer.matches('[data-document-preview],[data-textpreview-body]'),
+    };
+    const wrapped = rendered('office', [content('converted passage')], 'A-float');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'dhJKeW_content';
+    wrapper.dataset.textpreviewContent = 'true';
+    wrapped.body.replaceWith(wrapper);
+    wrapper.appendChild(wrapped.body);
+    const wrappedContainer = wrapped.frame.parentElement!;
+    const wDoc = slot('sidebar.right.tab.document'), wNative = slot('sidebar.right.tab.document.office.native'),
+      wPdf = slot('sidebar.right.tab.document.office.pdf');
+    wrapped.body.appendChild(wDoc);
+    wDoc.appendChild(wNative);
+    wNative.appendChild(wrappedContainer);
+    wrappedContainer.appendChild(wPdf);
+    wPdf.appendChild(wrapped.frame);
+    const wrappedNative = measure(wrapped);
+    return { oldSimple, oldOuter, oldInner, oldLive, nativeChain, wrappedNative, nativeFacts };
+  });
+  const office = { renderer: 'office', file: { kind: 'filename', value: 'report.docx' } };
+  for (const [name, measured] of [
+    ['old simple', result.oldSimple], ['old outer slot', result.oldOuter], ['old inner slot', result.oldInner],
+    ['old live chain without native', result.oldLive], ['native slot chain', result.nativeChain],
+    ['wrapped native slot chain', result.wrappedNative],
+  ] as const) {
+    assert.ok(measured.candidate, name);
+    assert.equal(measured.candidate.quote, 'converted passage', name);
+    assert.deepEqual(measured.candidate.source, { origin: 'sidebar', location: office }, name);
+    assert.equal(measured.candidate.pdfPages, 1, `${name} pdf pages`);
+    assert.deepEqual(measured.candidate.anchor, measured.expected, `${name} anchor`);
+    assert.equal(measured.pages, 1, `${name} pages`);
+    assert.equal(measured.layers, 1, `${name} layers`);
+    assert.equal(measured.sentinels, 1, `${name} sentinels`);
+  }
+  assert.deepEqual(result.nativeFacts, {
+    slots: ['sidebar.right.tab.document', 'sidebar.right.tab.document.office.native', 'sidebar.right.tab.document.office.pdf'],
+    containerTag: 'div', containerSlot: false, containerOwner: false,
+  });
+});
+
+test('DSH 0.3 Office native-slot chain rejects malformed, duplicate, nested, wrong-name and foreign slots', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, rendered, select, read } = probe;
+    const content = (text: string) => `<span role="presentation">${text}</span>`;
+    const DOCUMENT_SLOT = 'sidebar.right.tab.document', NATIVE_SLOT = 'sidebar.right.tab.document.office.native',
+      PDF_SLOT = 'sidebar.right.tab.document.office.pdf';
+    const baseline = $('#A-md [data-document-preview]').cloneNode(true) as HTMLElement;
+    const reset = () => $('#A-md [data-document-preview]').replaceWith(baseline.cloneNode(true));
+    const slot = (name: string) => {
+      const el = document.createElement('div');
+      el.dataset.slot = name;
+      el.style.display = 'contents';
+      return el;
+    };
+    const tagAs = (el: Element, tag: string, foreign = false) => {
+      const replacement = foreign
+        ? document.createElementNS('http://www.w3.org/2000/svg', tag)
+        : document.createElement(tag);
+      for (const attr of [...el.attributes]) replacement.setAttribute(attr.name, attr.value);
+      while (el.firstChild) replacement.appendChild(el.firstChild);
+      el.replaceWith(replacement);
+      return replacement;
+    };
+    const run = (mutate: (p: any, chain: any) => void) => {
+      reset();
+      const p = rendered('office', [content('converted passage')]);
+      const container = p.frame.parentElement!;
+      const doc = slot(DOCUMENT_SLOT), native = slot(NATIVE_SLOT), pdf = slot(PDF_SLOT);
+      p.body.appendChild(doc); doc.appendChild(native); native.appendChild(container);
+      container.appendChild(pdf); pdf.appendChild(p.frame);
+      mutate(p, { container, doc, native, pdf });
+      const text = p.glyphs[0].firstChild!;
+      select(text, 0, text, text.textContent!.length);
+      return read()?.quote ?? null;
+    };
+    const cases: [string, (p: any, chain: any) => void][] = [
+      ['missing document slot with native present', (p, c) => c.doc.replaceWith(c.native)],
+      ['missing office.pdf slot with native present', (p, c) => c.pdf.replaceWith(p.frame)],
+      ['missing OfficeBody container with native present', (p, c) => { c.native.appendChild(c.pdf); c.container.remove(); }],
+      ['duplicate document slot nested', (p, c) => { const extra = slot(DOCUMENT_SLOT); c.doc.replaceWith(extra); extra.appendChild(c.doc); }],
+      ['duplicate document slot sibling', (p, c) => p.body.appendChild(slot(DOCUMENT_SLOT))],
+      ['duplicate native slot sibling', (p, c) => c.doc.appendChild(slot(NATIVE_SLOT))],
+      ['duplicate office.pdf slot sibling', (p, c) => c.container.appendChild(slot(PDF_SLOT))],
+      ['nested native slot', (p, c) => { const inner = slot(NATIVE_SLOT); c.native.replaceChildren(inner); inner.appendChild(c.container); }],
+      ['nested office.pdf slot', (p, c) => { const inner = slot(PDF_SLOT); c.pdf.replaceWith(inner); inner.appendChild(c.pdf); }],
+      ['wrong document slot name', (p, c) => c.doc.setAttribute('data-slot', 'sidebar.right.tab.document.other')],
+      ['wrong native slot name', (p, c) => c.native.setAttribute('data-slot', 'sidebar.right.tab.document.office.native.other')],
+      ['wrong office.pdf slot name', (p, c) => c.pdf.setAttribute('data-slot', 'sidebar.right.tab.document.office.pdf.other')],
+      ['non-div document slot', (p, c) => tagAs(c.doc, 'span')],
+      ['non-div native slot', (p, c) => tagAs(c.native, 'span')],
+      ['non-div office.pdf slot', (p, c) => tagAs(c.pdf, 'span')],
+      ['foreign document slot', (p, c) => tagAs(c.doc, 'div', true)],
+      ['foreign native slot', (p, c) => tagAs(c.native, 'div', true)],
+      ['foreign office.pdf slot', (p, c) => tagAs(c.pdf, 'div', true)],
+      ['extra slot sibling', (p, c) => {
+        const extra = slot('sidebar.right.tab.document.office.spreadsheet'); c.container.appendChild(extra);
+      }],
+      ['extra div between native and container', (p, c) => { const extra = document.createElement('div'); c.native.insertBefore(extra, c.container); extra.appendChild(c.container); }],
+      ['extra div between container and office.pdf', (p, c) => { const extra = document.createElement('div'); c.container.insertBefore(extra, c.pdf); extra.appendChild(c.pdf); }],
+      ['extra div above document slot', (p, c) => { const extra = document.createElement('div'); c.doc.replaceWith(extra); extra.appendChild(c.doc); }],
+      ['native before document slot', (p, c) => {
+        p.body.replaceChildren(c.native); c.native.replaceChildren(c.doc); c.doc.replaceChildren(c.container);
+      }],
+      ['office.pdf slot around container', (p, c) => {
+        p.body.replaceChildren(c.doc); c.doc.replaceChildren(c.native); c.native.replaceChildren(c.pdf);
+        c.pdf.replaceChildren(c.container); c.container.replaceChildren(p.frame);
+      }],
+    ];
+    const results: Record<string, string | null> = {};
+    for (const [name, mutate] of cases) results[name] = run(mutate);
+    return results;
+  });
+  assert.ok(Object.keys(result).length >= 24);
+  assert.deepEqual(Object.entries(result).filter(([, quote]) => quote !== null), []);
+});
+
+test('DSH 0.3 Office native-slot chain stays limited to Office surfaces and leaves PDF unchanged', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, rendered, select, read } = probe;
+    const content = (text: string) => `<span role="presentation">${text}</span>`;
+    const slot = (name: string) => {
+      const el = document.createElement('div');
+      el.dataset.slot = name;
+      el.style.display = 'contents';
+      return el;
+    };
+    const buildOfficeChain = (p: any) => {
+      const existing = p.frame.parentElement!;
+      const container = existing === p.body ? document.createElement('div') : existing;
+      if (existing === p.body) container.appendChild(p.frame);
+      const doc = slot('sidebar.right.tab.document'), native = slot('sidebar.right.tab.document.office.native'),
+        pdf = slot('sidebar.right.tab.document.office.pdf');
+      p.body.replaceChildren(doc);
+      doc.appendChild(native);
+      native.appendChild(container);
+      container.appendChild(pdf);
+      pdf.appendChild(p.frame);
+    };
+    const pick = (p: any) => {
+      const text = p.glyphs[0].firstChild!;
+      select(text, 0, text, text.textContent!.length);
+      return read()?.quote ?? null;
+    };
+    const office = rendered('office', [content('converted passage')]);
+    buildOfficeChain(office);
+    const officeQuote = pick(office);
+    const pdfWithOfficeChain = rendered('pdf', [content('second phrase')]);
+    buildOfficeChain(pdfWithOfficeChain);
+    const pdfOfficeChain = pick(pdfWithOfficeChain);
+    const pdfSimple = rendered('pdf', [content('second phrase')]);
+    const pdfSimpleQuote = pick(pdfSimple);
+    const prefix = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+    const otherSurfaces: Record<string, string | null> = {};
+    for (const suffix of ['markdown', 'code', 'text', 'html']) {
+      const p = rendered('office', [content('converted passage')]);
+      buildOfficeChain(p);
+      const owner = $('#A-md [data-document-preview]');
+      owner.dataset.documentPreview = prefix + suffix;
+      otherSurfaces[suffix] = pick(p);
+    }
+    return { officeQuote, pdfOfficeChain, pdfSimpleQuote, otherSurfaces };
+  });
+  assert.equal(result.officeQuote, 'converted passage');
+  assert.equal(result.pdfOfficeChain, null);
+  assert.equal(result.pdfSimpleQuote, 'second phrase');
+  assert.deepEqual(result.otherSurfaces, { markdown: null, code: null, text: null, html: null });
 });

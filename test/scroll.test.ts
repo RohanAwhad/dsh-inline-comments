@@ -682,6 +682,54 @@ test('Unrelated scroll leaves the selection untouched; non-scroll geometry still
   assert.ok(!sameAnchor(result.geometry.anchor, result.initialAnchor));
 });
 
+test('Non-resize verification tolerates scroll anchor drift but not layout changes or resize', async t => {
+  const page = await fixturePage(t);
+  const result = await page.evaluate(() => {
+    const { $, select, read, refresh } = probe;
+    const room = $('[data-conversation-session=A]'), row = $('[data-chat-flow-kind]');
+    room.style.height = '200px';
+    row.innerHTML = '<div style="height:100px"></div><p id="verifyPassage" style="width:200px;margin:0;line-height:20px;word-break:break-word">'
+      + 'verify passage words '.repeat(20) + '</p><div style="height:400px"></div>';
+    const text = document.getElementById('verifyPassage')!.firstChild as Text;
+    select(text, 0, text, 60);
+    const candidate = read();
+    if (!candidate) return { missing: true };
+    const initial = refresh(candidate);
+    const exactGeometrySurvives = initial ? capture.selectionSurvives(
+      { ...candidate, geometry: [0, 0, 0, 0] }, initial) : null;
+    room.scrollTop = 30;
+    row.append(Object.assign(document.createElement('div'), { textContent: 'unrelated mutation' }));
+    const scrolled = refresh(candidate);
+    const scrollDelta = scrolled?.placement === 'visible'
+      ? Math.abs((candidate.anchor.top - scrolled.candidate.anchor.top) - 30) <= 1 : false;
+    const scrolledExact = scrolled?.placement === 'visible' ? capture.sameSelection(candidate, scrolled.candidate) : null;
+    const scrolledSurvives = scrolled ? capture.selectionSurvives(candidate, scrolled) : null;
+    const scrolledResize = scrolled ? capture.selectionSurvives(candidate, scrolled, true) : null;
+    room.scrollTop = 10000;
+    const hidden = refresh(candidate);
+    const hiddenSurvives = hidden ? capture.selectionSurvives(candidate, hidden) : null;
+    const hiddenResize = hidden ? capture.selectionSurvives(candidate, hidden, true) : null;
+    room.scrollTop = 0;
+    row.insertAdjacentHTML('afterbegin', '<div style="height:25px"></div>');
+    const shifted = refresh(candidate);
+    const shiftedSurvives = shifted ? capture.selectionSurvives(candidate, shifted) : null;
+    return { missing: false, exactGeometrySurvives, scrollDelta, scrolledExact, scrolledSurvives, scrolledResize,
+      hiddenPlacement: hidden?.placement ?? null, hiddenSurvives, hiddenResize,
+      shiftedPlacement: shifted?.placement ?? null, shiftedSurvives };
+  });
+  assert.equal(result.missing, false);
+  assert.equal(result.exactGeometrySurvives, true);
+  assert.equal(result.scrollDelta, true);
+  assert.equal(result.scrolledExact, false);
+  assert.equal(result.scrolledSurvives, true);
+  assert.equal(result.scrolledResize, false);
+  assert.equal(result.hiddenPlacement, 'hidden');
+  assert.equal(result.hiddenSurvives, true);
+  assert.equal(result.hiddenResize, false);
+  assert.equal(result.shiftedPlacement, 'visible');
+  assert.equal(result.shiftedSurvives, false);
+});
+
 test('SD-030 assistant-chat placement mirrors the native first-line band at top/middle/bottom and after scroll', async t => {
   const page = await fixturePage(t);
   const result = await page.evaluate(() => {

@@ -1000,6 +1000,15 @@ export function sameGeometry(a: readonly number[] | undefined, b: readonly numbe
     && a.every((value, index) => Math.abs(value - b[index]) <= 1);
 }
 
+/** Non-resize verification: a pure scroll moves only placement; identity (checked by refreshSelection) and scroll-normalized geometry must hold. */
+export function selectionSurvives(pending: Candidate, next: SelectionRefresh, resized = false): boolean {
+  if (resized) return next.placement === 'visible' && sameSelection(pending, next.candidate);
+  if (next.placement === 'hidden') return sameGeometry(pending.geometry, next.geometry);
+  if (sameSelection(pending, next.candidate)) return true;
+  return !!(pending.geometry && next.candidate.geometry
+    && sameGeometry(pending.geometry, next.candidate.geometry));
+}
+
 /** Re-read a pure scroll: only viewport placement may change; identity/owner/content/zoom/mode stays authoritative. */
 export function refreshSelection(pending: Candidate, selection: Selection | null, room: HTMLElement | undefined,
   nodes: { get(key: string): ChatNode | undefined }, cwdOfResourceSession: CwdOfResourceSession = () => undefined): SelectionRefresh | undefined {

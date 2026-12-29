@@ -4,7 +4,7 @@ import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
-import { assistantAddPlacement, foregroundConversation, invalidatedPdf, observeSelection, refreshSelection, resolveSelection, sameGeometry, sameSelection, scrollTouchesOwner } from './selection.ts';
+import { assistantAddPlacement, foregroundConversation, invalidatedPdf, observeSelection, refreshSelection, resolveSelection, sameSelection, scrollTouchesOwner, selectionSurvives } from './selection.ts';
 import type { Candidate } from './selection.ts';
 import { formatLocation } from './locations.ts';
 import CSS from './styles.css';
@@ -38,7 +38,7 @@ interface Popup {
 }
 interface SelectionState {
   candidate: Candidate;
-  current(records?: readonly MutationRecord[], allowHidden?: boolean): boolean;
+  current(records?: readonly MutationRecord[], resized?: boolean): boolean;
   clickable(records?: readonly MutationRecord[]): boolean;
 }
 
@@ -194,7 +194,7 @@ function Overlay({ store, t }: { store: PopupStore; t: Translate }) {
       const current = store.getSnapshot();
       if (!current) return;
       if (current.selection) {
-        if (!current.selection.current(records, !current.visible && !resized)) store.set(undefined);
+        if (!current.selection.current(records, resized)) store.set(undefined);
       } else if (!current.destination()) store.set(undefined);
     };
     const observer = new MutationObserver(records => {
@@ -250,11 +250,10 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
       ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : undefined;
     const stateFor = (candidate: Candidate): SelectionState => ({
       candidate,
-      current: (records = [], allowHidden = false) => {
+      current: (records = [], resized = false) => {
         if (invalidatedPdf(candidate, records)) return false;
         const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-        if (!next) return false;
-        return next.placement === 'hidden' ? allowHidden && sameGeometry(candidate.geometry, next.geometry) : sameSelection(candidate, next.candidate);
+        return !!next && selectionSurvives(candidate, next, resized);
       },
       clickable: (records = []) => !invalidatedPdf(candidate, records)
         && refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)?.placement === 'visible',

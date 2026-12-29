@@ -1667,7 +1667,16 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       current: (records = [], resized = false) => {
         if (invalidatedPdf(candidate, records)) return false;
         const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-        return !!next && selectionSurvives(candidate, next, resized);
+        if (!next || !selectionSurvives(candidate, next, resized)) return false;
+        if (!resized) {
+          const popup = store.getSnapshot();
+          if (next.placement === "hidden") {
+            if (popup?.visible) store.set({ ...popup, visible: false });
+          } else if (popup && (!popup.visible || !sameSelection(candidate, next.candidate) || !sameGeometry(candidate.geometry, next.candidate.geometry))) {
+            store.set({ ...popup, visible: true, anchor: next.candidate.anchor, selection: stateFor(next.candidate) });
+          }
+        }
+        return true;
       },
       clickable: (records = []) => !invalidatedPdf(candidate, records) && refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)?.placement === "visible"
     });

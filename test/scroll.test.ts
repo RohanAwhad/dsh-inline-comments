@@ -697,6 +697,7 @@ test('Non-resize verification tolerates scroll anchor drift but not layout chang
     const initial = refresh(candidate);
     const exactGeometrySurvives = initial ? capture.selectionSurvives(
       { ...candidate, geometry: [0, 0, 0, 0] }, initial) : null;
+    const resizedVisibleSurvives = initial ? capture.selectionSurvives(candidate, initial, true) : null;
     room.scrollTop = 30;
     row.append(Object.assign(document.createElement('div'), { textContent: 'unrelated mutation' }));
     const scrolled = refresh(candidate);
@@ -709,16 +710,20 @@ test('Non-resize verification tolerates scroll anchor drift but not layout chang
     const hidden = refresh(candidate);
     const hiddenSurvives = hidden ? capture.selectionSurvives(candidate, hidden) : null;
     const hiddenResize = hidden ? capture.selectionSurvives(candidate, hidden, true) : null;
+    const hiddenMismatch = hidden?.placement === 'hidden' ? capture.selectionSurvives(candidate, {
+      placement: 'hidden', geometry: [0, 0, 0, 0],
+    }) : null;
     room.scrollTop = 0;
     row.insertAdjacentHTML('afterbegin', '<div style="height:25px"></div>');
     const shifted = refresh(candidate);
     const shiftedSurvives = shifted ? capture.selectionSurvives(candidate, shifted) : null;
-    return { missing: false, exactGeometrySurvives, scrollDelta, scrolledExact, scrolledSurvives, scrolledResize,
-      hiddenPlacement: hidden?.placement ?? null, hiddenSurvives, hiddenResize,
+    return { missing: false, exactGeometrySurvives, resizedVisibleSurvives, scrollDelta, scrolledExact, scrolledSurvives, scrolledResize,
+      hiddenPlacement: hidden?.placement ?? null, hiddenSurvives, hiddenResize, hiddenMismatch,
       shiftedPlacement: shifted?.placement ?? null, shiftedSurvives };
   });
   assert.equal(result.missing, false);
   assert.equal(result.exactGeometrySurvives, true);
+  assert.equal(result.resizedVisibleSurvives, true);
   assert.equal(result.scrollDelta, true);
   assert.equal(result.scrolledExact, false);
   assert.equal(result.scrolledSurvives, true);
@@ -726,6 +731,7 @@ test('Non-resize verification tolerates scroll anchor drift but not layout chang
   assert.equal(result.hiddenPlacement, 'hidden');
   assert.equal(result.hiddenSurvives, true);
   assert.equal(result.hiddenResize, false);
+  assert.equal(result.hiddenMismatch, false);
   assert.equal(result.shiftedPlacement, 'visible');
   assert.equal(result.shiftedSurvives, false);
 });

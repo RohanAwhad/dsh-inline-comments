@@ -1,0 +1,68 @@
+INT-006 spec review round 7 — native source evidence (read-only installed DSH)
+
+Installed package: @deepseek-ai/dsh (DSH 0.3.0-rc.5)
+File 1: node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/text-selection.ts
+  SHA-256 98c6549607c01294299d5f19a855f38fd36540aa49d56d186b9ee4d0695dbdb5
+  lines 173-183:
+    export function readTextSelection(root: HTMLElement, selection: Selection | null): TextSelection | null {
+      if (selection === null || selection.rangeCount !== 1 || selection.isCollapsed) return null
+      // A text container has no `closest`, so its parent element answers.
+      const sourceOf = (node: Node): HTMLElement | null => (node as Partial<Element>).closest?.<HTMLElement>('[data-text-interaction-source]')
+        ?? node.parentElement?.closest<HTMLElement>('[data-text-interaction-source]') ?? null
+      const selected = selection.getRangeAt(0)
+      const source = sourceOf(selected.startContainer)
+      if (source === null || !root.contains(source)
+        || source.closest('[hidden], [inert], [data-text-interaction-exclude]') !== null) return null
+      const range = endInSource(selected, source)
+      return range === null || sourceOf(range.endContainer) !== source ? null : { source, range }
+    }
+
+File 2: node_modules/@deepseek-ai/dsh-client-ui-chat/src/client/chat/text-interaction.ts
+  SHA-256 d01a4ebbc3f6e47ff593d1127fb9a1c5fc37052e07f715c02194998d86ca6d6c
+  lines 33-48 (firstVisibleLine):
+    function firstVisibleLine(rects: readonly DOMRect[], visible: Bounds): Bounds | undefined {
+      const fragments = rects.filter(rect => rect.width > 0 && rect.height > 0 && intersects(rect, visible))
+      const first = fragments.shift()
+      if (first === undefined) return undefined
+      const line = rectBounds(first)
+      for (const rect of fragments) {
+        const overlap = Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)
+        if (overlap * 2 <= Math.max(rect.height, first.height)) continue
+        line.left = Math.min(line.left, rect.left)
+        line.right = Math.max(line.right, rect.right)
+        line.top = Math.min(line.top, rect.top)
+        line.bottom = Math.max(line.bottom, rect.bottom)
+      }
+      return line
+    }
+  lines 74-97 (visibleBounds):
+    function visibleBounds(root: HTMLElement, source: HTMLElement, view: Window): Bounds {
+      const rootRect = rectBounds(root.getBoundingClientRect())
+      const bounds: Bounds = {
+        left: Math.max(0, rootRect.left), right: Math.min(view.innerWidth, rootRect.right), top: 0, bottom: view.innerHeight,
+      }
+      for (let node: HTMLElement | null = source; node !== null; node = node.parentElement) {
+        const style = view.getComputedStyle(node)
+        const rect = rectBounds(node.getBoundingClientRect())
+        if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) {
+          bounds.left = Math.max(bounds.left, rect.left)
+          bounds.right = Math.min(bounds.right, rect.right)
+        }
+        if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) {
+          bounds.top = Math.max(bounds.top, rect.top)
+          bounds.bottom = Math.min(bounds.bottom, rect.bottom)
+        }
+      }
+      const composer = composerSeat(root)?.getBoundingClientRect()
+      if (composer !== undefined && composer.height > 0
+        && composer.right > bounds.left && composer.left < bounds.right) {
+        bounds.bottom = Math.min(bounds.bottom, composer.top)
+      }
+      return bounds
+    }
+
+The shipped call site passes `visibleBounds(root, current.source, view)`, where
+`current.source` is the `[data-text-interaction-source]` Markdown root returned by
+`readTextSelection`. The plugin's current `assistantAddPlacement` instead starts the
+overflow loop at `elementOf(range.startContainer)`; for a selection whose start is
+inside a rendered SVG glyph this includes the SVG's default `overflow: hidden` box.

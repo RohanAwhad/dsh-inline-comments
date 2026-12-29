@@ -1,0 +1,44 @@
+timestamp 2026-12-29T01:38:35Z
+revision INT-006 spec v8 (round7 F-INT006-21/22 + N-INT006-R7-1)
+prefix_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+int007_sha256 a2e0231115fd761abb4b55249d398c0a83324e0db0222ee2d039ca9cad10deea
+spec_sha256 262225016216f9a358d7df6b491a149f0428aa43adcfa25b763f6bd2ec4c5d73
+state_sha256 c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+spec_lines 776
+git_diff_stat  client.js        | 281 ++++++++++++++++++++++++++++++++++++++++++++++++++-----; spec.md          |  38 ++++----; src/client.tsx   | 110 +++++++++++++++++++---; src/selection.ts | 207 ++++++++++++++++++++++++++++++++++++----; 4 files changed, 560 insertions(+), 76 deletions(-);
+git_status ## hai/INT-006-scroll-popup...origin/hai/INT-006-scroll-popup; M client.js; M spec.md; M src/client.tsx; M src/selection.ts;?? test/scroll.test.ts;
+logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK
+logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 7 intents, 16 decisions, 15 instructions, 4 research, 1 assumptions, 6 observations, 0 unapproved actions, 32 evidence, 0 open questions
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup",
+  "branch": "hai/INT-006-scroll-popup",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": []
+}
+git_diff_check OK

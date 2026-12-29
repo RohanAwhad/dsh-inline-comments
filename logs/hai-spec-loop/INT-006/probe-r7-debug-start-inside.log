@@ -1,0 +1,20 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","sealedClientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","pins":["logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"],"origin":"https://int004-links.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/tmp/int006-r7-feas.1x1c8ux1/replay/","browserPid":1641018,"profileCaptured":true}
+# DEBUG_INTSEL {"text":"Docs link","rowKind":"assistant-step","rowRect":{"left":20,"top":54,"right":940,"bottom":73.59375,"width":920,"height":19.59375},"rects":[{"left":56.468589782714844,"top":61.071922302246094,"right":68.21890258789062,"bottom":62.928077697753906,"width":11.750312805175781,"height":1.8561553955078125},{"left":59.71854019165039,"top":54.04745864868164,"right":66.87126159667969,"bottom":69.95278930664062,"width":7.152721405029297,"height":15.905330657958984},{"left":57.815799713134766,"top":54.04745864868164,"right":64.96851348876953,"bottom":69.95278930664062,"width":7.152713775634766,"height":15.905330657958984},{"left":69.34375,"top":54,"right":128.453125,"bottom":73,"width":59.109375,"height":19}],"bounding":{"left":56.468589782714844,"top":54,"right":128.453125,"bottom":73,"width":71.98453521728516,"height":19},"popupCount":0,"dialogCount":0,"placementWithMeasured":{"left":76.21890258789062,"top":61.071922302246094},"placementWithBig":{"left":57.343746185302734,"top":70.9280776977539}}
+# I006_PAGE {"label":"debug-start-inside-glyph","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: DEBUG SD-030 start-inside-glyph placement
+ok 1 - DEBUG SD-030 start-inside-glyph placement
+  ---
+  duration_ms: 289.255311
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":1641018,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1027.395089

@@ -1,0 +1,4 @@
+katex-whole: v7-inset12=None v8={'left': 20.0, 'top': 63.0, 'band': (16.0, 46.0), 'side': 'primary'}
+start-inside-glyph/text-anchor: v7-inset12={'left': 32.3203125, 'top': 81.0, 'band': (16.0, 46.0), 'side': 'primary'} v8={'left': 32.3203125, 'top': 81.0, 'band': (16.0, 46.0), 'side': 'primary'}
+start-inside-glyph/glyph-anchor: v7-inset12={'left': 77.34375, 'top': 55.0, 'band': (17.0, 47.0), 'side': 'side'} v8={'left': 20.0, 'top': 77.0, 'band': (17.0, 47.0), 'side': 'primary'}
+start-inside-glyph/collapsed-v7-SVG-B: v7-inset12=None v8=None

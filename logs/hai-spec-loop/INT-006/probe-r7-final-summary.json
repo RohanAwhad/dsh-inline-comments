@@ -1,0 +1,15 @@
+{
+  "sealed_client_sha256": "5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80",
+  "results": {
+    "INT-004-links.test.mjs": {
+      "exit": 1,
+      "log": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-spec-loop/INT-006/probe-r7-final-int004.log",
+      "runner_sha256": "be838de83827c701640e6ab5f33d93331ca1bacc5717abe92389f0f8b0c2b5ca"
+    },
+    "INT-005-file-math.test.mjs": {
+      "exit": 1,
+      "log": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-spec-loop/INT-006/probe-r7-final-int005.log",
+      "runner_sha256": "3808e862fad8f58e8fe0963deb6fa3fe2689141a0e83d6de6c4bdcbe43ef946c"
+    }
+  }
+}

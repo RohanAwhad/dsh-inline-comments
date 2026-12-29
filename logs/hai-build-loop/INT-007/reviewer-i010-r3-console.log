@@ -1,0 +1,683 @@
+=== I-010 reviewer base-107 replay (round 3, round-4 spec) ===
+2026-12-29T00:27:45Z
+node=v24.24.0
+worktree=/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection
+base=eb097dc95e569b7c1e062c511d6358cb03c0ac31
+head=65e0d0f6dbec767e18b053e5a033c38ee62bdb17
+status_before= M client.js; M src/selection.ts; M test/selection.test.ts;
+spec_sha=b9717407d793ec5de907741020ff78b18edb423fe0452d3ef6fe4a821c45edf3
+state_sha=c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+selection_sha=08f2fe1ecf1a45705f7b6b0d44dd3dd29ee539c461162a9405a4655a1ac54209
+client_sha=6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa
+Cloning into '/tmp/tmp.mpf8dnBMWv/repo'...
+done.
+HEAD is now at 65e0d0f docs: approve DSH 0.3 Office native-slot spec delta
+clone_selection_sha=08f2fe1ecf1a45705f7b6b0d44dd3dd29ee539c461162a9405a4655a1ac54209
+clone_client_sha=6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa
+sealed_client_sha=6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa
+test_files=test/bundle.test.ts test/comments.test.ts test/draft.test.ts test/format.test.ts test/locations.test.ts test/selection.test.ts 
+test_file_count=6
+TAP version 13
+# Subtest: built artifact imports only host React and contributes additive UI slots
+ok 1 - built artifact imports only host React and contributes additive UI slots
+  ---
+  duration_ms: 5.522797
+  type: 'test'
+  ...
+# Subtest: reference codec sends exact quote/comment pairs without relying on transient state
+ok 2 - reference codec sends exact quote/comment pairs without relying on transient state
+  ---
+  duration_ms: 2.232109
+  type: 'test'
+  ...
+# Subtest: pending assistant and sidebar chips leave only the hidden session marker in the dock
+ok 3 - pending assistant and sidebar chips leave only the hidden session marker in the dock
+  ---
+  duration_ms: 1.446416
+  type: 'test'
+  ...
+# Subtest: native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence
+ok 4 - native activation refuses ambiguous duplicate refs rather than editing the wrong occurrence
+  ---
+  duration_ms: 0.892942
+  type: 'test'
+  ...
+# Subtest: built codec formats standalone sidebar refs; native activation requires exactly one owned match
+ok 5 - built codec formats standalone sidebar refs; native activation requires exactly one owned match
+  ---
+  duration_ms: 1.209019
+  type: 'test'
+  ...
+# Subtest: built codec retains literal v2 clipboard bytes and emits only inert location text
+ok 6 - built codec retains literal v2 clipboard bytes and emits only inert location text
+  ---
+  duration_ms: 1.523115
+  type: 'test'
+  ...
+# Subtest: registered Edit shows inert source text from the ref, and omits it for older sidebar and assistant notes
+ok 7 - registered Edit shows inert source text from the ref, and omits it for older sidebar and assistant notes
+  ---
+  duration_ms: 1.719874
+  type: 'test'
+  ...
+# Subtest: built PDF and Office codec keeps exact clipboard bytes and escapes only the sent source
+ok 8 - built PDF and Office codec keeps exact clipboard bytes and escapes only the sent source
+  ---
+  duration_ms: 1.866599
+  type: 'test'
+  ...
+# Subtest: unload removes source, dictionaries, and all slot contributions
+ok 9 - unload removes source, dictionaries, and all slot contributions
+  ---
+  duration_ms: 0.969139
+  type: 'test'
+  ...
+# Subtest: round-trips source identity, multiline code, Unicode, quotes, and XML-like text
+ok 10 - round-trips source identity, multiline code, Unicode, quotes, and XML-like text
+  ---
+  duration_ms: 3.913078
+  type: 'test'
+  ...
+# Subtest: supports native fractional sequence coordinates from interrupted assistant responses
+ok 11 - supports native fractional sequence coordinates from interrupted assistant responses
+  ---
+  duration_ms: 0.432252
+  type: 'test'
+  ...
+# Subtest: rejects empty quotes/comments and unsafe coordinates at serialization boundary
+ok 12 - rejects empty quotes/comments and unsafe coordinates at serialization boundary
+  ---
+  duration_ms: 0.273297
+  type: 'test'
+  ...
+# Subtest: does not interpret malformed or foreign markup as a draft comment
+ok 13 - does not interpret malformed or foreign markup as a draft comment
+  ---
+  duration_ms: 0.181112
+  type: 'test'
+  ...
+# Subtest: rehydrates all persisted comments, preserving general text and excluding existing chips
+ok 14 - rehydrates all persisted comments, preserving general text and excluding existing chips
+  ---
+  duration_ms: 0.626927
+  type: 'test'
+  ...
+# Subtest: rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates
+ok 15 - rejects invalid sidebar identity, empty content, malformed envelopes and invented coordinates
+  ---
+  duration_ms: 0.422205
+  type: 'test'
+  ...
+# Subtest: both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal
+ok 16 - both envelope kinds reject raw unknown entities but round-trip the genuinely escaped literal
+  ---
+  duration_ms: 0.404757
+  type: 'test'
+  ...
+# Subtest: mixed restoration finds literal raw refs in order and never scans into owned or foreign chips
+ok 17 - mixed restoration finds literal raw refs in order and never scans into owned or foreign chips
+  ---
+  duration_ms: 0.436048
+  type: 'test'
+  ...
+# Subtest: literal v2 is byte-stable in mixed drafts and an edit changes only escaped note text
+ok 18 - literal v2 is byte-stable in mixed drafts and an edit changes only escaped note text
+  ---
+  duration_ms: 0.763906
+  type: 'test'
+  ...
+# Subtest: bounded invalid wrappers stay raw across same- and cross-kind nesting without swallowing adjacent siblings
+ok 19 - bounded invalid wrappers stay raw across same- and cross-kind nesting without swallowing adjacent siblings
+  ---
+  duration_ms: 0.759358
+  type: 'test'
+  ...
+# Subtest: a lone unmatched opener leaves later refs recoverable and cannot borrow a foreign chip delimiter
+ok 20 - a lone unmatched opener leaves later refs recoverable and cannot borrow a foreign chip delimiter
+  ---
+  duration_ms: 0.264812
+  type: 'test'
+  ...
+# Subtest: quoted delimiters in rejected opening tags do not expose nested refs
+ok 21 - quoted delimiters in rejected opening tags do not expose nested refs
+  ---
+  duration_ms: 0.412018
+  type: 'test'
+  ...
+# Subtest: dangling quotes and incomplete opening tags leave later refs recoverable
+ok 22 - dangling quotes and incomplete opening tags leave later refs recoverable
+  ---
+  duration_ms: 0.173219
+  type: 'test'
+  ...
+# Subtest: opaque quote and tag bytes cannot hide raw refs on either side of a chip
+ok 23 - opaque quote and tag bytes cannot hide raw refs on either side of a chip
+  ---
+  duration_ms: 0.175373
+  type: 'test'
+  ...
+# Subtest: a bounded invalid wrapper masks nested raw refs across an opaque chip
+ok 24 - a bounded invalid wrapper masks nested raw refs across an opaque chip
+  ---
+  duration_ms: 0.158666
+  type: 'test'
+  ...
+# Subtest: v2 requires exactly one valid source and consistent kind, renderer and line bounds
+ok 25 - v2 requires exactly one valid source and consistent kind, renderer and line bounds
+  ---
+  duration_ms: 1.310599
+  type: 'test'
+  ...
+# Subtest: v2 rejects unsafe literal labels at parse, scan and write without repairing to a basename
+ok 26 - v2 rejects unsafe literal labels at parse, scan and write without repairing to a basename
+  ---
+  duration_ms: 2.953775
+  type: 'test'
+  ...
+# Subtest: PDF and Office compact refs stay literal while invalid renderers, coordinates and filenames stay raw
+ok 27 - PDF and Office compact refs stay literal while invalid renderers, coordinates and filenames stay raw
+  ---
+  duration_ms: 1.764178
+  type: 'test'
+  ...
+# Subtest: maps clipboard positions around multiple reference chips into native atomic coordinates
+ok 28 - maps clipboard positions around multiple reference chips into native atomic coordinates
+  ---
+  duration_ms: 0.300342
+  type: 'test'
+  ...
+# Subtest: editing/removing addresses an exact occurrence and refuses stale or foreign references
+ok 29 - editing/removing addresses an exact occurrence and refuses stale or foreign references
+  ---
+  duration_ms: 0.186161
+  type: 'test'
+  ...
+# Subtest: positions popovers above selections and clamps them to narrow viewport edges
+ok 30 - positions popovers above selections and clamps them to narrow viewport edges
+  ---
+  duration_ms: 0.259944
+  type: 'test'
+  ...
+# Subtest: adds a self-contained native chip without replacing general text or sending a message
+ok 31 - adds a self-contained native chip without replacing general text or sending a message
+  ---
+  duration_ms: 2.324884
+  type: 'test'
+  ...
+# Subtest: appends after existing chips using atomic coordinates, not expanded text lengths
+ok 32 - appends after existing chips using atomic coordinates, not expanded text lengths
+  ---
+  duration_ms: 1.110556
+  type: 'test'
+  ...
+# Subtest: edits one exact annotation and refuses to replace one that was removed or changed
+ok 33 - edits one exact annotation and refuses to replace one that was removed or changed
+  ---
+  duration_ms: 0.256218
+  type: 'test'
+  ...
+# Subtest: rehydrates a saved range without touching unrelated draft content
+ok 34 - rehydrates a saved range without touching unrelated draft content
+  ---
+  duration_ms: 0.344105
+  type: 'test'
+  ...
+# Subtest: unload demotes only owned chips in reverse order, preserving unrelated references
+ok 35 - unload demotes only owned chips in reverse order, preserving unrelated references
+  ---
+  duration_ms: 0.327096
+  type: 'test'
+  ...
+# Subtest: refuses stale or mismatched raw rehydration spans instead of overwriting new typing
+ok 36 - refuses stale or mismatched raw rehydration spans instead of overwriting new typing
+  ---
+  duration_ms: 0.145202
+  type: 'test'
+  ...
+# Subtest: appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips
+ok 37 - appends and edits sidebar notes at exact atomic spans among foreign, assistant and duplicate chips
+  ---
+  duration_ms: 0.339648
+  type: 'test'
+  ...
+# Subtest: raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing
+ok 38 - raw sidebar restore rechecks bytes, revision, parsed value and overlap before writing
+  ---
+  duration_ms: 0.580239
+  type: 'test'
+  ...
+# Subtest: passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds
+ok 39 - passive restore preserves punctuation, paragraphs, end, existing spaces and adjacent opaque refs for both kinds
+  ---
+  duration_ms: 1.284686
+  type: 'test'
+  ...
+# Subtest: targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs
+ok 40 - targeted edits canonicalize only the selected chip and preserve punctuation, newlines and adjacent foreign refs
+  ---
+  duration_ms: 0.514069
+  type: 'test'
+  ...
+# Subtest: never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip
+ok 41 - never normalizes a stale revision, changed bytes or phase, wrong occurrence, or space owned by another chip
+  ---
+  duration_ms: 0.585518
+  type: 'test'
+  ...
+# Subtest: refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native
+ok 42 - refuses a replacement needing separator cleanup without a bound action but leaves ordinary appends native
+  ---
+  duration_ms: 0.149089
+  type: 'test'
+  ...
+# Subtest: two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once
+ok 43 - two restore/demote cycles preserve mixed draft text, normalizing the historical envelope only once
+  ---
+  duration_ms: 0.512196
+  type: 'test'
+  ...
+# Subtest: v2 restore rechecks the revision, original span and captured source
+ok 44 - v2 restore rechecks the revision, original span and captured source
+  ---
+  duration_ms: 0.692377
+  type: 'test'
+  ...
+# Subtest: v2 restore, repeated restore and one targeted edit preserve native refs and text without extra spaces
+ok 45 - v2 restore, repeated restore and one targeted edit preserve native refs and text without extra spaces
+  ---
+  duration_ms: 0.397244
+  type: 'test'
+  ...
+# Subtest: a frozen rendered selection appends one native ref only to its original draft
+ok 46 - a frozen rendered selection appends one native ref only to its original draft
+  ---
+  duration_ms: 0.273086
+  type: 'test'
+  ...
+# Subtest: does not mutate claimed/submitting or disposed sessions
+ok 47 - does not mutate claimed/submitting or disposed sessions
+  ---
+  duration_ms: 0.126061
+  type: 'test'
+  ...
+# Subtest: literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes
+ok 48 - literal compact and historical multiline assistant refs retain their exact v1 write and Send bytes
+  ---
+  duration_ms: 2.283335
+  type: 'test'
+  ...
+# Subtest: sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates
+ok 49 - sidebar wire escapes all fields on one line and Send quotes each line without assistant coordinates
+  ---
+  duration_ms: 0.241674
+  type: 'test'
+  ...
+# Subtest: persisted chips stay on one physical line without losing quote/comment whitespace
+ok 50 - persisted chips stay on one physical line without losing quote/comment whitespace
+  ---
+  duration_ms: 0.578206
+  type: 'test'
+  ...
+# Subtest: accepts the earlier multiline envelope while canonicalizing newly saved chips
+ok 51 - accepts the earlier multiline envelope while canonicalizing newly saved chips
+  ---
+  duration_ms: 0.152004
+  type: 'test'
+  ...
+# Subtest: sent text is readable, source-linked feedback with every selected line quoted
+ok 52 - sent text is readable, source-linked feedback with every selected line quoted
+  ---
+  duration_ms: 0.855249
+  type: 'test'
+  ...
+# Subtest: historical sidebar v1 retains its raw span, exact decoded data and legacy Send bytes
+ok 53 - historical sidebar v1 retains its raw span, exact decoded data and legacy Send bytes
+  ---
+  duration_ms: 0.273747
+  type: 'test'
+  ...
+# Subtest: located Send adds one source line and renders ranges, single lines and file-only values
+ok 54 - located Send adds one source line and renders ranges, single lines and file-only values
+  ---
+  duration_ms: 0.433404
+  type: 'test'
+  ...
+# Subtest: only the sent source percent-escapes mention syntax and UTF-8 whitespace before a slash
+ok 55 - only the sent source percent-escapes mention syntax and UTF-8 whitespace before a slash
+  ---
+  duration_ms: 0.204743
+  type: 'test'
+  ...
+# Subtest: decodes pinned URI components once and strips only raw query and fragment suffixes
+ok 56 - decodes pinned URI components once and strips only raw query and fragment suffixes
+  ---
+  duration_ms: 2.212567
+  type: 'test'
+  ...
+# Subtest: a relative transfer needs the addressed root, never the foreground root or the display path
+ok 57 - a relative transfer needs the addressed root, never the foreground root or the display path
+  ---
+  duration_ms: 0.401301
+  type: 'test'
+  ...
+# Subtest: rooted addresses subtract only provable complete POSIX, drive, or UNC components
+ok 58 - rooted addresses subtract only provable complete POSIX, drive, or UNC components
+  ---
+  duration_ms: 0.557582
+  type: 'test'
+  ...
+# Subtest: repeated POSIX slashes preserve file identity and ambiguous UNC prefixes never expose directories
+ok 59 - repeated POSIX slashes preserve file identity and ambiguous UNC prefixes never expose directories
+  ---
+  duration_ms: 1.201668
+  type: 'test'
+  ...
+# Subtest: the scoped rooted header can veto both conflicting roots and same-root wrong suffixes
+ok 60 - the scoped rooted header can veto both conflicting roots and same-root wrong suffixes
+  ---
+  duration_ms: 0.300713
+  type: 'test'
+  ...
+# Subtest: unsafe decoded parent segments yield only a safe terminal filename; unsafe terminal values yield none
+ok 61 - unsafe decoded parent segments yield only a safe terminal filename; unsafe terminal values yield none
+  ---
+  duration_ms: 0.545541
+  type: 'test'
+  ...
+# Subtest: foreign, malformed and separator-injected addresses have no recoverable identity
+ok 62 - foreign, malformed and separator-injected addresses have no recoverable identity
+  ---
+  duration_ms: 0.228802
+  type: 'test'
+  ...
+# Subtest: rendered filenames keep only a safe decoded terminal component of the original session URI
+ok 63 - rendered filenames keep only a safe decoded terminal component of the original session URI
+  ---
+  duration_ms: 0.350596
+  type: 'test'
+  ...
+# Subtest: Markdown: exact inline slice, backward paragraph break and element child offsets
+ok 64 - Markdown: exact inline slice, backward paragraph break and element child offsets
+  ---
+  duration_ms: 219.345358
+  type: 'test'
+  ...
+# Subtest: Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are
+ok 65 - Reopening a retained range is not a new selection; a fresh drag of the same words and backward keyboard extension are
+  ---
+  duration_ms: 322.892872
+  type: 'test'
+  ...
+# Subtest: Numbered syntax and plain text: partial source, Unicode, indentation and no gutter
+ok 66 - Numbered syntax and plain text: partial source, Unicode, indentation and no gutter
+  ---
+  duration_ms: 58.227006
+  type: 'test'
+  ...
+# Subtest: Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners
+ok 67 - Reject caret, blank, offscreen, mixed panes, chrome and nested imitation owners
+  ---
+  duration_ms: 50.494654
+  type: 'test'
+  ...
+# Subtest: Validate all selected material, but do not reject an unselected sibling control
+ok 68 - Validate all selected material, but do not reject an unselected sibling control
+  ---
+  duration_ms: 51.399316
+  type: 'test'
+  ...
+# Subtest: Require matching live tab, occurrence, renderer, document and foreground dock
+ok 69 - Require matching live tab, occurrence, renderer, document and foreground dock
+  ---
+  duration_ms: 51.01307
+  type: 'test'
+  ...
+# Subtest: Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary
+ok 70 - Collapsed panel: exempt only its current visible float, never the dock, retained session or another hidden boundary
+  ---
+  duration_ms: 51.062833
+  type: 'test'
+  ...
+# Subtest: A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused
+ok 71 - A positive native rect is not enough outside the preview scrollport; zero-area ranges are refused
+  ---
+  duration_ms: 51.00725
+  type: 'test'
+  ...
+# Subtest: Ambiguous visible bodies or sidebar session owners cannot stand in for the current document
+ok 72 - Ambiguous visible bodies or sidebar session owners cannot stand in for the current document
+  ---
+  duration_ms: 56.226493
+  type: 'test'
+  ...
+# Subtest: Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows
+ok 73 - Completed assistant rows use native coordinates; refuse running, reasoning, hidden or unrelated rows
+  ---
+  duration_ms: 51.321499
+  type: 'test'
+  ...
+# Subtest: Code locations count a continuous prefix and use half-open text and element endpoints
+ok 74 - Code locations count a continuous prefix and use half-open text and element endpoints
+  ---
+  duration_ms: 55.118812
+  type: 'test'
+  ...
+# Subtest: Code wraps, blank rows, and empty nodes never invent additional source lines
+ok 75 - Code wraps, blank rows, and empty nodes never invent additional source lines
+  ---
+  duration_ms: 53.614717
+  type: 'test'
+  ...
+# Subtest: Code without reliable numbered-row evidence preserves the quote and file only
+ok 76 - Code without reliable numbered-row evidence preserves the quote and file only
+  ---
+  duration_ms: 60.425081
+  type: 'test'
+  ...
+# Subtest: Plain source lines survive backward page crossing, column-zero endpoints, and later-page wrapping
+ok 77 - Plain source lines survive backward page crossing, column-zero endpoints, and later-page wrapping
+  ---
+  duration_ms: 55.122268
+  type: 'test'
+  ...
+# Subtest: Plain numbers must be safe page-relative integers and contiguous across contributing pages
+ok 78 - Plain numbers must be safe page-relative integers and contiguous across contributing pages
+  ---
+  duration_ms: 58.136876
+  type: 'test'
+  ...
+# Subtest: Rendered Markdown never numbers prose or code fences; the raw view follows plain rules
+ok 79 - Rendered Markdown never numbers prose or code fences; the raw view follows plain rules
+  ---
+  duration_ms: 56.186206
+  type: 'test'
+  ...
+# Subtest: Only the owned address and addressed cwd supply provenance; only its unique PathLabel can veto
+ok 80 - Only the owned address and addressed cwd supply provenance; only its unique PathLabel can veto
+  ---
+  duration_ms: 56.354968
+  type: 'test'
+  ...
+# Subtest: Preview header veto uses stable PathLabel markers, never labels in the document body
+ok 81 - Preview header veto uses stable PathLabel markers, never labels in the document body
+  ---
+  duration_ms: 54.367626
+  type: 'test'
+  ...
+# Subtest: Pending located selection rechecks value, Range and owner; captured data is independent of later previews
+ok 82 - Pending located selection rechecks value, Range and owner; captured data is independent of later previews
+  ---
+  duration_ms: 56.150767
+  type: 'test'
+  ...
+# Subtest: Ready PDF and converted Office use native partial quotes and only the original owner basename
+ok 83 - Ready PDF and converted Office use native partial quotes and only the original owner basename
+  ---
+  duration_ms: 57.742347
+  type: 'test'
+  ...
+# Subtest: PDF cross-page and half-open edges preserve native separators and whitespace, not Range.toString or scaffolding
+ok 84 - PDF cross-page and half-open edges preserve native separators and whitespace, not Range.toString or scaffolding
+  ---
+  duration_ms: 57.842024
+  type: 'test'
+  ...
+# Subtest: PDF rejects ambiguous, mixed, nonconsecutive, unready and hidden selected page content
+ok 85 - PDF rejects ambiguous, mixed, nonconsecutive, unready and hidden selected page content
+  ---
+  duration_ms: 60.762925
+  type: 'test'
+  ...
+# Subtest: PDF anchors to a finite visible glyph fragment, not the full range, canvas or offscreen page
+ok 86 - PDF anchors to a finite visible glyph fragment, not the full range, canvas or offscreen page
+  ---
+  duration_ms: 59.946921
+  type: 'test'
+  ...
+# Subtest: PDF pending identity checks reject retained zoom, page, content, visibility, and owner changes
+ok 87 - PDF pending identity checks reject retained zoom, page, content, visibility, and owner changes
+  ---
+  duration_ms: 60.500618
+  type: 'test'
+  ...
+# Subtest: Assistant rendered links: glyph-spanning selections keep the exact quote and assistant attribution
+ok 88 - Assistant rendered links: glyph-spanning selections keep the exact quote and assistant attribution
+  ---
+  duration_ms: 60.878409
+  type: 'test'
+  ...
+# Subtest: Rendered Markdown preview links: filename-only location without lines, in the active dock and visible float
+ok 89 - Rendered Markdown preview links: filename-only location without lines, in the active dock and visible float
+  ---
+  duration_ms: 56.531163
+  type: 'test'
+  ...
+# Subtest: Tolerated glyph allowlist: pinned GA and X3 icons, all listed shapes, shape-only g and listed attributes
+ok 90 - Tolerated glyph allowlist: pinned GA and X3 icons, all listed shapes, shape-only g and listed attributes
+  ---
+  duration_ms: 57.50727
+  type: 'test'
+  ...
+# Subtest: Glyph predicate fails closed for placement, named disallowed children, attributes and concealed wrappers
+ok 91 - Glyph predicate fails closed for placement, named disallowed children, attributes and concealed wrappers
+  ---
+  duration_ms: 59.414013
+  type: 'test'
+  ...
+# Subtest: Image-only links, anchor images, excluded elements mixed in and icon-only, blank or empty selections stay rejected
+ok 92 - Image-only links, anchor images, excluded elements mixed in and icon-only, blank or empty selections stay rejected
+  ---
+  duration_ms: 54.527252
+  type: 'test'
+  ...
+# Subtest: Non-glyph Code, Plain, assistant and Markdown selections keep visibleAnchor geometry unchanged
+ok 93 - Non-glyph Code, Plain, assistant and Markdown selections keep visibleAnchor geometry unchanged
+  ---
+  duration_ms: 49.157505
+  type: 'test'
+  ...
+# Subtest: Glyph-spanning selections get the SD-015 text-slice anchor, never the glyph rect, and require a visible text rect
+ok 94 - Glyph-spanning selections get the SD-015 text-slice anchor, never the glyph rect, and require a visible text rect
+  ---
+  duration_ms: 52.979474
+  type: 'test'
+  ...
+# Subtest: Glyph tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI or other surfaces
+ok 95 - Glyph tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI or other surfaces
+  ---
+  duration_ms: 56.447743
+  type: 'test'
+  ...
+# Subtest: Glyph-spanning anchor clips the text-slice union to the same bounds visibleAnchor uses
+ok 96 - Glyph-spanning anchor clips the text-slice union to the same bounds visibleAnchor uses
+  ---
+  duration_ms: 57.652979
+  type: 'test'
+  ...
+# Subtest: PDF and Office accept the shipped host slot and OfficeBody wrapper chains
+ok 97 - PDF and Office accept the shipped host slot and OfficeBody wrapper chains
+  ---
+  duration_ms: 58.619464
+  type: 'test'
+  ...
+# Subtest: PDF and Office reject extra, wrong-slot, imitation, control and missing-container wrappers
+ok 98 - PDF and Office reject extra, wrong-slot, imitation, control and missing-container wrappers
+  ---
+  duration_ms: 58.091251
+  type: 'test'
+  ...
+# Subtest: Math: pinned KaTeX output quotes the simplified visible text in assistant and Markdown surfaces
+ok 99 - Math: pinned KaTeX output quotes the simplified visible text in assistant and Markdown surfaces
+  ---
+  duration_ms: 95.032983
+  type: 'test'
+  ...
+# Subtest: Math: SD-016 renderer scaffolding, structural edges and display transitions quote the simplified visible text
+ok 100 - Math: SD-016 renderer scaffolding, structural edges and display transitions quote the simplified visible text
+  ---
+  duration_ms: 111.19929
+  type: 'test'
+  ...
+# Subtest: Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges
+ok 101 - Math: endpoint semantics cover .katex, .katex-display, .katex-html and hidden MathML edges
+  ---
+  duration_ms: 84.046304
+  type: 'test'
+  ...
+# Subtest: Math allowlist fails closed for katex-error, wrapper structure, MathML and katex-html attributes, styles and children
+ok 102 - Math allowlist fails closed for katex-error, wrapper structure, MathML and katex-html attributes, styles and children
+  ---
+  duration_ms: 154.558512
+  type: 'test'
+  ...
+# Subtest: Assistant file chips: both shipped shapes, recursive labels, icon variants, contexts and endpoints quote the visible label
+ok 103 - Assistant file chips: both shipped shapes, recursive labels, icon variants, contexts and endpoints quote the visible label
+  ---
+  duration_ms: 72.795605
+  type: 'test'
+  ...
+# Subtest: Assistant file chips fail closed for ordinary controls, images, forms, previews and every malformed chip shape
+ok 104 - Assistant file chips fail closed for ordinary controls, images, forms, previews and every malformed chip shape
+  ---
+  duration_ms: 116.849963
+  type: 'test'
+  ...
+# Subtest: Math and chip tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI, user rows or unowned surfaces
+ok 105 - Math and chip tolerance never reaches PDF, Office, plain, code, rendered HTML, plugin UI, user rows or unowned surfaces
+  ---
+  duration_ms: 69.651703
+  type: 'test'
+  ...
+# Subtest: SD-019 geometry: chip and math selections use the clipped text-slice anchor, non-affected selections keep visibleAnchor
+ok 106 - SD-019 geometry: chip and math selections use the clipped text-slice anchor, non-affected selections keep visibleAnchor
+  ---
+  duration_ms: 61.931483
+  type: 'test'
+  ...
+# Subtest: Reference chips, form elements and whitespace-only chip labels fail closed in assistant and Markdown surfaces
+ok 107 - Reference chips, form elements and whitespace-only chip labels fail closed in assistant and Markdown surfaces
+  ---
+  duration_ms: 71.242593
+  type: 'test'
+  ...
+1..107
+# tests 107
+# suites 0
+# pass 107
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3682.393373
+replay_test_stats:
+# tests 107
+# pass 107
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+clone_client_after_sha=6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa
+worktree_client_after_sha=6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa
+worktree_status_after= M client.js; M src/selection.ts; M test/selection.test.ts;
+cleanup_status=0 replay=/tmp/tmp.mpf8dnBMWv
+replay_removed=yes

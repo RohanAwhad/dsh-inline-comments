@@ -1,0 +1,37 @@
+TAP version 13
+# I009_ENV {"node":"v24.24.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"db4be1d17d761fba7b95a981850c880b12b51b95ddaea7551b35f1b099048e0a","sealedClientSha":"db4be1d17d761fba7b95a981850c880b12b51b95ddaea7551b35f1b099048e0a","pins":35,"origin":"https://int007-shapes.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT007_CLIENT_SHA256"],"worktree":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection/","browserPid":1219638,"profileCaptured":true}
+# I009_CASE {"case":"UC-032-assistant-links-chips","expected":"one Add per real selection; exact native quotes with no icon characters; assistant message/sequence source; editor; zero pre-Save writes/sends; text-slice anchors","actual":{"fallbackPos":{"quote":"Lead Docs link tail","native":"","source":null},"intoPos":{"quote":"Lead Docs link","native":"","source":null},"sitePos":{"quote":"See GitHub link end","native":"","source":null},"recording":{"quote":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","native":"","source":null},"reverse":{"quote":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","native":"","source":null},"list":{"quote":"Item gateway.py tail","native":"","source":null},"old":{"quote":"Old Docs link old.py Old guide tail","native":"","source":null},"saved":{"ref":"<dsh-response-comment version=\\"1\\" id=\\"4523cb01-4cf1-4f92-9e94-6fb60917b34c\\" session-id=\\"A\\" message-id=\\"A-message\\" seq=\\"12.125\\"><quote>See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.</quote><comment>Assistant rendering note.</comment></dsh-response-comment>","codecHasMessageSeq":true,"chips":1},"edit":{"title":"Edit comment","note":"Assistant rendering note.","source":null,"writes":1},"markerUnchanged":true}}
+# I009_PAGE {"label":"UC-032-assistant","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-032 assistant rendered links and chips: real drags, one Add, exact quote/source, Save/reopen, no pre-Save write or Send
+ok 1 - UC-032 assistant rendered links and chips: real drags, one Add, exact quote/source, Save/reopen, no pre-Save write or Send
+  ---
+  duration_ms: 2794.470142
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-033-sidebar-links","expected":"one Add; exact quote; filename-only source with no lines; dock and float; no sidebar chips; no pre-Save writes/sends","actual":{"dockFallback":{"quote":"Intro Preview link tail","native":"","source":"Source: review.md"},"dockSite":{"quote":"Site Site link end","native":"","source":"Source: review.md"},"floating":{"quote":"Float link","native":"","source":"Source: float.md"},"saved":{"ref":"<dsh-sidebar-comment version=\\"2\\" id=\\"c18c7734-df52-44a7-b6bb-fdad65b5d4ed\\" session-id=\\"A\\"><source renderer=\\"markdown\\" file-kind=\\"filename\\">review.md</source><quote>Intro Preview link tail</quote><comment>Sidebar rendering note.</comment></dsh-sidebar-comment>","codecHasSource":true},"edit":{"title":"Edit comment","source":"Source: review.md"},"attrs":{"assistantTab":"0","sidebarTab":null,"sidebarRootHasMarker":false,"assistantRootMarker":"","sidebarChips":0}}}
+# I009_PAGE {"label":"UC-033-sidebar","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-033 sidebar Markdown preview links: real drags in dock and float, filename-only source, Save/reopen, sidebar chip rejection
+ok 2 - UC-033 sidebar Markdown preview links: real drags in dock and float, filename-only source, Save/reopen, sidebar chip rejection
+  ---
+  duration_ms: 1630.903591
+  type: 'test'
+  ...
+# I009_GEOM {"assistantLink":{"textAnchor":{"left":20,"top":54,"right":186.203125,"bottom":73},"visible":{"left":20,"top":54,"right":186.203125,"bottom":73},"expectedText":{"left":36.5234375,"top":81},"expectedVisible":{"left":36.5234375,"top":81}},"assistantChip":{"textAnchor":{"left":20,"top":151,"right":204.859375,"bottom":170},"visible":{"left":20,"top":148,"right":204.859375,"bottom":234},"expectedText":{"left":45.8515625,"top":105.5},"expectedVisible":{"left":45.8515625,"top":102.5}},"markdown":{"textAnchor":{"left":961,"top":65.59375,"right":1101.203125,"bottom":84.59375},"visible":{"left":961,"top":65.59375,"right":1101.203125,"bottom":145.59375},"expectedText":{"left":964.5234375,"top":20.09375},"expectedVisible":{"left":964.5234375,"top":20.09375}},"plain":{"visible":{"left":20,"top":248,"right":96.140625,"bottom":267},"expectedVisible":{"left":12,"top":202.5}}}
+# I009_CASE {"case":"SD-019-geometry","expected":"glyph/chip selections place Add from the clipped text-slice anchor; plain text keeps visibleAnchor","actual":{"assistantLink":{"textAnchor":{"left":20,"top":54,"right":186.203125,"bottom":73},"visible":{"left":20,"top":54,"right":186.203125,"bottom":73},"expectedText":{"left":36.5234375,"top":81},"expectedVisible":{"left":36.5234375,"top":81}},"assistantChip":{"textAnchor":{"left":20,"top":151,"right":204.859375,"bottom":170},"visible":{"left":20,"top":148,"right":204.859375,"bottom":234},"expectedText":{"left":45.8515625,"top":105.5},"expectedVisible":{"left":45.8515625,"top":102.5}},"markdown":{"textAnchor":{"left":961,"top":65.59375,"right":1101.203125,"bottom":84.59375},"visible":{"left":961,"top":65.59375,"right":1101.203125,"bottom":145.59375},"expectedText":{"left":964.5234375,"top":20.09375},"expectedVisible":{"left":964.5234375,"top":20.09375}},"plain":{"visible":{"left":20,"top":248,"right":96.140625,"bottom":267},"expectedVisible":{"left":12,"top":202.5}}}}
+# I009_PAGE {"label":"SD-019-geometry","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: SD-019 geometry: link/chip selections use the clipped text-slice anchor, plain text keeps visibleAnchor
+ok 3 - SD-019 geometry: link/chip selections use the clipped text-slice anchor, plain text keeps visibleAnchor
+  ---
+  duration_ms: 1333.149288
+  type: 'test'
+  ...
+# I009_CLEANUP {"browserClosed":true,"browserPid":1219638,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":3,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6472.13902

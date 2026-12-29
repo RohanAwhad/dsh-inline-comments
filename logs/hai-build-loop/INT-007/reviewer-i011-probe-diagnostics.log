@@ -1,0 +1,8 @@
+STEP_PENDING_ADDS ["Add comment"]
+STEP_AFTER_SWITCH_ADDS []
+STEP_CODE_DRAG {"sel":"alpha"} ADDS ["Add comment"]
+STEP_CODE_DIRECT_DRAG {"sel":"alpha"} ADDS ["Add comment"]
+STEP_MATH_DRAG {"useLast":false,"pts":{"start":{"x":839.9453125,"y":184},"end":{"x":918.375,"y":185},"startText":"Inline math ","endText":"x"},"res":{"sel":""},"adds":[]}
+STEP_MATH_DRAG {"useLast":true,"pts":{"start":{"x":839.9453125,"y":184},"end":{"x":924.375,"y":178.859375},"startText":"Inline math ","endText":"2"},"res":{"sel":""},"adds":[]}
+PDF_STRUCT {"ownerTag":"DIV","bodyParentTag":"DIV","bodyParentAttrs":[["class","dhJKeW_content"],["data-textpreview-content","true"]],"bodyParentIsOwner":false,"slotTag":"DIV","slotDataSlot":"sidebar.right.tab.document","slotParentIsBody":true,"bodyText":"Choose\n \nsecond\n \nphrase now.\n100%"}
+STEP_PDF_DRAG {"sel":"second"} ADDS []

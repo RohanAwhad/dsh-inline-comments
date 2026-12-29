@@ -1,0 +1,91 @@
+=== G-INT007-0 reviewer verification ===
+2026-12-28T23:51:14Z
+/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection
+3d7965f432f202ce315856e0bc10f755f145d98a
+hai/INT-007-rendered-selection
+ M client.js
+ M src/selection.ts
+ M test/selection.test.ts
+--- worktree helper verify ---
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection",
+  "branch": "hai/INT-007-rendered-selection",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": []
+}
+--- state validation ---
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 7 intents, 16 decisions, 15 instructions, 4 research, 1 assumptions, 6 observations, 0 unapproved actions, 32 evidence, 0 open questions
+--- state/spec/pins ---
+c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4  .hai/state.yaml
+3502fae4d8fda07a1537b42bc2c58ab8641fd909bdf9220e57a9593fc9bef53d  spec.md
+state_sha=c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+spec_sha=3502fae4d8fda07a1537b42bc2c58ab8641fd909bdf9220e57a9593fc9bef53d
+capture_count=1
+prefix_sha=29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+logs/hai-spec-loop/INT-007/pins/chat-AssistantMarkdown.tsx: OK
+logs/hai-spec-loop/INT-007/pins/chat-AssistantNodeView.tsx: OK
+logs/hai-spec-loop/INT-007/pins/chat-ChatView.tsx: OK
+logs/hai-spec-loop/INT-007/pins/chat-lib-delegate-provider.txt: OK
+logs/hai-spec-loop/INT-007/pins/chat-lib-file-trigger-props.txt: OK
+logs/hai-spec-loop/INT-007/pins/chat-lib-markdown-provider.txt: OK
+logs/hai-spec-loop/INT-007/pins/context-menu-lib-trigger.txt: OK
+logs/hai-spec-loop/INT-007/pins/context-menu-trigger.ts: OK
+logs/hai-spec-loop/INT-007/pins/deliverables-producedFileMentions.ts.x: OK
+logs/hai-spec-loop/INT-007/pins/message-quotes-QuoteSelection.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-anchor.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-class-map.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-file-link.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-globe-outline.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-inline-mention.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-link-icon-artwork.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-link-icon-medium.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-markdown-root.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-markdown-text-root-link.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-photo-glyph.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-lib-site-glyph.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-LinkIcon.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-MarkdownDelegate.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-MarkdownText.module.css: OK
+logs/hai-spec-loop/INT-007/pins/primitives-MarkdownText.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-old-token-absence.txt: OK
+logs/hai-spec-loop/INT-007/pins/primitives-render.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-shared-artwork.tsx: OK
+logs/hai-spec-loop/INT-007/pins/primitives-SiteGlyph.tsx: OK
+logs/hai-spec-loop/INT-007/pins/sidebar-lib-markdown-body.txt: OK
+logs/hai-spec-loop/INT-007/pins/sidebar-lib-summary-markdowntext.txt: OK
+logs/hai-spec-loop/INT-007/pins/sidebar-MarkdownBody.tsx: OK
+logs/hai-spec-loop/INT-007/pins/sidebar-provider-absence.txt: OK
+logs/hai-spec-loop/INT-007/probe.log: OK
+logs/hai-spec-loop/INT-007/probe.mjs: OK
+--- product scope ---
+32	14	client.js
+31	16	src/selection.ts
+738	0	test/selection.test.ts
+package_diff_lines=0
+--- sealed client ---
+db4be1d17d761fba7b95a981850c880b12b51b95ddaea7551b35f1b099048e0a  client.js

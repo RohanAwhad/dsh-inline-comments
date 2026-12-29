@@ -1,0 +1,76 @@
+TAP version 13
+# I009_ENV {"node":"v24.24.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"b6cfe4e552154b90a18dd11e77b3095310fb6f52b54ee0ada36f5ec3ce0582bd","sealedClientSha":"b6cfe4e552154b90a18dd11e77b3095310fb6f52b54ee0ada36f5ec3ce0582bd","pins":38,"origin":"https://int007-shapes.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","INT007_CLIENT_SHA256","npm_config_offline"],"worktree":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection/","browserPid":1376181,"profileCaptured":true}
+# I009_SEALS {"pins":38,"clientSha":"b6cfe4e552154b90a18dd11e77b3095310fb6f52b54ee0ada36f5ec3ce0582bd","expectedClientSha":"b6cfe4e552154b90a18dd11e77b3095310fb6f52b54ee0ada36f5ec3ce0582bd","stateSha":"c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4","expectedStateSha":"c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4","specSha":"e75efdf2679a225edd429e31c754a037dd95443445d9ac435053751a32e8a26d","expectedSpecSha":"e75efdf2679a225edd429e31c754a037dd95443445d9ac435053751a32e8a26d","fixtureShapes":"G5Nw3G_markdown root + marker; G5Nw3G_linkIcon site/fallback vector-effect; assistant tabindex=0 vs sidebar none; G5Nw3G_fileMention token/token-pair chips with category artworks and tabindex=0; nested labels; old _markdown_1ypvv_5/_fileMention/_fileLink/_linkIcon shapes; real editor/draft overlay; PDF/Office old direct-body and 0.3 single div[data-textpreview-content]-wrapped body fixtures with ready text layers and sentinels"}
+# Subtest: I-009 environment: pins verified, sealed client and 0.3 fixtures recorded
+ok 1 - I-009 environment: pins verified, sealed client and 0.3 fixtures recorded
+  ---
+  duration_ms: 149.229578
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-032-assistant-links-chips","expected":"one Add per real selection; exact native quotes with no icon characters; assistant message/sequence source; editor; zero pre-Save writes/sends; text-slice anchors","actual":{"fallbackPos":{"quote":"Lead Docs link tail","native":"Lead Docs link tail","source":null},"intoPos":{"quote":"Lead Docs link","native":"Lead Docs link","source":null},"sitePos":{"quote":"See GitHub link end","native":"See GitHub link end","source":null},"recording":{"quote":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","native":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","source":null},"reverse":{"quote":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","native":"See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.","source":null},"list":{"quote":"Item gateway.py tail","native":"Item gateway.py tail","source":null},"old":{"quote":"Old Docs link old.py Old guide tail","native":"Old Docs link old.py Old guide tail","source":null},"saved":{"ref":"<dsh-response-comment version=\\"1\\" id=\\"6a5c3533-b730-4a66-b403-671b7c5aaa4c\\" session-id=\\"A\\" message-id=\\"A-message\\" seq=\\"12.125\\"><quote>See WLP-8086 for INT-027 and state.yaml plus gateway.py and review.py.</quote><comment>Assistant rendering note.</comment></dsh-response-comment>","codecHasMessageSeq":true,"chips":1},"edit":{"title":"Edit comment","note":"Assistant rendering note.","source":null,"writes":1},"markerUnchanged":true}}
+# I009_PAGE {"label":"UC-032-assistant","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-032 assistant rendered links and chips: real drags, one Add, exact quote/source, Save/reopen, no pre-Save write or Send
+ok 2 - UC-032 assistant rendered links and chips: real drags, one Add, exact quote/source, Save/reopen, no pre-Save write or Send
+  ---
+  duration_ms: 2676.661645
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-033-sidebar-links","expected":"one Add; exact quote; filename-only source with no lines; dock and float; no sidebar chips; no pre-Save writes/sends","actual":{"dockFallback":{"quote":"Intro Preview link tail","native":"Intro Preview link tail","source":"Source: review.md"},"dockSite":{"quote":"Site Site link end","native":"Site Site link end","source":"Source: review.md"},"floating":{"quote":"Float link","native":"Float link","source":"Source: float.md"},"saved":{"ref":"<dsh-sidebar-comment version=\\"2\\" id=\\"31ccbc71-1e74-44a7-bb67-c3275fc5e836\\" session-id=\\"A\\"><source renderer=\\"markdown\\" file-kind=\\"filename\\">review.md</source><quote>Intro Preview link tail</quote><comment>Sidebar rendering note.</comment></dsh-sidebar-comment>","codecHasSource":true},"edit":{"title":"Edit comment","source":"Source: review.md"},"attrs":{"assistantTab":"0","sidebarTab":null,"sidebarRootHasMarker":false,"assistantRootMarker":"","sidebarChips":0}}}
+# I009_PAGE {"label":"UC-033-sidebar","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-033 sidebar Markdown preview links: real drags in dock and float, filename-only source, Save/reopen, sidebar chip rejection
+ok 3 - UC-033 sidebar Markdown preview links: real drags in dock and float, filename-only source, Save/reopen, sidebar chip rejection
+  ---
+  duration_ms: 1631.22176
+  type: 'test'
+  ...
+# I009_CASE {"case":"R-024-math-and-old-root","expected":"both root tokens keep prior SD-016 quotes; non-math exact native quotes; math vector-effect stays rejected","actual":{"roots":[{"rootClass":"_markdown_1ypvv_5","assistant":"Before x2\\n\\nAfter","markdown":"Before x2\\n\\nAfter"},{"rootClass":"G5Nw3G_markdown","assistant":"Before x2\\n\\nAfter","markdown":"Before x2\\n\\nAfter"}],"assistantNativeExact":true,"markdownNativeExact":true,"mathSvgVectorRejected":true}}
+# I009_PAGE {"label":"R-024-math","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: R-024 math scaffold and old root: DSH 0.3 root and old root keep prior simplified quotes; non-math native quotes unchanged
+ok 4 - R-024 math scaffold and old root: DSH 0.3 root and old root keep prior simplified quotes; non-math native quotes unchanged
+  ---
+  duration_ms: 2066.62896
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-032/UC-035-PDF-Office-PreviewFrame-wrapper","expected":"old direct-body and 0.3 single content-wrapper PDF/Office shapes each offer one Add, exact quote, filename-only source, existing anchor; wrapper does not gate markdown","actual":{"cases":[{"shape":"old direct-body","id":"A-pdf-shape","quote":"second","source":"Source: report.pdf","textAnchor":{"left":961,"top":150.78125,"right":1008.0625,"bottom":169.78125},"visible":{"left":961,"top":150.78125,"right":1008.0625,"bottom":169.78125}},{"shape":"old direct-body","id":"A-office-shape","quote":"second","source":"Source: report.docx","textAnchor":{"left":961,"top":407.96875,"right":1008.0625,"bottom":426.96875},"visible":{"left":961,"top":407.96875,"right":1008.0625,"bottom":426.96875}},{"shape":"0.3 content-wrapper","id":"A-pdf-shape","quote":"second","source":"Source: report.pdf","textAnchor":{"left":961,"top":150.78125,"right":1008.0625,"bottom":169.78125},"visible":{"left":961,"top":150.78125,"right":1008.0625,"bottom":169.78125}},{"shape":"0.3 content-wrapper","id":"A-office-shape","quote":"second","source":"Source: report.docx","textAnchor":{"left":961,"top":407.96875,"right":1008.0625,"bottom":426.96875},"visible":{"left":961,"top":407.96875,"right":1008.0625,"bottom":426.96875}}],"facts":{"old":{"pdf":{"bodies":1,"wrappers":0,"bodyParentIsOwner":true,"bodyParentIsDirectChildOfOwner":false,"bodyParentTag":"DIV","bodyParentHtmlDiv":true,"bodyParentMarked":false},"office":{"bodies":1,"wrappers":0,"bodyParentIsOwner":true,"bodyParentIsDirectChildOfOwner":false,"bodyParentTag":"DIV","bodyParentHtmlDiv":true,"bodyParentMarked":false}},"wrapped":{"pdf":{"bodies":1,"wrappers":1,"bodyParentIsOwner":false,"bodyParentIsDirectChildOfOwner":true,"bodyParentTag":"DIV","bodyParentHtmlDiv":true,"bodyParentMarked":true},"office":{"bodies":1,"wrappers":1,"bodyParentIsOwner":false,"bodyParentIsDirectChildOfOwner":true,"bodyParentTag":"DIV","bodyParentHtmlDiv":true,"bodyParentMarked":true}}},"markdownWrapped":{"quote":"Plain markdown","source":"Source: review.md"}}}
+# I009_PAGE {"label":"PDF-Office-wrapper-positives","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-032/UC-035 PDF/Office PreviewFrame wrapper: old direct-body and 0.3 single-wrapper shapes offer one Add with filename-only source
+ok 5 - UC-032/UC-035 PDF/Office PreviewFrame wrapper: old direct-body and 0.3 single-wrapper shapes offer one Add with filename-only source
+  ---
+  duration_ms: 1666.890804
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-034-PDF-Office-PreviewFrame-wrapper-negatives","expected":"no Add/editor/write/send for every malformed, multiple, nested, non-div, foreign, unpermitted-parent and mixed wrapper structure; rendered HTML stays ineligible","actual":{"count":33,"cases":33,"writes":0,"sends":0}}
+# I009_PAGE {"label":"PDF-Office-wrapper-negatives","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-034 PDF/Office PreviewFrame wrapper negatives: malformed, multiple, nested, non-div, foreign, unpermitted and mixed structures stay rejected
+ok 6 - UC-034 PDF/Office PreviewFrame wrapper negatives: malformed, multiple, nested, non-div, foreign, unpermitted and mixed structures stay rejected
+  ---
+  duration_ms: 5699.773276
+  type: 'test'
+  ...
+# I009_CASE {"case":"UC-034-negatives","expected":"no Add/editor/write/send for every fail-closed case","actual":{"count":151,"cases":151,"writes":0,"sends":0}}
+# I009_PAGE {"label":"UC-034-negatives","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: UC-034 fail-closed: link glyph/chip token, icon, vector-effect, tabindex, wrapper, control, surface and empty cases
+ok 7 - UC-034 fail-closed: link glyph/chip token, icon, vector-effect, tabindex, wrapper, control, surface and empty cases
+  ---
+  duration_ms: 29649.047961
+  type: 'test'
+  ...
+# I009_GEOM {"assistantLink":{"textAnchor":{"left":20,"top":54,"right":186.203125,"bottom":73},"visible":{"left":20,"top":54,"right":186.203125,"bottom":73},"expectedText":{"left":36.5234375,"top":81},"expectedVisible":{"left":36.5234375,"top":81}},"assistantChip":{"textAnchor":{"left":20,"top":151,"right":204.859375,"bottom":170},"visible":{"left":20,"top":148,"right":204.859375,"bottom":234},"expectedText":{"left":45.8515625,"top":105.5},"expectedVisible":{"left":45.8515625,"top":102.5}},"markdown":{"textAnchor":{"left":961,"top":65.59375,"right":1101.203125,"bottom":84.59375},"visible":{"left":961,"top":65.59375,"right":1101.203125,"bottom":145.59375},"expectedText":{"left":964.5234375,"top":20.09375},"expectedVisible":{"left":964.5234375,"top":20.09375}},"plain":{"visible":{"left":20,"top":248,"right":96.140625,"bottom":267},"expectedVisible":{"left":12,"top":202.5}}}
+# I009_CASE {"case":"SD-019-geometry","expected":"glyph/chip selections place Add from the clipped text-slice anchor; plain text keeps visibleAnchor","actual":{"assistantLink":{"textAnchor":{"left":20,"top":54,"right":186.203125,"bottom":73},"visible":{"left":20,"top":54,"right":186.203125,"bottom":73},"expectedText":{"left":36.5234375,"top":81},"expectedVisible":{"left":36.5234375,"top":81}},"assistantChip":{"textAnchor":{"left":20,"top":151,"right":204.859375,"bottom":170},"visible":{"left":20,"top":148,"right":204.859375,"bottom":234},"expectedText":{"left":45.8515625,"top":105.5},"expectedVisible":{"left":45.8515625,"top":102.5}},"markdown":{"textAnchor":{"left":961,"top":65.59375,"right":1101.203125,"bottom":84.59375},"visible":{"left":961,"top":65.59375,"right":1101.203125,"bottom":145.59375},"expectedText":{"left":964.5234375,"top":20.09375},"expectedVisible":{"left":964.5234375,"top":20.09375}},"plain":{"visible":{"left":20,"top":248,"right":96.140625,"bottom":267},"expectedVisible":{"left":12,"top":202.5}}}}
+# I009_PAGE {"label":"SD-019-geometry","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"},"assistantMarker":""}
+# Subtest: SD-019 geometry: link/chip selections use the clipped text-slice anchor, plain text keeps visibleAnchor
+ok 8 - SD-019 geometry: link/chip selections use the clipped text-slice anchor, plain text keeps visibleAnchor
+  ---
+  duration_ms: 1332.702415
+  type: 'test'
+  ...
+# I009_CLEANUP {"browserClosed":true,"browserPid":1376181,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":7,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45618.194654

@@ -1,0 +1,19 @@
+[2026-12-28T23:33:41.999Z] START runner=/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection/logs/hai-build-loop/INT-007/reviewer-i011-live.mjs runnerSha=2eee103ebf2cfe41d65eee55c85b731fe08df44eb08fbc145f40c6a1d53e2e92
+[2026-12-28T23:33:42.000Z] ENV names=["INT007_LIVE","INT007_LIVE_RUN"] node=v24.24.0 cwd=/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection/
+[2026-12-28T23:33:42.000Z] SEAL head=3d7965f432f202ce315856e0bc10f755f145d98a state=c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4 stateExpected=true spec=3502fae4d8fda07a1537b42bc2c58ab8641fd909bdf9220e57a9593fc9bef53d specExpected=true client=db4be1d17d761fba7b95a981850c880b12b51b95ddaea7551b35f1b099048e0a clientExpected=true pins=35 dsh=0.3.0-rc.5
+[2026-12-28T23:33:42.000Z] ACTIVE_BEFORE {"packageJson":"61b948cf014a146614772bc6704193f1852f7cb81ad145b28bc2c9d5dc5c72f2","cordisPatch":"273edd4cb51924f592334cb15a80d7cf715466c75f5f8c63105f942a83dde5fb","cordisYml":"c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e","pluginLink":"../../../../../1_Projects/dsh_plugins/dsh-inline-comments","listener3080":"LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:((\"MainThread\",pid=362881,fd=21))    "}
+[2026-12-28T23:33:42.023Z] FIXTURE dir=/tmp/int007-i011-fixture-RXJVch files={"README.md":"d70714c1d32e80e4075ca765b43729df9009e13a73ea545188d019d03b3fb564","code.ts":"799154205d93b98a47e188f9be4aaed7c9ac80001c3bd627cb6446fd18cefe40","plain.txt":"6047a9e70707074796c3787f973ed80dcd31f053d93a061d8ec3e81bdbe8be44","report.pdf":"02c4a288c442eb1dfac66ace9416a6f119487ea7c03f63d83de888ac857e0333","report.docx":"46728a8f63bb9c3913ad711a51ca765c15fc60c1f9a6f6681f998da0022ba556"} title=int007-i011-fixture-RXJVch
+[2026-12-28T23:33:42.159Z] PROFILE int007live linked=true envMode=600
+[2026-12-28T23:33:42.291Z] PROFILE_DUMP rc=0 inlineRows=1 pluginNames=1
+[2026-12-28T23:33:43.597Z] HOST_READY pid=1263595 port=40255 urlSha=38f15154b97b1d644f7bf598781aacfa5943d8199f2a64cddef6f4ffc4c1227a
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+cdpSession.send: Protocol error (Browser.getBrowserCommandLine): Command line not returned because --enable-automation not set.
+    at /home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection/logs/hai-build-loop/INT-007/reviewer-i011-live.mjs:179:33 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.24.0

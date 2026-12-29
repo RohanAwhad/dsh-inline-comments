@@ -1,0 +1,164 @@
+{
+  "title": "INT-007 rendered link and file-path chip comments — synthetic visual evidence",
+  "intent": "INT-007",
+  "sessionId": "session-766a1f34-7972-46ab-9776-5bafe428d564",
+  "synthetic": true,
+  "generatedAt": "2026-12-29T00:34:12.345Z",
+  "offline": true,
+  "network": "No live server/network; pages loaded from route-fulfilled https://int005-visual.invalid; context offline + serviceWorkers blocked",
+  "worktree": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-007-rendered-selection",
+  "sealedClientSha256": "6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa",
+  "plugin": {
+    "file": "client.js",
+    "sha256": "6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa",
+    "sealedSha256": "6a8c718aa8f695e27f6b1c29bb3b5e56fada810d912743049fa544e9588568fa",
+    "branch": "hai/INT-007-rendered-selection",
+    "head": "ac346514b6a16d134c7b1c4d5bd3638cfd662065"
+  },
+  "harness": {
+    "file": "logs/hai-build-loop/INT-007-shapes.test.mjs",
+    "sha256": "f71022a3c2297b503526636e8d5cae81c8edb4187f7a81229a43456a7451aa6d",
+    "mode": "read-only reuse for fixture host, selection helpers, pinned math DOM and file-chip shapes"
+  },
+  "pins": {
+    "file": "logs/hai-spec-loop/INT-007/pins.sha256",
+    "verified": 44,
+    "mathDom": {
+      "inline": "x^2 | display=false",
+      "display": "x^2 | display=true",
+      "fraction": "\\frac{1}{2} | display=false"
+    }
+  },
+  "environment": {
+    "node": "v24.24.0",
+    "chrome": "144.0.7559.96",
+    "playwright": "1.62.1",
+    "react": "19.2.8",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "deviceScaleFactor": 1,
+    "chromeArgs": "headless, background networking/sync/component update disabled, host resolver MAP * ~NOTFOUND; network-outbound denied by sandbox-exec"
+  },
+  "fixture": {
+    "origin": "https://int005-visual.invalid",
+    "harness": "logs/hai-build-loop/INT-007-shapes.test.mjs (read-only): assistant-step row, sidebar Markdown owner chain, real plugin overlay/dock, selection points drag helper, pinned KaTeX post-React shapes, DSH 0.3 link/chip DOM",
+    "content": "Synthetic prose only: assistant rendered link and file-path chips; preview rendered links and math; no private or live data",
+    "composerChip": "Host fixture renders the native reference chip inserted by the plugin and readable draft text; it is a fixture stand-in, not the full DSH app",
+    "katex": "Pinned KaTeX 0.18.7 post-React DOM; layout/typography CSS from local KaTeX stylesheet rules; KaTeX font binaries are not bundled, so math glyphs fall back to local serif",
+    "video": "Assistant rendered link and chip flow only; recorded with Playwright context recordVideo"
+  },
+  "checks": {
+    "selection": "DEC-132 review: WLP-8086 and gateway.py plus INT-027 for details.",
+    "selectionAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "selectionEditor": {
+      "quote": "DEC-132 review: WLP-8086 and gateway.py plus INT-027 for details.",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "selectionSaved": {
+      "chip": "Comment: Clarify the squared term.",
+      "chips": 1,
+      "writes": 1,
+      "sends": 0
+    },
+    "selectionReopened": {
+      "title": "Edit comment",
+      "quote": "DEC-132 review: WLP-8086 and gateway.py plus INT-027 for details.",
+      "note": "Clarify the squared term."
+    },
+    "chipSelection": "review: WLP-8086 and gateway.py plus INT-027 for details.",
+    "chipAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "chipEditor": {
+      "quote": "review: WLP-8086 and gateway.py plus INT-027 for details.",
+      "title": "Comment on selection",
+      "source": null
+    },
+    "previewSelection": "Preview WLP-8086 and fallback link for details.",
+    "previewAdd": {
+      "tooltip": "Add comment",
+      "inViewport": true
+    },
+    "previewEditor": {
+      "quote": "Preview WLP-8086 and fallback link for details.",
+      "source": "Source: notes.md",
+      "title": "Comment on selection"
+    },
+    "addTooltip": {
+      "assistantMath": "Add comment",
+      "assistantChip": "Add comment",
+      "previewMath": "Add comment"
+    },
+    "pluginState": "real built plugin (client.js) mounted via window.__ModuleLoader__; plugin UI rendered by its own overlay/dock slots",
+    "save": "assistant math flow Save wrote one native reference chip; reopening the chip showed \"Edit comment\"; preview flow covers Add + editor only",
+    "sends": 0,
+    "unexpectedRequests": 0,
+    "failedRequests": 0,
+    "websockets": 0,
+    "pageErrors": 0,
+    "consoleWarningsErrors": 0
+  },
+  "video": {
+    "file": "walkthrough.mp4",
+    "encoding": "h264/mp4 (converted from Playwright webm with ffmpeg)"
+  },
+  "artifacts": [
+    {
+      "name": "selection-add.png",
+      "bytes": 74115,
+      "sha256": "f1184d7ca277c4b0cdb006c2676ac05ac1e3e059d4f728dc877d17599506b89e"
+    },
+    {
+      "name": "selection-editor.png",
+      "bytes": 93744,
+      "sha256": "350d28289b5fe49f3b045877651706b71830f6162d4560395d462f2da4507188"
+    },
+    {
+      "name": "selection-saved.png",
+      "bytes": 73130,
+      "sha256": "497a12d100827d04aa46d039557df2eba8a52e6cbf3a8534a7b879e28e2bdab3"
+    },
+    {
+      "name": "selection-reopened.png",
+      "bytes": 92544,
+      "sha256": "3d000668bd9ec853bfac2a2456adb5d56f1d7cb70282c737ada89e421fa946d7"
+    },
+    {
+      "name": "chip-add.png",
+      "bytes": 73988,
+      "sha256": "2f535fcd691bbf799d6b683dc8840ed5258a32e6d2138b2a108cf3e1ab1cce07"
+    },
+    {
+      "name": "chip-editor.png",
+      "bytes": 92917,
+      "sha256": "a42ff48221a5135cb381d266c4fcfb8f129a9cfce771ddfb1256e5535b419b53"
+    },
+    {
+      "name": "preview-selection-add.png",
+      "bytes": 73580,
+      "sha256": "c59bf7830114365d8f4171b29fa06793a56a805f032a06490ad09bf15166e0b3"
+    },
+    {
+      "name": "preview-selection-editor.png",
+      "bytes": 90466,
+      "sha256": "b3fbeb0cd019a1f56bf05ca2851f4996a488c37d77e5f18d7178a07f59a6be0e"
+    },
+    {
+      "name": "walkthrough.mp4",
+      "bytes": 208151,
+      "sha256": "c9b1b2aaadfd48d8fc8e71229ee0c27284afbac0ca9cd7eb1740fa013abd7d04"
+    },
+    {
+      "name": "visual.mjs",
+      "bytes": 74151,
+      "sha256": "21a6a9d4eeeb05030dbaa69685d75a1614605791bb1491727beefb106c6bd3b9"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+round5 counterexample with v6 SD-030:
+ anchor (firstVisibleLine)= [100, 10, 130, 30] native band= [38, 68] placement= hidden None modeled band= [38, 68]
+200k random line-set cases, modeled Hn=30: accepted 160305 hidden 39347 vertical-band overlap 0 model band mismatch 0
+actual native height 29.5: accepted 79818, vertical overlaps 57
+actual native height 30: accepted 79818, vertical overlaps 0
+actual native height 30.5: accepted 79818, vertical overlaps 108
+actual native height 31: accepted 79818, vertical overlaps 204

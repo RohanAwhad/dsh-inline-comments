@@ -1,0 +1,15 @@
+# INT-006 spec revision — build-review round 2 SPEC_CHANGE_REQUESTED fixes
+
+Spec: `/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/spec.md`
+Version: INT-006 **Version 5**
+SHA-256: `e0a910e1ce387373ce015c1b511f1f6dfc0f9c3100d8a2fdf16171305fcf2a9e`
+Preserved prefix (lines 1–484): `29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed`
+State: `c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4` (unchanged)
+
+Addressed the two round-2 build-review SPEC_CHANGE_REQUESTED findings and the native-Quote fixture NIT:
+- **F-INT006-14:** Non-goals (line 494), Escalations (line 561), SD-029 (line 556), UC-038–UC-042 (lines 568–572), the I-013 trailing paragraph (line 614), I-014 (line 616), command block (lines 641–646), and G-INT006-3 (line 660) now explicitly defer/exclude live PDF/Office selection/scroll/zoom checks from INT-006's I-014/G-INT006-3, attribute DSH 0.3 PreviewFrame wrapper (`div[data-textpreview-content]`) and Office native-slot compatibility to sibling INT-007 (spec commits bb5c97d/65e0d0f), remove the false "PDF/Office unaffected by INT-007" claim, require INT-006's remaining live scope (chat scroll, Code/Plain/Markdown preview scroll, offscreen hide/restore, invalidation, native Quote coexistence, editor/Save, cleanup, unaffected prior live behaviors), and keep offline I-012 PDF/Office logic tests + I-013 prior suites required. Optional post-INT-007 live PDF/Office evidence may be recorded but is not required for the gate.
+- **F-INT006-15:** Added SD-030 (line 557): deterministic plugin-only assistant-chat pending-Add coexistence placement using selection anchor A, visible clip B, measured Add W×P, gap 8px, expected native bar height 30px, and the known native above-if-fits-else-below rule; primary placement is the opposite vertical band, side fallback right-then-left in the selection's vertical band with native-band avoidance, and hide-without-dismissal when neither fits. Updated R-029 (line 504), R-028 exception (line 503), SD-026 (line 553), pending-overlay boundary (line 512), UC-041 (line 571), T-011 (line 578), I-012 (line 580), I-014 (line 616), and G-INT006-3 (line 660). Sidebar/preview popup geometry and editor geometry remain unchanged; assistant-chat placement change is explicit. No native Quote DOM/handler read or hook.
+- **F-INT006-16:** I-012 now requires a fixture-only shipped native `[data-selection-action-bar]`/`Quote text` bar (~30px height, centered above when fit else below, 8px gap, inert) and asserts plugin Add + Quote visible/hittable/non-overlapping at top/middle/bottom and after scroll, with the native fixture bar both present and absent/hidden to prove no native DOM/handler dependency; offline wrapper compatibility remains deliberately live-only/deferred to INT-007.
+- Version header bumped to v5 and prior v4 SHA-256 recorded (line 488).
+
+Not addressed: WARN F-INT006-12 and prior unrelated WARN/NITs (F-INT006-04..10) as instructed. No product code, tests, `.hai` or devlogs edited by this revision; only `spec.md` and ignored spec-loop evidence changed.

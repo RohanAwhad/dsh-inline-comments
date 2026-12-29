@@ -1,0 +1,28 @@
+{
+  "executablePath": "/usr/bin/google-chrome",
+  "version": "144.0.7559.96",
+  "ownerCheck": {
+    "document": true,
+    "window": true,
+    "documentElement": true,
+    "body": true,
+    "pageOwner": true,
+    "unrelated": false
+  },
+  "afterProgrammatic": {
+    "scrollY": 500,
+    "targets": [
+      "document"
+    ],
+    "events": 1
+  },
+  "afterWheel": {
+    "scrollY": 800,
+    "targets": [
+      "document",
+      "document"
+    ],
+    "events": 2
+  }
+}
+0adf8682266566ad22546027449831895eeb2d8f8a10f340b8360771a4682bbf  logs/hai-build-loop/INT-006-page-scroll-probe.mjs

@@ -1,0 +1,123 @@
+M1-codec.test.mjs: OK
+M1-r1/browser-host.js: OK
+M1-r1/fixture.mjs: OK
+M1-r2/native-edit.test.mjs: OK
+M1-r2/pinned-peer.mjs: OK
+M2-sidebar.test.mjs: OK
+M2-r1/17-peer-frame.css: OK
+M2-r1/fixture.mjs: OK
+M2-r1/gesture-control.mjs: OK
+M2-r1/oracle.mjs: OK
+M2-r1/peer-source.mjs: OK
+M2-r1/review-host.jsx: OK
+M2-r2/repair-controls.test.mjs: OK
+headless.mjs: OK
+INT-002-prior-behavior.sh: OK
+Replay installed-artifact SHA-256: caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380
+Replay I-003: unchanged registered codec tests (4 expected)
+offline-wrapper: Linux network namespace unavailable (unshare -n not permitted); preserving runner offline context, route/socket blocking and audit assertions; no HTTP listener.
+TAP version 13
+# I-003 VM; offline fixture; reviewed client SHA-256=caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380; v24.21.0; no browser, server, network or live Send
+# Subtest: UC-012 registered codec: exact legacy/v2 Send, identity clipboard, source-only escaping, invalid and aborted
+ok 1 - UC-012 registered codec: exact legacy/v2 Send, identity clipboard, source-only escaping, invalid and aborted
+  ---
+  duration_ms: 7.291228
+  type: 'test'
+  ...
+# Subtest: UC-012 guarded raw restore -> exact compact ref, two stable restores, targeted native edits and teardown
+not ok 2 - UC-012 guarded raw restore -> exact compact ref, two stable restores, targeted native edits and teardown
+  ---
+  duration_ms: 11.236068
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    Object.settle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:141:9)
+    cycle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:198:71)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:199:11)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+  ...
+# Subtest: UC-012 raw guard refuses stale revision/mismatched bytes; native Save refuses busy and stale targets
+not ok 3 - UC-012 raw guard refuses stale revision/mismatched bytes; native Save refuses busy and stale targets
+  ---
+  duration_ms: 1.644887
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:249:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    Object.tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:253:7)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+  ...
+# Subtest: UC-012 bounded malformed v2 stays atomic raw even when it contains a valid historical v1
+not ok 4 - UC-012 bounded malformed v2 stays atomic raw even when it contains a valid historical v1
+  ---
+  duration_ms: 1.24839
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:273:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    Object.settle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:141:9)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:280:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.907453
+Removed verified run-owned replay directory (replay.VK9x3e exit: 1).

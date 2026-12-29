@@ -1,0 +1,94 @@
+TAP version 13
+# I006_ENV {"pin":"rc2","head":"8421d6e6c39f89ac8c29ac4948079732036ca35b","node":"v24.21.0","chrome":"148.0.7778.96","react":"19.2.8","reactDom":"19.2.8","playwright":"1.62.1","clientSha":"c489b9bceaa9ce03beb60f6413f15a0f9264e72a43bb1163f841f72518bd56d8","pinnedHashes":{"pdf":"ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c","documentpreview":"d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5"},"origin":"https://int003-preview.invalid","offline":true,"serviceWorkers":"block","fixtureCatalog":"sessions.list.getSnapshot().byId populated with A/B cwd=/work for workspace-relative/filename source resolution"}
+# CASE1 {"expected":"forward/reverse Add + exact quote + source report.pdf; one accepted chip write; round-trip edits only note; codec bytes stable","actual":{"forward":{"native":"second phrase","quote":"second phrase","source":"Source: report.pdf"},"reverse":{"native":"second phrase","quote":"second phrase","source":"Source: report.pdf"},"saved":{"writes":1,"accepted":true,"occurrences":1,"surroundingDraft":true,"sends":0},"codec":{"clipEqualsRef":true,"serializeStable":true},"edit":{"writes":2,"onlyNoteChanged":true,"targets":[1],"occurrences":1}}}
+# I006_PAGE {"pin":"rc2","label":"case1-pdf-ready","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 1 (UC-015 rendered PDF ready): forward/reverse selection, editor, chip save, chip round-trip note edit, codec bytes
+ok 1 - case 1 (UC-015 rendered PDF ready): forward/reverse selection, editor, chip save, chip round-trip note edit, codec bytes
+  ---
+  duration_ms: 2421.876323
+  type: 'test'
+  ...
+# CASE2 {"expected":"cross-page Add once with quote===native; zero-char page-2 offset 0 no Add; markedContent selectable; sentinel move keeps, geometry shift dismisses","actual":{"cross":{"native":"Page one alpha.\\nPage two beta.","quote":"Page one alpha.\\nPage two beta.","adds":1},"zero":{"native":"","adds":0},"marked":{"native":"second phrase","quote":"second phrase","source":"Source: report.pdf"},"sentinel":{"before":1,"after":0,"geometryMoved":true}}}
+# I006_PAGE {"pin":"rc2","label":"case2-crosspage","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case2-markedContent","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case2-sentinel-geometry","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 2 (UC-016 cross-page selection): native quote equality, zero-char page-2 endpoint, markedContent, endOfContent sentinel vs geometry shift
+ok 2 - case 2 (UC-016 cross-page selection): native quote equality, zero-char page-2 endpoint, markedContent, endOfContent sentinel vs geometry shift
+  ---
+  duration_ms: 4819.503058
+  type: 'test'
+  ...
+# CASE3 {"label":"wheel","expected":"zoom dismisses pending Add; stale click inert; fresh drag exact quote","actual":{"before":{"zoom":"0.9479166666666666","rect":[973,63.59375,455,303.3333435058594]},"after":{"zoom":"1.4141254946391209","rect":[855,63.59375,678.765625,452.5103759765625]},"afterZoomAdds":0,"stale":{"dialog":false,"writes":0},"freshNative":"second phrase","editorQuote":"second phrase","source":"Source: report.pdf"}}
+# CASE3 {"label":"zoomIn-button","expected":"zoom dismisses pending Add; stale click inert; fresh drag exact quote","actual":{"before":{"zoom":"0.9479166666666666","rect":[973,63.59375,455,303.3333435058594]},"after":{"zoom":"1","rect":[960,63.59375,455,303.3333435058594]},"afterZoomAdds":0,"stale":{"dialog":false,"writes":0},"freshNative":"second phrase","editorQuote":"second phrase","source":"Source: report.pdf"}}
+# I006_PAGE {"pin":"rc2","label":"case3-zoom-wheel","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case3-zoom-zoomIn-button","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 3 (UC-017 zoom invalidation): Control+wheel and zoomIn-button dismiss pending Add, stale click inert, fresh drag exact quote
+ok 3 - case 3 (UC-017 zoom invalidation): Control+wheel and zoomIn-button dismiss pending Add, stale click inert, fresh drag exact quote
+  ---
+  duration_ms: 4086.17287
+  type: 'test'
+  ...
+# CASE4 {"expected":"pending no Add; failure no Add + Retry; Retry read call \#2 -> ready; source report.docx; unsafe leaf generic","actual":{"pending":{"native":"loading","adds":0},"failed":{"native":"x","adds":0,"retryVisible":1},"calls":[{"sessionId":"A","path":"docs/report.docx"},{"sessionId":"A","path":"docs/report.docx"}],"ready":{"native":"second phrase","quote":"second phrase","source":"Source: report.docx"}}}
+# CASE4_UNSAFE {"expected":"selection works; no Source line; 0 writes","actual":{"native":"second phrase","quote":"second phrase","source":null,"writes":0}}
+# I006_PAGE {"pin":"rc2","label":"case4-office","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case4-unsafe-leaf","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 4 (UC-018 Office converted PDF): pending/failure/retry/ready original source, unsafe leaf generic attribution
+ok 4 - case 4 (UC-018 Office converted PDF): pending/failure/retry/ready original source, unsafe leaf generic attribution
+  ---
+  duration_ms: 3399.503611
+  type: 'test'
+  ...
+# CASE5 {"expected":"all negatives no Add and zero writes","actual":{"scan":{"native":"","writes":0},"hidden":{"native":"","writes":0},"alert":{"native":"second phrase","writes":0},"mixed":{"native":"\\nreport.pdf\\nChoose ","writes":0},"imitation":{"native":"second phrase","writes":0},"otherPane":{"native":"Other pane selection.","writes":0}}}
+# I006_PAGE {"pin":"rc2","label":"case5-scan","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case5-hidden-text","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case5-alert-retained-text","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[{"type":"warning","msg":"Warning: Indexing all PDF objects"}],"allowedConsole":["Warning: Indexing all PDF objects"],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case5-mixed-chrome","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case5-imitation-owner","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case5-other-pane","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 5 (UC-018 negatives): scan PDF, hidden text layer, alert with retained text, mixed chrome, imitation owner, other pane
+ok 5 - case 5 (UC-018 negatives): scan PDF, hidden text layer, alert with retained text, mixed chrome, imitation owner, other pane
+  ---
+  duration_ms: 7791.548991
+  type: 'test'
+  ...
+# CASE6 {"expected":"active works; visible float works; hidden refuses; URL/tab change dismisses pending Add","actual":{"active":{"native":"second phrase","before":1,"afterUrl":0,"writes":0},"float":{"native":"second phrase","quote":"second phrase","source":"Source: report.pdf"},"hidden":{"native":"second phrase","adds":0,"writes":0},"tab":{"native":"second phrase","before":1,"afterTab":0,"writes":0}}}
+# I006_PAGE {"pin":"rc2","label":"case6-active-url-invalidation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case6-visible-float","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case6-hidden-dock","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case6-tab-id-invalidation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 6 (UC-018 ownership): active dock, visible float, hidden dock, pending invalidation on URL and tab-id change
+ok 6 - case 6 (UC-018 ownership): active dock, visible float, hidden dock, pending invalidation on URL and tab-id change
+  ---
+  duration_ms: 6064.734438
+  type: 'test'
+  ...
+# CASE7 {"expected":"child selection exists; parent Selection empty; no Add; 0 writes for both iframes","actual":{"sandbox":{"child":"Covered","parent":"","adds":0,"writes":0},"blob":{"child":"Blob","parent":"","adds":0,"writes":0},"allowedPlaywrightSandboxErrors":3}}
+# I006_PAGE {"pin":"rc2","label":"case7-html-isolation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":["SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.","SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.","SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."]}
+# Subtest: case 7 (UC-019 HTML isolation, not a skip): sandboxed srcdoc and blob iframe child selections stay out of parent and never Add
+ok 7 - case 7 (UC-019 HTML isolation, not a skip): sandboxed srcdoc and blob iframe child selections stay out of parent and never Add
+  ---
+  duration_ms: 1019.368687
+  type: 'test'
+  ...
+# CASE8 {"expected":"Code/Plain workspace-relative path source (line-element selection) and Markdown filename source all offer Add; assistant row offers Add","actual":{"code":{"native":"one = 1;\\nconst two","quote":"one = 1;\\nconst two","source":"Source: src/app.ts"},"plain":{"native":"Plain line one\\nPlain line two","quote":"Plain line onePlain line two","source":"Source: docs/notes.txt"},"markdown":{"native":"Markdown first paragraph.","quote":"Markdown first paragraph.","source":"Source: guide.md"},"assistant":{"native":"Finished assistant passage.","quote":"Finished assistant passage.","source":null}}}
+# I006_PAGE {"pin":"rc2","label":"case8-code-preview","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case8-plain-preview","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case8-markdown-preview","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# I006_PAGE {"pin":"rc2","label":"case8-assistant-row","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 8 (UC-019 preservation quick controls): sidebar Code, Plain, Markdown previews offer Add with expected source forms; plain assistant-row selection offers Add
+ok 8 - case 8 (UC-019 preservation quick controls): sidebar Code, Plain, Markdown previews offer Add with expected source forms; plain assistant-row selection offers Add
+  ---
+  duration_ms: 4261.160585
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"pagesClosed":23}
+# I006_AUDIT {"pages":23,"requests":["/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js","/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"allowedErrors":["SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.\\n    at <anonymous>:3:15\\n    at <anonymous>:5:7","SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.\\n    at <anonymous>:3:15\\n    at <anonymous>:5:7","SecurityError: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.\\n    at <anonymous>:3:15\\n    at <anonymous>:5:7"],"console":[],"allowedConsole":["Warning: Indexing all PDF objects"]}
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34250.683384

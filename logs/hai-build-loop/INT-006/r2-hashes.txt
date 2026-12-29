@@ -1,0 +1,39 @@
+HEAD decae54ae3e6efdf404493333b52eb43b49c9bb2
+index 0 staged paths
+branch hai/INT-006-scroll-popup
+ M client.js
+ M src/client.tsx
+ M src/selection.ts
+?? test/scroll.test.ts
+
+state c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+spec 5893b56e3aecc8c88ccdcf0b466d39466887cb8eb5001d26a7b9be176fb5647c
+spec_prefix_484 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+
+c301279d951df00da6fe41b590830e2cc69fde545e72ddbcdce4ba424bd7aac2  client.js
+a7634b2d97bfe6c55ae0cc0da32985aebd93a3a84cb63d857c78bc5e733489d1  src/client.tsx
+5ab35352fc9145e88de44b11f0ece4693265385d7fa51f109ef5b408e7d4fff0  src/selection.ts
+6d7d6f67395f1be234b4d499af56e8ca7017ad6e8dd78e4e8493408acf80e69b  test/scroll.test.ts
+
+f4a9ba747f1803593c8adb2088d50f363a78a44d2568d7cf16ef4c9ce9945a22  logs/hai-build-loop/INT-006-scroll.test.mjs
+2b955d4568080e73fca1bc1a98a92b787eb3f0453a44712d7848f9de1d6e6aff  logs/hai-build-loop/INT-006-prior-behavior.sh
+340611684f6ee2daea5e006389fa777bbbedf4385e6bee74e3b05d65b46f186d  logs/hai-build-loop/INT-006-live.mjs
+0adf8682266566ad22546027449831895eeb2d8f8a10f340b8360771a4682bbf  logs/hai-build-loop/INT-006-page-scroll-probe.mjs
+
+8857725b44b7e5f50a770cceb40fc2f08f70b9c6c3f9301272b7c84dc25c95d7  logs/hai-build-loop/INT-006/r2-i012.log
+1401c91f291d80d7cd46bd1ce54cbc830ed4194016d09fdf9929576539faec5e  logs/hai-build-loop/INT-006/r2-prior-behavior.log
+abefe8c43db9bfe3622a83fd5dc63c3c581956bad0855422c712521a4c41052e  logs/hai-build-loop/INT-006/reviewer-live-run5.log
+05d1db6bff84f7ca1f226338d745684d292fbae8ff13c73d7d505dcc21c56f81  logs/hai-build-loop/INT-006/reviewer-live-run5.json
+78db949d871651de2f44ee8a49a715a543e73085a482caab527a8b0991c810c8  logs/hai-build-loop/INT-006/reviewer-live-run5-host.log
+296dc5e10c7c692fe1a0e78981c58d6b183056f2f6a61ca7ad0eeede23b12ab4  logs/hai-build-loop/INT-006/reviewer-live-run5-native-quote-overlap.png
+
+mode 664 client.js
+mode 664 src/client.tsx
+mode 664 src/selection.ts
+mode 600 test/scroll.test.ts
+mode 664 .hai/state.yaml
+mode 664 spec.md
+mode 664 logs/hai-build-loop/INT-006-scroll.test.mjs
+mode 775 logs/hai-build-loop/INT-006-prior-behavior.sh
+mode 600 logs/hai-build-loop/INT-006-live.mjs
+mode 600 logs/hai-build-loop/INT-006-page-scroll-probe.mjs

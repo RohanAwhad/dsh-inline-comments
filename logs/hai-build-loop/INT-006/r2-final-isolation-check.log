@@ -1,0 +1,11 @@
+final isolation check 2026-12-28T19:24:53-05:00
+-- int006live/INT-006 live/prior processes --
+-- run-owned temp paths --
+none
+-- 3080 listener --
+LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:(("MainThread",pid=362881,fd=21))    
+-- worktree status --
+ M client.js
+ M src/client.tsx
+ M src/selection.ts
+?? test/scroll.test.ts

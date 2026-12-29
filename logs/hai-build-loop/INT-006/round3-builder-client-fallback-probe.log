@@ -1,0 +1,13 @@
+I012_ENV {"node":"v24.24.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","sealedClientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","pins":["logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK","logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK"],"fixtureDeps":{"path":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/M1-r1/fixture-deps","tree":"3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28","files":86},"origin":"https://int006-scroll.invalid","offline":true,"serviceWorkers":"block","servers":0,"worktree":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/","browserPid":1555569,"envNames":["CHROME_BIN","INT006_CLIENT_SHA256"]}
+BUILDER_PROBE_FALLBACK {"before":{"left":62.40625,"top":256,"text":"passage words passage words passage words passage words"},"hidden":{"adds":0,"text":"passage words passage words passage words passage words","rangeCount":1,"visible":true},"restored":{"left":62.40625,"top":256,"text":"passage words passage words passage words passage words","hittable":true}}
+I012_PAGE {"label":"builder-probe-fallback","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+✔ BUILDER_PROBE_FALLBACK tight placement hides Add, keeps pending, and restores on scroll (461.958486ms)
+I012_CLEANUP {"browserClosed":true,"browserPid":1555569,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 814.029368

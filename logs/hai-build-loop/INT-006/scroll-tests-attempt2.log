@@ -1,0 +1,16 @@
+✔ Scroll on owning chat and preview containers neither dismisses nor changes the selection (605.299678ms)
+✔ Scroll observation is capture-phase, coalesces to one rAF and is removed on teardown (136.919547ms)
+✔ Chat scroll re-anchors while identity holds, hides offscreen and restores without reselecting (52.230823ms)
+✔ Preview body scroll re-anchors, hides and restores for Markdown, code and plain text (58.091136ms)
+✔ PDF scrollport scroll keeps identity and placement; zoom, mode, content and failure still invalidate (59.386551ms)
+✔ Office zoom scrollport scroll hides and restores the same selection identity (55.599711ms)
+✔ Selection, owner, file, mode, tab, session, body, detach, loading and content changes still invalidate (55.059712ms)
+✔ Unrelated scroll leaves the selection untouched; non-scroll geometry still changes exact placement (70.440315ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1472.98055

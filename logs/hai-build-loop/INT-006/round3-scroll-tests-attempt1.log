@@ -1,0 +1,59 @@
+✔ Scroll on owning chat and preview containers neither dismisses nor changes the selection (611.238736ms)
+✔ Scroll observation is capture-phase, coalesces to one rAF and is removed on teardown (135.88687ms)
+✔ Chat scroll re-anchors while identity holds, hides offscreen and restores without reselecting (55.410055ms)
+✔ Preview body scroll re-anchors, hides and restores for Markdown, code and plain text (64.13098ms)
+✔ PDF scrollport scroll keeps identity and placement; zoom, mode, content and failure still invalidate (61.144732ms)
+✔ Office zoom scrollport scroll hides and restores the same selection identity (55.115673ms)
+✔ Selection, owner, file, mode, tab, session, body, detach, loading and content changes still invalidate (55.647325ms)
+✔ A stale selection cannot be revived by scrolling back; a fresh selection resolves normally (54.614096ms)
+✔ Unrelated scroll leaves the selection untouched; non-scroll geometry still changes exact placement (70.333292ms)
+✖ SD-030 assistant-chat placement mirrors the native first-line band at top/middle/bottom and after scroll (62.027464ms)
+✔ SD-030 uses the first visible line, clamps the native band, and hides Add on no-fit viewports (53.765939ms)
+✔ SD-030 placement ignores the native Quote bar fixture, including when it is absent, hidden or mutated (56.371363ms)
+✖ SD-030 visible bounds clamp to the scoped composer seat and restore when it is removed (54.847617ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1768.357285
+
+✖ failing tests:
+
+test at test/scroll.test.ts:679:1
+✖ SD-030 assistant-chat placement mirrors the native first-line band at top/middle/bottom and after scroll (62.027464ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(item.anchor && item.bounds && item.native && item.placement)
+  
+      at TestContext.<anonymous> (file:///home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/test/scroll.test.ts:723:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/scroll.test.ts:867:1
+✖ SD-030 visible bounds clamp to the scoped composer seat and restore when it is removed (54.847617ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(near(result.withoutComposer.placement.top, result.withComposer.anchor.bottom + 8))
+  
+      at TestContext.<anonymous> (file:///home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/test/scroll.test.ts:905:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

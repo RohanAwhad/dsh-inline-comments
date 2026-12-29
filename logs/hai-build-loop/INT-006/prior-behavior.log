@@ -1,0 +1,193 @@
+logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK
+logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK
+I-013 sealed client SHA-256: caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380
+I-013 node=v24.21.0 chrome=Google Chrome 144.0.7559.96 
+I-013 fixture-deps tree digest verified: 3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28 (86 files)
+d5974bf247e187eecf820f8ee8d5a7c9373fd66d111c6815b087ed8fe3ccc808  peer:sidebar-files
+7e3c8ead7f24a5b711e6554c9b3f3c0274ee5f95a50f3adc8269028ee0d978a2  peer:sidebar-right
+d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5  peer:documentpreview-rc2
+7272e501f184fdee890b7a04646a6d8b38a09e3d5c6599687c79eb9d87063e3f  peer:client-store
+8d5c8223197d52d69eb0587f88a8a051fc172985553915f1de361544653a68b0  peer:conversation
+8fb600a9355c48edd02a54587efda18c70fe4047f5c9d124b1837a4214b1bd26  peer:input-trigger
+af3ff948cf3f132edbddebea93e2f9f02233b390a94bd4c9842182300be811bb  peer:web-shell-rc2
+44a24dd9a31c4e74281562aca1d3d43141aa44c6f38c0fd343f576ce476d405d  peer:web-css-rc2
+3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595  pin:rc5-documentpreview
+ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c  pin:rc5-pdf
+0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0  pin:rc5-web-shell
+ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c  pin:rc2-pdf
+prior-pin-shapes {"rc2-documentpreview":"d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5","rc2-pdf":"ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c","rc5-documentpreview":"3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595","rc5-pdf":"ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c","rc5-web-shell":"0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0"}
+Cloning into '/tmp/int006-prior.0oOhgc/replay'...
+done.
+Switched to a new branch 'hai/INT-003-rendered-sidebar-comments'
+reconstructed legacy pins (run-owned copies; original-pin fallback applied because tracked pins are absent):
+d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-003/pins/rc2-documentpreview.js
+ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-003/pins/rc2-pdf.js
+3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-003/pins/rc5-documentpreview.js
+ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-003/pins/rc5-pdf.js
+d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js
+3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js
+0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js
+d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js
+3c8259fed8fb6d8cf1af6ecc2c7f478df4eacab4628b91e4c9ad8defdc5fb595  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js
+0f3fc6b857e4f8bd4d69619ce1010240cdaaa443abf0826532a24ef8f6e32ef0  /tmp/int006-prior.0oOhgc/replay/logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js
+logs/hai-build-loop/INT-003/prior-inputs/M1-codec.test.mjs: client-id expected string (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M1-r1/browser-host.js: client-id expected string (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M2-r1/oracle.mjs: client-id expected string (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M1-r2/pinned-peer.mjs: macOS peer path -> staged DSH 0.2.0-rc.2 peers (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M2-r1/peer-source.mjs: macOS peer path -> staged DSH 0.2.0-rc.2 peers (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M1-r1/fixture.mjs: macOS Chrome path -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M2-r1/fixture.mjs: macOS Chrome path -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh: macOS pinned node path -> Linux Node v24.21.0 (1x)
+logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh: macOS Chrome path -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh: sandbox-exec precondition -> Linux offline wrapper (1x)
+logs/hai-build-loop/INT-003/prior-inputs/INT-002-prior-behavior.sh: macOS sandbox-exec -> Linux offline-run wrapper (1x)
+logs/hai-build-loop/INT-003/prior-inputs/M2-sidebar.test.mjs: superseded UC-002 scroll step -> INT-006 hidden/restore step (1x)
+logs/hai-build-loop/INT-003/prior-inputs/files.sha256: refreshed hashes for recorded run-owned substitutions
+logs/hai-build-loop/INT-003-prior-behavior.sh: macOS node PATH -> Linux Node v24.21.0 (1x)
+logs/hai-build-loop/INT-003-prior-behavior.sh: macOS Chrome default -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-003-prior-behavior.sh: macOS pinned peers default -> staged DSH 0.2.0-rc.2 peers (1x)
+logs/hai-build-loop/INT-003-prior-behavior.sh: macOS clonefile cp -cR -> portable cp -R (4x)
+logs/hai-build-loop/INT-003-prior-behavior.sh: macOS sandbox-exec -> Linux offline-run wrapper (1x)
+logs/hai-build-loop/INT-003-prior-behavior.sh: post-archive authorized substitutions (client-id, peer paths) (1x)
+logs/hai-build-loop/INT-003-rendered.test.mjs: macOS Chrome fallback -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-002-M2-reviewer/browser-host.js: client-id registration assertion (1x)
+logs/hai-build-loop/INT-002-M2-reviewer/oracle.mjs: client-id registration expected string (1x)
+logs/hai-build-loop/INT-002-M2-reviewer/peer-source.mjs: macOS peer path -> staged DSH 0.2.0-rc.2 peers (1x)
+logs/hai-build-loop/INT-002-M2-reviewer/fixture.mjs: macOS Chrome fallback -> /usr/bin/google-chrome (1x)
+logs/hai-build-loop/INT-003/fixture-primitives/pinned-components.mjs: reconstructed rc5 PDF pin hash (public DSH 0.2.1-rc.5) (1x)
+logs/hai-build-loop/INT-003/fixture-primitives/pinned-components.mjs: reconstructed rc5 documentpreview pin hash (public DSH 0.2.1-rc.5) (1x)
+logs/hai-build-loop/INT-004-links.test.mjs: sealed client SHA constant -> INT-006 sealed digest (1x)
+logs/hai-build-loop/INT-004-links.test.mjs: INT004_CLIENT_SHA256 env expectation/message token -> INT006_CLIENT_SHA256 (3x)
+logs/hai-build-loop/INT-004-links.test.mjs: client-id registration assertion (1x)
+logs/hai-build-loop/INT-005-file-math.test.mjs: sealed client SHA constant -> INT-006 sealed digest (1x)
+logs/hai-build-loop/INT-005-file-math.test.mjs: INT005_CLIENT_SHA256 env expectation/message token -> INT006_CLIENT_SHA256 (3x)
+logs/hai-build-loop/INT-005-file-math.test.mjs: client-id registration assertion (1x)
+logs/hai-spec-loop/INT-004/pins.sha256: created with reconstructed public-npm pin hashes
+logs/hai-spec-loop/INT-005/pins.sha256: rc5-documentpreview hash updated to reconstructed public-npm pin
+recorded 34 run-owned adaptations; diffs in prior-adaptations.diff
+=== I-013 INT-001/INT-002 via INT-003-prior-behavior.sh (I-003 4, I-004 7, I-005 5/4/18/6 = 44 expected)
+M1-codec.test.mjs: OK
+M1-r1/browser-host.js: OK
+M1-r1/fixture.mjs: OK
+M1-r2/native-edit.test.mjs: OK
+M1-r2/pinned-peer.mjs: OK
+M2-sidebar.test.mjs: OK
+M2-r1/17-peer-frame.css: OK
+M2-r1/fixture.mjs: OK
+M2-r1/gesture-control.mjs: OK
+M2-r1/oracle.mjs: OK
+M2-r1/peer-source.mjs: OK
+M2-r1/review-host.jsx: OK
+M2-r2/repair-controls.test.mjs: OK
+headless.mjs: OK
+INT-002-prior-behavior.sh: OK
+Replay installed-artifact SHA-256: caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380
+Replay I-003: unchanged registered codec tests (4 expected)
+offline-wrapper: Linux network namespace unavailable (unshare -n not permitted); preserving runner offline context, route/socket blocking and audit assertions; no HTTP listener.
+TAP version 13
+# I-003 VM; offline fixture; reviewed client SHA-256=caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380; v24.21.0; no browser, server, network or live Send
+# Subtest: UC-012 registered codec: exact legacy/v2 Send, identity clipboard, source-only escaping, invalid and aborted
+ok 1 - UC-012 registered codec: exact legacy/v2 Send, identity clipboard, source-only escaping, invalid and aborted
+  ---
+  duration_ms: 7.291228
+  type: 'test'
+  ...
+# Subtest: UC-012 guarded raw restore -> exact compact ref, two stable restores, targeted native edits and teardown
+not ok 2 - UC-012 guarded raw restore -> exact compact ref, two stable restores, targeted native edits and teardown
+  ---
+  duration_ms: 11.236068
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    Object.settle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:141:9)
+    cycle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:198:71)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:199:11)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+  ...
+# Subtest: UC-012 raw guard refuses stale revision/mismatched bytes; native Save refuses busy and stale targets
+not ok 3 - UC-012 raw guard refuses stale revision/mismatched bytes; native Save refuses busy and stale targets
+  ---
+  duration_ms: 1.644887
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:249:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    Object.tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:253:7)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+  ...
+# Subtest: UC-012 bounded malformed v2 stays atomic raw even when it contains a valid historical v1
+not ok 4 - UC-012 bounded malformed v2 stays atomic raw even when it contains a valid historical v1
+  ---
+  duration_ms: 1.24839
+  type: 'test'
+  location: '/tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:273:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!listeners.has(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    Object.addEventListener (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:95:41)
+    observeSelection (rebuilt-client.js:1264:12)
+    rebuilt-client.js:1508:12
+    run (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:79:119)
+    render (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:124:71)
+    tick (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:127:26)
+    Object.settle (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:141:9)
+    TestContext.<anonymous> (file:///tmp/int006-prior.0oOhgc/replay/logs/hai-build-loop/INT-003/replay.VK9x3e/logs/hai-build-loop/INT-002-M1-codec.test.mjs:280:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.907453
+Removed verified run-owned replay directory (replay.VK9x3e exit: 1).
+INT-003 prior behavior failed (command=1 tee=0)
+cleanup: removed /tmp/int006-prior.0oOhgc (exit 1)

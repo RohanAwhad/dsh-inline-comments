@@ -1,0 +1,81 @@
+TAP version 13
+# I012_ENV {"node":"v24.24.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380","sealedClientSha":"caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380","pins":["logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK","logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK"],"fixtureDeps":{"path":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/M1-r1/fixture-deps","tree":"3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28","files":86},"origin":"https://int006-scroll.invalid","offline":true,"serviceWorkers":"block","servers":0,"worktree":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/","browserPid":1274517,"envNames":["CHROME_BIN","INT006_CLIENT_SHA256"]}
+# I012_SEALS {"pins":["logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK","logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK"],"clientSha":"caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380","expectedClientSha":"caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380","fixtureDepsTree":"3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28","fixtureDepsFiles":86,"fixtureDepsPath":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/M1-r1/fixture-deps","fixtureShapes":"chat assistant row with scroll container, sidebar Markdown dock+float, code, plain, PDF/Office zoom-scrollport, real built client/draft bridge"}
+# Subtest: I-012 environment: pins, sealed client, fixture-deps and headless Chrome receipts
+ok 1 - I-012 environment: pins, sealed client, fixture-deps and headless Chrome receipts
+  ---
+  duration_ms: 125.40213
+  type: 'test'
+  ...
+# I012_CHAT_SCROLL {"selected":"passage words passage words passage words passage words","initialAnchor":{"left":29,"top":229,"right":228.984375,"bottom":268},"movedAnchor":{"left":29,"top":184,"right":228.984375,"bottom":223},"initialAdd":{"left":62.40625,"top":183.5,"right":195.5625,"bottom":221,"width":133.15625,"height":37.5},"movedAdd":{"left":62.40625,"top":138.5,"right":195.5625,"bottom":176,"width":133.15625,"height":37.5},"writes":1,"sends":0}
+# I012_PAGE {"label":"chat-scroll","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-037 chat scroll: one Add tracks visible selection, editor exact quote, zero pre-Save writes/sends
+ok 2 - UC-037 chat scroll: one Add tracks visible selection, editor exact quote, zero pre-Save writes/sends
+  ---
+  duration_ms: 601.567018
+  type: 'test'
+  ...
+# I012_PREVIEW_SCROLL {"label":"markdown dock","selected":"passage words passage words passage words passage words","initialAnchor":{"left":961,"top":171.59375,"right":1160.984375,"bottom":210.59375},"movedAnchor":{"left":961,"top":149.59375,"right":1160.984375,"bottom":188.59375},"addBefore":{"left":994.40625,"top":126.09375,"right":1127.5625,"bottom":163.59375,"width":133.15625,"height":37.5},"addAfter":{"left":994.40625,"top":104.09375,"right":1127.5625,"bottom":141.59375,"width":133.15625,"height":37.5},"source":"Source: notes.md"}
+# I012_PREVIEW_SCROLL {"label":"markdown float","selected":"passage words passage words passage words passage words","initialAnchor":{"left":961,"top":479.78125,"right":1160.984375,"bottom":518.78125},"movedAnchor":{"left":961,"top":457.78125,"right":1160.984375,"bottom":496.78125},"addBefore":{"left":994.40625,"top":434.28125,"right":1127.5625,"bottom":471.78125,"width":133.15625,"height":37.5},"addAfter":{"left":994.40625,"top":412.28125,"right":1127.5625,"bottom":449.78125,"width":133.15625,"height":37.5},"source":"Source: float.md"}
+# I012_PREVIEW_SCROLL {"label":"code dock","selected":"const alpha","initialAnchor":{"left":986.28125,"top":827.375,"right":1079,"bottom":843.375},"movedAnchor":{"left":986.28125,"top":805.375,"right":1079,"bottom":821.375},"addBefore":{"left":966.0625,"top":781.875,"right":1099.21875,"bottom":819.375,"width":133.15625,"height":37.5},"addAfter":{"left":966.0625,"top":759.875,"right":1099.21875,"bottom":797.375,"width":133.15625,"height":37.5},"source":"Source: src/steps.ts:1"}
+# I012_PREVIEW_SCROLL {"label":"plain dock","selected":"second ta","initialAnchor":{"left":977.84375,"top":1137.5625,"right":1053.71875,"bottom":1153.5625},"movedAnchor":{"left":977.84375,"top":1115.5625,"right":1053.71875,"bottom":1131.5625},"addBefore":{"left":949.203125,"top":1092.0625,"right":1082.359375,"bottom":1129.5625,"width":133.15625,"height":37.5},"addAfter":{"left":949.203125,"top":1070.0625,"right":1082.359375,"bottom":1107.5625,"width":133.15625,"height":37.5},"source":"Source: data/one.txt:2"}
+# I012_PAGE {"label":"preview-scroll","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-038 preview body scroll: Markdown code and plain keep one Add, with dock/float owners
+ok 3 - UC-038 preview body scroll: Markdown code and plain keep one Add, with dock/float owners
+  ---
+  duration_ms: 2568.023376
+  type: 'test'
+  ...
+# I012_PDF_SCROLL {"label":"pdf dock","selected":"Second page alpha","initialAnchor":{"left":961,"top":117.59375,"right":1085.875,"bottom":136.59375},"movedAnchor":{"left":961,"top":87.59375,"right":1085.875,"bottom":106.59375},"source":"Source: report.pdf"}
+# I012_PDF_SCROLL {"label":"pdf float","selected":"Float second alpha","initialAnchor":{"left":961,"top":425.78125,"right":1084.171875,"bottom":444.78125},"movedAnchor":{"left":961,"top":395.78125,"right":1084.171875,"bottom":414.78125},"source":"Source: float.pdf"}
+# I012_PAGE {"label":"pdf-scroll","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-038 PDF zoom-scrollport in dock and float: scroll keeps Add identity, source and no dismissal
+ok 4 - UC-038 PDF zoom-scrollport in dock and float: scroll keeps Add identity, source and no dismissal
+  ---
+  duration_ms: 913.585211
+  type: 'test'
+  ...
+# I012_OFFICE_SCROLL {"label":"office dock","selected":"Office second alpha","initialAnchor":{"left":961,"top":117.59375,"right":1090.71875,"bottom":136.59375},"movedAnchor":{"left":961,"top":87.59375,"right":1090.71875,"bottom":106.59375},"source":"Source: deck.docx"}
+# I012_OFFICE_SCROLL {"label":"office float","selected":"Float office second alpha","initialAnchor":{"left":961,"top":425.78125,"right":1124.15625,"bottom":444.78125},"movedAnchor":{"left":961,"top":395.78125,"right":1124.15625,"bottom":414.78125},"source":"Source: deck-float.docx"}
+# I012_PAGE {"label":"office-scroll","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-038 Office zoom-scrollport in dock and float: scroll keeps Add identity and source
+ok 5 - UC-038 Office zoom-scrollport in dock and float: scroll keeps Add identity and source
+  ---
+  duration_ms: 916.797464
+  type: 'test'
+  ...
+# I012_OFFSCREEN_RESTORE {"label":"chat","selected":"passage words passage words passage words passage words","initialAnchor":{"left":29,"top":69,"right":228.984375,"bottom":108},"restoredAnchor":{"left":29,"top":69,"right":228.984375,"bottom":108}}
+# I012_OFFSCREEN_RESTORE {"label":"preview","selected":"passage words passage words passage words passage words","initialAnchor":{"left":961,"top":211.59375,"right":1160.984375,"bottom":250.59375},"restoredAnchor":{"left":961,"top":211.59375,"right":1160.984375,"bottom":250.59375}}
+# I012_PAGE {"label":"offscreen","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-039 offscreen hide and restore: chat, preview and PDF scrollport retain the same pending action
+ok 6 - UC-039 offscreen hide and restore: chat, preview and PDF scrollport retain the same pending action
+  ---
+  duration_ms: 2282.968106
+  type: 'test'
+  ...
+# I012_INVALIDATION {"clear":true,"change":true,"file":true,"mode":true,"hidden":true,"detach":true,"loading":true,"staleClick":true,"pdfMode":true,"pdfZoom":true,"pdfContent":true,"pdfFailure":true}
+# I012_PAGE {"label":"invalidation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-040 invalidation after scroll: clear/change/owner/file/tab/mode/hide/detach/loading/PDF zoom and stale click are inert
+ok 7 - UC-040 invalidation after scroll: clear/change/owner/file/tab/mode/hide/detach/loading/PDF zoom and stale click are inert
+  ---
+  duration_ms: 3851.36963
+  type: 'test'
+  ...
+# I012_PRESERVATION {"unscrolledAnchor":{"left":961,"top":171.59375,"right":1160.984375,"bottom":210.59375},"quote":"passage words passage words passage words passage words","source":"Source: notes.md","writes":1,"editedWrites":2,"listeners":{"docAdd":2,"docRemove":2,"winAdd":2,"winRemove":2},"excluded":["tool-call row","code toolbar control"]}
+# I012_PAGE {"label":"preservation","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","slots":[],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 plugin-side preservation: unscrolled geometry, editor/Save/Edit/codec/restore, exclusions, listener cleanup
+ok 8 - UC-041 plugin-side preservation: unscrolled geometry, editor/Save/Edit/codec/restore, exclusions, listener cleanup
+  ---
+  duration_ms: 998.90864
+  type: 'test'
+  ...
+# I012_CLEANUP {"browserClosed":true,"browserPid":1274517,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"pages":7,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12602.816348

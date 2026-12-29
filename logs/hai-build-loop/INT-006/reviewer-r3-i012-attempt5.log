@@ -1,0 +1,67 @@
+TAP version 13
+# I012_ENV {"node":"v24.24.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","sealedClientSha":"5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80","pins":["logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK","logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK"],"fixtureDeps":{"path":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/M1-r1/fixture-deps","tree":"3c38f7fc2404c588935e441afaa8273abb0808c6541a7d7ec028051e1c61ca28","files":86},"origin":"https://int006-scroll.invalid","offline":true,"serviceWorkers":"block","servers":0,"worktree":"/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/","browserPid":1586348,"envNames":["CHROME_BIN","INT006_CLIENT_SHA256"]}
+# I012_SD030_COEXIST {"positions":[{"y":150,"selected":"native quote coexistence","anchor":{"left":29,"top":170,"right":191.890625,"bottom":189},"whole":{"left":29,"top":170,"right":191.890625,"bottom":189},"bounds":{"left":29,"right":931,"top":20,"bottom":820},"nativeBand":{"left":29,"top":132,"right":931,"bottom":162},"native":{"placed":true,"bounds":{"left":29,"right":931,"top":20,"bottom":820},"anchor":{"left":29,"top":170,"right":191.890625,"bottom":189},"whole":{"left":29,"top":170,"right":191.890625,"bottom":189},"above":132,"preferred":132,"left":68.046875,"top":132,"width":84.796875,"height":30,"rect":{"left":68.046875,"top":132,"right":152.84375,"bottom":162}},"plugin":{"left":43.859375,"top":197,"right":177.015625,"bottom":234.5,"width":133.15625,"height":37.5},"expectedKind":"primary","nativeHit":true,"addHit":true},{"y":400,"selected":"native quote coexistence","anchor":{"left":29,"top":420,"right":191.890625,"bottom":439},"whole":{"left":29,"top":420,"right":191.890625,"bottom":439},"bounds":{"left":29,"right":931,"top":20,"bottom":820},"nativeBand":{"left":29,"top":382,"right":931,"bottom":412},"native":{"placed":true,"bounds":{"left":29,"right":931,"top":20,"bottom":820},"anchor":{"left":29,"top":420,"right":191.890625,"bottom":439},"whole":{"left":29,"top":420,"right":191.890625,"bottom":439},"above":382,"preferred":382,"left":68.046875,"top":382,"width":84.796875,"height":30,"rect":{"left":68.046875,"top":382,"right":152.84375,"bottom":412}},"plugin":{"left":43.859375,"top":447,"right":177.015625,"bottom":484.5,"width":133.15625,"height":37.5},"expectedKind":"primary","nativeHit":true,"addHit":true},{"y":740,"selected":"native quote coexistence","anchor":{"left":29,"top":760,"right":191.890625,"bottom":779},"whole":{"left":29,"top":760,"right":191.890625,"bottom":779},"bounds":{"left":29,"right":931,"top":20,"bottom":820},"nativeBand":{"left":29,"top":722,"right":931,"bottom":752},"native":{"placed":true,"bounds":{"left":29,"right":931,"top":20,"bottom":820},"anchor":{"left":29,"top":760,"right":191.890625,"bottom":779},"whole":{"left":29,"top":760,"right":191.890625,"bottom":779},"above":722,"preferred":722,"left":68.046875,"top":722,"width":84.796875,"height":30,"rect":{"left":68.046875,"top":722,"right":152.84375,"bottom":752}},"plugin":{"left":199.890625,"top":760,"right":333.046875,"bottom":797.5,"width":133.15625,"height":37.5},"expectedKind":"side","nativeHit":true,"addHit":true}],"scrolled":{"selection":"native quote coexistence","before":{"left":43.859375,"top":447,"right":177.015625,"bottom":484.5,"width":133.15625,"height":37.5},"after":{"left":43.859375,"top":407,"right":177.015625,"bottom":444.5,"width":133.15625,"height":37.5},"anchorDelta":-40,"native":{"left":68.046875,"top":342,"right":152.84375,"bottom":372,"width":84.796875,"height":30}}}
+# I012_PAGE {"label":"sd030-coexist","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 SD-030: plugin Add and fixture native Quote coexist at top/middle/bottom and after scroll
+ok 1 - UC-041 SD-030: plugin Add and fixture native Quote coexist at top/middle/bottom and after scroll
+  ---
+  duration_ms: 1501.989527
+  type: 'test'
+  ...
+# I012_SD030_FIRSTLINE {"selection":"alpha beta gamma delta epsilon zeta eta theta iota kappa","initialWhole":{"top":150,"bottom":227,"left":29,"right":142.875},"initialLines":4,"clippedAnchor":{"left":29,"top":19,"right":141.078125,"bottom":36},"clippedWhole":{"left":29,"top":-21,"right":142.875,"bottom":56}}
+# I012_PAGE {"label":"sd030-firstline","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain pending and restore
+ok 2 - UC-041 SD-030: first-visible-line anchor and tight no-fit fallback retain pending and restore
+  ---
+  duration_ms: 526.67497
+  type: 'test'
+  ...
+# I012_PAGE {"label":"sd030-tight","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 SD-030: tight clamped native band hides Add without dismissal and restores on scroll
+not ok 3 - UC-041 SD-030: tight clamped native band hides Add without dismissal and restores on scroll
+  ---
+  duration_ms: 3363.454741
+  type: 'test'
+  location: '/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006-scroll.test.mjs:1462:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    tight y=30: Add appears where placement fits
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006-scroll.test.mjs:1473:10)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# I012_SD030_COMPOSER {"selection":"composer target words","composer":{"top":240,"bottom":320,"height":80},"clamped":{"bounds":{"left":29,"right":931,"top":20,"bottom":240},"placement":{"left":310.4375,"top":170,"kind":"side"},"native":{"left":183.3125,"top":132,"right":268.109375,"bottom":162,"width":84.796875,"height":30},"plugin":{"left":310.4375,"top":170,"right":443.59375,"bottom":207.5,"width":133.15625,"height":37.5}},"grown":{"placement":null,"popup":null,"native":{"left":183.3125,"top":132,"right":268.109375,"bottom":162,"width":84.796875,"height":30}},"restored":{"bounds":{"left":29,"right":931,"top":20,"bottom":280},"placement":{"left":159.140625,"top":197,"kind":"primary"},"popup":{"left":159.140625,"top":197,"right":292.296875,"bottom":234.5,"width":133.15625,"height":37.5}}}
+# I012_PAGE {"label":"sd030-composer","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 SD-030: composer seat clips visible bounds and composer resize reflows Add without dismissal
+ok 4 - UC-041 SD-030: composer seat clips visible bounds and composer resize reflows Add without dismissal
+  ---
+  duration_ms: 706.010416
+  type: 'test'
+  ...
+# I012_SD030_INDEPENDENT {"selection":"independent geometry target","baseline":{"left":60.15625,"top":247,"right":193.3125,"bottom":284.5,"width":133.15625,"height":37.5},"withBar":{"left":60.15625,"top":247,"right":193.3125,"bottom":284.5,"width":133.15625,"height":37.5},"mutated":{"left":60.15625,"top":247,"right":193.3125,"bottom":284.5,"width":133.15625,"height":37.5},"absentExpected":{"left":60.15625,"top":222},"absent":{"left":60.15625,"top":222,"right":193.3125,"bottom":259.5,"width":133.15625,"height":37.5},"restoredBar":{"left":60.15625,"top":222,"right":193.3125,"bottom":259.5,"width":133.15625,"height":37.5},"guardedExpected":{"left":60.15625,"top":207},"guarded":{"left":60.15625,"top":207,"right":193.3125,"bottom":244.5,"width":133.15625,"height":37.5},"barListeners":0,"buttonListeners":0}
+# I012_PAGE {"label":"sd030-independence","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-041 SD-030: plugin placement does not read, depend on or hook the native Quote DOM
+ok 5 - UC-041 SD-030: plugin placement does not read, depend on or hook the native Quote DOM
+  ---
+  duration_ms: 833.502459
+  type: 'test'
+  ...
+# I012_CLEANUP {"browserClosed":true,"browserPid":1586348,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"pages":5,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7289.217351

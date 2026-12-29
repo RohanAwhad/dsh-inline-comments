@@ -1,0 +1,21 @@
+final_date=2026-12-28T20:14:35-05:00
+head=633ef811b218e9d9f0702f08d7eb5e3bdc43d6da
+## hai/INT-006-scroll-popup...origin/hai/INT-006-scroll-popup
+ M client.js
+ M src/client.tsx
+ M src/selection.ts
+?? test/scroll.test.ts
+diff_check=clean
+ffe939c2345f2b8d502c0c9b0364ce5e65d42d5b8d41dd3a10a536679e383888  spec.md
+c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4  .hai/state.yaml
+5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80  client.js
+78266da10a01a4cc98c6f38dd53557c8934a94c0a2f2eb1f05f26273a0e1508b  src/client.tsx
+dd27320ab4256c05d72b3c6ae8870ef22586dc8f16c7026ad10d857e172bb6ce  src/selection.ts
+7bc4e85eca87f8f491d2bf11957eec0cbfa54c7318c8d3f6097e95ca38d67a1d  test/scroll.test.ts
+1871d02afab262769a73d3b420943fd9ec7ed302f63298292f6b8db0bfec4e87  logs/hai-build-loop/INT-006-scroll.test.mjs
+2b955d4568080e73fca1bc1a98a92b787eb3f0453a44712d7848f9de1d6e6aff  logs/hai-build-loop/INT-006-prior-behavior.sh
+951193106ace181ef8c9aee99418f308fcd7a0f36f34be7e6cb70cf5d669ae9c  logs/hai-build-loop/INT-006-live.mjs
+664 test/scroll.test.ts
+664 logs/hai-build-loop/INT-006-scroll.test.mjs
+775 logs/hai-build-loop/INT-006-prior-behavior.sh
+600 logs/hai-build-loop/INT-006-live.mjs

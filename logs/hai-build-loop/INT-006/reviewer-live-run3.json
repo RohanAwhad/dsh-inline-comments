@@ -1,0 +1,213 @@
+{
+  "run": "run3",
+  "exitCode": 1,
+  "browser": {
+    "path": "/home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+    "version": "148.0.7778.96",
+    "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "mapGetOrInsertComputed": "function"
+  },
+  "systemChrome": {
+    "path": "/usr/bin/google-chrome",
+    "version": "Google Chrome 144.0.7559.96"
+  },
+  "dsh": "0.3.0-rc.5",
+  "fixture": "/tmp/int006-live-fixture-y5MVFn",
+  "dshHome": "/tmp/int006-live-home-7OYOd6",
+  "profile": "int006live",
+  "port": 46127,
+  "prompt": "Reply with exactly the following Markdown and nothing else:\n\n# Live scroll check\n\nScroll anchor phrase: the quick brown fox jumps over the lazy dog while the inline comment action remains visible and anchored.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nEnd of live scroll check.",
+  "promptRequests": [
+    {
+      "at": 1798503388844,
+      "rpcId": "aa08c94b-e2df-479f-b7c4-4a1dede62b3d",
+      "sessionId": "session-dd2616bd-5aca-4dd3-b90f-f1dc16e90c27",
+      "requestId": "b2558509-c313-453a-b79a-5832b3bf5c66",
+      "contentTypes": [
+        "text"
+      ],
+      "text": "Reply with exactly the following Markdown and nothing else:\n\n# Live scroll check\n\nScroll anchor phrase: the quick brown "
+    }
+  ],
+  "sessionId": "session-dd2616bd-5aca-4dd3-b90f-f1dc16e90c27",
+  "workspaceId": "973f2cf1-7083-4e4d-9445-4a637cdc6a4c",
+  "assistantEventInfo": null,
+  "results": [
+    {
+      "id": "browser-cft-148-api",
+      "expected": "hash-verified Chrome-for-Testing 148 with Map.prototype.getOrInsertComputed for live PDF/Office",
+      "ok": true,
+      "actual": {
+        "path": "/home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome",
+        "sha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f",
+        "expectedSha256": "adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f",
+        "version": "148.0.7778.96",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+        "mapGetOrInsertComputed": "function",
+        "headless": true
+      }
+    },
+    {
+      "id": "served-plugin-bytes",
+      "expected": "served combined plugin bytes include the sealed worktree client and not the main-checkout client",
+      "ok": true,
+      "actual": {
+        "pluginResponses": [
+          {
+            "url": "http://127.0.0.1:46127/plugins/??@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection",
+            "status": 200,
+            "sha256": "87ae2fe865ff95cb8ee15f42a973aa064e438d1e1d883e5dea4a02d9b28f4fe5",
+            "bytes": 3889940,
+            "containsSealed": true,
+            "containsMain": false
+          },
+          {
+            "url": "http://127.0.0.1:46127/plugins/??@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection",
+            "status": 200,
+            "sha256": "87ae2fe865ff95cb8ee15f42a973aa064e438d1e1d883e5dea4a02d9b28f4fe5",
+            "bytes": 3889940,
+            "containsSealed": true,
+            "containsMain": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "isolated-profile-single-row",
+      "expected": "exactly one injected inline-comments row in the isolated profile",
+      "ok": true,
+      "actual": {
+        "inlineRows": 1,
+        "pluginNames": 1,
+        "profile": "int006live",
+        "dshHome": "/tmp/int006-live-home-7OYOd6"
+      }
+    },
+    {
+      "id": "isolated-workspace-selected",
+      "expected": "disposable fixture workspace is selected in the isolated app",
+      "ok": true,
+      "actual": {
+        "title": "int006-live-fixture-y5MVFn",
+        "chose": true
+      }
+    },
+    {
+      "id": "fresh-disposable-session",
+      "expected": "a fresh blank session in the disposable workspace is created and selected",
+      "ok": true,
+      "actual": {
+        "selected": true,
+        "sessionId": "session-dd2616bd-5aca-4dd3-b90f-f1dc16e90c27",
+        "workspaceId": "973f2cf1-7083-4e4d-9445-4a637cdc6a4c",
+        "blank": true,
+        "running": false,
+        "cwd": "/tmp/int006-live-fixture-y5MVFn"
+      }
+    },
+    {
+      "id": "prompt-prepared",
+      "expected": "single authorized prompt is in the composer and Send is enabled",
+      "ok": true,
+      "actual": {
+        "sendEnabled": true,
+        "composer": {
+          "present": true,
+          "text": "Reply with exactly the following Markdown and nothing else:\n\n# Live scroll check\n\nScroll anchor phrase: the quick brown fox jumps over the lazy dog while the inline comment action remains visible and anchored.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nThe inline comment action must remain anchored to the selected passage during a live scroll verification.\n\nEnd of live scroll check.",
+          "chips": 0,
+          "dialogs": 0,
+          "popups": []
+        }
+      }
+    },
+    {
+      "id": "cleanup",
+      "expected": "browser/profile/host/fixture/isolated-home are removed; dedicated port free; no stray processes; active GUI/profile/main checkout untouched",
+      "ok": false,
+      "actual": {
+        "browserClosed": true,
+        "browserProfileCaptured": true,
+        "browserProfileRemoved": false,
+        "hostPid": 1409512,
+        "hostPidAlive": false,
+        "dedicatedPort": 46127,
+        "dedicatedPortFree": true,
+        "fixtureRemoved": true,
+        "dshHomeRemoved": true,
+        "strayProcessCount": 1,
+        "stray": [
+          "1417279 bash -c set -e D=/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006 mkdir -p \"$D/run3-translated-session\" cp /tmp/int006-live-home-7OYOd6/sessions/--tmp-int006-live-fixture-y5MVFn--/session-dd2616bd-5aca-4dd3-b90f-f1dc16e90c"
+        ],
+        "activeAfter": {
+          "packageJson": "61b948cf014a146614772bc6704193f1852f7cb81ad145b28bc2c9d5dc5c72f2",
+          "cordisPatch": "273edd4cb51924f592334cb15a80d7cf715466c75f5f8c63105f942a83dde5fb",
+          "cordisYml": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+          "pluginLink": "../../../../../1_Projects/dsh_plugins/dsh-inline-comments",
+          "listener3080": "LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:((\"MainThread\",pid=362881,fd=21))    ",
+          "mainClient": "631991c28ea571000a1331d94e5609851bd1d3224994d8af2d3f1f7a68505f6a"
+        },
+        "activeProfileUnchanged": true,
+        "worktreeStatusUnchanged": true,
+        "worktreeStatusAfter": "M client.js\n M src/client.tsx\n M src/selection.ts\n?? test/scroll.test.ts",
+        "hostLog": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006/reviewer-live-run3-host.log"
+      }
+    }
+  ],
+  "notes": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "pluginResponses": [
+    {
+      "url": "http://127.0.0.1:46127/plugins/??@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection",
+      "status": 200,
+      "sha256": "87ae2fe865ff95cb8ee15f42a973aa064e438d1e1d883e5dea4a02d9b28f4fe5",
+      "bytes": 3889940,
+      "containsSealed": true,
+      "containsMain": false
+    },
+    {
+      "url": "http://127.0.0.1:46127/plugins/??@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection",
+      "status": 200,
+      "sha256": "87ae2fe865ff95cb8ee15f42a973aa064e438d1e1d883e5dea4a02d9b28f4fe5",
+      "bytes": 3889940,
+      "containsSealed": true,
+      "containsMain": false
+    }
+  ],
+  "envPresent": [
+    "CHROME_BIN",
+    "INT006_CFT_CHROME",
+    "INT006_LIVE",
+    "INT006_LIVE_RUN"
+  ],
+  "credentialSource": "~/.dsh/.env DEEPSEEK_API_KEY copied silently to isolated DSH_HOME/.env (mode 600); value never logged",
+  "cleanup": {
+    "browserClosed": true,
+    "browserProfileCaptured": true,
+    "browserProfileRemoved": false,
+    "hostPid": 1409512,
+    "hostPidAlive": false,
+    "dedicatedPort": 46127,
+    "dedicatedPortFree": true,
+    "fixtureRemoved": true,
+    "dshHomeRemoved": true,
+    "strayProcessCount": 1,
+    "stray": [
+      "1417279 bash -c set -e D=/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006 mkdir -p \"$D/run3-translated-session\" cp /tmp/int006-live-home-7OYOd6/sessions/--tmp-int006-live-fixture-y5MVFn--/session-dd2616bd-5aca-4dd3-b90f-f1dc16e90c"
+    ],
+    "activeAfter": {
+      "packageJson": "61b948cf014a146614772bc6704193f1852f7cb81ad145b28bc2c9d5dc5c72f2",
+      "cordisPatch": "273edd4cb51924f592334cb15a80d7cf715466c75f5f8c63105f942a83dde5fb",
+      "cordisYml": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "pluginLink": "../../../../../1_Projects/dsh_plugins/dsh-inline-comments",
+      "listener3080": "LISTEN 0      511        127.0.0.1:3080       0.0.0.0:*    users:((\"MainThread\",pid=362881,fd=21))    ",
+      "mainClient": "631991c28ea571000a1331d94e5609851bd1d3224994d8af2d3f1f7a68505f6a"
+    },
+    "activeProfileUnchanged": true,
+    "worktreeStatusUnchanged": true,
+    "worktreeStatusAfter": "M client.js\n M src/client.tsx\n M src/selection.ts\n?? test/scroll.test.ts",
+    "hostLog": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/logs/hai-build-loop/INT-006/reviewer-live-run3-host.log"
+  }
+}

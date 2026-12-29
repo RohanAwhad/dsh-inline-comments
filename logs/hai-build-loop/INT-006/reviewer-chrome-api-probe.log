@@ -1,0 +1,7 @@
+# Reviewer probe: Map.prototype.getOrInsertComputed availability in required vs historical/available Chrome
+required chrome: /usr/bin/google-chrome
+Google Chrome 144.0.7559.96 
+{"label":"required /usr/bin/google-chrome","chrome":"144.0.7559.96","getOrInsertComputed":"undefined","getOrInsert":"undefined"}
+{"label":"playwright chromium-1223","chrome":"148.0.7778.96","getOrInsertComputed":"function","getOrInsert":"function"}
+{"label":"playwright chromium-1234","chrome":"151.0.7922.34","getOrInsertComputed":"function","getOrInsert":"function"}
+{"label":"playwright chromium-1260","chrome":"161.0.8219.4","getOrInsertComputed":"function","getOrInsert":"function"}

@@ -1,0 +1,29 @@
+TAP version 13
+# I006_ENV {"pin":"rc2","head":"c1de894a8d90512494b7208c9c974fd635c1dcf5","node":"v24.21.0","chrome":"144.0.7559.96","react":"19.2.8","reactDom":"19.2.8","playwright":"1.62.1","clientSha":"caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380","pinnedHashes":{"pdf":"ba16081d7a3d9bb41a0a10eb9b9789b9891c40738d7428a2e06ebfbac0eb542c","documentpreview":"d8d2b78c89febaef7f1188c7435d01e70693d73494b8f288f09c5c6dedbd7cc5"},"origin":"https://int003-preview.invalid","offline":true,"serviceWorkers":"block","fixtureCatalog":"sessions.list.getSnapshot().byId populated with A/B cwd=/work for workspace-relative/filename source resolution"}
+# PDF_DEBUG {"pageCount":1,"surfaces":1,"textLayers":1,"spans":0,"body":"<section class=\\"rIfSMq_frame\\" data-document-zoom-frame=\\"true\\" data-document-zoom-mode=\\"fit-width\\" style=\\"--document-zoom: 1; --document-zoom-reveal-height: 72px;\\"><div class=\\"rIfSMq_scrollport\\" data-document-zoom-scrollport=\\"true\\"><section class=\\"E0GbtG_body\\" data-pdf-preview=\\"true\\"><div class=\\"E0GbtG_page\\" data-pdf-page=\\"1\\"><div class=\\"E0GbtG_status\\" role=\\"alert\\"><span>failed: this[\#methodPromises].getOrInsertComputed is not a function</span><button type=\\"button\\">retry</button></div><div class=\\"E0GbtG_surface rIfSMq_surface\\" data-document-zoom-surface=\\"true\\" hidden=\\"\\" style=\\"--document-zoom-width: 0px;\\"><canvas class=\\"E0GbtG_canvas\\" role=\\"img\\" aria-label=\\"pageImage\\"></canvas><div class=\\"E0GbtG_text\\" data-pdf-text=\\"true\\"></div></div></div></section></div><div class=\\"rIfSMq_revealZone\\" data-document-zoom-reveal-zone=\\"true\\" aria-hidden=\\"true\\"></div></section>","allText":"Finished assistant passage.\\n\\nStreaming assistant passage.\\n\\nreport.pdf\\nreport.pdf\\nfailed: this[\#methodPromises].getOrInsertComputed is not a function\\nretry","loading":"<div data-textpreview-url=\\"dsh-resource://file/session/A/docs/report.pdf\\" data-document-preview=\\"@deepseek-ai/dsh-client-ui-sidebar-documentpreview/pdf\\"><div><span data-textpreview-path=\\"\\" data-path-label=\\"\\" title=\\"docs/report.pdf\\">report.pdf</span></div><div data-textpreview-body=\\"\\"><section class=\\"rIfSMq_frame\\" data-document-zoom-frame=\\"true\\" data-document-zoom-mode=\\"fit-width\\" style=\\"--document-zoom: 1; --document-zoom-reveal-height: 72px;\\"><div class=\\"rIfSMq_scrollport\\" data-document-zoom-scrollport=\\"true\\"><section class=\\"E0GbtG_body\\" data-pdf-preview=\\"true\\"><div class=\\"E0GbtG_page\\" data-pdf-page=\\"1\\"><div class=\\"E0GbtG_status\\" role=\\"alert\\"><span>failed: this[\#methodPromises].getOrInsertComputed is not a function</span><button type=\\"button\\">retry</button></div><div class=\\"E0GbtG_surface rIfSMq_surface\\" data-document-zoom-surface=\\"true\\" hidden=\\"\\" style=\\"--document-zoom-width: 0px;\\"><canvas class=\\"E0GbtG_canvas\\" role=\\"img\\" aria-label=\\"pageImage\\"></canvas><div class=\\"E0GbtG_text\\" data-pdf-text=\\"true\\"></div></div></div></section></div><div class=\\"rIfSMq_revealZone\\" data-document-zoom-reveal-zone=\\"true\\" aria-hidden=\\"true\\"></div></section></div></div>"}
+# I006_PAGE {"pin":"rc2","label":"case1-pdf-ready","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"allowedConsole":[],"allowedErrors":[]}
+# Subtest: case 1 (UC-015 rendered PDF ready): forward/reverse selection, editor, chip save, chip round-trip note edit, codec bytes
+not ok 1 - case 1 (UC-015 rendered PDF ready): forward/reverse selection, editor, chip save, chip round-trip note edit, codec bytes
+  ---
+  duration_ms: 16027.553592
+  type: 'test'
+  location: '/tmp/int006-prior.yXbF88/replay/logs/hai-build-loop/INT-003-rendered.test.mjs:309:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 15000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    waitPdfReady (/tmp/int006-prior.yXbF88/replay/logs/hai-build-loop/INT-003-rendered.test.mjs:279:14)
+    TestContext.<anonymous> (/tmp/int006-prior.yXbF88/replay/logs/hai-build-loop/INT-003-rendered.test.mjs:313:9)
+  ...
+# I006_CLEANUP {"browserClosed":true,"pagesClosed":1}
+# I006_AUDIT {"pages":1,"requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"allowedErrors":[],"console":[],"allowedConsole":[]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16399.354301

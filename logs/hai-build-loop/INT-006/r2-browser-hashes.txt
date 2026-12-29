@@ -1,0 +1,4 @@
+systemChrome Google Chrome 144.0.7559.96 
+a75e953fc0fa6108e4fbe67fc9ab8ff8800b851f914b63504a4e26a431b7b22f  /usr/bin/google-chrome
+cftChrome Google Chrome for Testing 148.0.7778.96 
+adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f  /home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome

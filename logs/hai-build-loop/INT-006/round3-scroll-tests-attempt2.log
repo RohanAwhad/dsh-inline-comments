@@ -1,0 +1,21 @@
+✔ Scroll on owning chat and preview containers neither dismisses nor changes the selection (612.431269ms)
+✔ Scroll observation is capture-phase, coalesces to one rAF and is removed on teardown (138.556159ms)
+✔ Chat scroll re-anchors while identity holds, hides offscreen and restores without reselecting (54.030816ms)
+✔ Preview body scroll re-anchors, hides and restores for Markdown, code and plain text (68.851587ms)
+✔ PDF scrollport scroll keeps identity and placement; zoom, mode, content and failure still invalidate (71.673391ms)
+✔ Office zoom scrollport scroll hides and restores the same selection identity (63.433623ms)
+✔ Selection, owner, file, mode, tab, session, body, detach, loading and content changes still invalidate (67.696402ms)
+✔ A stale selection cannot be revived by scrolling back; a fresh selection resolves normally (59.583317ms)
+✔ Unrelated scroll leaves the selection untouched; non-scroll geometry still changes exact placement (64.658448ms)
+✔ SD-030 assistant-chat placement mirrors the native first-line band at top/middle/bottom and after scroll (58.035608ms)
+✔ SD-030 uses the first visible line, clamps the native band, and hides Add on no-fit viewports (56.346977ms)
+✔ SD-030 placement ignores the native Quote bar fixture, including when it is absent, hidden or mutated (60.568339ms)
+✔ SD-030 visible bounds clamp to the scoped composer seat and restore when it is removed (52.63658ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1821.83856

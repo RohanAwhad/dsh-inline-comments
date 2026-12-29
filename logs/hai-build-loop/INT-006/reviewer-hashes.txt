@@ -1,0 +1,25 @@
+HEAD c1de894a8d90512494b7208c9c974fd635c1dcf5
+index 0 staged paths
+branch hai/INT-006-scroll-popup
+ M client.js
+ M src/client.tsx
+ M src/selection.ts
+?? test/scroll.test.ts
+
+caa5d1669bef729d696f67f8416efa16960cb01ea63e55b25544f31769f44380  client.js
+3c3b85b506e3c0d53396422d25ce2f8c4fc753050809aeb3822e742a5330a484  src/selection.ts
+a7634b2d97bfe6c55ae0cc0da32985aebd93a3a84cb63d857c78bc5e733489d1  src/client.tsx
+81bccd95243b145246d374539ac891b698804dade10a11ea0cc1d5701edb3968  test/scroll.test.ts
+f4a9ba747f1803593c8adb2088d50f363a78a44d2568d7cf16ef4c9ce9945a22  logs/hai-build-loop/INT-006-scroll.test.mjs
+a614b9048f5e3effdc5068f08775a49e451aa424ea2c6b48c7a9b8dfa60cc442  logs/hai-build-loop/INT-006-prior-behavior.sh
+c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4  .hai/state.yaml
+0fa09d694ec73436620075b546de51a2053127f6712d6869154ee902750fcbeb  spec.md
+spec_prefix_484_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+mode 664 client.js
+mode 664 src/selection.ts
+mode 664 src/client.tsx
+mode 600 test/scroll.test.ts
+mode 664 logs/hai-build-loop/INT-006-scroll.test.mjs
+mode 775 logs/hai-build-loop/INT-006-prior-behavior.sh
+mode 664 .hai/state.yaml
+mode 664 spec.md

@@ -1,0 +1,7 @@
+cmd: CHROME_BIN=/usr/bin/google-chrome npm run build
+date: 2026-12-28T20:46:44-05:00
+
+> @rohanawhad/dsh-inline-comments@0.1.0 build
+> node build.mjs
+
+exit=0

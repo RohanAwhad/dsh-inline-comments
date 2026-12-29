@@ -1,0 +1,28 @@
+✔ SD-030 assistant-chat Add placement allows left-edge B fit without a 12px inset (197.304471ms)
+✖ SD-030 source bounds start at the assistant Markdown root, not glyph/SVG/descendant overflow (63.576889ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 656.039185
+
+✖ failing tests:
+
+test at test/scroll.test.ts:968:1
+✖ SD-030 source bounds start at the assistant Markdown root, not glyph/SVG/descendant overflow (63.576889ms)
+  AssertionError [ERR_ASSERTION]: glyphStart: {"rect":{"left":0,"top":136.92807006835938,"right":127.2,"bottom":174.42807006835938},"bounds":{"left":40.046875,"right":54.046875,"top":121,"bottom":135}}
+      at TestContext.<anonymous> (file:///home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup/test/scroll.test.ts:1006:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -350,15 +350,21 @@ var PDF_STATUS = '[role="alert"],[role="status"],[data-textpreview-failed],[data
 var PDF_SENTINEL = "div.endOfContent:empty";
 var PDF_WRAPPER = "span.markedContent";
 var DOCUMENT_SLOT = "sidebar.right.tab.document";
+var OFFICE_NATIVE_SLOT = "sidebar.right.tab.document.office.native";
 var OFFICE_PDF_SLOT = "sidebar.right.tab.document.office.pdf";
 var SVG_NS = "http://www.w3.org/2000/svg";
 var HTML_NS = "http://www.w3.org/1999/xhtml";
 var GLYPH_SHAPES = /* @__PURE__ */ new Set(["path", "circle", "ellipse", "line", "polyline", "polygon", "rect"]);
 var GLYPH_SVG_ATTRS = /* @__PURE__ */ new Set(["width", "height", "viewBox", "fill", "xmlns", "class", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "fill-rule", "clip-rule", "aria-hidden"]);
 var GLYPH_SHAPE_ATTRS = /* @__PURE__ */ new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "points", "width", "height", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "fill-rule", "clip-rule", "transform"]);
+var LINK_SHAPE_ATTRS = /* @__PURE__ */ new Set([...GLYPH_SHAPE_ATTRS, "vector-effect"]);
 var FILE_MENTION = "_fileMention_1ypvv_85";
 var FILE_LINK = "_fileLink_1ypvv_59";
 var LINK_ICON = "_linkIcon_1ypvv_94";
+var FILE_MENTION_V3 = "G5Nw3G_fileMention";
+var FILE_LINK_V3 = "G5Nw3G_fileLink";
+var LINK_ICON_V3 = "G5Nw3G_linkIcon";
+var MARKDOWN_ROOT_V3 = "G5Nw3G_markdown";
 var MATHML_NS = "http://www.w3.org/1998/Math/MathML";
 var BLOCKS = "p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,pre,.katex-display";
 var MATH_WRAPPERS = ".katex,.katex-display,.katex-mathml,.katex-html,.katex-error,math";
@@ -585,20 +591,23 @@ function sidebar(start, end, room) {
 }
 var emptyNode = (node) => node.nodeType === Node.COMMENT_NODE || node.nodeType === Node.TEXT_NODE && !node.nodeValue;
 var allowlisted = (el, names) => [...el.attributes].every((attr) => names.has(attr.name));
-function glyphShape(el) {
-  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName) || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
+function glyphShape(el, link = false) {
+  if (el.namespaceURI !== SVG_NS || !GLYPH_SHAPES.has(el.localName)) return false;
+  const vector = link && el.localName === "path" && el.hasAttribute("vector-effect");
+  if (!allowlisted(el, vector ? LINK_SHAPE_ATTRS : GLYPH_SHAPE_ATTRS)) return false;
+  if (vector && el.getAttribute("vector-effect") !== "non-scaling-stroke") return false;
   return [...el.childNodes].every(emptyNode);
 }
-function glyphGroup(el) {
+function glyphGroup(el, link = false) {
   if (el.namespaceURI !== SVG_NS || el.localName !== "g" || !allowlisted(el, GLYPH_SHAPE_ATTRS)) return false;
-  return [...el.childNodes].every((node) => emptyNode(node) || node instanceof Element && glyphShape(node));
+  return [...el.childNodes].every((node) => emptyNode(node) || node instanceof Element && glyphShape(node, link));
 }
-function glyphTree(svg) {
+function glyphTree(svg, link = false) {
   if (svg.namespaceURI !== SVG_NS || svg.localName !== "svg" || svg.getAttribute("aria-hidden") !== "true" || !allowlisted(svg, GLYPH_SVG_ATTRS)) return false;
-  return [...svg.childNodes].every((node) => emptyNode(node) || node instanceof Element && (node.localName === "g" ? glyphGroup(node) : glyphShape(node)));
+  return [...svg.childNodes].every((node) => emptyNode(node) || node instanceof Element && (node.localName === "g" ? glyphGroup(node, link) : glyphShape(node, link)));
 }
 function toleratedGlyph(svg) {
-  if (!glyphTree(svg)) return false;
+  if (!glyphTree(svg, true)) return false;
   const anchor = svg.parentElement;
   if (!anchor || anchor.namespaceURI !== HTML_NS || anchor.localName !== "a" || !anchor.hasAttribute("href")) return false;
   for (let sibling = svg.previousSibling; sibling; sibling = sibling.previousSibling) if (!emptyNode(sibling)) return false;
@@ -613,8 +622,8 @@ var exactAttributes = (el, names) => {
   return actual.length === names.length && names.every((name) => actual.includes(name));
 };
 var htmlElement = (el, name) => el.namespaceURI === HTML_NS && el.localName === name;
-function chipIcon(svg) {
-  return glyphTree(svg) && svg.getAttribute("class") === LINK_ICON;
+function chipIcon(svg, v3) {
+  return svg.getAttribute("class") === (v3 ? LINK_ICON_V3 : LINK_ICON) && glyphTree(svg, v3);
 }
 function validHtmlStyle(style) {
   if (style === "") return true;
@@ -777,16 +786,26 @@ function validChip(button) {
   while (index < children.length && emptyNode(children[index])) index++;
   if (index >= children.length) return;
   const icon = children[index];
-  if (!(icon instanceof Element) || !chipIcon(icon)) return;
+  if (!(icon instanceof Element)) return;
+  const chipAttributes = (required) => {
+    const names = button.getAttributeNames(), tabindex = names.includes("tabindex");
+    if (tabindex && button.getAttribute("tabindex") !== "0") return false;
+    const allowed = tabindex ? [...required, "tabindex"] : required;
+    return names.length === allowed.length && allowed.every((name) => names.includes(name));
+  };
   if (parent && htmlElement(parent, "code")) {
-    if (parent.attributes.length !== 0 || parent.childNodes.length !== 1 || parent.firstChild !== button || !exactAttributes(button, ["type", "class", "title", "aria-label"]) || button.getAttribute("class") !== FILE_MENTION || !button.getAttribute("title") || !button.getAttribute("aria-label")) return;
+    if (parent.attributes.length !== 0 || parent.childNodes.length !== 1 || parent.firstChild !== button || !chipAttributes(["type", "class", "title", "aria-label"]) || !button.getAttribute("title") || !button.getAttribute("aria-label")) return;
+    const v32 = button.getAttribute("class") === FILE_MENTION_V3;
+    if (!v32 && button.getAttribute("class") !== FILE_MENTION || !chipIcon(icon, v32)) return;
     const rest = children.slice(index + 1);
     if (rest.length !== 1 || rest[0].nodeType !== Node.TEXT_NODE || !rest[0].nodeValue.replaceAll("\u200B", "").trim()) return;
     return { icon };
   }
-  if (button.closest("code") || !exactAttributes(button, ["type", "class", "title"]) || !button.getAttribute("title")) return;
+  if (button.closest("code") || !chipAttributes(["type", "class", "title"]) || !button.getAttribute("title")) return;
   const tokens = classTokens(button);
-  if (tokens.length !== 2 || tokens[0] === tokens[1] || !tokens.includes(FILE_MENTION) || !tokens.includes(FILE_LINK)) return;
+  if (tokens.length !== 2 || tokens[0] === tokens[1]) return;
+  const v3 = tokens.includes(FILE_MENTION_V3) && tokens.includes(FILE_LINK_V3);
+  if (!v3 && !(tokens.includes(FILE_MENTION) && tokens.includes(FILE_LINK)) || !chipIcon(icon, v3)) return;
   if (!children.slice(index + 1).every(allowedInlineNode) || !chipLabelText(button, icon)) return;
   return { icon };
 }
@@ -800,7 +819,7 @@ function chipPlacement(button, surface) {
 var isScaffoldNewline = (text) => {
   if (text.data !== "\n" || !text.parentElement || text.parentElement.namespaceURI !== HTML_NS) return false;
   const parent = text.parentElement;
-  return parent.localName === "blockquote" || parent.localName === "li" || parent.matches("div._markdown_1ypvv_5");
+  return parent.localName === "blockquote" || parent.localName === "li" || parent.matches(`div._markdown_1ypvv_5,div.${MARKDOWN_ROOT_V3}`);
 };
 var sameRowCells = (a, b) => {
   if (!a || !b || a === b || a.localName !== "td" && a.localName !== "th" || b.localName !== "td" && b.localName !== "th") return false;
@@ -893,19 +912,38 @@ function clientRect(el) {
 function hostSlot(el, name) {
   return !!el && el.localName === "div" && el.namespaceURI === HTML_NS && el.getAttribute("data-slot") === name && !el.matches(`${OWNER},${CONTROL}`);
 }
+function officeBodyContainer(el, body) {
+  return !!el && el !== body && el.localName === "div" && el.namespaceURI === HTML_NS && !el.hasAttribute("data-slot") && !el.matches(`${OWNER},${CONTROL}`);
+}
+function officeNativeChain(frame, body) {
+  const pdf = frame.parentElement, container = pdf?.parentElement ?? null;
+  const native = container?.parentElement ?? null, documentSlot = native?.parentElement ?? null;
+  if (!hostSlot(pdf, OFFICE_PDF_SLOT) || !officeBodyContainer(container, body) || !hostSlot(native, OFFICE_NATIVE_SLOT) || !documentSlot || !hostSlot(documentSlot, DOCUMENT_SLOT) || documentSlot.parentElement !== body) return false;
+  const slots = [...body.querySelectorAll("[data-slot]")];
+  return slots.length === 3 && slots[0] === documentSlot && slots[1] === native && slots[2] === pdf;
+}
 function frameInBody(frame, body, renderer) {
   const parent = frame.parentElement;
   if (!parent) return false;
   if (renderer === "pdf") return parent === body || hostSlot(parent, DOCUMENT_SLOT) && parent.parentElement === body;
   const container = hostSlot(parent, OFFICE_PDF_SLOT) ? parent.parentElement : parent;
-  if (!container || container === body || container.localName !== "div" || container.namespaceURI !== HTML_NS || container.hasAttribute("data-slot") || container.matches(`${OWNER},${CONTROL}`)) return false;
+  if (!officeBodyContainer(container, body)) return false;
   const above = container.parentElement;
-  return above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body;
+  if (above === body || !!above && hostSlot(above, DOCUMENT_SLOT) && above.parentElement === body) return true;
+  return renderer === "office" && officeNativeChain(frame, body);
+}
+function previewFrameBody(body, owner) {
+  const bodies = owner.querySelectorAll("[data-textpreview-body]");
+  if (bodies.length !== 1 || bodies[0] !== body) return false;
+  const wrappers = owner.querySelectorAll("[data-textpreview-content]");
+  if (body.parentElement === owner) return wrappers.length === 0;
+  const wrapper = body.parentElement;
+  return wrapper !== null && wrapper.parentElement === owner && htmlElement(wrapper, "div") && wrapper.hasAttribute("data-textpreview-content") && wrappers.length === 1 && wrappers[0] === wrapper;
 }
 function pdfSelection(range, passage, room) {
   const { root, body, owner, pane, title, collapsedPanel } = passage;
   const port = root.parentElement, frame = port?.parentElement;
-  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || body.parentElement !== owner || owner.querySelectorAll(":scope > [data-textpreview-body]").length !== 1 || !frameInBody(frame, body, passage.renderer) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
+  if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || !previewFrameBody(body, owner) || !frameInBody(frame, body, passage.renderer) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
   const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue("--document-zoom"));
   if (mode !== "fit-width" && mode !== "fixed" || !Number.isFinite(zoom) || zoom <= 0) return;
   const pages = [], nodes = /* @__PURE__ */ new Set();

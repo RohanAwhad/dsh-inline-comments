@@ -1,0 +1,24 @@
+INT-006 spec review round 3 — independent read-only probe
+timestamp 2026-12-28T23:58:21Z
+spec_sha256 3e56ce118e70703dc43c948ba385b8747cbadb31f1662eb15949c69b7139d605
+prefix_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+state_sha256 c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+
+CfT: /home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome
+cft_sha256 adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f
+cft_version Google Chrome for Testing 148.0.7778.96 
+sys_chrome_sha256 a75e953fc0fa6108e4fbe67fc9ab8ff8800b851f914b63504a4e26a431b7b22f
+sys_chrome_version Google Chrome 144.0.7559.96 
+playwright_api_probe: cft=function sys=undefined (node .hai/playwright)
+
+installed DSH: 0.3.0-rc.5
+documentpreview_version 0.3.0-rc.5
+pdf_bundle /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js
+pdf_getOrInsertComputed_occurrences 40
+pdf_source_map_sources: pdfjs-dist@6.3.289 pdf.mjs = 17 occurrences, pdf_viewer.mjs = 7
+global_map_polyfill_in_installed_dsh=0 files
+pdf_lazy_load: require.async(`./client.pdf.js`)
+
+INT-003 rendered runner CHROME_BIN usage: 142:  browser = await chromium.launch({executablePath: process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--enable-automation', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND']});
+INT-004 runner top-level tests: 16
+INT-004 stale fixture exact match: 1

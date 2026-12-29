@@ -1,0 +1,8 @@
+Chrome-for-Testing compatibility probe (2026-12-28T23:52:57Z)
+path /home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome
+version Google Chrome for Testing 148.0.7778.96 
+sha256 adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f
+map_api 148.0.7778.96 function
+system_chrome_version Google Chrome 144.0.7559.96 
+system_chrome_sha256 a75e953fc0fa6108e4fbe67fc9ab8ff8800b851f914b63504a4e26a431b7b22f
+system_map_api 144.0.7559.96 undefined

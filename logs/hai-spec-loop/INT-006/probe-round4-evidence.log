@@ -1,0 +1,27 @@
+INT-006 spec review round 4 — evidence snapshot
+timestamp 2026-12-29T00:01:50Z
+spec_sha256 5893b56e3aecc8c88ccdcf0b466d39466887cb8eb5001d26a7b9be176fb5647c
+state_sha256 c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+prefix_484_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+spec_lines 658
+captured_through 2d4fbb6d-d9fd-4879-898c-bfd3fdbf7425
+git_head c1de894a8d90512494b7208c9c974fd635c1dcf5
+git_branch hai/INT-006-scroll-popup
+git_status
+ M client.js
+ M spec.md
+ M src/client.tsx
+ M src/selection.ts
+?? test/scroll.test.ts
+package_version 0.1.0
+package_json_diff 
+dsh_version 0.3.0-rc.5
+documentpreview_version 0.3.0-rc.5
+pdf_getOrInsertComputed_occurrences 40
+office_pdf_slot 3
+cft_exists yes
+cft_sha256 adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f
+cft_version Google Chrome for Testing 148.0.7778.96 
+sys_chrome_version Google Chrome 144.0.7559.96 
+rendered_runner_chrome_bin_line 142
+int004_top_level_tests 16

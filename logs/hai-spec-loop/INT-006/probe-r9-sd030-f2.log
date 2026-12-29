@@ -1,0 +1,4 @@
+F2-800x200: band=(36.0, 66.0) placement={'kind': 'below-gap', 'left': 0.0, 'top': 74.0, 'band': (36.0, 66.0)} brute_exists=True
+random_completeness checked=20000 failures=0
+touch-only-below: band=(10.0, 40.0) placement={'kind': 'touch-below', 'left': 0.0, 'top': 40.0, 'band': (10.0, 40.0)} brute_exists=True
+touching-interval-contact: {'touchBelow': (66.0, 103.5), 'band': (36.0, 66.0), 'intervalIntersection': 0.0}

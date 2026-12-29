@@ -4,7 +4,7 @@ import type { Comment, Rect } from './comments.ts';
 import { createDraftBridge, demoteComments } from './draft.ts';
 import type { DraftBridge } from './draft.ts';
 import type { CommentTarget, DockProps, PluginContext, Translate } from './contracts.ts';
-import { foregroundConversation, invalidatedPdf, observeSelection, resolveSelection, sameSelection } from './selection.ts';
+import { assistantAddPlacement, clickableSelection, foregroundConversation, invalidatedPdf, observeSelection, refreshSelection, resolveSelection, sameSelection, scrolledPlacement, scrollTouchesOwner, verifiedPlacement } from './selection.ts';
 import type { Candidate } from './selection.ts';
 import { formatLocation } from './locations.ts';
 import CSS from './styles.css';
@@ -30,10 +30,16 @@ interface Popup {
   sessionId: string;
   note: Comment;
   anchor: Rect;
+  visible: boolean;
   bridge: DraftBridge;
   target?: CommentTarget;
   destination(): boolean;
-  selection?: { candidate: Candidate; current(records?: readonly MutationRecord[]): boolean };
+  selection?: SelectionState;
+}
+interface SelectionState {
+  candidate: Candidate;
+  current(records?: readonly MutationRecord[], resized?: boolean): boolean;
+  clickable(records?: readonly MutationRecord[]): boolean;
 }
 
 function createPopupStore() {
@@ -69,6 +75,53 @@ function usePopupPosition(anchor: Rect) {
     return () => { observer.disconnect(); window.removeEventListener('resize', update); };
   }, [anchor]);
   return { ref, style: position };
+}
+
+function useSelectionPosition(popup: Popup) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [position, setPosition] = React.useState({ left: 12, top: 12 });
+  const [placed, setPlaced] = React.useState(true);
+  const size = React.useRef<{ width: number; height: number } | null>(null);
+  React.useLayoutEffect(() => {
+    const element = ref.current;
+    if (element) {
+      const popupElement = element.closest<HTMLElement>('[data-inline-comments-ui][popover]');
+      if (popupElement?.showPopover && !popupElement.matches(':popover-open')) popupElement.showPopover();
+    }
+    const update = () => {
+      const element = ref.current;
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) size.current = { width: rect.width, height: rect.height };
+      }
+      const measured = size.current;
+      if (!measured || !popup.selection) return;
+      const next = 'messageId' in popup.selection.candidate.source
+        ? assistantAddPlacement(window.getSelection(), popup.selection.candidate.owner, measured)
+        : popupPosition(popup.anchor, measured, { width: window.innerWidth, height: window.innerHeight });
+      if (!next) { setPlaced(false); return; }
+      setPosition(previous => previous.left === next.left && previous.top === next.top ? previous : next);
+      setPlaced(true);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    const watched = new Set<Element>();
+    if (element) watched.add(element);
+    const owner = popup.selection?.candidate.owner;
+    if (owner) {
+      const scroll = owner.closest('[data-conversation-scroll]');
+      const room = owner.closest('[data-conversation-content][data-conversation-session]');
+      const composer = (scroll ?? room)?.querySelector('[data-composer-seat]');
+      watched.add(owner);
+      if (room) watched.add(room);
+      if (scroll) watched.add(scroll);
+      if (composer) watched.add(composer);
+    }
+    for (const target of watched) observer.observe(target);
+    window.addEventListener('resize', update);
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, [popup.anchor, popup.selection, popup.visible, placed]);
+  return { ref, style: position, placed };
 }
 
 function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t: Translate }) {
@@ -116,11 +169,12 @@ function CommentEditor({ popup, store, t }: { popup: Popup; store: PopupStore; t
 }
 
 function SelectionButton({ popup, store, t, pendingRecords }: { popup: Popup; store: PopupStore; t: Translate; pendingRecords(): MutationRecord[] }) {
-  const position = usePopupPosition(popup.anchor);
-  return <div {...position} className="dic-selection" popover="manual" data-inline-comments-ui="">
+  const { ref, style, placed } = useSelectionPosition(popup);
+  if (!placed) return null;
+  return <div ref={ref} style={style} className="dic-selection" popover="manual" data-inline-comments-ui="">
     <button className="dic-button" type="button" onMouseDown={event => event.preventDefault()} onClick={() => {
       if (store.getSnapshot() !== popup) return;
-      if (!popup.selection?.current(pendingRecords())) { store.set(undefined); return; }
+      if (!popup.selection?.clickable(pendingRecords())) { store.set(undefined); return; }
       // Drop the live selection before focus; the note keeps the verified quote and source.
       store.set({ ...popup, mode: 'edit', selection: undefined });
     }}>
@@ -132,26 +186,30 @@ function SelectionButton({ popup, store, t, pendingRecords }: { popup: Popup; st
 function Overlay({ store, t }: { store: PopupStore; t: Translate }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
   const pending = React.useRef<MutationObserver | null>(null);
+  const history = !!popup?.selection?.candidate.pdf;
   React.useLayoutEffect(() => {
     if (!popup) return;
     // Owners can switch or disappear without a selectionchange (retained sessions/tabs).
-    const verify = (records?: readonly MutationRecord[]) => {
-      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current(records) : popup.destination())) store.set(undefined);
+    const verify = (records: readonly MutationRecord[] = [], resized = false) => {
+      const current = store.getSnapshot();
+      if (!current) return;
+      if (current.selection) {
+        if (!current.selection.current(records, resized)) store.set(undefined);
+      } else if (!current.destination()) store.set(undefined);
     };
     const observer = new MutationObserver(records => {
       if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest('[data-inline-comments-ui]'))) verify(records);
     });
-    const history = !!popup.selection?.candidate.pdf;
     observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true,
       attributeOldValue: history, characterDataOldValue: history });
     pending.current = observer;
-    const resized = () => verify(observer.takeRecords());
+    const resized = () => verify(observer.takeRecords(), true);
     verify();
     window.addEventListener('resize', resized);
     return () => { pending.current = null; observer.disconnect(); window.removeEventListener('resize', resized); };
-  }, [popup, store]);
+  }, [!!popup, popup?.mode, history, store]);
   return <><style>{CSS}</style>{popup && (popup.mode === 'selection'
-    ? <SelectionButton popup={popup} store={store} t={t} pendingRecords={() => pending.current?.takeRecords() ?? []} />
+    ? popup.visible && <SelectionButton popup={popup} store={store} t={t} pendingRecords={() => pending.current?.takeRecords() ?? []} />
     : <CommentEditor key={popup.note.id} popup={popup} store={store} t={t} />)}</>;
 }
 
@@ -190,6 +248,21 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
     };
     const read = (selection: Selection | null) => selection && !selection.isCollapsed
       ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : undefined;
+    const stateFor = (candidate: Candidate): SelectionState => ({
+      candidate,
+      current: (records = [], resized = false) => {
+        if (invalidatedPdf(candidate, records)) return false;
+        const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
+        const popup = store.getSnapshot();
+        const update = next ? verifiedPlacement(candidate, popup?.visible ?? true, next, resized) : { kind: 'invalid' as const };
+        if (update.kind === 'invalid') return false;
+        if (popup && update.kind === 'hidden') store.set({ ...popup, visible: false });
+        else if (popup && update.kind === 'visible') store.set({ ...popup, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
+        return true;
+      },
+      clickable: (records = []) => clickableSelection(candidate, records,
+        refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)),
+    });
     return observeSelection(selection => {
       const current = store.getSnapshot();
       if (current?.mode === 'edit') return;
@@ -199,12 +272,22 @@ function CommentsDock({ ctx, store, lifetime, ...props }: DockProps & { ctx: Plu
         return;
       }
       if (current?.bridge === bridge && current.selection && sameSelection(current.selection.candidate, candidate)) return;
-      store.set({ mode: 'selection', sessionId, bridge, anchor: candidate.anchor, destination,
-        selection: { candidate, current: (records = []) => !invalidatedPdf(candidate, records) && sameSelection(candidate, read(window.getSelection())) },
+      store.set({ mode: 'selection', sessionId, bridge, anchor: candidate.anchor, visible: true, destination,
+        selection: stateFor(candidate),
         note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: '' } });
     }, () => {
       const popup = store.getSnapshot();
       if (popup?.mode === 'selection' && popup.bridge === bridge) store.set(undefined);
+    }, targets => {
+      const current = store.getSnapshot();
+      if (current?.mode !== 'selection' || current.bridge !== bridge || !current.selection) return;
+      const candidate = current.selection.candidate;
+      if (![...targets].some(target => scrollTouchesOwner(target, candidate.owner))) return;
+      const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
+      const update = scrolledPlacement(candidate, current.visible, next);
+      if (update.kind === 'invalid') { store.set(undefined); return; }
+      if (update.kind === 'hidden') { store.set({ ...current, visible: false }); return; }
+      if (update.kind === 'visible') store.set({ ...current, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
     });
   }, [ctx, sessionId, room, bridge, destination, store]);
 
@@ -239,7 +322,7 @@ export function apply(ctx: PluginContext): void {
         const matches = bridge.read()?.occurrences.filter(item => item.source === SOURCE && item.ref === ref) ?? [];
         if (!note || matches.length !== 1) return false;
         const left = window.innerWidth / 2;
-        store.set({ mode: 'edit', sessionId, note, bridge, destination: () => binding?.destination() === true, target: matches[0],
+        store.set({ mode: 'edit', sessionId, note, bridge, visible: true, destination: () => binding?.destination() === true, target: matches[0],
           anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 } });
         return true;
       },

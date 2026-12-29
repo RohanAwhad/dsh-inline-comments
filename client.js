@@ -423,6 +423,25 @@ function clipBounds(start) {
   }
   return { left, top, right, bottom };
 }
+function placementGeometry(range, start) {
+  const box = range.getBoundingClientRect();
+  if (!hasArea(box)) return;
+  let x = 0, y = 0, fixed = false;
+  for (let el = start; el; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    if (style.position === "fixed") {
+      fixed = true;
+      break;
+    }
+    if (style.overflowX !== "visible") x += el.scrollLeft;
+    if (style.overflowY !== "visible") y += el.scrollTop;
+  }
+  if (!fixed) {
+    x += window.scrollX;
+    y += window.scrollY;
+  }
+  return [box.left + x, box.top + y, box.right + x, box.bottom + y];
+}
 function visibleAnchor(range, start) {
   const { left, top, right, bottom } = clipBounds(start);
   if (right <= left || bottom <= top || ![...range.getClientRects()].some((r2) => r2.width > 0 && r2.height > 0 && r2.right > left && r2.bottom > top && r2.left < right && r2.top < bottom)) return;
@@ -946,7 +965,7 @@ function pdfSelection(range, passage, room) {
   if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL) || !previewFrameBody(body, owner) || !frameInBody(frame, body, passage.renderer) || [PDF, ZOOM_FRAME, ZOOM_PORT].some((marker) => body.querySelectorAll(marker).length !== 1) || !onlyRangeChildren(range, port, root) || !visible(root, collapsedPanel) || [...owner.querySelectorAll(PDF_STATUS)].some((el) => !root.contains(el))) return;
   const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue("--document-zoom"));
   if (mode !== "fit-width" && mode !== "fixed" || !Number.isFinite(zoom) || zoom <= 0) return;
-  const pages = [], nodes = /* @__PURE__ */ new Set();
+  const pages = [], nodes = /* @__PURE__ */ new Set(), content = [];
   const track = (el) => {
     for (let parent = el; parent && !nodes.has(parent); parent = parent.parentElement) nodes.add(parent);
   };
@@ -962,7 +981,7 @@ function pdfSelection(range, passage, room) {
     numbers.set(number, (numbers.get(number) ?? 0) + 1);
   }
   const slice = root.ownerDocument.createRange();
-  let previous, anchor;
+  let previous, anchor, painted = false;
   for (const page of root.childNodes) {
     if (emptyNode(page) || !range.intersectsNode(page)) continue;
     if (!(page instanceof HTMLElement) || !page.matches(PDF_PAGE)) return;
@@ -976,6 +995,7 @@ function pdfSelection(range, passage, room) {
     if (number === void 0 || numbers.get(String(number)) !== 1 || previous !== void 0 && number !== previous + 1) return;
     previous = number;
     pages.push(page);
+    content.push(number);
     const { layer, surface, glyphs } = selected;
     if (!visible(layer, collapsedPanel)) return;
     const box = surface.getBoundingClientRect();
@@ -994,17 +1014,20 @@ function pdfSelection(range, passage, room) {
       track(span);
       nodes.add(text);
       layout.push(from, to, text.data.slice(from, to), ...rectValues(clip));
+      content.push(from, to, text.data.slice(from, to));
       slice.setStart(text, from);
       slice.setEnd(text, to);
       for (const rect of slice.getClientRects()) {
         if (!hasArea(rect)) continue;
+        painted = true;
         layout.push(...rectValues(rect));
         const fragment = clipRect(clip, rect);
         if (!anchor && hasArea(fragment)) anchor = fragment;
       }
     }
   }
-  if (anchor) return { anchor, pdf: { body, root, pages, nodes: [...nodes], layout } };
+  if (!pages.length || !painted) return;
+  return { ...anchor ? { anchor } : {}, pdf: { body, root, pages, nodes: [...nodes], layout, content, mode, zoom } };
 }
 var textOf = (node) => node instanceof Element || node.nodeType === Node.TEXT_NODE ? node.textContent ?? "" : "";
 function selectedTextSpan(surface, range, length) {
@@ -1096,7 +1119,7 @@ function rangeBounds(range) {
   const withoutSentinel = (node, offset) => node instanceof HTMLElement && node.matches(`.textLayer,${PDF_WRAPPER}`) && node.closest(".textLayer")?.parentElement?.matches(PDF_TEXT) && node.closest(PDF) ? offset - [...node.children].filter((child) => child.matches(PDF_SENTINEL) && [...node.childNodes].indexOf(child) < offset).length : offset;
   return { startContainer, startOffset: withoutSentinel(startContainer, startOffset), endContainer, endOffset: withoutSentinel(endContainer, endOffset) };
 }
-function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => void 0) {
+function resolve(selection, room, nodes, cwdOfResourceSession, requireAnchor) {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
@@ -1106,18 +1129,21 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
     const passage2 = sidebar(pdfRoot, pdfRoot, room);
     if (!passage2) return;
     const rendered = pdfSelection(range, passage2, room);
-    if (!rendered) return;
+    if (!rendered || requireAnchor && !rendered.anchor) return;
+    const geometry2 = placementGeometry(range, passage2.root);
     const quote2 = selection.toString();
     if (!quote2.trim()) return;
     const location2 = resolveSidebarLocation(passage2, range, quote2.length, room.dataset.conversationSession, cwdOfResourceSession);
     const source2 = location2 ? { origin: "sidebar", location: location2 } : { origin: "sidebar" };
-    return { source: source2, quote: quote2, owner: passage2.owner, version: passage2.version, bounds, ...rendered };
+    return { source: source2, quote: quote2, owner: passage2.owner, version: passage2.version, bounds, ...rendered, ...geometry2 ? { geometry: geometry2 } : {} };
   }
   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
   const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
   const visibleRect = visibleAnchor(range, boundsStart);
-  if (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top) return;
+  if (requireAnchor && (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top)) return;
+  if (!requireAnchor && ![...range.getClientRects()].some(hasArea)) return;
+  const geometry = placementGeometry(range, boundsStart);
   const row = start.closest("[data-chat-flow-kind]");
   if (row) {
     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
@@ -1127,10 +1153,18 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
     const projected2 = features2.math ? projectSelection(range, boundsStart) : void 0;
     if (projected2?.hidden && !projected2.visible) return;
     const anchor2 = features2.glyph || features2.chip || features2.math ? textAnchor(range, boundsStart) : visibleRect;
-    if (!anchor2) return;
+    if (requireAnchor && !anchor2) return;
     const { seq, messageId = key } = node.data.finalNode;
     const quote2 = projected2?.visible ? projected2.text.trim() : selection.toString().trim();
-    if (quote2) return { source: { messageId, seq }, quote: quote2, anchor: anchor2, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
+    if (quote2) return {
+      source: { messageId, seq },
+      quote: quote2,
+      owner: row,
+      version: JSON.stringify([key, messageId, seq]),
+      bounds,
+      ...anchor2 ? { anchor: anchor2 } : {},
+      ...geometry ? { geometry } : {}
+    };
     return;
   }
   const passage = sidebar(start, end, room);
@@ -1141,12 +1175,24 @@ function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => v
   const projected = features.math ? projectSelection(range, boundsStart) : void 0;
   if (projected?.hidden && !projected.visible) return;
   const anchor = markdown && (features.glyph || features.math) ? textAnchor(range, boundsStart) : visibleRect;
-  if (!anchor) return;
+  if (requireAnchor && !anchor) return;
   const quote = markdown ? projected?.visible ? projected.text : selection.toString() : range.toString();
   if (!quote.trim()) return;
   const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession, cwdOfResourceSession);
   const source = location ? { origin: "sidebar", location } : { origin: "sidebar" };
-  return { source, quote, anchor, owner: passage.owner, version: passage.version, bounds };
+  return {
+    source,
+    quote,
+    owner: passage.owner,
+    version: passage.version,
+    bounds,
+    ...anchor ? { anchor } : {},
+    ...geometry ? { geometry } : {}
+  };
+}
+function resolveSelection(selection, room, nodes, cwdOfResourceSession = () => void 0) {
+  const resolved = resolve(selection, room, nodes, cwdOfResourceSession, true);
+  return resolved?.anchor ? { ...resolved, anchor: resolved.anchor } : void 0;
 }
 function sameBounds(a, b) {
   return a === b || !!a && !!b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
@@ -1156,8 +1202,126 @@ function sameLocation(a, b) {
   return left === right || !!left && !!right && left.renderer === right.renderer && left.file.kind === right.file.kind && left.file.value === right.file.value && left.lines?.first === right.lines?.first && left.lines?.last === right.lines?.last;
 }
 var sameItems = (a, b) => a.length === b.length && a.every((value, i) => value === b[i]);
+var sameCore = (a, b) => a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source);
+var samePdfIdentity = (a, b) => a === b || !!a && !!b && a.body === b.body && a.root === b.root && a.mode === b.mode && a.zoom === b.zoom && sameItems(a.nodes, b.nodes) && sameItems(a.content, b.content);
+function sameSelectionIdentity(a, b) {
+  return !!b && sameCore(a, b) && samePdfIdentity(a.pdf, b.pdf);
+}
 function sameSelection(a, b) {
-  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source) && (a.pdf === b.pdf || !!a.pdf && !!b.pdf && sameItems(a.pdf.nodes, b.pdf.nodes) && sameItems(a.pdf.layout, b.pdf.layout)) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+  return !!b && sameCore(a, b) && (a.pdf === b.pdf || !!a.pdf && !!b.pdf && sameItems(a.pdf.nodes, b.pdf.nodes) && sameItems(a.pdf.layout, b.pdf.layout)) && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+}
+function sameGeometry(a, b) {
+  return a === b || !!a && !!b && a.length === b.length && a.every((value, index) => Math.abs(value - b[index]) <= 1);
+}
+function selectionSurvives(pending, next, resized = false) {
+  if (resized) return next.placement === "visible" && sameSelection(pending, next.candidate);
+  if (next.placement === "hidden") return sameGeometry(pending.geometry, next.geometry);
+  if (sameSelection(pending, next.candidate)) return true;
+  return !!(pending.geometry && next.candidate.geometry && sameGeometry(pending.geometry, next.candidate.geometry));
+}
+function verifiedPlacement(pending, visible2, next, resized = false) {
+  if (!selectionSurvives(pending, next, resized)) return { kind: "invalid" };
+  if (resized) return { kind: "unchanged" };
+  if (next.placement === "hidden") return visible2 ? { kind: "hidden" } : { kind: "unchanged" };
+  if (!visible2 || !sameSelection(pending, next.candidate) || !sameGeometry(pending.geometry, next.candidate.geometry)) {
+    return { kind: "visible", anchor: next.candidate.anchor, candidate: next.candidate };
+  }
+  return { kind: "unchanged" };
+}
+function scrolledPlacement(pending, visible2, next) {
+  if (!next) return { kind: "invalid" };
+  if (next.placement === "hidden") return visible2 ? { kind: "hidden" } : { kind: "unchanged" };
+  if (visible2 && sameSelection(pending, next.candidate)) return { kind: "unchanged" };
+  return { kind: "visible", anchor: next.candidate.anchor, candidate: next.candidate };
+}
+function clickableSelection(pending, records, next) {
+  return !invalidatedPdf(pending, records) && !!next && next.placement === "visible";
+}
+function refreshSelection(pending, selection, room, nodes, cwdOfResourceSession = () => void 0) {
+  const resolved = resolve(selection, room, nodes, cwdOfResourceSession, false);
+  if (!resolved || !sameSelectionIdentity(pending, resolved)) return;
+  return resolved.anchor ? { placement: "visible", candidate: { ...resolved, anchor: resolved.anchor } } : { placement: "hidden", ...resolved.geometry ? { geometry: resolved.geometry } : {} };
+}
+function scrollTouchesOwner(target, owner) {
+  const doc = owner.ownerDocument;
+  return target === doc || target === doc.defaultView || target === doc.documentElement || target === doc.body || target instanceof Element && (target.contains(owner) || owner.contains(target));
+}
+var intersectsRect = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+function firstVisibleLine(rects, visible2) {
+  const fragments = rects.filter((rect) => rect.width > 0 && rect.height > 0 && intersectsRect(rect, visible2));
+  const first = fragments.shift();
+  if (!first) return;
+  const line = { left: first.left, top: first.top, right: first.right, bottom: first.bottom };
+  for (const rect of fragments) {
+    if ((Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)) * 2 <= Math.max(rect.height, first.height)) continue;
+    line.left = Math.min(line.left, rect.left);
+    line.right = Math.max(line.right, rect.right);
+    line.top = Math.min(line.top, rect.top);
+    line.bottom = Math.max(line.bottom, rect.bottom);
+  }
+  return line;
+}
+function composerSeat(root) {
+  const scope = root.closest("[data-conversation-scroll]") ?? root.closest(CONVERSATION);
+  return scope?.querySelector("[data-composer-seat]") ?? null;
+}
+function assistantSourceRoot(owner, range) {
+  const closest = (node, selector) => node.closest?.(selector) ?? node.parentElement?.closest(selector) ?? null;
+  const marked = closest(range.startContainer, "[data-text-interaction-source]");
+  if (marked && owner.contains(marked)) return marked;
+  const markdown = closest(range.startContainer, `._markdown_1ypvv_5,.${MARKDOWN_ROOT_V3}`);
+  if (markdown && owner.contains(markdown)) return markdown;
+  return owner;
+}
+function chatVisibleBounds(owner, source) {
+  const view = owner.ownerDocument.defaultView;
+  if (!view) return;
+  const root = owner.getBoundingClientRect();
+  const bounds = { left: Math.max(0, root.left), right: Math.min(view.innerWidth, root.right), top: 0, bottom: view.innerHeight };
+  for (let node = source; node; node = node.parentElement) {
+    const style = view.getComputedStyle(node), rect = node.getBoundingClientRect();
+    if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) {
+      bounds.left = Math.max(bounds.left, rect.left);
+      bounds.right = Math.min(bounds.right, rect.right);
+    }
+    if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) {
+      bounds.top = Math.max(bounds.top, rect.top);
+      bounds.bottom = Math.min(bounds.bottom, rect.bottom);
+    }
+  }
+  const composer = composerSeat(owner)?.getBoundingClientRect();
+  if (composer && composer.height > 0 && composer.right > bounds.left && composer.left < bounds.right) {
+    bounds.bottom = Math.min(bounds.bottom, composer.top);
+  }
+  return bounds;
+}
+function assistantAddPlacement(selection, owner, size) {
+  if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return;
+  if (!(Number.isFinite(size.width) && Number.isFinite(size.height) && size.width > 0 && size.height > 0)) return;
+  const range = selection.getRangeAt(0);
+  const source = assistantSourceRoot(owner, range);
+  const bounds = chatVisibleBounds(owner, source);
+  const nativeHeight = 30, gap = 8;
+  if (!bounds || !(bounds.right > bounds.left) || !(bounds.bottom > bounds.top) || bounds.bottom - bounds.top < nativeHeight) return;
+  const rects = [...range.getClientRects()];
+  if (!rects.length) rects.push(range.getBoundingClientRect());
+  const anchor = firstVisibleLine(rects, bounds);
+  if (!anchor || !intersectsRect(anchor, bounds)) return;
+  const above = anchor.top - gap - nativeHeight;
+  const preferred = above >= bounds.top ? above : anchor.bottom + gap;
+  const nativeTop = Math.max(bounds.top, Math.min(preferred, bounds.bottom - nativeHeight));
+  const nativeBottom = nativeTop + nativeHeight;
+  const fits = (left, top) => left >= bounds.left && left + size.width <= bounds.right && top >= bounds.top && top + size.height <= bounds.bottom && (top + size.height <= nativeTop || top >= nativeBottom);
+  const primaryTop = above >= bounds.top ? anchor.bottom + gap : anchor.top - gap - size.height;
+  const primaryLeft = Math.max(bounds.left, Math.min((anchor.left + anchor.right - size.width) / 2, bounds.right - size.width));
+  if (fits(primaryLeft, primaryTop)) return { left: primaryLeft, top: primaryTop };
+  const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
+  for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
+    if (fits(left, sideTop)) return { left, top: sideTop };
+  }
+  for (const top of [nativeBottom + gap, nativeTop - gap - size.height, nativeBottom, nativeTop - size.height]) {
+    if (fits(primaryLeft, top)) return { left: primaryLeft, top };
+  }
 }
 var VIEW_ATTR = /^(?:style|class|role|hidden|inert|aria-hidden|aria-selected|data-(?:main-rotation|conversation-.+|sidebar-right-.+|dockkit-.+|document-(?:preview|zoom-.+)|pdf-.+|textpreview-(?:body|url|state|(?:meta-)?failed)))$/;
 function invalidatedPdf(candidate, records) {
@@ -1182,12 +1346,25 @@ function invalidatedPdf(candidate, records) {
     return true;
   });
 }
-function observeSelection(change, dismiss) {
+function observeSelection(change, dismiss, placement) {
   const rangeOf = (s) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : void 0;
   const snapshot = (r) => r && rangeBounds(r);
   const inPopup = (e) => e.target instanceof Element && e.target.closest("[data-inline-comments-ui]");
   let seen = snapshot(rangeOf(document.getSelection()));
   let pressed, started;
+  let frame = 0;
+  const scrolled = /* @__PURE__ */ new Set();
+  const flush = () => {
+    frame = 0;
+    const targets = new Set(scrolled);
+    scrolled.clear();
+    if (targets.size) placement?.(targets);
+  };
+  const scroll = (e) => {
+    if (!placement || !(e.target instanceof EventTarget)) return;
+    scrolled.add(e.target);
+    if (!frame) frame = requestAnimationFrame(flush);
+  };
   const sample = (from, freshStart) => {
     const selection = document.getSelection(), range = rangeOf(selection), bounds = snapshot(range);
     const changed = !sameBounds(seen, bounds);
@@ -1221,14 +1398,19 @@ function observeSelection(change, dismiss) {
   document.addEventListener("selectstart", start, true);
   document.addEventListener("pointerup", up, true);
   document.addEventListener("pointercancel", cancel, true);
-  document.addEventListener("scroll", dismiss, true);
+  if (placement) {
+    document.addEventListener("scroll", scroll, true);
+  }
   return () => {
     document.removeEventListener("selectionchange", nativeChange);
     document.removeEventListener("pointerdown", down, true);
     document.removeEventListener("selectstart", start, true);
     document.removeEventListener("pointerup", up, true);
     document.removeEventListener("pointercancel", cancel, true);
-    document.removeEventListener("scroll", dismiss, true);
+    if (placement) {
+      document.removeEventListener("scroll", scroll, true);
+    }
+    if (frame) cancelAnimationFrame(frame);
   };
 }
 
@@ -1303,6 +1485,56 @@ function usePopupPosition(anchor) {
   }, [anchor]);
   return { ref, style: position };
 }
+function useSelectionPosition(popup) {
+  const ref = React.useRef(null);
+  const [position, setPosition] = React.useState({ left: 12, top: 12 });
+  const [placed, setPlaced] = React.useState(true);
+  const size = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const element = ref.current;
+    if (element) {
+      const popupElement = element.closest("[data-inline-comments-ui][popover]");
+      if (popupElement?.showPopover && !popupElement.matches(":popover-open")) popupElement.showPopover();
+    }
+    const update = () => {
+      const element2 = ref.current;
+      if (element2) {
+        const rect = element2.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) size.current = { width: rect.width, height: rect.height };
+      }
+      const measured = size.current;
+      if (!measured || !popup.selection) return;
+      const next = "messageId" in popup.selection.candidate.source ? assistantAddPlacement(window.getSelection(), popup.selection.candidate.owner, measured) : popupPosition(popup.anchor, measured, { width: window.innerWidth, height: window.innerHeight });
+      if (!next) {
+        setPlaced(false);
+        return;
+      }
+      setPosition((previous) => previous.left === next.left && previous.top === next.top ? previous : next);
+      setPlaced(true);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    const watched = /* @__PURE__ */ new Set();
+    if (element) watched.add(element);
+    const owner = popup.selection?.candidate.owner;
+    if (owner) {
+      const scroll = owner.closest("[data-conversation-scroll]");
+      const room = owner.closest("[data-conversation-content][data-conversation-session]");
+      const composer = (scroll ?? room)?.querySelector("[data-composer-seat]");
+      watched.add(owner);
+      if (room) watched.add(room);
+      if (scroll) watched.add(scroll);
+      if (composer) watched.add(composer);
+    }
+    for (const target of watched) observer.observe(target);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [popup.anchor, popup.selection, popup.visible, placed]);
+  return { ref, style: position, placed };
+}
 function CommentEditor({ popup, store, t }) {
   const [text, setText] = React.useState(popup.note.comment);
   const [changed, setChanged] = React.useState(false);
@@ -1369,10 +1601,11 @@ function CommentEditor({ popup, store, t }) {
   ));
 }
 function SelectionButton({ popup, store, t, pendingRecords }) {
-  const position = usePopupPosition(popup.anchor);
-  return /* @__PURE__ */ React.createElement("div", { ...position, className: "dic-selection", popover: "manual", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", onMouseDown: (event) => event.preventDefault(), onClick: () => {
+  const { ref, style, placed } = useSelectionPosition(popup);
+  if (!placed) return null;
+  return /* @__PURE__ */ React.createElement("div", { ref, style, className: "dic-selection", popover: "manual", "data-inline-comments-ui": "" }, /* @__PURE__ */ React.createElement("button", { className: "dic-button", type: "button", onMouseDown: (event) => event.preventDefault(), onClick: () => {
     if (store.getSnapshot() !== popup) return;
-    if (!popup.selection?.current(pendingRecords())) {
+    if (!popup.selection?.clickable(pendingRecords())) {
       store.set(void 0);
       return;
     }
@@ -1382,15 +1615,19 @@ function SelectionButton({ popup, store, t, pendingRecords }) {
 function Overlay({ store, t }) {
   const popup = React.useSyncExternalStore(store.subscribe, store.getSnapshot);
   const pending = React.useRef(null);
+  const history = !!popup?.selection?.candidate.pdf;
   React.useLayoutEffect(() => {
     if (!popup) return;
-    const verify = (records) => {
-      if (store.getSnapshot() === popup && !(popup.selection ? popup.selection.current(records) : popup.destination())) store.set(void 0);
+    const verify = (records = [], resized2 = false) => {
+      const current = store.getSnapshot();
+      if (!current) return;
+      if (current.selection) {
+        if (!current.selection.current(records, resized2)) store.set(void 0);
+      } else if (!current.destination()) store.set(void 0);
     };
     const observer = new MutationObserver((records) => {
       if (records.some(({ target }) => !(target instanceof Element ? target : target.parentElement)?.closest("[data-inline-comments-ui]"))) verify(records);
     });
-    const history = !!popup.selection?.candidate.pdf;
     observer.observe(document.documentElement, {
       subtree: true,
       childList: true,
@@ -1400,7 +1637,7 @@ function Overlay({ store, t }) {
       characterDataOldValue: history
     });
     pending.current = observer;
-    const resized = () => verify(observer.takeRecords());
+    const resized = () => verify(observer.takeRecords(), true);
     verify();
     window.addEventListener("resize", resized);
     return () => {
@@ -1408,8 +1645,8 @@ function Overlay({ store, t }) {
       observer.disconnect();
       window.removeEventListener("resize", resized);
     };
-  }, [popup, store]);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t, pendingRecords: () => pending.current?.takeRecords() ?? [] }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
+  }, [!!popup, popup?.mode, history, store]);
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("style", null, styles_default), popup && (popup.mode === "selection" ? popup.visible && /* @__PURE__ */ React.createElement(SelectionButton, { popup, store, t, pendingRecords: () => pending.current?.takeRecords() ?? [] }) : /* @__PURE__ */ React.createElement(CommentEditor, { key: popup.note.id, popup, store, t })));
 }
 function CommentsDock({ ctx, store, lifetime, ...props }) {
   const { sessionId, inputActions } = props;
@@ -1446,6 +1683,24 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
       return typeof cwd === "string" ? cwd : void 0;
     };
     const read = (selection) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : void 0;
+    const stateFor = (candidate) => ({
+      candidate,
+      current: (records = [], resized = false) => {
+        if (invalidatedPdf(candidate, records)) return false;
+        const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
+        const popup = store.getSnapshot();
+        const update = next ? verifiedPlacement(candidate, popup?.visible ?? true, next, resized) : { kind: "invalid" };
+        if (update.kind === "invalid") return false;
+        if (popup && update.kind === "hidden") store.set({ ...popup, visible: false });
+        else if (popup && update.kind === "visible") store.set({ ...popup, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
+        return true;
+      },
+      clickable: (records = []) => clickableSelection(
+        candidate,
+        records,
+        refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)
+      )
+    });
     return observeSelection((selection) => {
       const current = store.getSnapshot();
       if (current?.mode === "edit") return;
@@ -1460,13 +1715,30 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
         sessionId,
         bridge,
         anchor: candidate.anchor,
+        visible: true,
         destination,
-        selection: { candidate, current: (records = []) => !invalidatedPdf(candidate, records) && sameSelection(candidate, read(window.getSelection())) },
+        selection: stateFor(candidate),
         note: { id: crypto.randomUUID(), sessionId, ...candidate.source, quote: candidate.quote, comment: "" }
       });
     }, () => {
       const popup = store.getSnapshot();
       if (popup?.mode === "selection" && popup.bridge === bridge) store.set(void 0);
+    }, (targets) => {
+      const current = store.getSnapshot();
+      if (current?.mode !== "selection" || current.bridge !== bridge || !current.selection) return;
+      const candidate = current.selection.candidate;
+      if (![...targets].some((target) => scrollTouchesOwner(target, candidate.owner))) return;
+      const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
+      const update = scrolledPlacement(candidate, current.visible, next);
+      if (update.kind === "invalid") {
+        store.set(void 0);
+        return;
+      }
+      if (update.kind === "hidden") {
+        store.set({ ...current, visible: false });
+        return;
+      }
+      if (update.kind === "visible") store.set({ ...current, visible: true, anchor: update.anchor, selection: stateFor(update.candidate) });
     });
   }, [ctx, sessionId, room, bridge, destination, store]);
   return /* @__PURE__ */ React.createElement("section", { ref: dock, "data-inline-comments-dock": "", hidden: true });
@@ -1505,6 +1777,7 @@ function apply(ctx) {
           sessionId,
           note,
           bridge,
+          visible: true,
           destination: () => binding?.destination() === true,
           target: matches[0],
           anchor: { left, right: left, top: window.innerHeight / 2, bottom: window.innerHeight / 2 }

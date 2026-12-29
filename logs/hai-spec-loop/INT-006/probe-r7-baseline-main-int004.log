@@ -1,0 +1,20 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"631991c28ea571000a1331d94e5609851bd1d3224994d8af2d3f1f7a68505f6a","sealedClientSha":"631991c28ea571000a1331d94e5609851bd1d3224994d8af2d3f1f7a68505f6a","pins":["logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"],"origin":"https://int004-links.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/tmp/int006-r7-feas.1x1c8ux1/replay/","browserPid":1638437,"profileCaptured":true}
+# I006_CASE {"case":"UC-020-assistant-edge-endpoints","expected":"scripted edge ranges produce Add with exact quotes and no writes","actual":[{"name":"anchor-element-offsets","quote":"Docs link","glyphIntersects":true,"textAnchor":true},{"name":"after-icon-boundary","quote":"Docs link","glyphIntersects":false,"textAnchor":true},{"name":"before-icon-boundary","quote":"Lead","glyphIntersects":true,"textAnchor":true},{"name":"start-inside-glyph","quote":"Docs link","glyphIntersects":true,"textAnchor":true},{"name":"inline-formatting","quote":"Bold and ital","glyphIntersects":false,"textAnchor":true},{"name":"end-at-anchor-boundary","quote":"Lead Docs link","glyphIntersects":true,"textAnchor":true}]}
+# I006_PAGE {"label":"assistant-edge-endpoints","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: UC-020 edge endpoints (scripted probes): anchor/icon element offsets, inside glyph, inline formatting, element boundaries
+ok 1 - UC-020 edge endpoints (scripted probes): anchor/icon element offsets, inside glyph, inline formatting, element boundaries
+  ---
+  duration_ms: 1474.686838
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":1638437,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2196.525212

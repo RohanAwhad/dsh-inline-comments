@@ -52,11 +52,14 @@ type CwdOfResourceSession = (sessionId: string) => string | undefined;
 interface PdfSnapshot {
   body: Element; root: Element; pages: readonly Element[];
   nodes: readonly Node[]; layout: readonly (number | string)[];
+  content: readonly (number | string)[]; mode: string; zoom: number;
 }
 export interface Candidate {
   source: Source; quote: string; anchor: Rect;
   owner: Element; version: string; bounds: Bounds; pdf?: PdfSnapshot;
+  geometry?: readonly number[];
 }
+type Resolved = Omit<Candidate, 'anchor'> & { anchor?: Rect };
 interface OwnedPassage {
   renderer: SidebarLocation['renderer']; root: HTMLElement; surface: Element;
   owner: HTMLElement; body: HTMLElement; pane: HTMLElement; title: HTMLElement;
@@ -105,6 +108,21 @@ function clipBounds(start: Element): Rect {
     if (position === 'fixed') break; // A fixed float escapes the collapsed column above it.
   }
   return { left, top, right, bottom };
+}
+
+/** Layout geometry in scroll-normalized coordinates: pure scrolling translates rects and scroll offsets equally. */
+function placementGeometry(range: Range, start: Element): readonly number[] | undefined {
+  const box = range.getBoundingClientRect();
+  if (!hasArea(box)) return;
+  let x = 0, y = 0, fixed = false;
+  for (let el: Element | null = start; el; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    if (style.position === 'fixed') { fixed = true; break; }
+    if (style.overflowX !== 'visible') x += el.scrollLeft;
+    if (style.overflowY !== 'visible') y += el.scrollTop;
+  }
+  if (!fixed) { x += window.scrollX; y += window.scrollY; }
+  return [box.left + x, box.top + y, box.right + x, box.bottom + y];
 }
 
 function visibleAnchor(range: Range, start: Element): Rect | undefined {
@@ -693,7 +711,7 @@ function previewFrameBody(body: Element, owner: Element): boolean {
     && wrapper.hasAttribute('data-textpreview-content') && wrappers.length === 1 && wrappers[0] === wrapper;
 }
 
-function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): { anchor: Rect; pdf: PdfSnapshot } | undefined {
+function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): { anchor?: Rect; pdf: PdfSnapshot } | undefined {
   const { root, body, owner, pane, title, collapsedPanel } = passage;
   const port = root.parentElement, frame = port?.parentElement;
   if (!port?.matches(ZOOM_PORT) || !frame?.matches(ZOOM_FRAME) || frame.closest(CONTROL)
@@ -705,7 +723,7 @@ function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): {
   const mode = frame.dataset.documentZoomMode, zoom = Number(getComputedStyle(frame).getPropertyValue('--document-zoom'));
   if ((mode !== 'fit-width' && mode !== 'fixed') || !Number.isFinite(zoom) || zoom <= 0) return;
 
-  const pages: HTMLElement[] = [], nodes = new Set<Node>();
+  const pages: HTMLElement[] = [], nodes = new Set<Node>(), content: (number | string)[] = [];
   const track = (el: Element) => {
     for (let parent: Element | null = el; parent && !nodes.has(parent); parent = parent.parentElement) nodes.add(parent);
   };
@@ -720,7 +738,7 @@ function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): {
     numbers.set(number, (numbers.get(number) ?? 0) + 1);
   }
   const slice = root.ownerDocument.createRange();
-  let previous: number | undefined, anchor: Rect | undefined;
+  let previous: number | undefined, anchor: Rect | undefined, painted = false;
   for (const page of root.childNodes) {
     if (emptyNode(page) || !range.intersectsNode(page)) continue;
     if (!(page instanceof HTMLElement) || !page.matches(PDF_PAGE)) return;
@@ -735,6 +753,7 @@ function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): {
     if (number === undefined || numbers.get(String(number)) !== 1 || (previous !== undefined && number !== previous + 1)) return;
     previous = number;
     pages.push(page);
+    content.push(number);
     const { layer, surface, glyphs } = selected;
     if (!visible(layer, collapsedPanel)) return;
     const box = surface.getBoundingClientRect();
@@ -752,16 +771,19 @@ function pdfSelection(range: Range, passage: OwnedPassage, room: HTMLElement): {
       }
       track(span); nodes.add(text);
       layout.push(from, to, text.data.slice(from, to), ...rectValues(clip));
+      content.push(from, to, text.data.slice(from, to));
       slice.setStart(text, from); slice.setEnd(text, to);
       for (const rect of slice.getClientRects()) {
         if (!hasArea(rect)) continue;
+        painted = true;
         layout.push(...rectValues(rect));
         const fragment = clipRect(clip, rect);
         if (!anchor && hasArea(fragment)) anchor = fragment;
       }
     }
   }
-  if (anchor) return { anchor, pdf: { body, root, pages, nodes: [...nodes], layout } };
+  if (!pages.length || !painted) return;
+  return { ...(anchor ? { anchor } : {}), pdf: { body, root, pages, nodes: [...nodes], layout, content, mode, zoom } };
 }
 
 type TextSpan = Readonly<{ start: number; end: number }>;
@@ -869,9 +891,8 @@ function rangeBounds(range: Range): Bounds {
   return { startContainer, startOffset: withoutSentinel(startContainer, startOffset), endContainer, endOffset: withoutSentinel(endContainer, endOffset) };
 }
 
-/** Read only: a single native range in one live owner, or no pending action. */
-export function resolveSelection(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined },
-  cwdOfResourceSession: CwdOfResourceSession = () => undefined): Candidate | undefined {
+function resolve(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined },
+  cwdOfResourceSession: CwdOfResourceSession, requireAnchor: boolean): Resolved | undefined {
   if (!room || selection?.rangeCount !== 1 || selection.isCollapsed) return;
   const range = selection.getRangeAt(0);
   const { startContainer, startOffset, endContainer, endOffset } = range;
@@ -882,18 +903,21 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
     const passage = sidebar(pdfRoot, pdfRoot, room);
     if (!passage) return;
     const rendered = pdfSelection(range, passage, room);
-    if (!rendered) return;
+    if (!rendered || (requireAnchor && !rendered.anchor)) return;
+    const geometry = placementGeometry(range, passage.root);
     const quote = selection.toString();
     if (!quote.trim()) return;
     const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession!, cwdOfResourceSession);
     const source: Source = location ? { origin: 'sidebar', location } : { origin: 'sidebar' };
-    return { source, quote, owner: passage.owner, version: passage.version, bounds, ...rendered };
+    return { source, quote, owner: passage.owner, version: passage.version, bounds, ...rendered, ...(geometry ? { geometry } : {}) };
   }
   const start = edge(startContainer, startOffset, false), end = edge(endContainer, endOffset, true);
   if (!start || !end || !start.isConnected || !end.isConnected || start.ownerDocument !== room.ownerDocument || end.ownerDocument !== room.ownerDocument) return;
   const boundsStart = elementOf(range.commonAncestorContainer) ?? start;
   const visibleRect = visibleAnchor(range, boundsStart);
-  if (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top) return;
+  if (requireAnchor && (!visibleRect || visibleRect.right <= visibleRect.left || visibleRect.bottom <= visibleRect.top)) return;
+  if (!requireAnchor && ![...range.getClientRects()].some(hasArea)) return;
+  const geometry = placementGeometry(range, boundsStart);
   const row = start.closest<HTMLElement>('[data-chat-flow-kind]');
   if (row) {
     const key = row.dataset.chatNodeKey, node = key && nodes.get(key);
@@ -904,10 +928,11 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
     const projected = features.math ? projectSelection(range, boundsStart) : undefined;
     if (projected?.hidden && !projected.visible) return;
     const anchor = features.glyph || features.chip || features.math ? textAnchor(range, boundsStart) : visibleRect;
-    if (!anchor) return;
+    if (requireAnchor && !anchor) return;
     const { seq, messageId = key! } = node.data.finalNode;
     const quote = projected?.visible ? projected.text.trim() : selection.toString().trim();
-    if (quote) return { source: { messageId, seq }, quote, anchor, owner: row, version: JSON.stringify([key, messageId, seq]), bounds };
+    if (quote) return { source: { messageId, seq }, quote, owner: row, version: JSON.stringify([key, messageId, seq]), bounds,
+      ...(anchor ? { anchor } : {}), ...(geometry ? { geometry } : {}) };
     return;
   }
   const passage = sidebar(start, end, room);
@@ -918,14 +943,22 @@ export function resolveSelection(selection: Selection | null, room: HTMLElement 
   const projected = features.math ? projectSelection(range, boundsStart) : undefined;
   if (projected?.hidden && !projected.visible) return;
   const anchor = markdown && (features.glyph || features.math) ? textAnchor(range, boundsStart) : visibleRect;
-  if (!anchor) return;
+  if (requireAnchor && !anchor) return;
   // DOM Range reads only the selected source characters in numbered code / plain lines.
   // Browser selection text supplies the rendered paragraph breaks for Markdown prose.
   const quote = markdown ? (projected?.visible ? projected.text : selection.toString()) : range.toString();
   if (!quote.trim()) return;
   const location = resolveSidebarLocation(passage, range, quote.length, room.dataset.conversationSession!, cwdOfResourceSession);
   const source: Source = location ? { origin: 'sidebar', location } : { origin: 'sidebar' };
-  return { source, quote, anchor, owner: passage.owner, version: passage.version, bounds };
+  return { source, quote, owner: passage.owner, version: passage.version, bounds,
+    ...(anchor ? { anchor } : {}), ...(geometry ? { geometry } : {}) };
+}
+
+/** Read only: a single native range in one live owner, or no pending action. */
+export function resolveSelection(selection: Selection | null, room: HTMLElement | undefined, nodes: { get(key: string): ChatNode | undefined },
+  cwdOfResourceSession: CwdOfResourceSession = () => undefined): Candidate | undefined {
+  const resolved = resolve(selection, room, nodes, cwdOfResourceSession, true);
+  return resolved?.anchor ? { ...resolved, anchor: resolved.anchor } : undefined;
 }
 
 function sameBounds(a: Bounds | undefined, b: Bounds | undefined): boolean {
@@ -942,10 +975,181 @@ function sameLocation(a: Source, b: Source): boolean {
 
 const sameItems = <T>(a: readonly T[], b: readonly T[]): boolean => a.length === b.length && a.every((value, i) => value === b[i]);
 
+export type SelectionIdentity = Omit<Candidate, 'anchor' | 'geometry' | 'pdf'> & { pdf?: PdfSnapshot };
+const sameCore = (a: SelectionIdentity, b: SelectionIdentity): boolean => a.owner === b.owner && a.version === b.version
+  && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source);
+const samePdfIdentity = (a: PdfSnapshot | undefined, b: PdfSnapshot | undefined): boolean => a === b || !!a && !!b
+  && a.body === b.body && a.root === b.root && a.mode === b.mode && a.zoom === b.zoom
+  && sameItems(a.nodes, b.nodes) && sameItems(a.content, b.content);
+
+/** Semantic selection identity only: viewport placement (anchor and PDF layout geometry) is deliberately excluded. */
+export function sameSelectionIdentity(a: SelectionIdentity, b: SelectionIdentity | undefined): boolean {
+  return !!b && sameCore(a, b) && samePdfIdentity(a.pdf, b.pdf);
+}
+
 export function sameSelection(a: Candidate, b: Candidate | undefined): boolean {
-  return !!b && a.owner === b.owner && a.version === b.version && a.quote === b.quote && sameBounds(a.bounds, b.bounds) && sameLocation(a.source, b.source)
+  return !!b && sameCore(a, b)
     && (a.pdf === b.pdf || !!a.pdf && !!b.pdf && sameItems(a.pdf.nodes, b.pdf.nodes) && sameItems(a.pdf.layout, b.pdf.layout))
     && a.anchor.left === b.anchor.left && a.anchor.top === b.anchor.top && a.anchor.right === b.anchor.right && a.anchor.bottom === b.anchor.bottom;
+}
+
+export type SelectionRefresh = { placement: 'visible'; candidate: Candidate } | { placement: 'hidden'; geometry?: readonly number[] };
+
+export function sameGeometry(a: readonly number[] | undefined, b: readonly number[] | undefined): boolean {
+  return a === b || !!a && !!b && a.length === b.length
+    && a.every((value, index) => Math.abs(value - b[index]) <= 1);
+}
+
+/** Non-resize verification: a pure scroll moves only placement; identity (checked by refreshSelection) and scroll-normalized geometry must hold. */
+export function selectionSurvives(pending: Candidate, next: SelectionRefresh, resized = false): boolean {
+  if (resized) return next.placement === 'visible' && sameSelection(pending, next.candidate);
+  if (next.placement === 'hidden') return sameGeometry(pending.geometry, next.geometry);
+  if (sameSelection(pending, next.candidate)) return true;
+  return !!(pending.geometry && next.candidate.geometry
+    && sameGeometry(pending.geometry, next.candidate.geometry));
+}
+
+export type PendingPlacement =
+  | { kind: 'invalid' }
+  | { kind: 'unchanged' }
+  | { kind: 'hidden' }
+  | { kind: 'visible'; anchor: Rect; candidate: Candidate };
+
+/** Overlay verification placement transition: non-resize scroll drift survives; clip changes reconcile visibility. */
+export function verifiedPlacement(pending: Candidate, visible: boolean, next: SelectionRefresh, resized = false): PendingPlacement {
+  if (!selectionSurvives(pending, next, resized)) return { kind: 'invalid' };
+  if (resized) return { kind: 'unchanged' };
+  if (next.placement === 'hidden') return visible ? { kind: 'hidden' } : { kind: 'unchanged' };
+  if (!visible || !sameSelection(pending, next.candidate) || !sameGeometry(pending.geometry, next.candidate.geometry)) {
+    return { kind: 'visible', anchor: next.candidate.anchor, candidate: next.candidate };
+  }
+  return { kind: 'unchanged' };
+}
+
+/** Scroll placement transition: a valid pending selection may move or hide, never dismiss on scroll alone. */
+export function scrolledPlacement(pending: Candidate, visible: boolean, next: SelectionRefresh | undefined): PendingPlacement {
+  if (!next) return { kind: 'invalid' };
+  if (next.placement === 'hidden') return visible ? { kind: 'hidden' } : { kind: 'unchanged' };
+  if (visible && sameSelection(pending, next.candidate)) return { kind: 'unchanged' };
+  return { kind: 'visible', anchor: next.candidate.anchor, candidate: next.candidate };
+}
+
+/** Pending Add click validity; hidden or invalidated pending selections never open the editor. */
+export function clickableSelection(pending: Candidate, records: readonly MutationRecord[], next: SelectionRefresh | undefined): boolean {
+  return !invalidatedPdf(pending, records) && !!next && next.placement === 'visible';
+}
+
+/** Re-read a pure scroll: only viewport placement may change; identity/owner/content/zoom/mode stays authoritative. */
+export function refreshSelection(pending: Candidate, selection: Selection | null, room: HTMLElement | undefined,
+  nodes: { get(key: string): ChatNode | undefined }, cwdOfResourceSession: CwdOfResourceSession = () => undefined): SelectionRefresh | undefined {
+  const resolved = resolve(selection, room, nodes, cwdOfResourceSession, false);
+  if (!resolved || !sameSelectionIdentity(pending, resolved)) return;
+  return resolved.anchor
+    ? { placement: 'visible', candidate: { ...resolved, anchor: resolved.anchor } }
+    : { placement: 'hidden', ...(resolved.geometry ? { geometry: resolved.geometry } : {}) };
+}
+
+/** Whether a scroll target is the owning scroll surface, a nested scroller inside it, or the page/window. */
+export function scrollTouchesOwner(target: EventTarget | null, owner: Element): boolean {
+  const doc = owner.ownerDocument;
+  return target === doc || target === doc.defaultView || target === doc.documentElement || target === doc.body
+    || target instanceof Element && (target.contains(owner) || owner.contains(target));
+}
+
+type ClientRect = Rect & { width: number; height: number };
+const intersectsRect = (a: Rect, b: Rect): boolean => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+
+/** Pinned DSH firstVisibleLine: same-line fragments merge into the first visible line anchor. */
+function firstVisibleLine(rects: readonly ClientRect[], visible: Rect): Rect | undefined {
+  const fragments = rects.filter(rect => rect.width > 0 && rect.height > 0 && intersectsRect(rect, visible));
+  const first = fragments.shift();
+  if (!first) return;
+  const line = { left: first.left, top: first.top, right: first.right, bottom: first.bottom };
+  for (const rect of fragments) {
+    if ((Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)) * 2 <= Math.max(rect.height, first.height)) continue;
+    line.left = Math.min(line.left, rect.left);
+    line.right = Math.max(line.right, rect.right);
+    line.top = Math.min(line.top, rect.top);
+    line.bottom = Math.max(line.bottom, rect.bottom);
+  }
+  return line;
+}
+
+/** Mirror the pinned composer seat lookup inside the owning conversation only. */
+function composerSeat(root: Element): Element | null {
+  const scope = root.closest('[data-conversation-scroll]') ?? root.closest(CONVERSATION);
+  return scope?.querySelector('[data-composer-seat]') ?? null;
+}
+
+/** The plugin-owned assistant Markdown source root, never the range start or a descendant glyph/SVG. */
+function assistantSourceRoot(owner: Element, range: Range): Element {
+  const closest = (node: Node, selector: string): Element | null =>
+    (node as Partial<Element>).closest?.(selector) ?? node.parentElement?.closest(selector) ?? null;
+  const marked = closest(range.startContainer, '[data-text-interaction-source]');
+  if (marked && owner.contains(marked)) return marked;
+  const markdown = closest(range.startContainer, `._markdown_1ypvv_5,.${MARKDOWN_ROOT_V3}`);
+  if (markdown && owner.contains(markdown)) return markdown;
+  return owner;
+}
+
+/** Pinned visibleBounds from the plugin-owned owner root, live selection source and scoped composer seat. */
+function chatVisibleBounds(owner: Element, source: Element): Rect | undefined {
+  const view = owner.ownerDocument.defaultView;
+  if (!view) return;
+  const root = owner.getBoundingClientRect();
+  const bounds = { left: Math.max(0, root.left), right: Math.min(view.innerWidth, root.right), top: 0, bottom: view.innerHeight };
+  for (let node: Element | null = source; node; node = node.parentElement) {
+    const style = view.getComputedStyle(node), rect = node.getBoundingClientRect();
+    if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) {
+      bounds.left = Math.max(bounds.left, rect.left);
+      bounds.right = Math.min(bounds.right, rect.right);
+    }
+    if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) {
+      bounds.top = Math.max(bounds.top, rect.top);
+      bounds.bottom = Math.min(bounds.bottom, rect.bottom);
+    }
+  }
+  const composer = composerSeat(owner)?.getBoundingClientRect();
+  if (composer && composer.height > 0 && composer.right > bounds.left && composer.left < bounds.right) {
+    bounds.bottom = Math.min(bounds.bottom, composer.top);
+  }
+  return bounds;
+}
+
+/**
+ * Plugin-only assistant-chat Add placement (SD-030). It mirrors the shipped native Quote band from
+ * plugin-owned selection/owner geometry and never reads the native Quote DOM or handlers. `undefined`
+ * means no non-overlapping placement fits; the caller keeps the pending selection and hides Add.
+ */
+export function assistantAddPlacement(selection: Selection | null, owner: Element, size: { width: number; height: number }): { left: number; top: number } | undefined {
+  if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return;
+  if (!(Number.isFinite(size.width) && Number.isFinite(size.height) && size.width > 0 && size.height > 0)) return;
+  const range = selection.getRangeAt(0);
+  const source = assistantSourceRoot(owner, range);
+  const bounds = chatVisibleBounds(owner, source);
+  const nativeHeight = 30, gap = 8;
+  if (!bounds || !(bounds.right > bounds.left) || !(bounds.bottom > bounds.top) || bounds.bottom - bounds.top < nativeHeight) return;
+  const rects = [...range.getClientRects()];
+  if (!rects.length) rects.push(range.getBoundingClientRect());
+  const anchor = firstVisibleLine(rects, bounds);
+  if (!anchor || !intersectsRect(anchor, bounds)) return;
+  const above = anchor.top - gap - nativeHeight;
+  const preferred = above >= bounds.top ? above : anchor.bottom + gap;
+  const nativeTop = Math.max(bounds.top, Math.min(preferred, bounds.bottom - nativeHeight));
+  const nativeBottom = nativeTop + nativeHeight;
+  const fits = (left: number, top: number): boolean => left >= bounds.left && left + size.width <= bounds.right
+    && top >= bounds.top && top + size.height <= bounds.bottom
+    && (top + size.height <= nativeTop || top >= nativeBottom);
+  const primaryTop = above >= bounds.top ? anchor.bottom + gap : anchor.top - gap - size.height;
+  const primaryLeft = Math.max(bounds.left, Math.min((anchor.left + anchor.right - size.width) / 2, bounds.right - size.width));
+  if (fits(primaryLeft, primaryTop)) return { left: primaryLeft, top: primaryTop };
+  const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
+  for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
+    if (fits(left, sideTop)) return { left, top: sideTop };
+  }
+  for (const top of [nativeBottom + gap, nativeTop - gap - size.height, nativeBottom, nativeTop - size.height]) {
+    if (fits(primaryLeft, top)) return { left: primaryLeft, top };
+  }
 }
 
 const VIEW_ATTR = /^(?:style|class|role|hidden|inert|aria-hidden|aria-selected|data-(?:main-rotation|conversation-.+|sidebar-right-.+|dockkit-.+|document-(?:preview|zoom-.+)|pdf-.+|textpreview-(?:body|url|state|(?:meta-)?failed)))$/;
@@ -977,12 +1181,26 @@ export function invalidatedPdf(candidate: Candidate, records: readonly MutationR
 }
 
 /** Visibility changes can reveal a retained Range. Only changed endpoints or a new native selection gesture count. */
-export function observeSelection(change: (selection: Selection | null) => void, dismiss: () => void): () => void {
+export function observeSelection(change: (selection: Selection | null) => void, dismiss: () => void,
+  placement?: (targets: ReadonlySet<EventTarget>) => void): () => void {
   const rangeOf = (s: Selection | null) => s?.rangeCount === 1 && !s.isCollapsed ? s.getRangeAt(0) : undefined;
   const snapshot = (r: Range | undefined): Bounds | undefined => r && rangeBounds(r);
   const inPopup = (e: Event) => e.target instanceof Element && e.target.closest('[data-inline-comments-ui]');
   let seen = snapshot(rangeOf(document.getSelection()));
   let pressed: Node | undefined, started: Node | undefined;
+  let frame = 0;
+  const scrolled = new Set<EventTarget>();
+  const flush = () => {
+    frame = 0;
+    const targets = new Set(scrolled);
+    scrolled.clear();
+    if (targets.size) placement?.(targets);
+  };
+  const scroll = (e: Event) => {
+    if (!placement || !(e.target instanceof EventTarget)) return;
+    scrolled.add(e.target);
+    if (!frame) frame = requestAnimationFrame(flush);
+  };
   const sample = (from?: Node, freshStart?: Node) => {
     const selection = document.getSelection(), range = rangeOf(selection), bounds = snapshot(range);
     const changed = !sameBounds(seen, bounds);
@@ -1005,13 +1223,18 @@ export function observeSelection(change: (selection: Selection | null) => void, 
   document.addEventListener('selectstart', start, true);
   document.addEventListener('pointerup', up, true);
   document.addEventListener('pointercancel', cancel, true);
-  document.addEventListener('scroll', dismiss, true);
+  if (placement) {
+    document.addEventListener('scroll', scroll, true);
+  }
   return () => {
     document.removeEventListener('selectionchange', nativeChange);
     document.removeEventListener('pointerdown', down, true);
     document.removeEventListener('selectstart', start, true);
     document.removeEventListener('pointerup', up, true);
     document.removeEventListener('pointercancel', cancel, true);
-    document.removeEventListener('scroll', dismiss, true);
+    if (placement) {
+      document.removeEventListener('scroll', scroll, true);
+    }
+    if (frame) cancelAnimationFrame(frame);
   };
 }

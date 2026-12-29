@@ -1,0 +1,31 @@
+INT-006 round-5 independent probe: shipped DSH 0.3.0-rc.5 native Quote geometry vs SD-030
+Installed DSH chat client: /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js
+
+--- shipped firstVisibleLine / visibleBounds helpers (extracted verbatim) ---
+function firstVisibleLine(rects,visible){const fragments=rects.filter(rect=>rect.width>0&&rect.height>0&&intersects(rect,visible));const first=fragments.shift();if(first===void 0)return void 0;const line=rectBounds(first);for(const rect of fragments){if((Math.min(rect.bottom,first.bottom)-Math.max(rect.top,first.top))*2<=Math.max(rect.height,first.height))continue;line.left=Math.min(line.left,rect.left);line.right=Math.max(line.right,rect.right);line.top=Math.min(line.top,rect.top);line.bottom=Math.max(line.bottom,rect.bottom)}return line}function sameRange(a,b){return a===b||a!==null&&b!==null&&a.startContainer===b.startContainer&&a.startOffset===b.startOffset&&a.endContainer===b.endContainer&&a.endOffset===b.endOffset}function available(root,target){if(!root.isConnected||!root.contains(target.source)||!target.source.hasAttribute(`data-text-interaction-source`))return false;const view=r
+
+function visibleBounds(root,source,view){const rootRect=rectBounds(root.getBoundingClientRect());const bounds={left:Math.max(0,rootRect.left),right:Math.min(view.innerWidth,rootRect.right),top:0,bottom:view.innerHeight};for(let node=source;node!==null;node=node.parentElement){const style=view.getComputedStyle(node);const rect=rectBounds(node.getBoundingClientRect());if(/(auto|scroll|hidden|clip)/u.test(style.overflowX)){bounds.left=Math.max(bounds.left,rect.left);bounds.right=Math.min(bounds.right,rect.right)}if(/(auto|scroll|hidden|clip)/u.test(style.overflowY)){bounds.top=Math.max(bounds.top,rect.top);bounds.bottom=Math.min(bounds.bottom,rect.bottom)}}const composer=composerSeat(root)?.getBoundingClientRect();if(composer!==void 0&&composer.height>0&&composer.right>bounds.left&&composer.left<bounds.right)bounds.bottom=Math.min(bounds.bottom,composer.top);return bounds}function useTextInteraction(rootRef,surfaceRef,dispatchInteraction,registeredIds){const target=(0,react.useRef)(null);const[active,setActive]=(0,react.useState)(null);const dismiss=(0,react.useCallback)(()=>{target.current=null;if(surfaceRef.current!==null)surfaceRef.current.style.visibility=`hidden`;setActive(null)}
+
+--- shipped useTextInteraction placement excerpt (from INT-006 pin) ---
+onst rects=range===void 0?[]:[...range.getClientRects()];if(rects.length===0)rects.push(range?.getBoundingClientRect()??current.source.getBoundingClientRect());anchor=firstVisibleLine(rects,visible)}else{const sourceRect=current.source.getBoundingClientRect();const x=sourceRect.left+current.point.x-current.source.scrollLeft;const y=sourceRect.top+current.point.y-current.source.scrollTop;anchor={left:x,right:x+1,top:y
+
+style.visibility=`hidden`;return}const gap=8;surface.style.maxWidth=`${visible.right-visible.left}px`;surface.style.maxHeight=`${visible.bottom-visible.top}px`;const size=surface.getBoundingClientRect();const x=current.point===null?(Math.max(anchor.left,visible.left)+Math.min(anchor.right,visible.right)-size.width)/2:anchor.left;const above=anchor.top-gap-size.height;const below=anchor.bottom+gap;const preferredY=cur
+
+surface.getBoundingClientRect();const x=current.point===null?(Math.max(anchor.left,visible.left)+Math.min(anchor.right,visible.right)-size.width)/2:anchor.left;const above=anchor.top-gap-size.height;const below=anchor.bottom+gap;const preferredY=current.point===null&&above>=visible.top?above:below;const left=Math.max(visible.left,Math.min(x,visible.right-size.width));const top=Math.max(visible.top,Math.min(preferredY
+
+x(anchor.left,visible.left)+Math.min(anchor.right,visible.right)-size.width)/2:anchor.left;const above=anchor.top-gap-size.height;const below=anchor.bottom+gap;const preferredY=current.point===null&&above>=visible.top?above:below;const left=Math.max(visible.left,Math.min(x,visible.right-size.width));const top=Math.max(visible.top,Math.min(preferredY,visible.bottom-size.height));const rootRect=root.getBoundingClientRe
+
+--- SD-030 vs native geometry simulation (valid assistant-chat selection) ---
+B={'left': 0, 'top': 0, 'right': 800, 'bottom': 200}
+A (plugin visibleAnchor = clipped Range bbox)={'left': 100, 'top': 10, 'right': 130, 'bottom': 50}
+native firstVisibleLine anchor={'left': 100, 'top': 10, 'right': 130, 'bottom': 30}
+native Quote rect={'left': 75.0, 'top': 38.0, 'right': 155.0, 'bottom': 68.0}
+shipped native uses: above=-28.0, below=38.0, preferred=38.0, top-clamped-to=38.0
+SD-030 expected_native_below=True, expected band={'left': 100, 'right': 130, 'top': 58.0, 'bottom': 88.0}
+SD-030 primary rect={'left': 55.4, 'top': -27.5, 'right': 174.6, 'bottom': 2.0}, accepted=False
+SD-030 side fallback rect={'left': 138.0, 'top': 20.5, 'right': 257.2, 'bottom': 50.0}
+SD-030 chosen placement={'left': 138.0, 'top': 20.5, 'right': 257.2, 'bottom': 50.0}
+chosen overlaps actual native Quote rect: True
+overlap rect: left=138.0, top=38.0, right=155.0, bottom=50.0
+
+Note: native bar height 30px is measured in reviewer-gates-r2.md:128 and derivable from the pinned message-quotes CSS; the shipped helper measures size.height at runtime, and clamps top to visible.bottom - size.height.

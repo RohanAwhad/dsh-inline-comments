@@ -1,0 +1,108 @@
+--- a/logs/hai-build-loop/INT-005-file-math.test.mjs
++++ b/logs/hai-build-loop/INT-005-file-math.test.mjs
+@@ -15,7 +15,7 @@
+ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+ const ORIGIN = 'https://int005-file-math.invalid';
+ const PREVIEW = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/';
+-const SEALED_CLIENT_SHA256 = '53b3684bc2094dce80d1161f6e58706f41805d0b3c6a11da3d65b0132aeb6d9f';
++const SEALED_CLIENT_SHA256 = '5dceaac16dfe04234fc38fc79b997cc54d473b90b4e0400bcc4e64c74798ad80';
+ const PIN_FILE = 'logs/hai-spec-loop/INT-005/pins.sha256';
+ const POST_REACT_FILE = 'logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json';
+ const RAW_RENDERS_FILE = 'logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json';
+@@ -478,6 +478,57 @@
+     const above = anchor.top - size.height - 8;
+     const preferred = above >= margin ? above : anchor.bottom + 8;
+     return { left, top: Math.max(margin, Math.min(preferred, viewport.height - size.height - margin)) };
++  };
++
++  const assistantPlacementFor = (size) => {
++    const selection = getSelection();
++    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return undefined;
++    const range = selection.getRangeAt(0);
++    const common = range.commonAncestorContainer;
++    const startEl = common.nodeType === 1 ? common : common.parentElement;
++    if (!startEl) return undefined;
++    const owner = startEl.closest('[data-chat-flow-kind]');
++    if (!owner || owner.dataset.chatFlowKind !== 'assistant-step') return undefined;
++    if (!owner.closest('[data-conversation-content][data-conversation-session]')) return undefined;
++    const root = owner.getBoundingClientRect();
++    const bounds = { left: Math.max(0, root.left), right: Math.min(innerWidth, root.right), top: 0, bottom: innerHeight };
++    for (let node = startEl; node; node = node.parentElement) {
++      const style = getComputedStyle(node);
++      const rect = node.getBoundingClientRect();
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowX)) { bounds.left = Math.max(bounds.left, rect.left); bounds.right = Math.min(bounds.right, rect.right); }
++      if (/(auto|scroll|hidden|clip)/u.test(style.overflowY)) { bounds.top = Math.max(bounds.top, rect.top); bounds.bottom = Math.min(bounds.bottom, rect.bottom); }
++    }
++    const scope = owner.closest('[data-conversation-scroll]') ?? owner.closest('[data-conversation-content][data-conversation-session]');
++    const composer = scope?.querySelector('[data-composer-seat]')?.getBoundingClientRect();
++    if (composer && composer.height > 0 && composer.right > bounds.left && composer.left < bounds.right) bounds.bottom = Math.min(bounds.bottom, composer.top);
++    const nativeHeight = 30, gap = 8, margin = 12;
++    if (!(bounds.right > bounds.left) || !(bounds.bottom > bounds.top) || bounds.bottom - bounds.top < nativeHeight) return null;
++    const rects = [...range.getClientRects()];
++    if (!rects.length) rects.push(range.getBoundingClientRect());
++    const intersects = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
++    const fragments = rects.filter((r) => r.width > 0 && r.height > 0 && intersects(r, bounds));
++    const first = fragments.shift();
++    if (!first) return null;
++    const anchor = { left: first.left, top: first.top, right: first.right, bottom: first.bottom };
++    for (const rect of fragments) {
++      if ((Math.min(rect.bottom, first.bottom) - Math.max(rect.top, first.top)) * 2 <= Math.max(rect.height, first.height)) continue;
++      anchor.left = Math.min(anchor.left, rect.left); anchor.right = Math.max(anchor.right, rect.right);
++      anchor.top = Math.min(anchor.top, rect.top); anchor.bottom = Math.max(anchor.bottom, rect.bottom);
++    }
++    const above = anchor.top - gap - nativeHeight;
++    const preferred = above >= bounds.top ? above : anchor.bottom + gap;
++    const nativeTop = Math.max(bounds.top, Math.min(preferred, bounds.bottom - nativeHeight));
++    const nativeBottom = nativeTop + nativeHeight;
++    const safe = { left: bounds.left + margin, right: bounds.right - margin, top: bounds.top + margin, bottom: bounds.bottom - margin };
++    const fits = (left, top) => left >= safe.left && left + size.width <= safe.right && top >= safe.top && top + size.height <= safe.bottom && (top + size.height <= nativeTop || top >= nativeBottom);
++    const primaryTop = above >= bounds.top ? anchor.bottom + gap : anchor.top - gap - size.height;
++    const primaryLeft = Math.max(bounds.left, Math.min((anchor.left + anchor.right - size.width) / 2, bounds.right - size.width));
++    if (fits(primaryLeft, primaryTop)) return { left: primaryLeft, top: primaryTop };
++    const sideTop = above >= bounds.top ? anchor.top : anchor.bottom - size.height;
++    for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
++      if (fits(left, sideTop)) return { left, top: sideTop };
++    }
++    return null;
+   };
+   const isScaffold = (text) => {
+     if (text.data !== '\n' || !text.parentElement) return false;
+@@ -629,6 +680,7 @@
+       const size = { width: rect.width, height: rect.height };
+       const viewport = { width: innerWidth, height: innerHeight };
+       const expectedFor = (anchor) => anchor ? popupPosition(anchor, size, viewport) : null;
++      const assistantPlacement = assistantPlacementFor(size);
+       return {
+         ...info,
+         popup: {
+@@ -640,6 +692,8 @@
+           rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+           expectedText: expectedFor(info.textAnchor),
+           expectedVisible: expectedFor(info.visible),
++          assistantChat: assistantPlacement !== undefined,
++          expectedAssistant: assistantPlacement,
+           inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
+         },
+       };
+@@ -739,7 +793,7 @@
+   host.registration = () => ({ id: host.pluginId, source: host.source?.name, slots: [...host.slots.keys()], imports: host.imports, react: React.version });
+   window.__ModuleLoader__ = {
+     load({ id, factory }) {
+-      requireThat(id === '@local/dsh-inline-comments', 'wrong client id ' + id);
++      requireThat(id === '@rohanawhad/dsh-inline-comments', 'wrong client id ' + id);
+       host.pluginId = id;
+       host.plugin = factory((name) => {
+         requireThat(name === 'react', 'unexpected client import ' + name);
+@@ -1068,8 +1122,10 @@
+   const expected = feature ? info.popup.expectedText : info.popup.expectedVisible;
+   assert.ok(anchor, label + ' expected ' + (feature ? 'SD-019 text-slice' : 'visibleAnchor') + ' anchor');
+   assert.ok(expected, label + ' expected popup position');
+-  assert.ok(Math.abs(info.popup.styleLeft - expected.left) <= 1, label + ' Add left ' + info.popup.styleLeft + ' must equal expected ' + expected.left);
+-  assert.ok(Math.abs(info.popup.styleTop - expected.top) <= 1, label + ' Add top ' + info.popup.styleTop + ' must equal expected ' + expected.top);
++  const target = info.popup.assistantChat ? info.popup.expectedAssistant : expected;
++  assert.ok(target, label + ' expected ' + (info.popup.assistantChat ? 'SD-030 assistant' : 'popup') + ' position');
++  assert.ok(Math.abs(info.popup.styleLeft - target.left) <= 1, label + ' Add left ' + info.popup.styleLeft + ' must equal expected ' + target.left);
++  assert.ok(Math.abs(info.popup.styleTop - target.top) <= 1, label + ' Add top ' + info.popup.styleTop + ' must equal expected ' + target.top);
+   return info;
+ }
+ async function expectNoAdd(page, label, { writes = 0, requireSelection = true } = {}) {

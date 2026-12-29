@@ -1,0 +1,244 @@
+===== line 492 =====
+The user-visible outcome: a real, still-valid selection keeps its one **Add comment** action while the owning chat or document preview scrolls; the action follows the visible selected passage instead 
+of disappearing, is hidden (not dismissed) while the passage is wholly outside the owning clip, and returns without reselecting. DSH's native **Quote text** action keeps its shipped behavior; on 
+assistant-chat selections both plugin Add and native Quote remain visible, pointer-hittable and non-overlapping through the plugin-only placement rule in SD-030 wherever a safe placement exists, and 
+when no non-overlapping placement fits a tight viewport SD-030 hides Add without dismissing the pending selection while native Quote remains unobstructed and Add restores when placement fits. This 
+section is the sole INT-006 delta on top of INT-002 v2, INT-003 v4, INT-004 v6 and INT-005 v13; those contracts remain byte-preserved in this canonical file.
+===== line 494 =====
+Non-goals: no change to which selections are eligible, exact quote/source attribution, editor/Save/Edit/restore/codec/wire, native composer chips, user/system message behavior, PDF/Office zoom and 
+content invalidation, resize invalidation, rendered HTML (still deferred per [DEC-005](<.hai/state.yaml#L229-L233>) / [INS-002](<.hai/state.yaml#L243-L245>)), or any surface outside the existing 
+assistant-step and supported sidebar-preview paths. The editor popup's existing scroll positioning is unchanged; this delta governs the pending **Add comment** action. The DSH 0.3 rendered-link/chip 
+selection bug tracked by sibling [INT-007](<.hai/state.yaml#L322-L337>) is not fixed or claimed here; do not alter its scope, tests or files. Sibling INT-007 also owns the DSH 0.3 `PreviewFrame` 
+content wrapper (`div[data-textpreview-content]`) and Office native-slot compatibility (its spec commits bb5c97d/65e0d0f); INT-006 does not implement or claim that wrapper/Office compatibility and no 
+product wrapper change is authorized here. Live PDF/Office selection/scroll/zoom checks are explicitly deferred to INT-007's wrapper/Office compatibility and its live gates and excluded from INT-006's
+ I-014/G-INT006-3 (recorded as deferred, never silently skipped or claimed); offline I-012 PDF/Office logic tests and I-013 prior suites remain required. If INT-007 has merged when INT-006 is 
+verified, optional post-rebase live PDF/Office evidence may be recorded but is not required for INT-006's gate. No v0.3 renderer/DOM, class-name, API, dependency, peer-range or package-version change;
+ the lead bumps the package version only after both bug-fix PRs merge ([INS-013](<.hai/state.yaml#L319-L321>)).
+===== line 500 =====
+| R-025 | For any eligible active, nonempty native selection in an assistant response or supported sidebar preview (`code`, `plain`, `markdown`, `pdf`, `office`; active dock or current visible float),
+ scrolling the owning surface — the chat scroll container, preview body, PDF/Office zoom scrollport, or page/window scroll — must not dismiss the pending **Add comment** action or invalidate the 
+still-valid selection. While any part of the selected passage is visible in the owning clipped viewport, exactly one Add remains offered, visible and hittable, anchored/repositioned to the currently 
+visible selected passage using the existing visible anchor rules (`visibleAnchor`/SD-015/SD-019 text-slice clipping), except that for an assistant-chat selection where SD-030 finds no non-overlapping 
+placement with the native Quote bar in a tight viewport, Add is hidden without dismissal (pending selection retained, native Quote unobstructed) and restores when a safe placement fits. Repeated 
+scrolling keeps that state; scrolling an unrelated container must neither move nor dismiss it. | [INT-006, DEC-015](<.hai/state.yaml#L306-L314>); preserves R-003–R-024 outside this scroll delta |
+===== line 501 =====
+| R-026 | If a still-valid selection's selected passage has no visible selected-anchor area in the owning clipped viewport, the Add action must not remain painted at a stale screen position or remain 
+clickable there. It is hidden without dismissing the pending selection; the valid selection and pending state persist, and scrolling the passage back into view restores the same one Add, anchored, 
+without a new selection gesture. A partially visible passage still offers Add anchored to its visible portion, except the same SD-030 assistant-chat tight-viewport no-safe-placement fallback (native 
+Quote remains unobstructed, pending selection retained, Add restores when placement fits). Hiding/restoring writes nothing, sends nothing and opens no editor. | [INT-006, 
+DEC-015](<.hai/state.yaml#L306-L314>); SD-023 interpretation |
+===== line 503 =====
+| R-028 | Preserve every non-scroll behavior of prior intents: exact native quote and existing location/source, pending validation, Add→editor→Save/Edit/cancel, guarded draft bridge, native chips, 
+wire/restore/demote, exclusions and geometry for selections that did not scroll, and no new panel, except the narrowly scoped SD-030 assistant-chat coexistence placement (sidebar/preview popup 
+geometry and editor popup geometry stay unchanged). Scrolling or placement refresh must not write a draft, send a comment, create duplicate Add/edit popups or change the selection. Plugin-side only. |
+ [DEC-015](<.hai/state.yaml#L312-L314>), [INS-012](<.hai/state.yaml#L315-L318>); preserves R-003–R-024 |
+===== line 504 =====
+| R-029 | Interaction neutrality, coexistence and lifecycle: the plugin must not intercept, suppress, replace, read or hook DSH's native Quote text bar/DOM/handlers or use native Quote DOM for 
+selection validity. Native Quote text remains visible, pointer-hittable and clickable, behaving as shipped on the same selection. On an assistant-chat selection where both controls appear, plugin Add 
+and native Quote must both be visible/hittable and non-overlapping across viewport positions and scrolling; placement uses only plugin-owned selection/viewport geometry and known shipped constants per
+ SD-030, and if no non-overlapping visible placement fits a tight viewport, hide Add without dismissing the pending selection rather than overlap native Quote. Scroll/placement observation must be 
+capture-phase, bounded (one placement refresh per animation frame, no polling), removed on teardown, and must not leave stale listeners, observers or popup elements after owner/session unmount. | 
+[INT-006, DEC-015](<.hai/state.yaml#L306-L314>), [INS-012](<.hai/state.yaml#L315-L318>) |
+===== line 512 =====
+- **Pending overlay boundary.** `src/client.tsx` owns the pending popup, revalidation and Add click. It must refresh/reposition the action from the live valid selection/anchor during scroll, hide it 
+(while retaining the pending selection) when no visible anchor exists, and restore it on scroll back. For assistant-chat pending Add it must apply SD-030's plugin-only coexistence placement so, 
+whenever a safe placement exists, Add and native Quote remain visible/hittable/non-overlapping; if no non-overlapping placement fits a tight viewport, Add hides without dismissal, native Quote remains
+ unobstructed, and Add restores when placement fits. Sidebar/preview placement keeps the existing `popupPosition`/clipping behavior, and no native-Quote DOM or handler is read or hooked. It must keep 
+the existing store, editor, draft bridge and owner/session lifetimes; no second store, panel or DSH hook. `src/comments.ts`/`src/styles.css` need no wire or visual redesign beyond the placement-only 
+SD-030 geometry.
+===== line 528 =====
+| F-022 · Scroll placement | Eligible selection → existing Add appears. User wheels/drags the chat scroll, preview body, PDF/Office zoom scrollport or page/window; the live selection remains valid; 
+Add is not dismissed, moves with the visible selected passage (or hides without dismissal when wholly clipped) and remains one hittable action when visible. On assistant chat, if SD-030 cannot fit a 
+non-overlapping placement in a tight viewport, Add hides without dismissal while native Quote remains unobstructed and Add restores when placement fits. No draft/send/editor side effect. |
+===== line 553 =====
+| SD-026 | Native neutrality and coexistence: do not hook, read, alter or depend on DSH's useTextInteraction/QuoteSelectionAction DOM/handlers for placement or selection validity; use SD-030's plugin-
+only assistant-chat coexistence placement so both Add and native Quote stay visible/hittable/non-overlapping wherever a safe placement exists, and when no safe placement fits a tight viewport hide 
+pending Add without dismissal while native Quote remains unobstructed. Leave sidebar/preview popup geometry and editor popup behavior unchanged. Hidden pending Add is not a dismissed/removed 
+selection. | R-026/R-028/R-029; F-023/F-024 |
+===== line 554 =====
+| SD-027 | Linux prior-replay staging and recorded run-owned-copy adaptations: run old suites in disposable run-owned clones/copies. Use Node v24.21.0 from 
+`/home/rohan/.local/share/mise/installs/node/24.21.0/bin` so hard version assertions stay intact; use Chrome `/usr/bin/google-chrome` except for the rendered-case compatibility path below; stage a 
+clone on the branch a script asserts; reconstruct DSH 0.2.0-rc.2 peer packages and React 19.2.8 fixture-deps from public npm with exact hash checks; replace only macOS/environment paths and the OS 
+network wrapper (preserve the runners' offline context, route/socket blocking and audit assertions, recording any unavailable Linux netns wrapper). **Rendered-case browser compatibility:** 
+`/usr/bin/google-chrome` (`144.0.7559.96`) lacks `Map.prototype.getOrInsertComputed`, which the reconstructed public DSH 0.2.0-rc.2/0.2.1-rc.5 PDF pins call; for I-013 item (2)'s 16 
+`INT-003-rendered.test.mjs` cases only (8 on rc2, 8 on rc5), use the verified Chrome-for-Testing executable `/home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome` (Google Chrome for 
+Testing `148.0.7778.96`, SHA-256 `adc1c21ceed5c2a67184766376fe816ac03e556cc0ca3f782e8212235fe05c6f`), verifying the file hash and `typeof Map.prototype.getOrInsertComputed === 'function'` in that 
+browser before running; keep `/usr/bin/google-chrome` for the other prior suites. If the specified binary is unavailable, hash-mismatched or lacks that API, a documented standards-equivalent run-owned
+ compatibility shim for `Map.prototype.getOrInsertComputed` installed in the fixture page before pinned PDF code executes is permitted only as fallback; it must be hash-recorded and preserve every 
+pin, behavior assertion and offline boundary. No pin, fixture or behavior assertion change is allowed for this compatibility path. **Client identity:** the released package/client id is 
+`@rohanawhad/dsh-inline-comments` (base commit `09fe8d3` rename), while staged prior harnesses assert `@local/dsh-inline-comments`; in run-owned copies only, replace that identity/registration 
+assertion with `@rohanawhad/dsh-inline-comments` wherever it occurs, including the old files extracted by `INT-003-prior-behavior.sh` (`prior-inputs/M1-r1/browser-host.js:85`, `M2-r1/oracle.mjs:21`, 
+`M1-codec.test.mjs:73`; and the files it extracts from commit `51c4a845` — `INT-002-M1-codec.test.mjs:104`, `INT-002-M2-reviewer/oracle.mjs:21`, `INT-002-M2-reviewer/browser-host.js:85`), current 
+`logs/hai-build-loop/M1-r1/browser-host.js:85` and `INT-002-M2-reviewer/browser-host.js:85`, `INT-004-links.test.mjs:360`, and `INT-005-file-math.test.mjs:742`. Change only that expected id 
+string/registration assertion; preserve every behavioral assertion. **Sealed-client constants:** the staged INT-004 and INT-005 runners hardcode historical `SEALED_CLIENT_SHA256` values at module load
+ (`9e2ac115…` and `53b3684b…`); in run-owned copies only, replace ONLY those `SEALED_CLIENT_SHA256` constants and optional `INT004_CLIENT_SHA256`/`INT005_CLIENT_SHA256` env expectations with the final
+ sealed INT-006 digest (`INT006_CLIENT_SHA256`), preserving every behavioral assertion. **Stale INT-004 negative control:** approved INT-005 DEC-013 makes a valid `_fileMention_1ypvv_85 
+_fileLink_1ypvv_59` file-link chip commentable, so the staged INT-004 runner's one `file-chip-button` control expecting no Add is stale; in a run-owned copy only, replace its fixture `<p>Before 
+<button type="button" class="_fileMention_1ypvv_85 _fileLink_1ypvv_59" title="src/app.ts">${iconX3}src/app.ts</button> after</p>` with the genuinely non-chip ordinary-button fixture `<p>Before <button
+ type="button" title="src/app.ts">src/app.ts</button> after</p>`, rename only the case label to `ordinary-button` (and descriptive title words for honesty), and keep the `expectNoAdd`/no-Add assertion
+ and every other control/assertion unchanged; alternatively asserting the INT-005-approved one-Add behavior for the valid chip is allowed, but choose one deterministic run-owned diff. Original legacy 
+Desktop-built pin files are absent in this worktree and the declared rc5 documentpreview/PDF hashes do not match any public package; when absent, reconstruct the same declared public DSH versions 
+(0.2.0-rc.2 / 0.2.1-rc.5), verify their exact new SHA-256 values and the existing shape predicates, and update only pin manifests/hash constants in run-owned copies. If a supplied original pin 
+verifies, prefer it. Except for the recorded environment/pin substitutions, the rendered-case browser selection and fallback, the one stale INT-004 negative-control fixture/label, the client-id 
+expected string, the sealed-client digest constants and the explicitly superseded old UC-002 scroll step, preserve every prior test case and behavioral assertion; the staged prior harnesses are not 
+byte-identical only in those recorded places. Record exact diff/hashes of every adaptation. | T-011; I-013; UC-041 |
+===== line 557 =====
+| SD-030 | Assistant-chat pending-Add coexistence placement: apply only to eligible assistant-step chat selections; sidebar/preview popup geometry is unchanged. Compute from plugin-owned geometry 
+only: gap `G=8px`, expected native bar height `Hn=30px`, measured plugin Add size `W×P`, visible clip bounds `B` from the existing selection/anchor clipping, and selected visible anchor rect `A`. The 
+shipped DSH 0.3 Quote bar is expected centered above the selection when `A.top - G - Hn >= B.top`, else below, 8px from the selection; never read/hook native DOM or handlers. Plugin rule: (1) primary 
+= vertical side opposite the expected native band (below `A.bottom + G` if native is above; above `A.top - G - P` if native is below), horizontally centered on A and clamped within B; accept only if 
+the full Add rect lies inside B inset by 12px and does not intersect the expected native band. (2) If primary does not fit, side fallback = right of A (`A.right + G`), else left of A (`A.left - G - 
+W`), with vertical alignment avoiding the expected native band (top at `A.top` when native is above; bottom at `A.bottom` when native is below); accept the first side whose full rect lies inside B 
+inset by 12px and does not intersect the expected native band. (3) If neither fits, hide pending Add without dismissal (existing hidden state) while native Quote remains unobstructed, and restore when
+ a placement fits. No overlap with native Quote is permitted; no DSH mutation. | R-028/R-029; UC-041; I-012; I-014 |
+===== line 561 =====
+None unresolved. DEC-015 settles scroll liveness, hidden-but-pending placement and dismiss conditions; DEC-016/T-… belong to sibling INT-007 and are not addressed. The old `M2-sidebar.test.mjs` UC-002
+ step that expected "native scroll dismissal" is explicitly superseded for INT-006 and must be adapted only in a run-owned replay copy (SD-027, I-013); the only other run-owned prior-replay edits 
+authorized by this spec are environment/pin staging, the rendered-case Chrome-for-Testing selection/fallback, the one stale INT-004 `file-chip-button` negative-control adaptation, the prior client-id 
+expected string and the historical sealed-client digest constants described in SD-027, with all behavioral assertions preserved. Original Desktop-built legacy pins are absent; SD-027's public-version 
+reconstruction is the agent-specified staging fallback, and if it cannot satisfy the pinned shape predicates the prior replay gate is blocked and reported, not weakened or skipped. Live PDF/Office 
+selection/scroll/zoom checks are explicitly deferred to sibling INT-007's DSH 0.3 PreviewFrame wrapper/Office native-slot compatibility and its live gates, are excluded from INT-006's 
+I-014/G-INT006-3, and are recorded as deferred—not silently skipped or claimed; offline I-012 PDF/Office logic tests and I-013 prior suites remain required. Optional post-INT-007 live PDF/Office 
+evidence may be recorded if that PR has merged but is not required for INT-006's gate. No human-authority change or R-008 deferral change is requested; H22/H23 authorize live verification only through
+ INS-012's scope.
+===== line 567 =====
+| UC-037 · chat scroll (visible) | In a real assistant response with enough overflow, perform a genuine pointer drag selecting part of a folded multi-line passage; confirm one Add near the selection. 
+Scroll the chat container up and down while the passage remains visible (real wheel/scroll). → At viewport positions where SD-030 has a safe placement, Add stays present and hittable, moves with the 
+visible selected passage by the same geometry delta (within pixel tolerance), stays inside the chat clip; if no safe non-overlapping placement fits a tight viewport, Add hides without dismissal while 
+native Quote remains unobstructed and restores when placement fits. No second Add; Add opens the existing editor with the exact quote/attribution; no draft write or Send before Save. | R-025/R-028; 
+F-022/F-024 |
+===== line 568 =====
+| UC-038 · preview scroll, includes PDF/Office scrollport | Repeat UC-037 in supported sidebar previews: code, plain text, rendered Markdown, and a ready PDF/Office preview with multiple pages and its
+ `[data-document-zoom-scrollport]`, in the active dock and current visible float. Scroll the preview body or zoom scrollport while the selected passage remains visible; use a selection spanning 
+multiple lines/pages where supported. → one Add, visible and anchored/repositioned to the visible selected fragment, existing quote/location preserved; PDF scroll only does not dismiss; no 
+duplicate/write/Send. Required live I-014 covers code/plain/Markdown; live PDF/Office selection/scroll is explicitly deferred to sibling INT-007's DSH 0.3 wrapper/Office compatibility and its live 
+gates (not required for INT-006; optional post-rebase evidence only), while offline I-012 still covers PDF/Office logic with the existing fixtures. | R-025/R-027/R-028; F-022/F-024 |
+===== line 569 =====
+| UC-039 · offscreen hide/restore | Scroll the selected passage wholly out of its owning clip so no selected-anchor area is visible. → Add is not painted/hittable at a stale position; pending 
+selection is retained (no draft/editor/Send). Scroll back into view without reselecting → the same one Add returns at the selected passage; partial visibility keeps it shown and anchored to the 
+visible portion. Offline I-012 covers all existing preview types including PDF/Office; live PDF/Office offscreen behavior is deferred to sibling INT-007. | R-025/R-026/R-028; F-022 |
+===== line 570 =====
+| UC-040 · invalidate/change owner after scroll | With pending Add after scroll, clear/collapse/change the selection; switch file/mode/tab/session; replace/remove/hide the owner/body; trigger 
+loading/reload/failure or content replacement; apply PDF/Office zoom/mode/scale; resize as before. → Add dismisses, stale click/editor is inert, scrolling back does not revive it, fresh selection 
+works; ordinary non-scroll invalidation remains. Offline I-012 covers PDF/Office zoom/mode/content invalidation; live PDF/Office invalidation/zoom is deferred to sibling INT-007. | R-027/R-029; F-023 
+|
+===== line 571 =====
+| UC-041 · preservation and native Quote coexistence | In live chat, where SD-030 has a safe placement verify plugin Add and native **Quote text** both appear, are visible/hittable/clickable and non-
+overlapping on the same real assistant selection across representative viewport positions/scroll; if no safe placement fits a tight viewport, verify Add hides without dismissal (pending retained) 
+while native Quote remains visible/hittable/unobstructed and Add restores when placement fits. Native Quote keeps shipped behavior, is not intercepted/read/hooked, and clicking it reaches its native 
+button/handler; plugin Add is hittable/clickable and editor/Save still works. In offline real-client fixtures, verify same coexistence with the shipped native `[data-selection-action-bar]`/Quote text 
+bar shape and SD-030 placement at top/middle/bottom viewport positions and after scroll, plus the tight-viewport fallback, with no native handler/hook dependency; keep sidebar/preview geometry 
+unchanged and verify plugin preservation (editor/Save/Edit/codec/restore, exclusions, unrelated scroll, unmount cleanup). | R-028/R-029; F-022–F-024; SD-030 |
+===== line 572 =====
+| UC-042 **live, env-gated** | On an isolated real DSH `0.3.0-rc.5` host loading the sealed rebuilt client, execute the INT-006 live scope: real pointer selections and scrolls in chat and 
+Code/Plain/Markdown previews, offscreen hide/restore, invalidation, native Quote + plugin Add visible/hittable/non-overlapping/clickable coexistence, editor/Save, representative unaffected prior live 
+behaviors (plain assistant, Code/Plain/Markdown, editor/draft invalidation), and cleanup; record app/profile/port/served-plugin hashes, model call(s)/timings, draft/request evidence, screenshots if 
+useful, and prove cleanup of host/browser/profile/fixture/session/port without touching the user's `3080` GUI/profile/main checkout. Live PDF/Office selection/scroll/zoom checks are explicitly 
+deferred/out-of-scope to sibling INT-007's wrapper/Office compatibility and live gates, recorded as deferred (not skipped/claimed); optional post-INT-007 evidence may be recorded if merged but is not 
+required. | R-025–R-029; [INS-012](<.hai/state.yaml#L315-L318>); SD-028/SD-030 |
+===== line 578 =====
+**T-011 (builder; R-025–R-029; F-022–F-024; UC-037–UC-041):** Add browser-DOM tests in `test/selection.test.ts` (append at the end to minimize merge conflict; or a new `test/scroll.test.ts` picked up 
+by the existing `node --test test/*.test.ts` glob) using the repository's existing `fixturePage`/`inDOM`/`helpers` Playwright harness and real native Ranges; no mocked selection engine. Cover: 
+capture-phase `scroll` on chat and preview containers does not call observeSelection's dismissal or change the selection; programmatic/real scroll updates the resolver's anchor/placement from live 
+geometry while preserving semantic identity; chat scroll and preview body/PDF/Office zoom-scrollport cases; hidden/offscreen and partial-visibility geometry; PDF scroll does not dismiss while PDF 
+zoom/mode/content still does; clear/collapse/change selection, owner/file/mode/tab/session/body/hide/detach/loading/content invalidation still dismisses; stale selection cannot revive; scroll-listener
+ cleanup on teardown; unrelated scroll and non-scroll geometry remain unchanged; existing sidebar/preview popup geometry expectations remain unchanged; assistant-chat pending-Add placement tests must 
+follow SD-030's coexistence rule (update existing expectations; use a native-bar-shaped fixture/geometry check at top/middle/bottom and after scroll where the builder's test harness supports it; never
+ read native Quote DOM as the placement source). The tests must assert real rendered geometry and observer/pending decisions, not a fake selection object. Run `npm run check && npm run build && npm 
+test`; every baseline and new test must pass with zero skips/todos and the built `client.js` must be the sealed artifact. (The full real-built-client pending/editor/Save flow is independently covered 
+by I-012 because React fixture runtime is not a default package dependency.)
+===== line 580 =====
+**I-012 (independent reviewer, offline integrated browser runner; R-025–R-029; UC-037–UC-040 and plugin-side UC-041; SD-030):** New ignored reviewer-owned runner `logs/hai-build-
+loop/INT-006-scroll.test.mjs`; verify [INT-006 pins](<logs/hai-spec-loop/INT-006/pins.sha256>) first and hash-record the runner. Load the sealed `client.js` (SHA-256 equals `INT006_CLIENT_SHA256`), 
+the reconstructed React/ReactDOM 19.2.8 fixture-deps tree (offline install into an isolated temp dir; verify tree digest above), headless `/usr/bin/google-chrome` via `CHROME_BIN`, one fixture-only 
+route origin, `offline: true`, `serviceWorkers: 'block'`, blocked external requests/WebSockets and no HTTP listener. Mount the real built client plus pending overlay/editor/draft bridge, chat 
+assistant-row and sidebar preview owners (code/plain/Markdown and PDF/Office zoom-scrollport shapes; offline PDF/Office logic remains required), plus a fixture-only shipped native `[data-selection-
+action-bar]` with a `Quote text` button of measured ~30px height, placed centered above the selection when it fits in visible bounds else below with 8px gap, and inert/no plugin-relevant native 
+handlers. Use real pointer drags and real scroll/layout geometry; no mocked selection engine and no live DSH/model call/Send. Assert all UC-037–UC-040 outcomes, plugin-side UC-041 preservation and 
+SD-030 coexistence: one Add survives chat and preview scroll, position tracks the selected passage and stays clipped/hittable, offscreen hides and scroll-back restores the same pending action, 
+invalidation and stale-click rules, unrelated scroll, exact quote/source and editor/Save behavior with zero writes/sends before Save, no duplicate UI, and cleanup. At top/middle/bottom viewport 
+positions and after scroll, where SD-030 has a safe placement, assert for the same assistant selection that both plugin Add and native Quote bar are visible and hittable (`elementFromPoint` at each 
+button's center returns that button or its contained content) and their rects are non-overlapping; also exercise the SD-030 tight-viewport no-safe-placement fallback (Add hidden without dismissal, 
+pending selection retained, native Quote unobstructed, Add restores when placement fits), and repeat with the native fixture bar present and absent/hidden to prove plugin placement is computed only 
+from selection/viewport geometry and does not read/hook native DOM/handlers. Keep existing sidebar/preview popup geometry expectations; record actual vs expected geometry and zero errors; any failure 
+is a blocker.
+===== line 582 =====
+**I-013 (independent reviewer, prior-behavior replay; R-028/R-029; UC-041; SD-027):** Replay every prior behavioral suite against the exact final sealed `client.js` in run-owned disposable copies; 
+never edit tracked prior tests/scripts or other worktrees. The run-owned wrapper `logs/hai-build-loop/INT-006-prior-behavior.sh` must stage and audit, on the same client digest: (1) INT-001/INT-002 
+via [`INT-003-prior-behavior.sh`](<logs/hai-build-loop/INT-003-prior-behavior.sh>) and its prior inputs — I-003 4, I-004 7 and I-005 5/4/18/6; (2) [`INT-003-rendered.test.mjs`](<logs/hai-build-
+loop/INT-003-rendered.test.mjs>) 8 tests on each of pins `rc2`/`rc5` (16 total), run with `CHROME_BIN` set to the hash-verified Chrome-for-Testing `148.0.7778.96` binary from SD-027; (3) 
+`INT-004-links.test.mjs` from `origin/pr-evidence/int-004-links-f5ca4410` (16 tests), with only the one stale `file-chip-button` negative-control adaptation from SD-027; (4) `INT-005-file-
+math.test.mjs` from `origin/pr-evidence/int-005-file-math` (12 tests) — 88 prior cases total, each run reporting its required count with zero fail/cancel/skip/todo and zero live model/Send/HTTP 
+server. Stage with SD-027: use Node v24.21.0 via PATH (hard version assertions unchanged), Chrome `/usr/bin/google-chrome` for suites (1), (3), (4) and the verified Chrome-for-Testing binary for suite
+ (2), disposable clone on the script-asserted branch, deterministic DSH 0.2.0-rc.2 peer packages and React 19.2.8 fixture-deps (verify exact hashes), and reconstruct only missing legacy pin files from
+ public npm DSH 0.2.0-rc.2/0.2.1-rc.5 as described; original pins win if supplied and verified. In those run-owned copies only, SD-027 also authorizes (a) replacing the prior client-id/registration 
+expected string `@local/dsh-inline-comments` with `@rohanawhad/dsh-inline-comments` at every staged prior assertion (including the extracted `INT-003-prior-behavior.sh` files/current fixtures and the 
+INT-004/INT-005 runners' assertions listed in SD-027); (b) remapping ONLY the historical `SEALED_CLIENT_SHA256` constants in the staged INT-004/INT-005 runners (and optional 
+`INT004_CLIENT_SHA256`/`INT005_CLIENT_SHA256` env expectations) to the final sealed `INT006_CLIENT_SHA256`; and (c) replacing only the stale INT-004 `file-chip-button` fixture/label with the 
+deterministic non-chip `ordinary-button` fixture from SD-027 while preserving its no-Add assertion and every other control; preserve every behavioral assertion and record exact diffs/hashes. For the 
+16 rendered cases, verify the Chrome-for-Testing binary SHA-256 and `typeof Map.prototype.getOrInsertComputed === 'function'` before running (documented standards-equivalent run-owned shim only as 
+SD-027 fallback if unavailable); record browser path/version/SHA-256 or shim hash and report 8/8 on rc2 and 8/8 on rc5. For INT-004, report 16/16 with the other 15 top-level tests and all other 
+controls/assertions unchanged. Record every path/hash/pin/substitution/browser/adaptation diff and the exact one-step UC-002 replacement under `logs/hai-build-loop/INT-006/` (including the browser/API
+ probe and per-suite counts):
+===== line 614 =====
+All other cases and behavioral assertions in the 18-test old suite and all other prior suites remain byte-identical in intent; the only run-owned changes are the environment/pin substitutions, the 
+rendered-case Chrome-for-Testing selection (or its recorded fallback shim), the one stale INT-004 `file-chip-button` negative-control adaptation, the client-id expected string, the sealed-client 
+digest constants and this one-step UC-002 replacement, each recorded by diff/hash. A missing packet, failed pin-shape predicate, inaccessible branch input, unavailable hash-bound browser without a 
+documented fallback, or count mismatch is a blocked gate, never a skip or silent omission. The prior INT-005 live harness (`logs/hai-build-loop/INT-005-live.mjs` on that branch) is read-only reference
+ for isolated-host setup/flow; it is not run unchanged (its old app/host path and DSH 0.2.1-rc.5 expectations are stale), and its prior accepted live behaviors that are unaffected by sibling INT-007 
+(plain assistant, Code/Plain/Markdown previews, editor/draft invalidation) are represented in I-014, while live PDF/Office selection checks are explicitly deferred to INT-007 and excluded from 
+I-014/G-INT006-3. Do not add INT-007 chip/link assertions here.
+===== line 616 =====
+**I-014 (independent reviewer, live, env-gated; [INS-012](<.hai/state.yaml#L315-L318>); R-025–R-029; UC-042; SD-028/SD-030):** Never part of `npm test`; run only when explicitly enabled (e.g. 
+`INT006_LIVE=1`), with the sealed rebuilt worktree `client.js`, headless Playwright, against an isolated real DSH `0.3.0-rc.5` host as SD-028 requires: temporary `DSH_HOME`/profile or equivalent 
+overlay, plugin link to the sealed worktree bytes, dedicated free loopback port (not `3080`), `--no-open`, isolated fixture workspace, disposable session and browser profile. Confirm served combined 
+plugin bytes include the worktree client and not the main-checkout client; record DSH version, profile/port, hashes and environment names (never values). **Required live scope for INT-006:** real 
+pointer selections in a real assistant response and real document previews (Code/Plain/Markdown), chat scroll, Code/Plain/Markdown preview scroll, offscreen hide/restore, invalidation, native Quote 
+coexistence with plugin Add, editor/Save/no pre-Save write, cleanup, minimal authorized model calls (record sanitized model/request ids, timings, turns/steps, and confirm no comment Send), and 
+representative unaffected prior live behaviors (plain assistant, Code/Plain/Markdown previews, editor/draft invalidation). **Native Quote coexistence:** on a real assistant-chat selection, where 
+SD-030 has a safe placement require plugin Add and native Quote both visible, pointer-hittable and non-overlapping across representative viewport positions/scroll; if no safe placement fits a tight 
+viewport, verify Add hides without dismissal while native Quote remains visible/hittable/unobstructed and Add restores when placement fits. Clicking native Quote reaches the native button/handler and 
+is not intercepted by plugin UI (record and clean its shipped effect), and clicking plugin Add opens the editor; placement/validity must not read or hook native DOM/handlers. **Live PDF/Office 
+explicitly deferred:** installed DSH 0.3 PreviewFrame content wrapper (`div[data-textpreview-content]`) and Office native-slot compatibility are owned by sibling INT-007 (spec commits 
+bb5c97d/65e0d0f); INT-006 must not implement/claim them, and I-014 must not require or silently skip/claim live PDF/Office selection/scroll/zoom checks—record them as deferred/out-of-scope. If INT-007
+ has merged when INT-006 is verified, optional post-rebase live PDF/Office evidence may be recorded (using SD-029 hash-verified CfT 148 or fallback) but is not required for INT-006's gate. Required 
+non-PDF live checks use `/usr/bin/google-chrome` via `CHROME_BIN`; record browser path/version/SHA-256; no DSH/product/pin change. Clean up browser, disposable session, fixture, temp 
+`DSH_HOME`/profile and host process; confirm the dedicated port is free and the user's `3080` GUI/profile/main checkout were untouched. Record raw logs/results under `logs/hai-build-loop/INT-006/`; if
+ the isolated host or a required fixture cannot be prepared, report the blocked gate, not an offline-only pass.
+===== line 641 =====
+# I-014: live acceptance (chat/Code/Plain/Markdown; live PDF/Office deferred to INT-007); see UC-042
+===== line 642 =====
+INT006_LIVE=1 CHROME_BIN='/usr/bin/google-chrome' node logs/hai-build-loop/INT-006-live.mjs
+===== line 643 =====
+# Optional post-INT-007 PDF/Office live evidence may use the SD-029 CfT browser:
+===== line 644 =====
+# INT006_LIVE=1 CHROME_BIN='/usr/bin/google-chrome' \
+===== line 645 =====
+#   INT006_CFT_CHROME='/home/rohan/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome' \
+===== line 646 =====
+#   node logs/hai-build-loop/INT-006-live.mjs
+===== line 657 =====
+1. **G-INT006-0 · Spec:** installed worktree verification matches the four workspace fields and state validates; `.hai/state.yaml` SHA-256 `c116ca1c…` with captured-through `2d4fbb6d…`; the 484-line 
+prefix of `spec.md` hashes to `29d01c17…` and all prior bytes are preserved; current spec/appended section and pin hashes are recorded. Fresh independent spec PASS is required before build; writer 
+does not approve.
+===== line 658 =====
+2. **G-INT006-1 · M1 unit/component:** builder and independent reviewer each run T-011 (`npm run check && npm run build && npm test`): 107 baseline plus new scroll/invalidation/geometry/observer tests
+ green with zero skips/todos, fresh sealed `client.js`, no dependency/peer/version, DSH, API or storage changes. Patch stays plugin-side and minimal.
+===== line 659 =====
+3. **G-INT006-2 · M1 integration and preservation:** independent reviewer runs I-012 and I-013 on the exact same sealed client digest: I-012 all UC-037–UC-040 and plugin-side UC-041 cases green; I-013
+ reports I-003 4/4, I-004 7/7, I-005 5/4/18/6, rendered **8/8 on rc2 and 8/8 on rc5** using the hash-verified Chrome-for-Testing browser (or documented fallback shim), INT-004 **16/16** with the one 
+stale chip-negative adapted and other 15 top-level tests unchanged, and INT-005 **12/12**, all with zero failures/cancellations/skips/todos. Record adaptation diffs/hashes (environment paths, client-
+id expected string, sealed-client constants, pin fallback, rendered-case browser path/version/SHA-256 or shim, stale INT-004 negative control), original-pin fallback documented, old UC-002 scroll 
+expectation superseded only as shown, and zero live HTTP/model/Send in these offline gates. Fixes repeat affected gates on the new sealed bytes; cleanup verified.
+===== line 660 =====
+4. **G-INT006-3 · M1 live acceptance:** I-014 green on the isolated headless Playwright DSH `0.3.0-rc.5` host with the sealed rebuilt client, `/usr/bin/google-chrome` for required non-PDF checks, real
+ pointer selection, chat and Code/Plain/Markdown preview scroll verification, offscreen hide/restore, invalidation, native Quote and plugin Add both visible/hittable/non-overlapping/clickable on the 
+same assistant selection wherever SD-030 has a safe placement (native Quote not intercepted; plugin Add opens editor; tight-viewport fallback hides Add without dismissal while native Quote stays 
+unobstructed, restoring when placement fits), editor/Save, zero pre-Save writes/comment Send, minimal authorized model calls recorded, representative unaffected prior live behaviors, and full cleanup;
+ live PDF/Office selection/scroll/zoom checks are explicitly deferred to sibling INT-007's DSH 0.3 wrapper/Office compatibility and its live gates, recorded as deferred in I-014 evidence and not 
+required for this gate (optional post-INT-007 evidence may be recorded if merged); final independent reviewer verdict is PASS, not warning-only.
+===== line 661 =====
+5. **G-INT006-4 · Delivery and downstream loop:** only after all tests/gates are green, open a draft PR with the `draft-pr-workflow` skill, spawn code-review and babysit sub-agents, address 
+review/babysit findings, and drive the PR to `main` per [INS-013](<.hai/state.yaml#L319-L321>); the lead bumps the package version after both bug-fix PRs merge. This intent does not bump 
+`package.json`, change deps/peer ranges, edit `.hai` human-approved records, alter DSH, commit or push on its own. Preserve all raw evidence under `logs/hai-build-loop/INT-006/` and `logs/hai-spec-
+loop/INT-006/`, with tracked review evidence hash-recording ignored runners/pins/fixtures; keep the worktree/branch/base commit and clean final SHA-256/status snapshot for review.

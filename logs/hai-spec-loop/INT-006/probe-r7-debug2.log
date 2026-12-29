@@ -1,0 +1,32 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"2f4f6f45cb5a399b1c63b0d409bf76b64bf3bd4206a9b4c20d2e758474f71a2e","sealedClientSha":"2f4f6f45cb5a399b1c63b0d409bf76b64bf3bd4206a9b4c20d2e758474f71a2e","pins":["logs/hai-spec-loop/INT-004/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-004/pins/rc5-web-shell.js: OK"],"origin":"https://int004-links.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/tmp/int006-r7-feas.1x1c8ux1/replay/","browserPid":1643979,"profileCaptured":true}
+# PAGE DBG_CAND {"text":"Docs link","has":true,"anchor":{"left":69.34375,"top":54,"right":128.453125,"bottom":73},"quote":"Docs link"}
+# PAGE DBG_PLACE {"measured":{"width":133.15625,"height":37.5},"next":{"left":136.453125,"top":54},"text":"Docs link","left":"12px","visible":true}
+# PAGE DBG_CAND {"text":"Docs link","has":false}
+# PAGE DBG_PLACE {"measured":{"width":133.15625,"height":37.5},"next":{"left":136.453125,"top":54},"text":"Docs link","left":"136.453px","visible":true}
+# NORMAL {"count":1,"size":{"width":133.15625,"height":37.5}}
+# PAGE DBG_CAND {"text":"","has":false}
+# PAGE DBG_CAND {"text":"","has":false}
+# PAGE DBG_CAND {"text":"Docs link","has":true,"anchor":{"left":69.34375,"top":54,"right":128.453125,"bottom":73},"quote":"Docs link"}
+# PAGE DBG_PLACE {"measured":{"width":133.15625,"height":37.5},"text":"Docs link","left":"12px","visible":true}
+# PAGE DBG_PLACE {"measured":{"width":133.15625,"height":37.5},"text":"Docs link","visible":true}
+# PAGE DBG_CAND {"text":"Docs link","has":false}
+# PAGE DBG_PLACE {"measured":{"width":133.15625,"height":37.5},"text":"Docs link","visible":true}
+# DEBUG_INTSEL {"text":"Docs link","rowKind":"assistant-step","popupCount":0,"popupRect":null,"rects":[{"left":56.468589782714844,"top":61.071922302246094,"right":68.21890258789062,"bottom":62.928077697753906,"width":11.750312805175781,"height":1.8561553955078125},{"left":59.71854019165039,"top":54.04745864868164,"right":66.87126159667969,"bottom":69.95278930664062,"width":7.152721405029297,"height":15.905330657958984},{"left":57.815799713134766,"top":54.04745864868164,"right":64.96851348876953,"bottom":69.95278930664062,"width":7.152713775634766,"height":15.905330657958984},{"left":69.34375,"top":54,"right":128.453125,"bottom":73,"width":59.109375,"height":19}]}
+# I006_PAGE {"label":"debug-start-inside-glyph","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: DEBUG SD-030 start-inside-glyph placement
+ok 1 - DEBUG SD-030 start-inside-glyph placement
+  ---
+  duration_ms: 656.308342
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":1643979,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1412.234587

@@ -1,0 +1,4 @@
+rc5-030-chat-useTextInteraction.js: verbatim substring of installed DSH 0.3.0-rc.5 @deepseek-ai/dsh-client-ui-chat/lib/client.js, from `function useTextInteraction(` through the character before `var ChatNavigation=class` (the complete hook including scroll->schedulePlacement, visibility hiding and active-target retention).
+rc5-030-message-quotes.js: verbatim copy of installed DSH 0.3.0-rc.5 @deepseek-ai/dsh-message-quotes/lib/client.js (QuoteSelectionAction, native Quote text action bar and registration).
+Source installation: /home/rohan/.local/share/mise/installs/node/24.24.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai (DSH 0.3.0-rc.5).
+No transformation beyond extraction; probes only, never executed as acceptance.

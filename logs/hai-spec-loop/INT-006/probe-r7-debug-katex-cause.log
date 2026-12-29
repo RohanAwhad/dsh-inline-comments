@@ -1,0 +1,20 @@
+TAP version 13
+# I006_ENV {"node":"v24.21.0","chrome":"144.0.7559.96","headlessArg":"--headless","playwright":"1.62.1","react":"19.2.8","reactDom":"19.2.8","clientSha":"f78747653a3c5a522a72afb433b2c356719673c09e7e59dbc8f77cdda882a684","sealedClientSha":"f78747653a3c5a522a72afb433b2c356719673c09e7e59dbc8f77cdda882a684","pins":["logs/hai-spec-loop/INT-005/pins/rc2-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-documentpreview.js: OK","logs/hai-spec-loop/INT-005/pins/rc5-web-shell.js: OK","logs/hai-spec-loop/INT-005/katex-probe.log: OK","logs/hai-spec-loop/INT-005/katex-probe.mjs: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-renders.json: OK","logs/hai-spec-loop/INT-005/pins/katex-0.18.7-post-react.json: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.log: OK","logs/hai-spec-loop/INT-005/scaffolding-probe.mjs: OK"],"origin":"https://int005-file-math.invalid","offline":true,"serviceWorkers":"block","servers":0,"fixtureDeps":"npm --offline --ignore-scripts into isolated mkdtemp","envNames":["CHROME_BIN","npm_config_audit","npm_config_fund","npm_config_offline"],"worktree":"/tmp/int006-r7-feas.1x1c8ux1/replay/","browserPid":1657136,"profileCaptured":true}
+# DEBUG_CAUSE_KATEX {"text":"𝑥\\n2\\nx2","startNode":"SPAN","bounds":{"left":20,"top":0,"right":940,"bottom":1200},"firstRects":[{"left":20,"top":54,"right":21,"bottom":55,"width":1,"height":1},{"left":20,"top":58,"right":28.015625,"bottom":72,"width":8.015625,"height":14},{"left":28.015625,"top":55.921875,"right":32.921875,"bottom":65.921875,"width":4.90625,"height":10},{"left":20,"top":54,"right":20,"bottom":73,"width":0,"height":19}],"anchor":{"left":20,"top":54,"right":21,"bottom":55},"popupCount":0,"popupHelper":null,"productPlacement":null}
+# I006_PAGE {"label":"debug-katex","requests":["/","/fixture-host.js","/inline-comments.js"],"unexpected":[],"failed":[],"sockets":[],"errors":[],"console":[],"sends":0,"serviceWorkersBlocked":"block","host":{"id":"@rohanawhad/dsh-inline-comments","source":"dsh-inline-comments","slots":["shell.overlay","conversation.input.dock"],"imports":["react"],"react":"19.2.8"}}
+# Subtest: DEBUG SD-030 katex cause
+ok 1 - DEBUG SD-030 katex cause
+  ---
+  duration_ms: 312.589693
+  type: 'test'
+  ...
+# I006_CLEANUP {"browserClosed":true,"browserPid":1657136,"pidAlive":false,"profileCaptured":true,"profileRemoved":true,"depsRemoved":true,"pages":1,"sends":0,"unexpectedRequests":0,"failedRequests":0,"sockets":0,"pageErrors":0,"consoleWarningsErrors":0}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1065.303477

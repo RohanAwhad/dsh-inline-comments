@@ -1,0 +1,43 @@
+timestamp 2026-12-29T00:00:16Z
+revision INT-006 spec v4 (spec-review round3 F-INT006-11 fix)
+prefix_sha256 29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed
+spec_sha256 5893b56e3aecc8c88ccdcf0b466d39466887cb8eb5001d26a7b9be176fb5647c
+state_sha256 c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4
+spec_lines 658
+git_diff_stat  client.js        | 161 +++++++++++++++++++++++++++++++++++++++++++++++--------; spec.md          |  25 +++++----; src/client.tsx   |  58 +++++++++++++++-----; src/selection.ts | 126 ++++++++++++++++++++++++++++++++++++-------; 4 files changed, 307 insertions(+), 63 deletions(-);
+git_status ## hai/INT-006-scroll-popup...origin/hai/INT-006-scroll-popup; M client.js; M spec.md; M src/client.tsx; M src/selection.ts;?? test/scroll.test.ts;
+logs/hai-spec-loop/INT-006/pins/rc5-030-chat-useTextInteraction.js: OK
+logs/hai-spec-loop/INT-006/pins/rc5-030-message-quotes.js: OK
+
+> hai-mission-control@0.1.0 validate-state
+> tsx scripts/validate-state.ts state.yaml
+
+valid: 7 intents, 16 decisions, 15 instructions, 4 research, 1 assumptions, 6 observations, 0 unapproved actions, 32 evidence, 0 open questions
+{
+  "source_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments",
+  "worktree_root": "/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments/.hai-worktrees/INT-006-scroll-popup",
+  "branch": "hai/INT-006-scroll-popup",
+  "base_commit": "eb097dc95e569b7c1e062c511d6358cb03c0ac31",
+  "source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "current_source_inputs": {
+    ".hai/state.yaml": {
+      "sha256": "c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4",
+      "mode": 436
+    },
+    "spec.md": {
+      "sha256": "29d01c1778d4ee3fef4496fe0cc35e5feb0c42dd8039e13aaf6ad82b01ab39ed",
+      "mode": 436
+    }
+  },
+  "source_changes": []
+}
+git_diff_check OK

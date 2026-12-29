@@ -38,7 +38,7 @@ const DSH_HOME = mkdtempSync(path.join(tmpdir(), 'int006-live-home-'));
 const PROFILE = 'int006live';
 const ACTIVE_PROFILE = '/home/rohan/.dsh/profiles/web';
 const MAIN_ROOT = '/home/rohan/1_Projects/dsh_plugins/dsh-inline-comments';
-const SEALED_CLIENT_SHA256 = 'c489b9bceaa9ce03beb60f6413f15a0f9264e72a43bb1163f841f72518bd56d8';
+const SEALED_CLIENT_SHA256 = '707350df1534af28630d8d30a02d22364c653869b85b4fb202691a46672c2e96';
 const EXPECTED_SPEC_SHA = '262225016216f9a358d7df6b491a149f0428aa43adcfa25b763f6bd2ec4c5d73';
 const EXPECTED_STATE_SHA = 'c116ca1c48bd8611e9102bd4a7e976f2a6f4811f5b4bea9a2a8e86bd0c2891c4';
 const LIVE_PDF = process.env.INT006_LIVE_PDF === '1';

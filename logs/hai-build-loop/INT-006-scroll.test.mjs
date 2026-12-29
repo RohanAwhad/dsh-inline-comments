@@ -857,6 +857,66 @@ test('UC-037 chat scroll: one Add tracks visible selection, editor exact quote, 
   console.log('I012_CHAT_SCROLL', JSON.stringify({ selected, initialAnchor: initial.visible, movedAnchor: moved.visible, initialAdd: initial.popup.rect, movedAdd: moved.popup.rect, writes: saved.after.count, sends: saved.after.sends }));
 });
 
+test('UC-037 same-task scroll + non-plugin mutation keeps the pending Add and restores after scroll-back', async (t) => {
+  const h = await openFixture(t, { label: 'scroll-mutation', assistant: '<div style="height:200px"></div>' + longPassage('chat-passage', 60) });
+  const { page } = h;
+  const selected = await dragText(page, { selector: '#chat-passage', text: 'passage words passage words passage words passage words' });
+  assert.equal(await waitAdd(page, 1), 1, 'chat drag offers one Add');
+  const initial = await assertPopupAtExpected(page, 'scroll+mutation initial');
+  const startTop = await page.evaluate(() => document.querySelector('#chat-scroll').scrollTop);
+  // MutationObserver runs as a microtask before the scroll rAF placement callback. A DOM mutation in
+  // the same task must not turn the pre-scroll anchor into a dismissal.
+  const task = await page.evaluate(() => {
+    const scroll = document.querySelector('#chat-scroll');
+    scroll.scrollTop += 12;
+    const marker = document.createElement('div');
+    marker.id = 'unrelatedMutation';
+    marker.textContent = 'unrelated mutation';
+    document.querySelector('#chat-flow').append(marker);
+    return { top: scroll.scrollTop, marker: !!document.getElementById('unrelatedMutation') };
+  });
+  assert.equal(task.marker, true, 'same-task non-plugin mutation appended');
+  assert.ok(task.top > startTop, 'scroll moved in the same task');
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await page.locator('.dic-selection').count(), 1, 'pending survives scroll + same-task mutation');
+  assert.equal(await page.locator('.dic-selection button').count(), 1, 'exactly one Add survives');
+  const moved = await assertPopupAtExpected(page, 'scroll + same-task mutation');
+  const selection = await page.evaluate(() => ({ text: getSelection().toString(), anchor: window.__i006.anchorInfo() }));
+  assert.equal(selection.text, selected, 'native selection unchanged by scroll + mutation');
+  assert.ok(near(moved.popup.rect.top, initial.popup.rect.top - (task.top - startTop), 3), 'Add tracks the scroll delta');
+  const afterTask = await fixtureState(page);
+  assert.equal(afterTask.count, 0, 'scroll + mutation writes nothing');
+  assert.equal(afterTask.sends, 0, 'scroll + mutation sends nothing');
+  await page.evaluate((top) => { document.querySelector('#chat-scroll').scrollTop = top; }, startTop);
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await waitAdd(page, 1), 1, 'scroll-back restores one Add');
+  const restored = await assertPopupAtExpected(page, 'scroll+mutation restored');
+  assert.ok(near(restored.popup.rect.left, initial.popup.rect.left, 2) && near(restored.popup.rect.top, initial.popup.rect.top, 2), 'Add restored at the original anchor');
+  // Same-task mutation while the scroll takes the passage wholly offscreen must hide, not dismiss.
+  await page.evaluate(() => {
+    const scroll = document.querySelector('#chat-scroll');
+    scroll.scrollTop = 10000;
+    const marker = document.createElement('div');
+    marker.textContent = 'offscreen mutation';
+    document.querySelector('#chat-flow').append(marker);
+  });
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await page.locator('.dic-selection').count(), 0, 'offscreen Add hidden after scroll + mutation');
+  const hiddenState = await fixtureState(page);
+  assert.equal(hiddenState.count, 0, 'hidden scroll + mutation writes nothing');
+  assert.equal(hiddenState.sends, 0, 'hidden scroll + mutation sends nothing');
+  await page.evaluate((top) => { document.querySelector('#chat-scroll').scrollTop = top; }, startTop);
+  await settle(page);
+  await page.waitForTimeout(120);
+  assert.equal(await waitAdd(page, 1), 1, 'offscreen scroll-back restores one Add');
+  const restoredOffscreen = await assertPopupAtExpected(page, 'offscreen restored');
+  assert.ok(near(restoredOffscreen.popup.rect.left, initial.popup.rect.left, 2) && near(restoredOffscreen.popup.rect.top, initial.popup.rect.top, 2), 'Add restored after offscreen scroll-back');
+  console.log('I012_SCROLL_MUTATION', JSON.stringify({ selected, startTop, taskTop: task.top, writes: hiddenState.count, sends: hiddenState.sends }));
+});
+
 test('UC-038 preview body scroll: Markdown code and plain keep one Add, with dock/float owners', async (t) => {
   const markdown = longPassage('md-passage', 60);
   const h = await openFixture(t, {

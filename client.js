@@ -1213,6 +1213,12 @@ function sameSelection(a, b) {
 function sameGeometry(a, b) {
   return a === b || !!a && !!b && a.length === b.length && a.every((value, index) => Math.abs(value - b[index]) <= 1);
 }
+function selectionSurvives(pending, next, resized = false) {
+  if (resized) return next.placement === "visible" && sameSelection(pending, next.candidate);
+  if (next.placement === "hidden") return sameGeometry(pending.geometry, next.geometry);
+  if (sameSelection(pending, next.candidate)) return true;
+  return !!(pending.geometry && next.candidate.geometry && sameGeometry(pending.geometry, next.candidate.geometry));
+}
 function refreshSelection(pending, selection, room, nodes, cwdOfResourceSession = () => void 0) {
   const resolved = resolve(selection, room, nodes, cwdOfResourceSession, false);
   if (!resolved || !sameSelectionIdentity(pending, resolved)) return;
@@ -1595,7 +1601,7 @@ function Overlay({ store, t }) {
       const current = store.getSnapshot();
       if (!current) return;
       if (current.selection) {
-        if (!current.selection.current(records, !current.visible && !resized2)) store.set(void 0);
+        if (!current.selection.current(records, resized2)) store.set(void 0);
       } else if (!current.destination()) store.set(void 0);
     };
     const observer = new MutationObserver((records) => {
@@ -1658,11 +1664,10 @@ function CommentsDock({ ctx, store, lifetime, ...props }) {
     const read = (selection) => selection && !selection.isCollapsed ? resolveSelection(selection, room(), liveNodes.current, cwdOfResourceSession) : void 0;
     const stateFor = (candidate) => ({
       candidate,
-      current: (records = [], allowHidden = false) => {
+      current: (records = [], resized = false) => {
         if (invalidatedPdf(candidate, records)) return false;
         const next = refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession);
-        if (!next) return false;
-        return next.placement === "hidden" ? allowHidden && sameGeometry(candidate.geometry, next.geometry) : sameSelection(candidate, next.candidate);
+        return !!next && selectionSurvives(candidate, next, resized);
       },
       clickable: (records = []) => !invalidatedPdf(candidate, records) && refreshSelection(candidate, window.getSelection(), room(), liveNodes.current, cwdOfResourceSession)?.placement === "visible"
     });

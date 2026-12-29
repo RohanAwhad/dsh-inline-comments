@@ -1147,6 +1147,9 @@ export function assistantAddPlacement(selection: Selection | null, owner: Elemen
   for (const left of [anchor.right + gap, anchor.left - gap - size.width]) {
     if (fits(left, sideTop)) return { left, top: sideTop };
   }
+  for (const top of [nativeBottom + gap, nativeTop - gap - size.height, nativeBottom, nativeTop - size.height]) {
+    if (fits(primaryLeft, top)) return { left: primaryLeft, top };
+  }
 }
 
 const VIEW_ATTR = /^(?:style|class|role|hidden|inert|aria-hidden|aria-selected|data-(?:main-rotation|conversation-.+|sidebar-right-.+|dockkit-.+|document-(?:preview|zoom-.+)|pdf-.+|textpreview-(?:body|url|state|(?:meta-)?failed)))$/;

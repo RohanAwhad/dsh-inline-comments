@@ -870,7 +870,7 @@ test('SD-030 assistant-chat placement mirrors the native first-line band at top/
   assert.ok(insideBounds(beforeRect, result.moved.bounds!));
 });
 
-test('SD-030 uses the first visible line, clamps the native band, and hides Add on no-fit viewports', async t => {
+test('SD-030 uses the first visible line, full-rect band fallback, and hides only on true no-fit viewports', async t => {
   const page = await fixturePage(t);
   const result = await page.evaluate(() => {
     const { $, select, read, placeNative } = probe;
@@ -935,7 +935,7 @@ test('SD-030 uses the first visible line, clamps the native band, and hides Add 
     const restoredPlacement = restoredCandidate ? capture.assistantAddPlacement(getSelection(), restoredCandidate.owner, pluginSize) ?? null : null;
     return {
       multi: { rects: rects.map(item => ({ top: item.top, bottom: item.bottom, left: item.left, right: item.right })),
-        whole: { top: whole.top, bottom: whole.bottom }, anchor: multiNative.geometry?.anchor ?? null,
+        whole: { top: whole.top, bottom: whole.bottom }, anchor: multiNative.geometry?.anchor ?? null, bounds: multiNative.geometry?.bounds ?? null,
         native: multiNative.geometry?.rect ?? null, top: multiNative.geometry?.top ?? null, preferred: multiNative.geometry?.preferred ?? null,
         placement: multiPlacement, selectionText: multiSelectionText,
         barHit: !!multiHit && (multiHit === multiButton || multiButton.contains(multiHit)) },
@@ -953,12 +953,17 @@ test('SD-030 uses the first visible line, clamps the native band, and hides Add 
   assert.ok(result.multi.rects.length >= 2);
   assert.ok(result.multi.whole.bottom > result.multi.anchor.bottom);
   assert.ok(result.multi.native && result.multi.whole.bottom > result.multi.native.bottom);
-  assert.equal(result.multi.placement, null);
+  assert.deepEqual(result.multi.placement, { left: 0, top: 74 });
+  assert.ok(result.multi.bounds);
+  assert.ok(insideBounds(rectOf(result.multi.placement, { width: 127.2, height: 37.5 }), result.multi.bounds));
+  assert.equal(overlaps(rectOf(result.multi.placement, { width: 127.2, height: 37.5 }), result.multi.native!), false);
   assert.equal(result.multi.selectionText, 'alpha beta gamma delta epsilon');
   assert.equal(result.multi.barHit, true);
   assert.ok(result.partial.anchor && result.partial.bounds);
   assert.ok(result.partial.whole.top < result.partial.anchor.top);
-  assert.equal(result.partial.placement, null);
+  assert.deepEqual(result.partial.placement, { left: 0, top: 64 });
+  assert.ok(insideBounds(rectOf(result.partial.placement, { width: 127.2, height: 37.5 }), result.partial.bounds));
+  assert.equal(overlaps(rectOf(result.partial.placement, { width: 127.2, height: 37.5 }), result.partial.native!), false);
   assert.equal(result.partial.selectionText, 'alpha beta gamma delta epsilon zeta eta theta');
   assert.equal(result.partial.barHit, true);
   assert.ok(near(result.clamped.top, 30));
